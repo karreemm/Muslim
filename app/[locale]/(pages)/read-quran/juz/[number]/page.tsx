@@ -63,7 +63,6 @@ export default function JuzPage() {
       />
 
       <PageShell
-        className="pb-20"
         width="full"
         flush
         decorations={

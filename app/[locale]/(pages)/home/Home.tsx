@@ -18,11 +18,7 @@ export default function Header() {
   const arrowIcon = isEnglish ? faArrowRight : faArrowLeft;
 
   return (
-    <PageShell
-      className="flex justify-center pb-14"
-      containerClassName="page-stack"
-      decorations={<BackgroundDecorations />}
-    >
+    <PageShell containerClassName="page-stack" decorations={<BackgroundDecorations />}>
       <HeroSection t={t} arrowIcon={arrowIcon} />
       <FeaturesSection t={t} arrowIcon={arrowIcon} isEnglish={isEnglish} />
       <ToolsSection t={t} />

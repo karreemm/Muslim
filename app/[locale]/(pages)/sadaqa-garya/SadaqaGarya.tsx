@@ -72,7 +72,7 @@ export default function SadaqaGaryaPage() {
 
   return (
     <PageShell
-      className="flex items-center justify-center pb-16 pt-8 lg:pt-12"
+      className="flex items-center justify-center"
       width="content"
       decorations={
         <>

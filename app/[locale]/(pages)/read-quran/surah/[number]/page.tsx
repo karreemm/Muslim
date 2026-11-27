@@ -64,7 +64,6 @@ export default function SurahPage() {
       />
 
       <PageShell
-        className="pb-20"
         width="full"
         flush
         decorations={

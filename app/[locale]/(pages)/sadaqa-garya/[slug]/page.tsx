@@ -52,7 +52,6 @@ export default function DeceasedPage() {
 
   return (
     <PageShell
-      className="pb-12"
       containerClassName="page-stack"
       decorations={
         <>

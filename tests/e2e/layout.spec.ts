@@ -228,3 +228,78 @@ for (const width of [320, 768]) {
     }
   });
 }
+
+const spacingRoutes = [
+  "/prayer-times",
+  "/qibla",
+  "/azkar",
+  "/read-quran",
+  "/read-hadith",
+  "/listen-quran",
+  "/radios",
+  "/tasbeeh",
+  "/search-ayah",
+  "/favourites",
+  "/saved-ayahs",
+  "/sadaqat",
+  "/generate-ayah-image",
+];
+
+function footerGap() {
+  const shell = document.querySelector<HTMLElement>("[data-page-shell]");
+  const container = document.querySelector<HTMLElement>("[data-page-shell-container]");
+  const footer = document.querySelector<HTMLElement>("footer");
+  if (!shell || !container || !footer) return null;
+
+  const children = Array.from(container.children).filter((child) => {
+    const rect = child.getBoundingClientRect();
+    const style = getComputedStyle(child);
+    return rect.height > 0 && style.display !== "none" && style.visibility !== "hidden";
+  });
+  const last = children.at(-1);
+  if (!last) return null;
+
+  return {
+    gap: footer.getBoundingClientRect().top - last.getBoundingClientRect().bottom,
+    paddingBottom: Number.parseFloat(getComputedStyle(shell).paddingBottom),
+  };
+}
+
+test.describe("page spacing", () => {
+  test("every standard page keeps bottom spacing above the footer", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    for (const route of spacingRoutes) {
+      await page.goto(`/en${route}`, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toHaveCount(1, { timeout: 20_000 });
+      await expect(page.locator("[data-page-shell]")).toHaveCount(1, {
+        timeout: 20_000,
+      });
+
+      const spacing = await page.evaluate(footerGap);
+      expect(spacing, `${route} must use PageShell`).not.toBeNull();
+      expect(
+        spacing?.paddingBottom,
+        `${route} must keep PageShell's bottom padding`,
+      ).toBeGreaterThanOrEqual(64);
+    }
+  });
+
+  test("home and prayer times keep a normal gap above the footer", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    for (const route of ["", "/prayer-times"]) {
+      await page.goto(`/en${route}`, { waitUntil: "domcontentloaded" });
+      await expect(page.locator("h1")).toHaveCount(1, { timeout: 20_000 });
+      await expect(page.locator("[data-page-shell]")).toHaveCount(1, {
+        timeout: 20_000,
+      });
+
+      const spacing = await page.evaluate(footerGap);
+      expect(spacing, `${route || "/"} must use PageShell`).not.toBeNull();
+      expect(spacing?.gap, `${route || "/"} footer gap`).toBeGreaterThanOrEqual(48);
+      expect(spacing?.gap, `${route || "/"} footer gap`).toBeLessThanOrEqual(160);
+    }
+  });
+});

@@ -166,7 +166,7 @@ export default function SearchAyah() {
             <AyahSearchCardSkeleton />
           </div>
         ) : error ? (
-          <div className="text-center py-20">
+          <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-destructive/10 text-destructive mb-4">
               <FontAwesomeIcon icon={faTimes} className="text-3xl" />
             </div>
@@ -215,7 +215,7 @@ export default function SearchAyah() {
             )}
           </>
         ) : hasSearched && totalResults === 0 ? (
-          <div className="text-center py-20">
+          <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-muted text-muted-foreground mb-4">
               <FontAwesomeIcon icon={faSearch} className="text-3xl" />
             </div>
@@ -225,11 +225,8 @@ export default function SearchAyah() {
             <p className="text-muted-foreground">{t("searchAyah.tryDifferent")}</p>
           </div>
         ) : (
-          <div className="text-center py-20">
-            <div className="inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-primary/10 text-primary mb-6">
-              <FontAwesomeIcon icon={faSearch} className="text-5xl" />
-            </div>
-            <p className="type-section mb-2 ">{t("searchAyah.startSearch")}</p>
+          <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
+            <p className="type-section mb-2">{t("searchAyah.startSearch")}</p>
             <p className="text-muted-foreground max-w-md mx-auto">
               {t("searchAyah.startHint")}
             </p>

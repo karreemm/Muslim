@@ -31,8 +31,9 @@ export function PageShell({
 }: PageShellProps) {
   return (
     <div
+      data-page-shell=""
       className={cn(
-        "relative w-full min-h-screen bg-background pb-20 text-foreground",
+        "relative w-full min-h-screen bg-background pb-16 sm:pb-20 lg:pb-24 text-foreground",
         className,
       )}
     >
@@ -42,6 +43,7 @@ export function PageShell({
         </div>
       ) : null}
       <div
+        data-page-shell-container=""
         className={cn(
           "relative z-10 mx-auto",
           widthClasses[width],
