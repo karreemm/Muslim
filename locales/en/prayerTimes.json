@@ -2,8 +2,18 @@
   "title": "Prayer Times",
   "error": "These Times Might have an Error of ± Minute",
   "nextPrayer": "Next Prayer",
+  "currentPrayer": "Current Prayer",
   "remaining": "Starting in",
+  "startedFrom": "Started from",
   "selectGovernorate": "Select Governorate",
   "timeToPray": "Time to pray",
-  "today": "Today's Prayer Times"
+  "today": "Today's Prayer Times",
+  "currentLocation": "My current location",
+  "locating": "Updating location…",
+  "useMyLocation": "Use my location",
+  "locationDenied": "Location access was not allowed. Choose a governorate from the list.",
+  "locationUnavailable": "Your location could not be determined. Choose a governorate from the list.",
+  "locationTimeout": "Location request timed out. Choose a governorate from the list.",
+  "locationInsecure": "Open this page over HTTPS to use your location.",
+  "locationInvalid": "That location could not be used. Choose a governorate from the list."
 }

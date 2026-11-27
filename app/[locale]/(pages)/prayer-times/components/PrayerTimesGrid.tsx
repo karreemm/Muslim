@@ -24,7 +24,7 @@ interface PrayerTimesGridProps {
   prayerNames: string[];
   prayerKeys: readonly PrayerKey[];
   prayerTimes: Partial<Record<PrayerKey, string>>;
-  nextPrayer: string | null;
+  highlightedPrayer: string | null;
 }
 
 type PrayerKey = "Fajr" | "Sunrise" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
@@ -35,7 +35,7 @@ export default function PrayerTimesGrid({
   prayerNames,
   prayerKeys,
   prayerTimes,
-  nextPrayer,
+  highlightedPrayer,
 }: PrayerTimesGridProps) {
   return (
     <div className="rounded-3xl border border-border/50 bg-card/80 backdrop-blur-xl p-5 shadow-xl lg:p-7">
@@ -47,7 +47,7 @@ export default function PrayerTimesGrid({
         {prayerNames.map((prayer, index) => {
           const prayerKey = prayerKeys[index];
           const time = prayerTimes[prayerKey];
-          const isNext = prayerKey === nextPrayer;
+          const isNext = prayerKey === highlightedPrayer;
           const Icon = prayerIcons[prayerKey] || faClock;
 
           return (

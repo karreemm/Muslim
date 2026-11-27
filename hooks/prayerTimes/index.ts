@@ -1,6 +1,15 @@
 export { usePrayerTimes } from "./usePrayerTimes";
 export { useDateFormatting } from "./useDateFormatting";
 export { useNextPrayer } from "./useNextPrayer";
+export {
+  CALCULABLE_PRAYER_KEYS,
+  PRAYER_WINDOW_MINUTES,
+  formatDuration,
+  getPrayerWindowState,
+  parsePrayerTimeToSeconds,
+} from "./prayerWindow";
+
+export type { CalculablePrayer, PrayerWindowState } from "./prayerWindow";
 
 export type {
   PrayerTimings,

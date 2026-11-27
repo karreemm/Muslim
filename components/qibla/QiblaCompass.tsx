@@ -17,12 +17,8 @@ import {
   type LocationErrorCode,
   useQibla,
 } from "@/hooks/useQibla";
-import {
-  calculateDistanceBetween,
-  getArrowAlignmentError,
-  normalizeDegrees,
-  toRadians,
-} from "@/lib/qibla";
+import { findNearestGovernorate } from "@/lib/location";
+import { getArrowAlignmentError, normalizeDegrees, toRadians } from "@/lib/qibla";
 
 const COMPASS_TICKS = Array.from({ length: 36 }, (_, index) => index * 10);
 const COMPASS_NUMBERS = Array.from({ length: 12 }, (_, index) => index * 30);
@@ -150,23 +146,7 @@ export function QiblaCompass() {
 
   const nearestGovernorate = useMemo(() => {
     if (!location) return null;
-
-    let nearest: (typeof egyptianGovernorates)[number] | null = null;
-    let nearestDistanceKm = Number.POSITIVE_INFINITY;
-
-    for (const governorate of egyptianGovernorates) {
-      const distanceKm = calculateDistanceBetween(location, {
-        latitude: governorate.latitude,
-        longitude: governorate.longitude,
-      });
-
-      if (distanceKm < nearestDistanceKm) {
-        nearestDistanceKm = distanceKm;
-        nearest = governorate;
-      }
-    }
-
-    return nearestDistanceKm <= 75 ? nearest : null;
+    return findNearestGovernorate(location);
   }, [location]);
 
   const currentLocationName = nearestGovernorate

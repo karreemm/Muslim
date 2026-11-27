@@ -6,8 +6,8 @@ import { formatTime12h } from "@/lib/dateFormatting";
 export type { PrayerTimings } from "@/lib/services/prayerTimes/GetPrayerTimes";
 
 export interface LocationData {
-  city: { en: string; ar: string };
-  country: { en: string; ar: string };
+  city?: { en: string; ar: string };
+  country?: { en: string; ar: string };
   latitude?: number;
   longitude?: number;
 }
@@ -44,8 +44,8 @@ export const usePrayerTimes = ({
 
       try {
         const timings = await getPrayerTimes(
-          address.city[language],
-          address.country[language],
+          address.city?.[language] ?? "",
+          address.country?.[language] ?? "",
           date,
           address.latitude,
           address.longitude,

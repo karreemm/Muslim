@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSpinner } from "@fortawesome/free-solid-svg-icons";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import {
@@ -10,11 +8,13 @@ import {
   useDateFormatting,
   useNextPrayer,
 } from "../../../../hooks/prayerTimes";
+import { useUserLocation } from "@/hooks/general/useUserLocation";
 import PrayerTimesHeader from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader";
 import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
 import PrayerTimesGrid from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesGrid";
 import Loading from "@/components/general/Loading";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
+import { findNearestGovernorate } from "@/lib/location";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
@@ -26,11 +26,10 @@ const prayerNames = {
 
 const prayerKeys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
 
-type PrayerKey = (typeof prayerKeys)[number];
-
 const PrayerTimes: React.FC = () => {
   const { language } = useLanguage() as { language: "en" | "ar" };
   const { t } = useTranslation();
+  const { location, locationStatus, locationError, requestLocation } = useUserLocation();
 
   const [selectedGovernorate, setSelectedGovernorate] = useState<{
     en: string;
@@ -41,18 +40,65 @@ const PrayerTimes: React.FC = () => {
       ar: "القاهرة",
     }),
   );
+  const manualSelectionRef = useRef(false);
 
   useEffect(() => {
     writeJSON(STORAGE_KEYS.selectedGovernorate, selectedGovernorate);
   }, [selectedGovernorate]);
 
-  const address = useMemo(
-    () => ({
-      city: selectedGovernorate,
-      country: { en: "Egypt", ar: "مصر" },
-    }),
-    [selectedGovernorate],
+  useEffect(() => {
+    if (
+      typeof navigator === "undefined" ||
+      typeof navigator.permissions?.query !== "function"
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    navigator.permissions
+      .query({ name: "geolocation" })
+      .then((status) => {
+        if (
+          !cancelled &&
+          status.state === "granted" &&
+          !manualSelectionRef.current &&
+          !location
+        ) {
+          requestLocation();
+        }
+      })
+      .catch(() => {
+        // Permission state is unavailable; the explicit action still works.
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [location, requestLocation]);
+
+  const usingGpsLocation = location?.source === "gps";
+  const nearestGovernorate = useMemo(
+    () => (usingGpsLocation ? findNearestGovernorate(location) : null),
+    [location, usingGpsLocation],
   );
+  const activeGovernorate = nearestGovernorate ?? selectedGovernorate;
+
+  const address = useMemo(() => {
+    // Outside the supported governorate radius, use the exact GPS point.
+    if (usingGpsLocation && !nearestGovernorate && location) {
+      return {
+        latitude: location.latitude,
+        longitude: location.longitude,
+      };
+    }
+
+    return {
+      city: activeGovernorate,
+      country: { en: "Egypt", ar: "مصر" },
+      latitude: nearestGovernorate?.latitude,
+      longitude: nearestGovernorate?.longitude,
+    };
+  }, [activeGovernorate, location, nearestGovernorate, usingGpsLocation]);
 
   const { formattedDates, date } = useDateFormatting();
   const {
@@ -66,7 +112,8 @@ const PrayerTimes: React.FC = () => {
     language,
   });
 
-  const { nextPrayer, timeRemaining } = useNextPrayer(rawPrayerTimes);
+  const { nextPrayer, currentPrayer, isCurrentWindow, timeRemaining, elapsedTime } =
+    useNextPrayer(rawPrayerTimes);
 
   if (prayerTimesLoading)
     return (
@@ -84,7 +131,15 @@ const PrayerTimes: React.FC = () => {
       </div>
     );
 
-  const nextPrayerIndex = nextPrayer ? prayerKeys.indexOf(nextPrayer as PrayerKey) : -1;
+  const currentPrayerIndex = currentPrayer ? prayerKeys.indexOf(currentPrayer) : -1;
+  const currentPrayerLabel =
+    currentPrayerIndex >= 0 ? prayerNames[language][currentPrayerIndex] : undefined;
+  const currentPrayerTime =
+    currentPrayer && prayerTimes
+      ? prayerTimes[currentPrayer as keyof typeof prayerTimes]
+      : "--:--";
+
+  const nextPrayerIndex = nextPrayer ? prayerKeys.indexOf(nextPrayer) : -1;
   const nextPrayerLabel =
     nextPrayerIndex >= 0 ? prayerNames[language][nextPrayerIndex] : undefined;
   const nextPrayerTime =
@@ -92,9 +147,14 @@ const PrayerTimes: React.FC = () => {
       ? prayerTimes[nextPrayer as keyof typeof prayerTimes]
       : "--:--";
 
+  const showCurrentPrayer = isCurrentWindow && currentPrayer !== null;
+  const locationName = usingGpsLocation
+    ? (nearestGovernorate?.[language] ?? t("prayerTimes.currentLocation"))
+    : selectedGovernorate[language];
+
   return (
     <PageShell
-      className="overflow-x-hidden overflow-y-visible pb-20 lg:pb-0"
+      className="overflow-x-hidden overflow-y-visible"
       width="medium"
       containerClassName="section-stack"
       decorations={
@@ -110,7 +170,10 @@ const PrayerTimes: React.FC = () => {
             title={t("prayerTimes.title")}
             language={language}
             selectedGovernorate={selectedGovernorate}
-            onGovernorateChange={setSelectedGovernorate}
+            onGovernorateChange={(governorate) => {
+              manualSelectionRef.current = true;
+              setSelectedGovernorate(governorate);
+            }}
             hijriDate={
               language === "en" ? formattedDates.hijri.en : formattedDates.hijri.ar
             }
@@ -119,17 +182,27 @@ const PrayerTimes: React.FC = () => {
                 ? formattedDates.gregorian.en
                 : formattedDates.gregorian.ar
             }
+            locationName={locationName}
+            usingGpsLocation={usingGpsLocation}
+            locationStatus={locationStatus}
+            locationError={locationError}
+            onRequestLocation={requestLocation}
           />
 
           <PageQuote quote={ROUTE_QUOTES.prayer} />
 
           <NextPrayerCard
-            language={language}
-            nextPrayerLabel={nextPrayerLabel}
-            nextPrayerTime={nextPrayerTime}
-            timeRemaining={timeRemaining}
-            nextPrayerText={t("prayerTimes.nextPrayer")}
-            remainingText={t("prayerTimes.remaining")}
+            mode={showCurrentPrayer ? "current" : "next"}
+            prayerLabel={showCurrentPrayer ? currentPrayerLabel : nextPrayerLabel}
+            prayerTime={showCurrentPrayer ? currentPrayerTime : nextPrayerTime}
+            timerValue={showCurrentPrayer ? elapsedTime : timeRemaining}
+            titleText={t(
+              showCurrentPrayer ? "prayerTimes.currentPrayer" : "prayerTimes.nextPrayer",
+            )}
+            timerLabel={t(
+              showCurrentPrayer ? "prayerTimes.startedFrom" : "prayerTimes.remaining",
+            )}
+            subtitleText={t("prayerTimes.timeToPray")}
           />
 
           <PrayerTimesGrid
@@ -138,7 +211,7 @@ const PrayerTimes: React.FC = () => {
             prayerNames={prayerNames[language]}
             prayerKeys={prayerKeys}
             prayerTimes={prayerTimes}
-            nextPrayer={nextPrayer}
+            highlightedPrayer={currentPrayer ?? nextPrayer}
           />
         </>
       )}

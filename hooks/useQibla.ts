@@ -14,26 +14,22 @@ import {
   calculateQiblaBearing,
   deviceHeadingToScreenHeading,
   isMagneticModelDateValid,
-  isValidCoordinates,
   magneticHeadingToTrueHeading,
   normalizeDegrees,
   shortestAngleDelta,
-  type Coordinates,
 } from "@/lib/qibla";
+import {
+  clearUserLocationSession,
+  useUserLocation,
+  type LocationErrorCode,
+  type LocationSource,
+  type LocationStatus,
+  type UserLocation,
+} from "@/hooks/general/useUserLocation";
 
-export type LocationSource = "gps" | "manual";
+export type { LocationErrorCode, LocationSource, LocationStatus };
 
-export type LocationStatus =
-  "idle" | "requesting" | "available" | "denied" | "unavailable" | "timeout" | "error";
-
-export type LocationErrorCode =
-  | "permission-denied"
-  | "position-unavailable"
-  | "timeout"
-  | "unsupported"
-  | "insecure-context"
-  | "invalid-coordinates"
-  | "unknown";
+export type QiblaLocation = UserLocation;
 
 export type CompassStatus =
   | "idle"
@@ -58,41 +54,12 @@ export type CompassErrorCode =
 
 export type CompassSource = "ios-compass" | "absolute-sensor" | "none";
 
-export type QiblaLocation = Coordinates & {
-  accuracy: number | null;
-  source: LocationSource;
-};
-
 /**
- * Session-level location cache. It survives client-side locale navigation
- * (which remounts the page) without persisting precise coordinates to disk.
+ * Clears the shared session location cache, e.g. when the user wants to start
+ * over on the Qibla page.
  */
-let cachedLocation: QiblaLocation | null = null;
-const locationListeners = new Set<() => void>();
-
-function subscribeToLocation(listener: () => void): () => void {
-  locationListeners.add(listener);
-  return () => {
-    locationListeners.delete(listener);
-  };
-}
-
-function getLocationSnapshot(): QiblaLocation | null {
-  return cachedLocation;
-}
-
-function getServerLocationSnapshot(): QiblaLocation | null {
-  return null;
-}
-
-function setCachedLocation(next: QiblaLocation | null): void {
-  cachedLocation = next;
-  for (const listener of locationListeners) listener();
-}
-
-/** Clears the session location cache, e.g. when the user wants to start over. */
 export function clearQiblaSessionLocation(): void {
-  setCachedLocation(null);
+  clearUserLocationSession();
 }
 
 export interface UseQiblaReturn {
@@ -133,12 +100,6 @@ type MagneticReading = {
 
 type DeviceOrientationPermissionConstructor = {
   requestPermission?: () => Promise<"granted" | "denied">;
-};
-
-const GEOLOCATION_OPTIONS: PositionOptions = {
-  enableHighAccuracy: true,
-  timeout: 15000,
-  maximumAge: 30000,
 };
 
 const SENSOR_DETECTION_TIMEOUT_MS = 4000;
@@ -225,31 +186,9 @@ function readMagneticHeading(
   };
 }
 
-function mapGeolocationError(code: number): {
-  status: LocationStatus;
-  error: LocationErrorCode;
-} {
-  if (code === 1) {
-    return { status: "denied", error: "permission-denied" };
-  }
-  if (code === 2) {
-    return { status: "unavailable", error: "position-unavailable" };
-  }
-  if (code === 3) {
-    return { status: "timeout", error: "timeout" };
-  }
-  return { status: "error", error: "unknown" };
-}
-
 export function useQibla(): UseQiblaReturn {
-  const location = useSyncExternalStore<QiblaLocation | null>(
-    subscribeToLocation,
-    getLocationSnapshot,
-    getServerLocationSnapshot,
-  );
-  const [locationStatus, setLocationStatus] = useState<LocationStatus>("idle");
-  const [locationError, setLocationError] = useState<LocationErrorCode | null>(null);
-
+  const { location, locationStatus, locationError, requestLocation, setManualLocation } =
+    useUserLocation();
   const [compassStatus, setCompassStatus] = useState<CompassStatus>("idle");
   const [compassError, setCompassError] = useState<CompassErrorCode | null>(null);
   const [compassSource, setCompassSource] = useState<CompassSource>("none");
@@ -262,9 +201,6 @@ export function useQibla(): UseQiblaReturn {
   const [sensorEnabled, setSensorEnabled] = useState(false);
   const [sensorSession, setSensorSession] = useState(0);
 
-  const mountedRef = useRef(true);
-  const locationRequestIdRef = useRef(0);
-  const locationRef = useRef<QiblaLocation | null>(location);
   const declinationRef = useRef(0);
 
   const smoothedMagneticHeadingRef = useRef<number | null>(null);
@@ -297,17 +233,6 @@ export function useQibla(): UseQiblaReturn {
         : compassStatus;
   const effectiveCompassError = compassSupported === false ? "unsupported" : compassError;
 
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    locationRef.current = location;
-  }, [location]);
-
   const updateCompassStatus = useCallback(
     (status: CompassStatus, error: CompassErrorCode | null = null) => {
       if (compassStatusRef.current !== status) {
@@ -318,99 +243,6 @@ export function useQibla(): UseQiblaReturn {
         compassErrorRef.current = error;
         setCompassError(error);
       }
-    },
-    [],
-  );
-
-  const requestLocation = useCallback(() => {
-    if (typeof window === "undefined" || typeof navigator === "undefined") {
-      return;
-    }
-
-    if (window.isSecureContext === false) {
-      setLocationStatus("error");
-      setLocationError("insecure-context");
-      return;
-    }
-
-    const geolocation = navigator.geolocation;
-    if (!geolocation) {
-      setLocationStatus("unavailable");
-      setLocationError("unsupported");
-      return;
-    }
-
-    const requestId = locationRequestIdRef.current + 1;
-    locationRequestIdRef.current = requestId;
-    setLocationStatus("requesting");
-    setLocationError(null);
-
-    try {
-      geolocation.getCurrentPosition(
-        (position) => {
-          if (!mountedRef.current || requestId !== locationRequestIdRef.current) {
-            return;
-          }
-
-          const nextLocation: QiblaLocation = {
-            latitude: position.coords.latitude,
-            longitude: position.coords.longitude,
-            accuracy:
-              Number.isFinite(position.coords.accuracy) && position.coords.accuracy >= 0
-                ? position.coords.accuracy
-                : null,
-            source: "gps",
-          };
-
-          if (!isValidCoordinates(nextLocation)) {
-            setLocationStatus("error");
-            setLocationError("invalid-coordinates");
-            return;
-          }
-
-          locationRef.current = nextLocation;
-          setCachedLocation(nextLocation);
-          setLocationStatus("available");
-          setLocationError(null);
-        },
-        (error) => {
-          if (!mountedRef.current || requestId !== locationRequestIdRef.current) {
-            return;
-          }
-
-          const mapped = mapGeolocationError(error.code);
-          setLocationStatus(mapped.status);
-          setLocationError(mapped.error);
-        },
-        GEOLOCATION_OPTIONS,
-      );
-    } catch {
-      setLocationStatus("error");
-      setLocationError("unknown");
-    }
-  }, []);
-
-  const setManualLocation = useCallback(
-    (latitude: number, longitude: number): boolean => {
-      if (!isValidCoordinates({ latitude, longitude })) {
-        return false;
-      }
-
-      // A pending GPS callback must not overwrite a manual choice.
-      locationRequestIdRef.current += 1;
-
-      const nextLocation: QiblaLocation = {
-        latitude,
-        longitude,
-        accuracy: null,
-        source: "manual",
-      };
-
-      locationRef.current = nextLocation;
-      setCachedLocation(nextLocation);
-      setLocationStatus("available");
-      setLocationError(null);
-      return true;
     },
     [],
   );
@@ -475,7 +307,7 @@ export function useQibla(): UseQiblaReturn {
   const startCompass = useCallback(async () => {
     if (typeof window === "undefined") return;
 
-    if (!locationRef.current) {
+    if (!location) {
       updateCompassStatus("error", "location-required");
       return;
     }
@@ -524,7 +356,7 @@ export function useQibla(): UseQiblaReturn {
 
     setSensorEnabled(true);
     setSensorSession((session) => session + 1);
-  }, [updateCompassStatus]);
+  }, [location, updateCompassStatus]);
 
   const stopCompass = useCallback(() => {
     setSensorEnabled(false);

@@ -1,80 +1,56 @@
-import { useState, useEffect } from "react";
-import { PrayerTimings } from "./usePrayerTimes";
+import { useEffect, useState } from "react";
+import type { PrayerTimings } from "./usePrayerTimes";
+import {
+  formatDuration,
+  getPrayerWindowState,
+  type CalculablePrayer,
+  type PrayerWindowState,
+} from "./prayerWindow";
 
 interface UseNextPrayerReturn {
-  nextPrayer: keyof PrayerTimings | null;
+  nextPrayer: CalculablePrayer | null;
+  currentPrayer: CalculablePrayer | null;
+  currentPrayerStart: string | null;
+  isCurrentWindow: boolean;
   timeRemaining: string;
+  elapsedTime: string;
 }
 
-export const useNextPrayer = (prayerTimes: any): UseNextPrayerReturn => {
-  const [nextPrayer, setNextPrayer] = useState<keyof PrayerTimings | null>(null);
-  const [timeRemaining, setTimeRemaining] = useState<string>("");
+const EMPTY_STATE: PrayerWindowState = {
+  currentPrayer: null,
+  currentPrayerStart: null,
+  elapsedSeconds: 0,
+  nextPrayer: null,
+  nextPrayerStart: null,
+  remainingSeconds: 0,
+  isCurrentWindow: false,
+};
+
+export const useNextPrayer = (prayerTimes: PrayerTimings | null): UseNextPrayerReturn => {
+  const [state, setState] = useState<PrayerWindowState>(EMPTY_STATE);
 
   useEffect(() => {
-    if (!prayerTimes) return;
+    if (!prayerTimes) {
+      setState(EMPTY_STATE);
+      return;
+    }
 
-    const calculateNextPrayer = () => {
-      const now = new Date();
-      const currentTime = now.getHours() * 60 + now.getMinutes();
-      const currentSeconds = now.getSeconds();
-
-      const prayers: { name: keyof PrayerTimings; time: number }[] = [];
-
-      const prayerKeys = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
-
-      prayerKeys.forEach((key) => {
-        const timeStr = prayerTimes[key];
-        if (timeStr) {
-          const [hours, minutes] = timeStr.split(":").map(Number);
-          prayers.push({ name: key, time: hours * 60 + minutes });
-        }
-      });
-
-      prayers.sort((a, b) => a.time - b.time);
-
-      let upcoming = prayers.find((p) => p.time > currentTime);
-
-      if (!upcoming) {
-        upcoming = prayers.find((p) => p.name === "Fajr");
-      }
-
-      if (upcoming) {
-        setNextPrayer(upcoming.name);
-
-        let diffMinutes = upcoming.time - currentTime;
-
-        if (diffMinutes < 0) {
-          diffMinutes += 24 * 60;
-        }
-
-        const hours = Math.floor(diffMinutes / 60);
-        const minutes = diffMinutes % 60;
-        const seconds = 59 - currentSeconds;
-
-        const upcomingDate = new Date();
-        const [upHours, upMinutes] = prayerTimes[upcoming.name].split(":").map(Number);
-        upcomingDate.setHours(upHours, upMinutes, 0, 0);
-
-        if (upcomingDate.getTime() <= now.getTime()) {
-          upcomingDate.setDate(upcomingDate.getDate() + 1);
-        }
-
-        const diffMs = upcomingDate.getTime() - now.getTime();
-        const diffHrs = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-        const diffSecs = Math.floor((diffMs % (1000 * 60)) / 1000);
-
-        setTimeRemaining(
-          `${diffHrs.toString().padStart(2, "0")}:${diffMins.toString().padStart(2, "0")}:${diffSecs.toString().padStart(2, "0")}`,
-        );
-      }
+    const update = () => {
+      setState(getPrayerWindowState(prayerTimes));
     };
 
-    calculateNextPrayer();
-    const interval = setInterval(calculateNextPrayer, 1000);
+    update();
+    const interval = setInterval(update, 1000);
 
     return () => clearInterval(interval);
   }, [prayerTimes]);
 
-  return { nextPrayer, timeRemaining };
+  return {
+    nextPrayer: state.nextPrayer,
+    currentPrayer: state.currentPrayer,
+    currentPrayerStart: state.currentPrayerStart,
+    isCurrentWindow: state.isCurrentWindow,
+    timeRemaining: formatDuration(state.remainingSeconds),
+    elapsedTime: formatDuration(state.elapsedSeconds),
+  };
 };
