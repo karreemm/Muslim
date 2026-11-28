@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import QuranPageRenderer from "../general/QuranPageRenderer";
 import { QuranPageSlot } from "@/components/quran/QuranPageSlot";
 import { useQuranPages } from "@/hooks/readQuran/useQuranPages";
@@ -8,6 +8,7 @@ import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useQuranViewportAnchor } from "@/hooks/readQuran/useQuranViewportAnchor";
 import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
 import { useQuranLineProgress } from "@/hooks/readQuran/useQuranLineProgress";
+import { useQuranSeek } from "@/hooks/readQuran/useQuranSeek";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
@@ -42,7 +43,7 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
     const { sortedPageNumbers, seekTarget } = useQuranPages({
       pageNumbers,
     });
-    const [seekCompleted, setSeekCompleted] = useState(false);
+    useQuranSeek({ target: seekTarget });
     const {
       surahNumber: audioSurahNumber,
       activeAyahIndex: audioAyahIndex,
@@ -141,42 +142,6 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
       onProgressChange: onLineProgressChange,
     });
 
-    useEffect(() => {
-      setSeekCompleted(false);
-    }, [seekTarget?.key]);
-
-    useEffect(() => {
-      if (!seekTarget) return;
-
-      let cancelled = false;
-      let retries = 0;
-      const pageElement = document.getElementById(`page-${seekTarget.page}`);
-      pageElement?.scrollIntoView({ behavior: "auto", block: "start" });
-
-      const ayahId = `ayah-${seekTarget.ayahNumber}-${seekTarget.surahNumber}`;
-      const tryScroll = () => {
-        if (cancelled) return;
-        const ayahElement = document.getElementById(ayahId);
-        if (ayahElement) {
-          ayahElement.scrollIntoView({ behavior: "auto", block: "center" });
-          setSeekCompleted(true);
-          return;
-        }
-        if (retries < 80) {
-          retries += 1;
-          setTimeout(tryScroll, 100);
-        } else {
-          setSeekCompleted(true);
-        }
-      };
-
-      const timer = setTimeout(tryScroll, 120);
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
-      };
-    }, [seekTarget]);
-
     return (
       <div
         ref={containerRef}
@@ -190,7 +155,6 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
             estimatedHeight={estimatePageHeight(pageNumber)}
             scrollMarginTop={SCROLL_MARGIN_TOP}
             forceMount={forcePages.has(pageNumber)}
-            suspendMount={!!seekTarget && !seekCompleted}
           >
             <QuranPageRenderer
               fontSize={fontSize}

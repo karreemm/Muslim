@@ -868,6 +868,11 @@ input[type="number"] {
   animation: app-loader-fallback 200ms ease 4s forwards;
 }
 
+/* An explicit hold must win over the safety fallback on a slow seek. */
+#app-loader[data-visible="true"][data-held="true"] {
+  animation: none;
+}
+
 .app-loader-mark {
   position: relative;
   display: grid;

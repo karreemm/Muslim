@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 import QuranPageRenderer from "../general/QuranPageRenderer";
 import { QuranPageSlot } from "@/components/quran/QuranPageSlot";
 import { useQuranPages } from "@/hooks/readQuran/useQuranPages";
@@ -8,6 +8,7 @@ import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useQuranViewportAnchor } from "@/hooks/readQuran/useQuranViewportAnchor";
 import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
 import { useQuranLineProgress } from "@/hooks/readQuran/useQuranLineProgress";
+import { useQuranSeek } from "@/hooks/readQuran/useQuranSeek";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
@@ -37,7 +38,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
     onActivePageChange,
     onLineProgressChange,
   }) => {
-    const { index } = useQuranLayoutIndex();
+    const { index, loading: indexLoading } = useQuranLayoutIndex();
     const { sortedPageNumbers, highlightedPage, queryTarget, seekTarget } =
       useQuranPages({
         pageNumbers,
@@ -48,7 +49,10 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       seekTarget?.key.startsWith("audio:")
         ? seekTarget
         : queryTarget ?? seekTarget;
-    const [seekCompleted, setSeekCompleted] = useState(false);
+    useQuranSeek({
+      target: effectiveSeekTarget,
+      pending: highlightedAyahNumber > 0 && indexLoading,
+    });
     const {
       surahNumber: audioSurahNumber,
       activeAyahIndex: audioAyahIndex,
@@ -149,48 +153,6 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       onProgressChange: onLineProgressChange,
     });
 
-    useEffect(() => {
-      setSeekCompleted(false);
-    }, [effectiveSeekTarget?.key]);
-
-    useEffect(() => {
-      if (!effectiveSeekTarget) return;
-
-      let cancelled = false;
-      let retries = 0;
-
-      const pageElement = document.getElementById(
-        `page-${effectiveSeekTarget.page}`,
-      );
-      pageElement?.scrollIntoView({ behavior: "auto", block: "start" });
-
-      const ayahId = `ayah-${effectiveSeekTarget.ayahNumber}-${effectiveSeekTarget.surahNumber}`;
-      const maxRetries = 80;
-
-      const tryScroll = () => {
-        if (cancelled) return;
-        const ayahElement = document.getElementById(ayahId);
-        if (ayahElement) {
-          ayahElement.scrollIntoView({ behavior: "auto", block: "center" });
-          setSeekCompleted(true);
-          return;
-        }
-        if (retries < maxRetries) {
-          retries += 1;
-          setTimeout(tryScroll, 100);
-        } else {
-          setSeekCompleted(true);
-        }
-      };
-
-      const timer = setTimeout(tryScroll, 120);
-
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
-      };
-    }, [effectiveSeekTarget]);
-
     return (
       <div
         ref={containerRef}
@@ -204,7 +166,6 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
             estimatedHeight={estimatePageHeight(pageNumber)}
             scrollMarginTop={SCROLL_MARGIN_TOP}
             forceMount={forcePages.has(pageNumber)}
-            suspendMount={!!effectiveSeekTarget && !seekCompleted}
           >
             <QuranPageRenderer
               fontSize={fontSize}

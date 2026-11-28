@@ -70,6 +70,7 @@ export default function QuranReadingControls({
   return (
     <div
       ref={controlsRef}
+      data-quran-reading-controls=""
       className="sticky z-40 w-full border-b border-border bg-background/80 backdrop-blur-xl transition-[top] duration-300 ease-out"
       style={{ top: `${mainNavbarOffset}px` }}
     >

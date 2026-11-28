@@ -35,6 +35,7 @@ export default defineConfig({
         "**/quran-rotation.spec.ts",
         "**/quran-justification.spec.ts",
         "**/quran-line-progress.spec.ts",
+        "**/quran-seek.spec.ts",
       ],
       use: { ...devices["Desktop Safari"] },
     },
