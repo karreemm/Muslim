@@ -8,14 +8,14 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faHeadphones,
-  faMicrophone,
-  faArrowRight,
-  faArrowLeft,
-  faMusic,
-} from "@fortawesome/free-solid-svg-icons";
+  IconArrowLeft,
+  IconArrowRight,
+  IconHeadphones,
+  IconMicrophone,
+  IconMusic,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function ListenQuranPage() {
   const { language } = useLanguage();
@@ -46,7 +46,7 @@ export default function ListenQuranPage() {
                 className="flex h-16 w-16 items-center justify-center rounded-xl bg-secondary/50 text-primary
                   transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 shadow-lg"
               >
-                <FontAwesomeIcon icon={faMicrophone} className="text-2xl" />
+                <AppIcon icon={IconMicrophone} className="text-2xl" />
               </div>
 
               <div className="flex-1">
@@ -60,8 +60,8 @@ export default function ListenQuranPage() {
 
               <div className="hidden md:inline-block opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <FontAwesomeIcon
-                    icon={isArabic ? faArrowLeft : faArrowRight}
+                  <AppIcon
+                    icon={isArabic ? IconArrowLeft : IconArrowRight}
                     className="text-sm"
                   />
                 </div>

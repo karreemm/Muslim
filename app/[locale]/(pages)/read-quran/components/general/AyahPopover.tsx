@@ -1,25 +1,27 @@
 "use client";
 
 import { memo } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import { createPortal } from "react-dom";
-import {
-  faBookmark,
-  faHeadphones,
-  faTimes,
-  faCircleCheck,
-  faSpinner,
-  faBook,
-  faLanguage,
-  faImage,
-  faRepeat,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "../../../../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useAyahAudio } from "@/hooks/readQuran/useAyahAudio";
 import { useAyahPopover } from "@/hooks/readQuran/useAyahPopover";
 import { useAyahPopoverPosition } from "@/hooks/readQuran/Useayahpopoverposition";
 import { useSavedAyahs } from "@/context/features/SavedAyahsContext";
+import {
+  IconBook,
+  IconBookmarkFilled,
+  IconCircleCheckFilled,
+  IconHeadphones,
+  IconLanguage,
+  IconLoader2,
+  IconPhoto,
+  IconRepeat,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AyahPopoverProps {
   isOpen: boolean;
@@ -106,7 +108,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center
               hover:bg-secondary text-muted-foreground hover:text-foreground"
             >
-              <FontAwesomeIcon icon={faTimes} className="text-xs sm:text-sm" />
+              <AppIcon icon={IconX} className="text-xs sm:text-sm" />
             </button>
           </div>
 
@@ -127,8 +129,8 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               <div
                 className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg transition-colors duration-300 ${isSaved ? "bg-success/20" : "bg-secondary/50"}`}
               >
-                <FontAwesomeIcon
-                  icon={isSaved ? faCircleCheck : faBookmark}
+                <AppIcon
+                  icon={isSaved ? IconCircleCheckFilled : IconBookmarkFilled}
                   className="text-xs sm:text-sm"
                 />
               </div>
@@ -144,8 +146,8 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary disabled:opacity-50"
             >
               <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <FontAwesomeIcon
-                  icon={isLoadingAudio ? faSpinner : faHeadphones}
+                <AppIcon
+                  icon={isLoadingAudio ? IconLoader2 : IconHeadphones}
                   className={`text-xs sm:text-sm ${isLoadingAudio ? "animate-spin" : ""} ${isPlaying ? "text-primary" : ""}`}
                 />
               </div>
@@ -175,7 +177,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <FontAwesomeIcon icon={faRepeat} className="text-xs sm:text-sm" />
+                <AppIcon icon={IconRepeat} className="text-xs sm:text-sm" />
               </div>
               <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
                 {t("readQuran.popover.startHifz")}
@@ -188,7 +190,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <FontAwesomeIcon icon={faBook} className="text-xs sm:text-sm" />
+                <AppIcon icon={IconBook} className="text-xs sm:text-sm" />
               </div>
               <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
                 {t("readQuran.popover.viewTafseer")}
@@ -201,7 +203,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <FontAwesomeIcon icon={faLanguage} className="text-xs sm:text-sm" />
+                <AppIcon icon={IconLanguage} className="text-xs sm:text-sm" />
               </div>
               <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
                 {t("readQuran.popover.viewTranslation")}
@@ -215,7 +217,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 hover:bg-secondary text-foreground hover:text-primary"
               >
                 <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                  <FontAwesomeIcon icon={faImage} className="text-xs sm:text-sm" />
+                  <AppIcon icon={IconPhoto} className="text-xs sm:text-sm" />
                 </div>
                 <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
                   {t("readQuran.popover.convertToImage")}

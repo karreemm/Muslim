@@ -2,15 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/i18n/LocalizedLink";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "../../../context/general/LanguageContext";
-import type { IconDefinition as IconType } from "@fortawesome/fontawesome-svg-core";
+import { IconChevronDown } from "@tabler/icons-react";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type Route = {
   href: string;
   label: string;
-  icon: IconType;
+  icon: TablerIcon;
 };
 
 type Props = {
@@ -18,7 +19,7 @@ type Props = {
   routes: Route[];
   isActive: (path: string, exact?: boolean) => boolean;
   isGroupActive: boolean;
-  icon: IconDefinition;
+  icon: TablerIcon;
 };
 
 export default function NavDropdown({
@@ -86,8 +87,8 @@ export default function NavDropdown({
         aria-haspopup="menu"
       >
         <span className="">{label}</span>
-        <FontAwesomeIcon
-          icon={faChevronDown}
+        <AppIcon
+          icon={IconChevronDown}
           className={`text-xs transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
@@ -126,15 +127,15 @@ export default function NavDropdown({
                       : "bg-secondary/50 group-hover:bg-primary/10"
                   }`}
                 >
-                  <FontAwesomeIcon
+                  <AppIcon
                     icon={routeIcon}
                     className={`${href === "/read-hadith" ? "text-sm" : "text-xs"}`}
                   />
                 </div>
                 <span className="">{routeLabel}</span>
                 {isActive(href) && (
-                  <FontAwesomeIcon
-                    icon={faChevronDown}
+                  <AppIcon
+                    icon={IconChevronDown}
                     className={`text-xs text-primary ml-auto rotate-${isArabic ? "90" : "-90"}`}
                   />
                 )}

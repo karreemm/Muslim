@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useLanguage } from "../../context/general/LanguageContext";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronRight, faChevronLeft } from "@fortawesome/free-solid-svg-icons";
+
 import { toArabicNumber } from "../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface PaginationProps {
   totalPages: number;
@@ -73,8 +74,8 @@ const Pagination: React.FC<PaginationProps> = ({
           active:scale-95 shrink-0"
         aria-label={t("common.previous")}
       >
-        <FontAwesomeIcon
-          icon={isArabic ? faChevronRight : faChevronLeft}
+        <AppIcon
+          icon={isArabic ? IconChevronRight : IconChevronLeft}
           className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
         />
         <span className="hidden sm:inline ">{t("common.previous")}</span>
@@ -131,8 +132,8 @@ const Pagination: React.FC<PaginationProps> = ({
         aria-label={t("common.next")}
       >
         <span className="hidden sm:inline ">{t("common.next")}</span>
-        <FontAwesomeIcon
-          icon={isArabic ? faChevronLeft : faChevronRight}
+        <AppIcon
+          icon={isArabic ? IconChevronLeft : IconChevronRight}
           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
         />
       </button>

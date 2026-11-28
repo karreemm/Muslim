@@ -2,10 +2,14 @@
 
 import { useLanguage } from "../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCode, faArrowUp } from "@fortawesome/free-solid-svg-icons";
-import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { faMosqueLegacy } from "@/components/icons/faMosqueLegacy";
+import { AppIcon } from "@/components/icons/AppIcon";
+import { MuslimLogo } from "@/components/icons/MuslimLogo";
+import {
+  IconArrowUp,
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconCode,
+} from "@tabler/icons-react";
 import { CircleDecoration, GeometricPattern } from "@/utils/decorations";
 
 export default function Footer() {
@@ -39,7 +43,7 @@ export default function Footer() {
           </div>
 
           <h2 className="flex items-center gap-2 text-3xl font-bold text-foreground mb-4 tracking-tight">
-            <FontAwesomeIcon icon={faMosqueLegacy} />
+            <MuslimLogo />
             <p className="mt-2">{t("footer.title")}</p>
           </h2>
 
@@ -64,7 +68,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="group flex items-center gap-2 rounded-xl border border-border bg-background/50 px-4 py-2 text-sm font-medium text-foreground transition-all duration-300 hover:bg-primary/5 hover:border-primary/30 hover:-translate-y-0.5"
             >
-              <FontAwesomeIcon icon={faCode} className="text-primary" />
+              <AppIcon icon={IconCode} className="text-primary" />
               <span
                 className={` ${isEnglish ? "underline-offset-4" : "underline-offset-8"} group-hover:underline`}
               >
@@ -81,7 +85,7 @@ export default function Footer() {
               className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/50 text-secondary-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25"
               aria-label="GitHub Profile"
             >
-              <FontAwesomeIcon icon={faGithub} className="text-lg" />
+              <AppIcon icon={IconBrandGithub} className="text-lg" />
             </a>
             <a
               href="https://www.linkedin.com/in/k-abdelnabii"
@@ -90,7 +94,7 @@ export default function Footer() {
               className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/50 text-secondary-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25"
               aria-label="LinkedIn Profile"
             >
-              <FontAwesomeIcon icon={faLinkedin} className="text-lg" />
+              <AppIcon icon={IconBrandLinkedin} className="text-lg" />
             </a>
 
             <button
@@ -98,7 +102,7 @@ export default function Footer() {
               className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20 transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25 ml-2"
               aria-label="Back to top"
             >
-              <FontAwesomeIcon icon={faArrowUp} className="text-sm" />
+              <AppIcon icon={IconArrowUp} className="text-sm" />
             </button>
           </div>
         </div>

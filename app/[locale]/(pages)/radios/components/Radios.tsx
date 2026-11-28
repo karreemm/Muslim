@@ -14,14 +14,14 @@ import {
   RadioStation,
   RadioCategory,
 } from "@/constants/radioStationsData";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faRadio,
-  faStar,
-  faMagnifyingGlass,
-  faXmark,
-  faChevronDown,
-} from "@fortawesome/free-solid-svg-icons";
+  IconChevronDown,
+  IconRadio,
+  IconSearch,
+  IconStarFilled,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function Radios() {
   const { language } = useLanguage();
@@ -99,7 +99,7 @@ export default function Radios() {
               isArabic ? "right-3" : "left-3"
             } text-muted-foreground`}
           >
-            <FontAwesomeIcon icon={faMagnifyingGlass} className="text-sm" />
+            <AppIcon icon={IconSearch} className="text-sm" />
           </div>
           <input
             type="text"
@@ -115,7 +115,7 @@ export default function Radios() {
                 isArabic ? "left-3" : "right-3"
               } text-muted-foreground hover:text-foreground transition-colors`}
             >
-              <FontAwesomeIcon icon={faXmark} className="text-sm" />
+              <AppIcon icon={IconX} className="text-sm" />
             </button>
           )}
         </div>
@@ -128,7 +128,7 @@ export default function Radios() {
           }`}
           title={t("radio.favoritesOnly")}
         >
-          <FontAwesomeIcon icon={faStar} className="text-sm" />
+          <AppIcon icon={IconStarFilled} className="text-sm" />
           <span className="hidden sm:inline text-sm font-medium">
             {t("radio.favorites")}
           </span>
@@ -137,10 +137,7 @@ export default function Radios() {
 
       {Object.keys(groupedStations).length === 0 ? (
         <div className="text-center py-16">
-          <FontAwesomeIcon
-            icon={faRadio}
-            className="text-4xl text-muted-foreground/30 mb-4"
-          />
+          <AppIcon icon={IconRadio} className="text-4xl text-muted-foreground/30 mb-4" />
           <p className="text-muted-foreground text-lg">{t("radio.noResults")}</p>
         </div>
       ) : (
@@ -165,8 +162,8 @@ export default function Radios() {
                       ({catStations.length})
                     </span>
                   </div>
-                  <FontAwesomeIcon
-                    icon={faChevronDown}
+                  <AppIcon
+                    icon={IconChevronDown}
                     className={`text-base text-muted-foreground/50 transition-transform duration-200 ${
                       isCollapsed ? "" : "rotate-180"
                     }`}
@@ -203,7 +200,7 @@ export default function Radios() {
                                 : "bg-secondary/50 text-primary group-hover:bg-primary group-hover:text-primary-foreground"
                             }`}
                           >
-                            <FontAwesomeIcon
+                            <AppIcon
                               icon={station.icon}
                               className={`text-2xl transition-opacity duration-200 ${
                                 active && (isPlaying || isConnecting)
@@ -254,8 +251,8 @@ export default function Radios() {
                                 : "text-muted-foreground/30 hover:text-yellow-500 hover:bg-yellow-500/10"
                             }`}
                           >
-                            <FontAwesomeIcon
-                              icon={faStar}
+                            <AppIcon
+                              icon={IconStarFilled}
                               className="text-xs md:text-sm"
                             />
                           </button>

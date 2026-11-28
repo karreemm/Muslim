@@ -1,7 +1,7 @@
 "use client";
 
-import { MessageSquare } from "lucide-react";
 import { translate } from "@/hooks/general/useTranslation";
+import { IconMessage } from "@tabler/icons-react";
 
 interface SadaqaMessageFieldsProps {
   mounted: boolean;
@@ -32,7 +32,7 @@ export default function SadaqaMessageFields({
         `}
       >
         <label className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <MessageSquare className="w-4 h-4 text-primary" />
+          <IconMessage className="w-4 h-4 text-primary" />
           {messageEnLabel}
         </label>
         <textarea
@@ -53,7 +53,7 @@ export default function SadaqaMessageFields({
         `}
       >
         <label className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <MessageSquare className="w-4 h-4 text-primary" />
+          <IconMessage className="w-4 h-4 text-primary" />
           {messageArLabel}
         </label>
         <textarea

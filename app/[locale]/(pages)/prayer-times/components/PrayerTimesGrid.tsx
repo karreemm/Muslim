@@ -1,21 +1,14 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBell,
-  faCloudSun,
-  faClock,
-  faMoon,
-  faSun,
-} from "@fortawesome/free-solid-svg-icons";
-
-const prayerIcons: Record<string, typeof faSun> = {
-  Fajr: faSun,
-  Sunrise: faCloudSun,
-  Dhuhr: faSun,
-  Asr: faSun,
-  Maghrib: faMoon,
-  Isha: faMoon,
+import { IconBell, IconClock, IconMoon, IconSun, IconSunrise } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
+const prayerIcons: Record<string, typeof IconSun> = {
+  Fajr: IconSun,
+  Sunrise: IconSunrise,
+  Dhuhr: IconSun,
+  Asr: IconSun,
+  Maghrib: IconMoon,
+  Isha: IconMoon,
 };
 
 interface PrayerTimesGridProps {
@@ -48,7 +41,7 @@ export default function PrayerTimesGrid({
           const prayerKey = prayerKeys[index];
           const time = prayerTimes[prayerKey];
           const isNext = prayerKey === highlightedPrayer;
-          const Icon = prayerIcons[prayerKey] || faClock;
+          const Icon = prayerIcons[prayerKey] || IconClock;
 
           return (
             <div
@@ -66,7 +59,7 @@ export default function PrayerTimesGrid({
                     : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"
                 }`}
               >
-                <FontAwesomeIcon icon={Icon} />
+                <AppIcon icon={Icon} />
               </div>
 
               <div className="flex-1 min-w-0">
@@ -90,7 +83,7 @@ export default function PrayerTimesGrid({
               {isNext && (
                 <div className="absolute -top-2 -right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center shadow-lg animate-pulse">
                   <span className="text-[10px] text-primary-foreground font-bold">
-                    <FontAwesomeIcon icon={faBell} className="text-[10px]" />
+                    <AppIcon icon={IconBell} className="text-[10px]" />
                   </span>
                 </div>
               )}

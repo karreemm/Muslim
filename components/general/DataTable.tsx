@@ -2,12 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import Loading from "./Loading";
-import { Trash2, Inbox } from "lucide-react";
+
 import { useTranslation } from "@/hooks/general/useTranslation";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
+import { IconInbox, IconTrash } from "@tabler/icons-react";
 
 interface Column<T> {
   key: string;
@@ -80,7 +81,7 @@ export default function DataTable<T>({
   if (data.length === 0) {
     return (
       <EmptyState
-        icon={<Inbox className="h-10 w-10" />}
+        icon={<IconInbox className="h-10 w-10" />}
         title={emptyTitle || t("common.noResults")}
         description={emptyDescription}
         className={`transition-all duration-500 ${
@@ -200,7 +201,7 @@ export default function DataTable<T>({
               onClick={() => setIsDeleteModalOpen(true)}
               className="group border border-destructive/20 bg-destructive/10 px-6 py-3 text-destructive hover:bg-destructive hover:text-destructive-foreground"
             >
-              <Trash2 className="h-4 w-4 transition-transform group-hover:rotate-12" />
+              <IconTrash className="h-4 w-4 transition-transform group-hover:rotate-12" />
               {clearAllAction.label}
             </Button>
           </div>

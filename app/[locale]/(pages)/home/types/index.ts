@@ -1,5 +1,5 @@
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
 
 export type TranslateFn = (key: string) => string;
 
-export type ArrowIcon = IconDefinition;
+export type ArrowIcon = TablerIcon;

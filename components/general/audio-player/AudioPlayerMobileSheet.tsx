@@ -1,16 +1,5 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faArrowUp,
-  faCheck,
-  faChevronLeft,
-  faChevronRight,
-  faDownload,
-  faExclamationTriangle,
-  faMicrophone,
-  faRepeat,
-} from "@fortawesome/free-solid-svg-icons";
 import { reciters } from "@/constants/recitersData";
 import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -20,6 +9,17 @@ import {
   RepeatRangeMode,
   PLAYBACK_SPEED_OPTIONS,
 } from "@/components/general/audio-player/types";
+import {
+  IconAlertTriangle,
+  IconArrowUp,
+  IconCheck,
+  IconChevronLeft,
+  IconChevronRight,
+  IconDownload,
+  IconMicrophone,
+  IconRepeat,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AudioPlayerMobileSheetProps {
   language: string;
@@ -38,7 +38,6 @@ interface AudioPlayerMobileSheetProps {
   setPlaybackRate: (value: number) => void;
   setReciterId: (value: string) => void;
   mobileSheetRef: React.RefObject<HTMLDivElement | null>;
-  surahNumber: number;
   surahName: string;
   reciterName?: string;
   currentAyahIndex: number;
@@ -73,7 +72,6 @@ export default function AudioPlayerMobileSheet({
   setPlaybackRate,
   setReciterId,
   mobileSheetRef,
-  surahNumber,
   surahName,
   reciterName,
   currentAyahIndex,
@@ -106,8 +104,8 @@ export default function AudioPlayerMobileSheet({
               onClick={() => setShowRepeatSheet(false)}
               className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
             >
-              <FontAwesomeIcon
-                icon={isArabic ? faChevronRight : faChevronLeft}
+              <AppIcon
+                icon={isArabic ? IconChevronRight : IconChevronLeft}
                 className="text-xs"
               />
               {t("listenQuran.player.back")}
@@ -138,8 +136,8 @@ export default function AudioPlayerMobileSheet({
               onClick={() => setShowSpeedSheet(false)}
               className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
             >
-              <FontAwesomeIcon
-                icon={isArabic ? faChevronRight : faChevronLeft}
+              <AppIcon
+                icon={isArabic ? IconChevronRight : IconChevronLeft}
                 className="text-xs"
               />
               {t("listenQuran.player.back")}
@@ -158,8 +156,8 @@ export default function AudioPlayerMobileSheet({
                 <div
                   className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${playbackRate === s ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
                 >
-                  <FontAwesomeIcon
-                    icon={faCheck}
+                  <AppIcon
+                    icon={IconCheck}
                     className={`text-[10px] text-primary-foreground ${playbackRate === s ? "opacity-100" : "opacity-0"}`}
                   />
                 </div>
@@ -171,9 +169,6 @@ export default function AudioPlayerMobileSheet({
       ) : !showReciterSheet ? (
         <div className="p-4">
           <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground font-bold text-lg shadow-md">
-              {surahNumber}
-            </div>
             <div className="flex-1 min-w-0">
               <h4 className="font-bold text-foreground truncate">
                 {t("listenQuran.player.surahWithName", { name: surahName })}
@@ -195,7 +190,7 @@ export default function AudioPlayerMobileSheet({
                 className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left"
               >
                 <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                  <FontAwesomeIcon icon={faArrowUp} className="text-xs" />
+                  <AppIcon icon={IconArrowUp} className="text-xs" />
                 </div>
                 <span className="text-xs font-medium text-foreground">
                   {t("listenQuran.player.jumpToAyah")}
@@ -208,7 +203,7 @@ export default function AudioPlayerMobileSheet({
               className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left col-span-1"
             >
               <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                <FontAwesomeIcon icon={faRepeat} className="text-xs" />
+                <AppIcon icon={IconRepeat} className="text-xs" />
               </div>
               <span className="text-xs font-medium text-foreground">
                 {t("listenQuran.player.repeatMode")}
@@ -236,13 +231,13 @@ export default function AudioPlayerMobileSheet({
               className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left disabled:opacity-50 col-span-1"
             >
               <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                <FontAwesomeIcon
+                <AppIcon
                   icon={
                     downloadStatus === "success"
-                      ? faCheck
+                      ? IconCheck
                       : downloadStatus === "error"
-                        ? faExclamationTriangle
-                        : faDownload
+                        ? IconAlertTriangle
+                        : IconDownload
                   }
                   className={`text-xs ${downloadStatus === "downloading" ? "animate-bounce" : ""}`}
                 />
@@ -258,7 +253,7 @@ export default function AudioPlayerMobileSheet({
               className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left disabled:opacity-50 col-span-1"
             >
               <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                <FontAwesomeIcon icon={faMicrophone} className="text-xs" />
+                <AppIcon icon={IconMicrophone} className="text-xs" />
               </div>
               <span className="text-xs font-medium text-foreground">
                 {t("listenQuran.player.changeReciter")}
@@ -284,8 +279,8 @@ export default function AudioPlayerMobileSheet({
                   <div
                     className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${skipMode === "verse" ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
                   >
-                    <FontAwesomeIcon
-                      icon={faCheck}
+                    <AppIcon
+                      icon={IconCheck}
                       className={`text-[10px] ${skipMode === "verse" ? "text-primary-foreground opacity-100" : "opacity-0"}`}
                     />
                   </div>
@@ -301,8 +296,8 @@ export default function AudioPlayerMobileSheet({
                   <div
                     className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${skipMode === "15sec" ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
                   >
-                    <FontAwesomeIcon
-                      icon={faCheck}
+                    <AppIcon
+                      icon={IconCheck}
                       className={`text-[10px] ${skipMode === "15sec" ? "text-primary-foreground opacity-100" : "opacity-0"}`}
                     />
                   </div>
@@ -322,8 +317,8 @@ export default function AudioPlayerMobileSheet({
               onClick={() => setShowReciterSheet(false)}
               className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
             >
-              <FontAwesomeIcon
-                icon={language === "ar" ? faChevronRight : faChevronLeft}
+              <AppIcon
+                icon={language === "ar" ? IconChevronRight : IconChevronLeft}
                 className="text-xs"
               />
               {t("listenQuran.player.back")}
@@ -344,8 +339,8 @@ export default function AudioPlayerMobileSheet({
                 <div
                   className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${r.id === reciterId ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
                 >
-                  <FontAwesomeIcon
-                    icon={faCheck}
+                  <AppIcon
+                    icon={IconCheck}
                     className={`text-[10px] text-primary-foreground ${r.id === reciterId ? "opacity-100" : "opacity-0"}`}
                   />
                 </div>

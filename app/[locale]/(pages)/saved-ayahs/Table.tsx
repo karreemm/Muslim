@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useSavedAyahs } from "../../../../context/features/SavedAyahsContext";
 import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Share2, Trash2 } from "lucide-react";
+
 import DataTable from "@/components/general/DataTable";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -12,6 +12,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
 export default function SavedAyahsTable() {
   const { savedAyahs, removeAyah, clearSavedAyahs } = useSavedAyahs();
@@ -76,7 +77,10 @@ export default function SavedAyahsTable() {
       align: "center" as const,
       hiddenOnMobile: true,
       render: (item: any) => (
-        <div dir="rtl" className="max-w-md quran-text quran-clamp text-muted-foreground">
+        <div
+          dir="rtl"
+          className="max-w-md truncate quran-text text-muted-foreground"
+        >
           {item.text}
         </div>
       ),
@@ -85,20 +89,20 @@ export default function SavedAyahsTable() {
 
   const actions = [
     {
-      icon: <ExternalLink className="w-4 h-4" />,
+      icon: <IconExternalLink className="w-4 h-4" />,
       label: t("common.goTo"),
       variant: "primary" as const,
       onClick: handleNavigate,
     },
     {
-      icon: <Share2 className="w-4 h-4" />,
+      icon: <IconShare2 className="w-4 h-4" />,
       label: t("common.share"),
       variant: "ghost" as const,
       onClick: () => {},
       customRender: (item: any) => <ShareModal url={getShareUrl(item)} />,
     },
     {
-      icon: <Trash2 className="w-4 h-4" />,
+      icon: <IconTrash className="w-4 h-4" />,
       label: t("common.remove"),
       variant: "destructive" as const,
       onClick: (item: any) => setDeleteTarget(item),
@@ -107,10 +111,7 @@ export default function SavedAyahsTable() {
 
   return (
     <PageShell>
-      <PageHeader
-        title={t("savedAyahs.title")}
-        subtitle={t("savedAyahs.subtitle")}
-      />
+      <PageHeader title={t("savedAyahs.title")} subtitle={t("savedAyahs.subtitle")} />
 
       <DataTable
         columns={columns}

@@ -1,7 +1,7 @@
 "use client";
 
-import { AlertCircle, Home } from "lucide-react";
 import { translate } from "@/hooks/general/useTranslation";
+import { IconAlertCircle, IconHome } from "@tabler/icons-react";
 
 interface DeceasedNotFoundProps {
   mounted: boolean;
@@ -24,7 +24,7 @@ export default function DeceasedNotFound({
         `}
       >
         <div className="w-16 h-16 bg-destructive/10 rounded-full flex items-center justify-center mx-auto mb-4">
-          <AlertCircle className="w-8 h-8 text-destructive" />
+          <IconAlertCircle className="w-8 h-8 text-destructive" />
         </div>
         <h1 className="type-compact mb-4">
           {translate(language, "sadaqa.deceased.notFoundTitle")}
@@ -36,7 +36,7 @@ export default function DeceasedNotFound({
           onClick={onGoHome}
           className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-primary-foreground font-semibold transition-all duration-300 hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
         >
-          <Home className="w-4 h-4" />
+          <IconHome className="w-4 h-4" />
           {translate(language, "sadaqa.deceased.returnHome")}
         </button>
       </div>

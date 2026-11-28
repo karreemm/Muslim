@@ -2,14 +2,7 @@
 
 import React, { memo, useEffect, useState, Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faTimes,
-  faLanguage,
-  faSpinner,
-  faGlobe,
-  faBookOpen,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import {
@@ -17,6 +10,14 @@ import {
   popularTranslations,
   type AyahTranslation,
 } from "@/lib/services/readQuran/GetTranslation";
+import {
+  IconBook2,
+  IconLanguage,
+  IconLoader2,
+  IconWorld,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface TranslationModalProps {
   isOpen: boolean;
@@ -115,7 +116,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                       }`}
                       aria-label="Close"
                     >
-                      <FontAwesomeIcon icon={faTimes} className="text-lg" />
+                      <AppIcon icon={IconX} className="text-lg" />
                     </button>
 
                     <div className="relative flex flex-col items-center text-center">
@@ -123,7 +124,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                         {t("readQuran.translation.title")}
                       </Dialog.Title>
                       <div className="flex items-center gap-2 text-primary-foreground/90 text-sm sm:text-base bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
-                        <FontAwesomeIcon icon={faBookOpen} className="text-xs" />
+                        <AppIcon icon={IconBook2} className="text-xs" />
                         <span>
                           {t("readQuran.modalAyahTitle", {
                             surah: (language === "ar" ? surahNameAr : surahNameEn) ?? "",
@@ -177,10 +178,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                     ) : error ? (
                       <div className="flex flex-col items-center justify-center h-48 text-center">
                         <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mb-3">
-                          <FontAwesomeIcon
-                            icon={faTimes}
-                            className="text-destructive text-2xl"
-                          />
+                          <AppIcon icon={IconX} className="text-destructive text-2xl" />
                         </div>
                         <p className="text-muted-foreground">{error}</p>
                       </div>

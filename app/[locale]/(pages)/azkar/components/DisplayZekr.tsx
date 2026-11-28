@@ -2,14 +2,7 @@
 
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart as notLoved } from "@fortawesome/free-regular-svg-icons";
-import {
-  faHeart as loved,
-  faHashtag,
-  faArrowLeft,
-  faArrowRight,
-} from "@fortawesome/free-solid-svg-icons";
+
 import ShareModal from "@/components/modals/ShareModal";
 import { useSingleZekr } from "@/hooks/azkar/useSingleZekr";
 import { useFavoriteZekrActions } from "@/hooks/azkar/useFavoriteZekrActions";
@@ -18,6 +11,14 @@ import { localizePath } from "@/lib/i18n";
 import { toArabicNumber } from "@/utils/helpers";
 import ZekrCounter from "./ZekrCounter";
 import { AzkarCardSkeleton } from "./AzkarCardSkeleton";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconHash,
+  IconHeart,
+  IconHeartFilled,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface SingleZekrProps {
   zekrNumber: number;
@@ -49,8 +50,8 @@ export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps)
         href={`/azkar/category/${zekrData?.id ?? categoryId}`}
         className="group inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors w-fit"
       >
-        <FontAwesomeIcon
-          icon={isArabic ? faArrowRight : faArrowLeft}
+        <AppIcon
+          icon={isArabic ? IconArrowRight : IconArrowLeft}
           className="text-sm transition-transform group-hover:-translate-x-1"
         />
         <span className="font-medium">{t("common.backToList")}</span>
@@ -62,7 +63,7 @@ export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps)
         <div className="relative z-10 p-6">
           <div className="flex items-start justify-between mb-5">
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold">
-              <FontAwesomeIcon icon={faHashtag} className="text-xs" />
+              <AppIcon icon={IconHash} className="text-xs" />
               <span>
                 {isArabic ? `${toArabicNumber(zekr.number!)}` : `${zekr.number}`}
               </span>
@@ -85,7 +86,7 @@ export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps)
                     : "bg-secondary/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                 }`}
               >
-                <FontAwesomeIcon icon={isFav ? loved : notLoved} className="text-lg" />
+                <AppIcon icon={isFav ? IconHeartFilled : IconHeart} className="text-lg" />
               </button>
 
               <ZekrCounter

@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, faSearch } from "@fortawesome/free-solid-svg-icons";
+
 import type { DropdownItem } from "@/types/ayahImage";
+import { IconChevronDown, IconSearch } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface SearchableDropdownProps {
   language: string;
@@ -105,8 +106,8 @@ export default function SearchableDropdown({
     >
       <div className="p-3 border-b border-border/50 bg-muted/30">
         <div className="relative">
-          <FontAwesomeIcon
-            icon={faSearch}
+          <AppIcon
+            icon={IconSearch}
             className="absolute top-1/2 -translate-y-1/2 start-3 text-xs text-muted-foreground"
           />
           <input
@@ -157,8 +158,8 @@ export default function SearchableDropdown({
           hover:border-primary/40 hover:bg-card disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <span className="truncate text-start">{selectedLabel}</span>
-        <FontAwesomeIcon
-          icon={faChevronDown}
+        <AppIcon
+          icon={IconChevronDown}
           className={`text-xs text-muted-foreground transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}

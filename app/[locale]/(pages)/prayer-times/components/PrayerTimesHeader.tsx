@@ -1,11 +1,10 @@
 "use client";
 
-import { Loader2, LocateFixed } from "lucide-react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLocationDot } from "@fortawesome/free-solid-svg-icons";
 import GovernorateSelector from "@/app/[locale]/(pages)/prayer-times/components/GovernorateSelector";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import type { LocationErrorCode, LocationStatus } from "@/hooks/general/useUserLocation";
+import { IconCurrentLocation, IconLoader2, IconMapPin } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface Governorate {
   en: string;
@@ -61,14 +60,11 @@ export default function PrayerTimesHeader({
           <div>
             <h1 className="type-page">{title}</h1>
             <div className="flex items-center gap-3 mt-2">
-              <FontAwesomeIcon
-                icon={faLocationDot}
-                className="text-lg text-muted-foreground"
-              />
+              <AppIcon icon={IconMapPin} className="text-lg text-muted-foreground" />
               {locationRequesting ? (
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <span>{t("prayerTimes.locating")}</span>
-                  <Loader2
+                  <IconLoader2
                     className="h-4 w-4 motion-safe:animate-spin"
                     aria-hidden="true"
                   />
@@ -89,7 +85,7 @@ export default function PrayerTimesHeader({
                       onClick={onRequestLocation}
                       className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
                     >
-                      <LocateFixed className="h-3.5 w-3.5" aria-hidden="true" />
+                      <IconCurrentLocation className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>{t("prayerTimes.useMyLocation")}</span>
                     </button>
                   ) : null}

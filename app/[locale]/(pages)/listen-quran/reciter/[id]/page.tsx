@@ -6,22 +6,23 @@ import { usePathname } from "next/navigation";
 import Sidebar from "../../components/Sidebar";
 import { useReciterSurahSelection, useFavoriteSurahActions } from "@/hooks/listenQuran";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faChevronLeft,
-  faChevronRight,
-  faHeart as loved,
-  faPlay,
-  faPause,
-  faMicrophone,
-  faShareNodes,
-  faBookmark,
-} from "@fortawesome/free-solid-svg-icons";
-import { faHeart as notLoved } from "@fortawesome/free-regular-svg-icons";
+
 import ShareModal from "@/components/modals/ShareModal";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { localizePath } from "@/lib/i18n";
 import { PageShell } from "@/components/ui/PageShell";
+import {
+  IconBookmarkFilled,
+  IconChevronLeft,
+  IconChevronRight,
+  IconHeart,
+  IconHeartFilled,
+  IconMicrophone,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconShare2,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function ReciterPage() {
   const { language } = useLanguage();
@@ -112,8 +113,8 @@ export default function ReciterPage() {
                     }`}
                   title={t("listenQuran.player.surahPrev")}
                 >
-                  <FontAwesomeIcon
-                    icon={isArabic ? faChevronRight : faChevronLeft}
+                  <AppIcon
+                    icon={isArabic ? IconChevronRight : IconChevronLeft}
                     className="text-base sm:text-2xl transition-transform group-hover:scale-110"
                   />
                 </button>
@@ -132,10 +133,7 @@ export default function ReciterPage() {
                     </h1>
 
                     <div className="flex items-center justify-center gap-2 text-muted-foreground mt-2 sm:mt-4">
-                      <FontAwesomeIcon
-                        icon={faMicrophone}
-                        className="text-xs sm:text-sm"
-                      />
+                      <AppIcon icon={IconMicrophone} className="text-xs sm:text-sm" />
                       <p className="text-sm sm:text-base md:text-lg">
                         {t("listenQuran.player.reciterTitle", {
                           name: language === "ar" ? reciterNameAr : reciterNameEn,
@@ -156,8 +154,8 @@ export default function ReciterPage() {
                     }`}
                   title={t("listenQuran.player.surahNext")}
                 >
-                  <FontAwesomeIcon
-                    icon={isArabic ? faChevronLeft : faChevronRight}
+                  <AppIcon
+                    icon={isArabic ? IconChevronLeft : IconChevronRight}
                     className="text-base sm:text-2xl transition-transform group-hover:scale-110"
                   />
                 </button>
@@ -172,8 +170,8 @@ export default function ReciterPage() {
                       : "bg-card border border-border/50 text-foreground hover:border-destructive/30 hover:bg-destructive/5"
                   }`}
                 >
-                  <FontAwesomeIcon
-                    icon={isFavorite ? loved : notLoved}
+                  <AppIcon
+                    icon={isFavorite ? IconHeartFilled : IconHeart}
                     className={`text-base sm:text-xl transition-transform group-hover:scale-110 ${!isFavorite && "group-hover:text-destructive"}`}
                   />
                   <span className=" whitespace-nowrap hidden md:inline-block">

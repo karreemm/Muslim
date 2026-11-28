@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, faChevronUp, faGlobe } from "@fortawesome/free-solid-svg-icons";
+
 import {
   FIXED_AYAH_PALETTES,
   type AyahImagePaletteMode,
   type FixedAyahPalette,
   type FixedAyahPaletteId,
 } from "../palettePresets";
+import { IconChevronDown, IconChevronUp, IconWorld } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface ImagePaletteSelectorProps {
   language: string;
@@ -71,8 +72,8 @@ export default function ImagePaletteSelector({
           aria-expanded={!isPaletteCollapsed}
         >
           <span>{title}</span>
-          <FontAwesomeIcon
-            icon={isPaletteCollapsed ? faChevronDown : faChevronUp}
+          <AppIcon
+            icon={isPaletteCollapsed ? IconChevronDown : IconChevronUp}
             className="text-xs text-muted-foreground"
           />
         </button>
@@ -119,8 +120,8 @@ export default function ImagePaletteSelector({
           aria-expanded={!isDetailsCollapsed}
         >
           <span>{detailsTitle}</span>
-          <FontAwesomeIcon
-            icon={isDetailsCollapsed ? faChevronDown : faChevronUp}
+          <AppIcon
+            icon={isDetailsCollapsed ? IconChevronDown : IconChevronUp}
             className="text-xs text-muted-foreground"
           />
         </button>

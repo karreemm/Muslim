@@ -1,10 +1,10 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
+import { IconSearch } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface QuranNavbarProps {
   onTabChange: (tabName: string) => void;
@@ -35,10 +35,7 @@ export default function QuranNavbar({
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-[400px]">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <FontAwesomeIcon
-                icon={faMagnifyingGlass}
-                className="text-muted-foreground text-sm"
-              />
+              <AppIcon icon={IconSearch} className="text-muted-foreground text-sm" />
             </div>
             <input
               className="w-full rounded-2xl bg-card border border-border text-foreground py-3 pl-11 pr-4 

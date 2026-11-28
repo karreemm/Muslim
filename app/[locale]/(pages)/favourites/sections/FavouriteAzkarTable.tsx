@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useFavoriteAzkar } from "../../../../../context/favourites/FavoriteAzkarContext";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Share2, Trash2 } from "lucide-react";
+
 import DataTable from "@/components/general/DataTable";
 import { AzkarCategories } from "../../../../../constants/azkarData";
 import { toArabicNumber } from "../../../../../utils/helpers";
@@ -12,6 +12,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
 export default function FavouriteAzkarTable() {
   const { favoriteAzkar, removeFavoriteAzkar } = useFavoriteAzkar();
@@ -94,13 +95,13 @@ export default function FavouriteAzkarTable() {
 
   const actions = [
     {
-      icon: <ExternalLink className="w-4 h-4" />,
+      icon: <IconExternalLink className="w-4 h-4" />,
       label: t("common.goTo"),
       variant: "primary" as const,
       onClick: handleNavigate,
     },
     {
-      icon: <Share2 className="w-4 h-4" />,
+      icon: <IconShare2 className="w-4 h-4" />,
       label: t("common.share"),
       variant: "ghost" as const,
       onClick: () => {},
@@ -110,7 +111,7 @@ export default function FavouriteAzkarTable() {
       },
     },
     {
-      icon: <Trash2 className="w-4 h-4" />,
+      icon: <IconTrash className="w-4 h-4" />,
       label: t("common.remove"),
       variant: "destructive" as const,
       onClick: (item: any) => setDeleteTarget(item),

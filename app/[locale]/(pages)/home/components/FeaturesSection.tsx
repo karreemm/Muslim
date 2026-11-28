@@ -1,7 +1,8 @@
 import Link from "@/components/i18n/LocalizedLink";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import { featuredFeatures } from "@/constants/homeData";
 import type { ArrowIcon, TranslateFn } from "../types";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type FeaturesSectionProps = {
   t: TranslateFn;
@@ -39,7 +40,7 @@ export default function FeaturesSection({
 
             <div className="relative z-10">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-md group-hover:shadow-primary/25">
-                <FontAwesomeIcon
+                <AppIcon
                   icon={feature.icon}
                   className={`${feature.href === "/read-hadith" ? "text-2xl" : "text-lg"}`}
                 />
@@ -55,7 +56,7 @@ export default function FeaturesSection({
 
               <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-primary opacity-0 transition-all duration-300 group-hover:opacity-100 transform translate-y-1 group-hover:translate-y-0">
                 <span>{t("home.explore")}</span>
-                <FontAwesomeIcon icon={arrowIcon} className="text-xs" />
+                <AppIcon icon={arrowIcon} className="text-xs" />
               </div>
             </div>
           </Link>

@@ -2,13 +2,7 @@
 
 import React, { useState, useEffect, Fragment, memo } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faTimes,
-  faBook,
-  faSpinner,
-  faBookmark,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import {
@@ -17,6 +11,8 @@ import {
   TafseerBook,
   AyahTafseer,
 } from "@/lib/services/readQuran/GetTafseer";
+import { IconBook, IconBookmarkFilled, IconLoader2, IconX } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface TafseerModalProps {
   isOpen: boolean;
@@ -131,7 +127,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                       }`}
                       aria-label="Close"
                     >
-                      <FontAwesomeIcon icon={faTimes} className="text-lg" />
+                      <AppIcon icon={IconX} className="text-lg" />
                     </button>
 
                     <div className="relative flex flex-col items-center text-center">
@@ -139,7 +135,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                         {t("readQuran.tafseer.title")}
                       </Dialog.Title>
                       <div className="flex items-center gap-2 text-primary-foreground/90 text-sm sm:text-base bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
-                        <FontAwesomeIcon icon={faBookmark} className="text-xs" />
+                        <AppIcon icon={IconBookmarkFilled} className="text-xs" />
                         <span>
                           {t("readQuran.modalAyahTitle", {
                             surah: (language === "ar" ? surahNameAr : surahNameEn) ?? "",
@@ -193,10 +189,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                     ) : error ? (
                       <div className="flex flex-col items-center justify-center h-48 text-center">
                         <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mb-3">
-                          <FontAwesomeIcon
-                            icon={faTimes}
-                            className="text-destructive text-2xl"
-                          />
+                          <AppIcon icon={IconX} className="text-destructive text-2xl" />
                         </div>
                         <p className="text-muted-foreground">{error}</p>
                       </div>

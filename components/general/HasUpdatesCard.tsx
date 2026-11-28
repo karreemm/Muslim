@@ -1,7 +1,7 @@
 "use client";
 
-import { RefreshCw, Home } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { IconHome, IconRefresh } from "@tabler/icons-react";
 
 interface HasUpdatesCardProps {
   mounted: boolean;
@@ -43,7 +43,7 @@ export default function HasUpdatesCard({
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50" />
 
           <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-            <RefreshCw
+            <IconRefresh
               className="w-10 h-10 text-primary animate-spin"
               style={{ animationDuration: "3s" }}
             />
@@ -58,13 +58,13 @@ export default function HasUpdatesCard({
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             {onRetry && retryLabel ? (
               <Button variant="primary" onClick={onRetry}>
-                <RefreshCw className="w-5 h-5" />
+                <IconRefresh className="w-5 h-5" />
                 {retryLabel}
               </Button>
             ) : null}
 
             <Button variant="secondary" onClick={onBackToHome}>
-              <Home className="w-5 h-5" />
+              <IconHome className="w-5 h-5" />
               {backToHomeLabel}
             </Button>
           </div>

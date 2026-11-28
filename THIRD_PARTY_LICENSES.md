@@ -1,0 +1,48 @@
+# Third-Party Licenses
+
+This project is MIT licensed. The essential third-party notices are below.
+
+## Icons
+
+- **Tabler Icons** — `@tabler/icons-react@3.53.0` — MIT — Copyright (c) 2020-2026 Paweł Kuna.
+- **MuslimLogo** — based on the Font Awesome Free 6.7.2 mosque glyph — CC BY 4.0 — Fonticons, Inc. Attribution required.
+
+## Fonts
+
+- **Kufam** — SIL OFL 1.1 — Copyright 2019 The Kufam Project Authors.
+- **Amiri Quran** — SIL OFL 1.1 — Copyright 2010-2022 The Amiri Quran Project Authors.
+- **Quran page fonts** and **surah-name font** — Quran Foundation font terms.
+
+Quran font credit:
+
+> Quran fonts provided by [Quran Foundation](https://quran.foundation/).
+
+The Quran fonts may be used only as an integrated part of the application, not
+redistributed as a standalone font package.
+
+## Images
+
+- `logo.png`, `bismillah.png`, `app.png`, `surah-header.webp`, and the PWA icons
+  are project-generated.
+- `kaaba.png` comes from Flaticon: **“Kaaba free icon” by rizky maulidhani**,
+  from the **Ramadan And Muslim** pack, style **Rizky Maulidhani Color Fill**.
+  It is used as a small functional Qibla image, not as the main element of a
+  product. The free Flaticon license requires attribution; a premium license
+  removes that requirement.
+
+Flaticon terms: do not redistribute or resell the icon as a standalone asset.
+
+## Dependencies
+
+Most runtime and development dependencies are MIT or ISC.
+
+Notable exceptions:
+
+- `class-variance-authority` and `@swc/helpers` — Apache-2.0
+- `caniuse-lite` — CC-BY-4.0
+- `sharp` / `@img/sharp-*` — Apache-2.0 and LGPL-3.0-or-later (server-side only)
+- Playwright and TypeScript — Apache-2.0 (development only)
+- `@axe-core/playwright` — MPL-2.0 (development only)
+
+Full license texts remain available in each package’s repository and
+`node_modules`.

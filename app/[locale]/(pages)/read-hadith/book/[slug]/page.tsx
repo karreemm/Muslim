@@ -8,18 +8,19 @@ import { useBookChapters } from "@/hooks/readHadith/useBookChapters";
 import Pagination from "@/components/general/Pagination";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { ChapterCardSkeleton } from "../../components/ChapterCardSkeleton";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSearch,
-  faTimes,
-  faBookOpen,
-  faListOl,
-  faArrowRight,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
+import {
+  IconArrowRight,
+  IconBook2,
+  IconListNumbers,
+  IconSearch,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function BookChaptersPage() {
   const params = useParams();
@@ -57,7 +58,7 @@ export default function BookChaptersPage() {
       <div className="max-w-2xl mx-auto mb-10">
         <div className="relative">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <FontAwesomeIcon icon={faSearch} className="text-muted-foreground text-sm" />
+            <AppIcon icon={IconSearch} className="text-muted-foreground text-sm" />
           </div>
           <input
             type="text"
@@ -75,7 +76,7 @@ export default function BookChaptersPage() {
               onClick={clearSearch}
               className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted-foreground hover:text-foreground transition-colors"
             >
-              <FontAwesomeIcon icon={faTimes} />
+              <AppIcon icon={IconX} />
             </button>
           )}
         </div>
@@ -102,7 +103,7 @@ export default function BookChaptersPage() {
           {chapters.length === 0 ? (
             <div className="text-center py-20">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted text-muted-foreground mb-4">
-                <FontAwesomeIcon icon={faListOl} className="text-2xl" />
+                <AppIcon icon={IconListNumbers} className="text-2xl" />
               </div>
               <p className="text-xl text-muted-foreground">
                 {t("hadith.book.noChaptersFound")}
@@ -141,8 +142,8 @@ export default function BookChaptersPage() {
 
                     <div className="flex-shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
                       <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <FontAwesomeIcon
-                          icon={faArrowRight}
+                        <AppIcon
+                          icon={IconArrowRight}
                           className={`text-sm ${language === "ar" ? "rotate-180" : ""}`}
                         />
                       </div>

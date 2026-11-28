@@ -2,10 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Link from "@/components/i18n/LocalizedLink";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowLeft, faArrowRight, faPlay } from "@fortawesome/free-solid-svg-icons";
+
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
 import { hidePopover, showPopover } from "@/utils/helpers";
+import { IconArrowLeft, IconArrowRight, IconPlayerPlay } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type NeighborNav = {
   href: string;
@@ -83,8 +84,8 @@ export default function QuranReadingControls({
                 onMouseLeave={() => previous.popoverId && hidePopover(previous.popoverId)}
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card transition-all group-hover:border-primary/30 group-hover:bg-primary/10">
-                  <FontAwesomeIcon
-                    icon={isArabic ? faArrowRight : faArrowLeft}
+                  <AppIcon
+                    icon={isArabic ? IconArrowRight : IconArrowLeft}
                     className="text-sm"
                   />
                 </div>
@@ -103,9 +104,9 @@ export default function QuranReadingControls({
             <button
               onClick={onPlay}
               disabled={playDisabled}
-              className={`group inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
+              className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
             >
-              <FontAwesomeIcon icon={faPlay} className="text-xs" />
+              <AppIcon icon={IconPlayerPlay} className="text-base sm:text-lg" />
               <span className="hidden lg:inline-block">{playLabel}</span>
             </button>
           </div>
@@ -123,8 +124,8 @@ export default function QuranReadingControls({
                   <span className=" font-semibold">{next.title}</span>
                 </div>
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-card transition-all group-hover:border-primary/30 group-hover:bg-primary/10">
-                  <FontAwesomeIcon
-                    icon={isArabic ? faArrowLeft : faArrowRight}
+                  <AppIcon
+                    icon={isArabic ? IconArrowLeft : IconArrowRight}
                     className="text-sm"
                   />
                 </div>

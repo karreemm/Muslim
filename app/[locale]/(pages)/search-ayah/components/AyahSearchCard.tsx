@@ -1,13 +1,7 @@
 "use client";
 
 import React, { useState, useCallback, memo } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faHeadphones,
-  faBook,
-  faLanguage,
-  faImage,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { TafseerModal } from "@/components/modals/TafseerModal";
@@ -20,6 +14,8 @@ import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import { useNavigateToAyahImage } from "@/hooks/generateAyahImage";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
+import { IconBook, IconHeadphones, IconLanguage, IconPhoto } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AyahSearchCardProps {
   ayah: SearchAyah;
@@ -161,7 +157,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
                     : "bg-secondary/50 text-foreground hover:bg-primary hover:text-primary-foreground border border-border/30 hover:border-primary/30"
                 }`}
               >
-                <FontAwesomeIcon icon={faHeadphones} />
+                <AppIcon icon={IconHeadphones} />
                 <span>{t("searchAyah.listen")}</span>
                 {isCurrentAyahPlaying && (
                   <div className="flex gap-0.5 items-end h-3 ml-1">
@@ -185,7 +181,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
                   border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
-                <FontAwesomeIcon icon={faBook} />
+                <AppIcon icon={IconBook} />
                 <span>{t("searchAyah.tafseer")}</span>
               </button>
 
@@ -194,7 +190,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
                   border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
-                <FontAwesomeIcon icon={faLanguage} />
+                <AppIcon icon={IconLanguage} />
                 <span>{t("searchAyah.translation")}</span>
               </button>
 
@@ -203,7 +199,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
                 className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
                   border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
               >
-                <FontAwesomeIcon icon={faImage} />
+                <AppIcon icon={IconPhoto} />
                 <span>{t("searchAyah.convertToImage")}</span>
               </button>
 

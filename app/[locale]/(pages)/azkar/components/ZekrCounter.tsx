@@ -1,12 +1,12 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faCheck } from "@fortawesome/free-solid-svg-icons";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useZekrCounter } from "@/context/features/ZekrCounterContext";
 import { toArabicNumber } from "@/utils/helpers";
 import { useCallback, useState } from "react";
+import { IconCheck, IconPlus } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface ZekrCounterProps {
   categoryId: string;
@@ -91,8 +91,8 @@ export default function ZekrCounter({
             !completed ? "animate-pulse-icon" : ""
           }`}
         >
-          <FontAwesomeIcon
-            icon={completed ? faCheck : faPlus}
+          <AppIcon
+            icon={completed ? IconCheck : IconPlus}
             className={`transition-all duration-300 ${
               completed
                 ? "text-[9px] text-primary"

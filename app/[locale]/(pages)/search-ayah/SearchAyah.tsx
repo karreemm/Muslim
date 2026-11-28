@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faSearch, faTimes, faBookOpen } from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useSearchAyah } from "@/hooks/searchAyah";
@@ -11,6 +10,8 @@ import { AyahSearchCardSkeleton } from "./components/AyahSearchCardSkeleton";
 import Pagination from "@/components/general/Pagination";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { IconBook2, IconSearch, IconX } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function SearchAyah() {
   const { language } = useLanguage();
@@ -62,7 +63,7 @@ export default function SearchAyah() {
         <div className="bg-card/80 backdrop-blur-xl rounded-2xl shadow-xl shadow-primary/5 border border-border/50 p-2 transition-all duration-300 hover:border-primary/30 hover:shadow-2xl">
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
-              <FontAwesomeIcon icon={faSearch} className="text-xl" />
+              <AppIcon icon={IconSearch} className="text-xl" />
             </div>
 
             <div className="flex-1 w-full relative">
@@ -83,7 +84,7 @@ export default function SearchAyah() {
                   aria-label={t("common.close")}
                   className={`absolute inset-y-0 ${isArabic ? "left-0" : "right-0"} px-4 text-muted-foreground hover:text-foreground transition-colors`}
                 >
-                  <FontAwesomeIcon icon={faTimes} />
+                  <AppIcon icon={IconX} />
                 </button>
               )}
             </div>
@@ -168,7 +169,7 @@ export default function SearchAyah() {
         ) : error ? (
           <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-destructive/10 text-destructive mb-4">
-              <FontAwesomeIcon icon={faTimes} className="text-3xl" />
+              <AppIcon icon={IconX} className="text-3xl" />
             </div>
             <p className="text-lg text-destructive font-medium">{error}</p>
           </div>
@@ -217,7 +218,7 @@ export default function SearchAyah() {
         ) : hasSearched && totalResults === 0 ? (
           <div className="flex min-h-[400px] flex-col items-center justify-center text-center">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-muted text-muted-foreground mb-4">
-              <FontAwesomeIcon icon={faSearch} className="text-3xl" />
+              <AppIcon icon={IconSearch} className="text-3xl" />
             </div>
             <p className="text-xl text-foreground font-medium mb-2">
               {t("searchAyah.noResults")}

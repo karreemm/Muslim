@@ -1,14 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faRepeat,
-  faInfinity,
-  faXmark,
-  faMinus,
-  faPlus,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useTranslation } from "@/hooks/general/useTranslation";
 import AyahWheelPicker from "./AyahWheelPicker";
 import {
@@ -21,6 +14,14 @@ import {
   loadRepeatSettings,
   saveRepeatSettings,
 } from "./types";
+import {
+  IconInfinity,
+  IconMinus,
+  IconPlus,
+  IconRepeat,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface RepeatModePanelProps {
   language: string;
@@ -118,7 +119,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
       <div className="hidden md:flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-            <FontAwesomeIcon icon={faRepeat} className="text-xs" />
+            <AppIcon icon={IconRepeat} className="text-xs" />
           </div>
           <span className="text-sm font-bold text-foreground">
             {t("listenQuran.player.repeatModeHifz")}
@@ -129,7 +130,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
           aria-label={t("listenQuran.player.close")}
           className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
         >
-          <FontAwesomeIcon icon={faXmark} className="text-xs" />
+          <AppIcon icon={IconX} className="text-xs" />
         </button>
       </div>
 
@@ -169,7 +170,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
                   disabled={startAyah <= 1}
                   className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center text-foreground hover:bg-secondary transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <FontAwesomeIcon icon={faMinus} className="text-xs" />
+                  <AppIcon icon={IconMinus} className="text-xs" />
                 </button>
                 <div className="flex-1 h-9 rounded-lg bg-muted flex items-center justify-center font-bold text-base tabular-nums text-foreground">
                   {startAyah}
@@ -179,7 +180,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
                   disabled={startAyah >= totalAyahs - 1}
                   className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center text-foreground hover:bg-secondary transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <FontAwesomeIcon icon={faPlus} className="text-xs" />
+                  <AppIcon icon={IconPlus} className="text-xs" />
                 </button>
               </div>
             </div>
@@ -237,7 +238,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
                 }`}
               >
                 {r === Infinity ? (
-                  <FontAwesomeIcon icon={faInfinity} className="text-base" />
+                  <AppIcon icon={IconInfinity} className="text-base" />
                 ) : (
                   r
                 )}
