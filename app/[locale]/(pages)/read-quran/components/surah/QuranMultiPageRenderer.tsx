@@ -49,9 +49,16 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       seekTarget?.key.startsWith("audio:")
         ? seekTarget
         : queryTarget ?? seekTarget;
-    useQuranSeek({
+    // Only deep links from saved ayahs (or other ?ayah= links) should cover
+    // the reader. Audio-player seeks still align silently. Base this on the
+    // query itself so the cover is held from the first render, before the
+    // layout index finishes loading.
+    const isAudioSeek = seekTarget?.key.startsWith("audio:") ?? false;
+    const isQuerySeek = highlightedAyahNumber > 0 && !isAudioSeek;
+    const seekSettled = useQuranSeek({
       target: effectiveSeekTarget,
-      pending: highlightedAyahNumber > 0 && indexLoading,
+      pending: highlightedAyahNumber > 0 && indexLoading && !isAudioSeek,
+      hold: isQuerySeek,
     });
     const {
       surahNumber: audioSurahNumber,
@@ -120,6 +127,9 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       if (!effectiveSeekTarget) return new Set<number>();
       const targetIndex = sortedPageNumbers.indexOf(effectiveSeekTarget.page);
       if (targetIndex === -1) return new Set<number>();
+      // A far audio seek only needs the target page to render; mounting its
+      // neighbours up front makes the jump block the player for much longer.
+      if (isAudioSeek) return new Set([effectiveSeekTarget.page]);
       return new Set(
         [
           sortedPageNumbers[targetIndex - 1],
@@ -127,7 +137,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
           sortedPageNumbers[targetIndex + 1],
         ].filter((page): page is number => page !== undefined),
       );
-    }, [effectiveSeekTarget, sortedPageNumbers]);
+    }, [effectiveSeekTarget, sortedPageNumbers, isAudioSeek]);
 
     const pageFilter = useMemo(
       () => ({ kind: "surah" as const, surahNumber }),
@@ -166,6 +176,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
             estimatedHeight={estimatePageHeight(pageNumber)}
             scrollMarginTop={SCROLL_MARGIN_TOP}
             forceMount={forcePages.has(pageNumber)}
+            suspendMount={isAudioSeek && !seekSettled}
           >
             <QuranPageRenderer
               fontSize={fontSize}

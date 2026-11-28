@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Surah } from "@/lib/services/listenQuran/GetSurah";
+import { preferSmallerAyahAudio } from "@/lib/services/listenQuran/audioSource";
 import { RepeatConfig } from "@/components/general/audio-player/types";
 
 interface AyahDurationEntry {
@@ -245,9 +246,10 @@ export function useAudioPlayer(
       const inactivePlayer = isUsingPrimary
         ? nextAudioPlayer.current
         : audioPlayer.current;
+      const nextUrl = preferSmallerAyahAudio(nextAyah.audio, reciterId);
 
-      if (inactivePlayer && !seekingRef.current) {
-        inactivePlayer.src = nextAyah.audio;
+      if (inactivePlayer) {
+        inactivePlayer.src = nextUrl;
         inactivePlayer.load();
       }
       console.log(`Preloaded ayah ${currentAyahIndex + 2}`);
@@ -263,13 +265,24 @@ export function useAudioPlayer(
     ) {
       const currentAyah = surah.ayahs[currentAyahIndex];
       const activePlayer = isUsingPrimary ? audioPlayer.current : nextAudioPlayer.current;
+      const currentUrl = preferSmallerAyahAudio(currentAyah.audio, reciterId);
 
       transitionTriggeredRef.current = false;
 
-      if (activePlayer.src !== currentAyah.audio && !seekingRef.current) {
-        activePlayer.src = currentAyah.audio;
+      if (
+        (activePlayer.src !== currentUrl || activePlayer.error) &&
+        !seekingRef.current
+      ) {
+        activePlayer.src = currentUrl;
         activePlayer.load();
       }
+
+      const handleMediaError = () => {
+        if (activePlayer.src !== currentAyah.audio) {
+          activePlayer.src = currentAyah.audio;
+          activePlayer.load();
+        }
+      };
 
       const handleCanPlay = () => {
         console.log(
@@ -455,12 +468,14 @@ export function useAudioPlayer(
       activePlayer.removeEventListener("pause", handlePause);
       activePlayer.removeEventListener("timeupdate", handleTimeUpdate);
       activePlayer.removeEventListener("ended", handleEnded);
+      activePlayer.removeEventListener("error", handleMediaError);
 
       activePlayer.addEventListener("canplay", handleCanPlay);
       activePlayer.addEventListener("play", handlePlay);
       activePlayer.addEventListener("pause", handlePause);
       activePlayer.addEventListener("timeupdate", handleTimeUpdate);
       activePlayer.addEventListener("ended", handleEnded);
+      activePlayer.addEventListener("error", handleMediaError);
 
       return () => {
         activePlayer.removeEventListener("canplay", handleCanPlay);
@@ -468,6 +483,7 @@ export function useAudioPlayer(
         activePlayer.removeEventListener("pause", handlePause);
         activePlayer.removeEventListener("timeupdate", handleTimeUpdate);
         activePlayer.removeEventListener("ended", handleEnded);
+        activePlayer.removeEventListener("error", handleMediaError);
       };
     }
   }, [
@@ -698,6 +714,10 @@ export function useAudioPlayer(
       if (activePlayer) {
         activePlayer.currentTime = timeWithinAyah;
       }
+      // Seeking inside the current ayah never reaches applySeek, so clear the
+      // flag here or progress updates and end-of-ayah transitions stay frozen.
+      seekingRef.current = false;
+      setIsBuffering(false);
       return;
     }
 
@@ -711,6 +731,7 @@ export function useAudioPlayer(
 
     const targetPlayer = shouldUsePrimary ? audioPlayer.current : nextAudioPlayer.current;
     const targetAyah = surah.ayahs[targetAyahIndex];
+    const targetUrl = preferSmallerAyahAudio(targetAyah.audio, reciterId);
 
     const applySeek = () => {
       if (!targetPlayer) {
@@ -737,8 +758,8 @@ export function useAudioPlayer(
     };
 
     if (targetPlayer && targetAyah) {
-      if (targetPlayer.src !== targetAyah.audio) {
-        targetPlayer.src = targetAyah.audio;
+      if (targetPlayer.src !== targetUrl) {
+        targetPlayer.src = targetUrl;
         targetPlayer.load();
         targetPlayer.addEventListener("loadeddata", applySeek, {
           once: true,

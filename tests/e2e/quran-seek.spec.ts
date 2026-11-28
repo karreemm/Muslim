@@ -4,7 +4,7 @@ const AYAH_ID = "ayah-177-2";
 const TARGET_PAGE_ROUTE = "**/layout/pages/27.json*";
 const HEADER_GAP = 16;
 
-async function readAlignment(page: Page) {
+async function readAlignment(page: Page, ayahId: string) {
   return page.evaluate(
     ({ ayahId, gap }) => {
       const ayah = document.getElementById(ayahId);
@@ -23,15 +23,15 @@ async function readAlignment(page: Page) {
         loaderHeld: loader?.getAttribute("data-held") === "true",
       };
     },
-    { ayahId: AYAH_ID, gap: HEADER_GAP },
+    { ayahId, gap: HEADER_GAP },
   );
 }
 
-async function expectTopAligned(page: Page) {
+async function expectTopAligned(page: Page, ayahId = AYAH_ID) {
   await expect
     .poll(
       async () => {
-        const state = await readAlignment(page);
+        const state = await readAlignment(page, ayahId);
         if (!state) return null;
         return Math.abs(state.ayahTop - state.expectedTop);
       },
@@ -74,7 +74,7 @@ test.describe("deep-linked ayah seek", () => {
       { timeout: 20_000 },
     );
 
-    const state = await readAlignment(page);
+    const state = await readAlignment(page, AYAH_ID);
     expect(state).not.toBeNull();
     expect(state?.loaderHeld).toBe(false);
     await expectTopAligned(page);
@@ -102,5 +102,158 @@ test.describe("deep-linked ayah seek", () => {
     await expectTopAligned(page);
     await page.waitForTimeout(500);
     await expectTopAligned(page);
+  });
+
+  test("covers the reader when navigating from saved ayahs", async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        "savedAyahs",
+        JSON.stringify([
+          {
+            SurahNumber: 2,
+            ayahNumberEn: 177,
+            ayahNumberAr: "١٧٧",
+            surahNameEn: "Al-Baqarah",
+            surahNameAr: "البقرة",
+            text: "وَإِذْ قَالَ إِبْرَاهِيمُ",
+          },
+        ]),
+      );
+    });
+
+    await page.goto("/ar/saved-ayahs", { waitUntil: "domcontentloaded" });
+
+    const goTo = page.getByRole("button", { name: "انتقل إلى" });
+    await expect(goTo).toBeVisible({ timeout: 30_000 });
+
+    // Sample the cover on every frame around the client navigation.
+    await page.evaluate(() => {
+      const samples: Array<{
+        path: string;
+        visible: string | null;
+        held: string | null;
+      }> = [];
+      (window as unknown as { __readerSamples: typeof samples }).__readerSamples =
+        samples;
+      const startedAt = performance.now();
+      const tick = () => {
+        const loader = document.getElementById("app-loader");
+        samples.push({
+          path: `${location.pathname}${location.search}`,
+          visible: loader?.getAttribute("data-visible") ?? null,
+          held: loader?.getAttribute("data-held") ?? null,
+        });
+        if (performance.now() - startedAt < 10_000) {
+          requestAnimationFrame(tick);
+        }
+      };
+      requestAnimationFrame(tick);
+    });
+
+    await goTo.click();
+
+    await expect(page).toHaveURL(/\/read-quran\/surah\/2\?ayah=177/, {
+      timeout: 30_000,
+    });
+    await expect(page.locator("#app-loader")).toHaveAttribute(
+      "data-visible",
+      "false",
+      { timeout: 30_000 },
+    );
+    await expectTopAligned(page);
+
+    const samples = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            __readerSamples?: Array<{
+              path: string;
+              visible: string | null;
+              held: string | null;
+            }>;
+          }
+        ).__readerSamples ?? [],
+    );
+    const firstReaderFrame = samples.find((sample) =>
+      sample.path.includes("/read-quran/surah/2"),
+    );
+    // The very first painted reader frame must already be under the cover.
+    expect(firstReaderFrame?.visible).toBe("true");
+  });
+
+  test("does not cover the reader for audio player seeks", async ({ page }) => {
+    test.setTimeout(180_000);
+
+    // Delay the target page so the initial deep-link hold is deterministic and
+    // the observer below is only installed after it has fully released.
+    await page.route(TARGET_PAGE_ROUTE, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      await route.continue();
+    });
+
+    await page.goto("/ar/read-quran/surah/2?ayah=177", {
+      waitUntil: "domcontentloaded",
+    });
+    await expect(page.locator("#app-loader")).toHaveAttribute(
+      "data-visible",
+      "false",
+      { timeout: 30_000 },
+    );
+    await expectTopAligned(page);
+
+    // Record every cover change after the deep link has settled.
+    await page.evaluate(() => {
+      const loader = document.getElementById("app-loader");
+      if (!loader) return;
+      const seen: Array<{ visible: string | null; held: string | null }> = [];
+      (window as unknown as { __loaderStates: typeof seen }).__loaderStates =
+        seen;
+      new MutationObserver(() => {
+        seen.push({
+          visible: loader.getAttribute("data-visible"),
+          held: loader.getAttribute("data-held"),
+        });
+      }).observe(loader, {
+        attributes: true,
+        attributeFilter: ["data-visible", "data-held"],
+      });
+    });
+
+    // Starting playback seeks the reader to the first ayah of the surah.
+    await page.getByRole("button", { name: "استماع للسورة" }).click();
+    await expectTopAligned(page, "ayah-1-2");
+
+    const nextButton = page
+      .locator('[title="الآية التالية"], [aria-label="الآية التالية"]')
+      .last();
+    await expect(nextButton).toBeEnabled({ timeout: 60_000 });
+    await nextButton.click();
+    await expectTopAligned(page, "ayah-2-2");
+
+    // Scrolling away and using "jump to current ayah" must bring it back.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(300);
+    const jumpButton = page
+      .locator('[title="انتقال للآية"], [aria-label="انتقال للآية"]')
+      .last();
+    await expect(jumpButton).toBeVisible();
+    await jumpButton.click();
+    await expectTopAligned(page, "ayah-2-2");
+
+    const states = await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            __loaderStates?: Array<{ visible: string | null; held: string | null }>;
+          }
+        ).__loaderStates ?? [],
+    );
+    expect(
+      states.some((state) => state.visible === "true" || state.held === "true"),
+    ).toBe(false);
   });
 });

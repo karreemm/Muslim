@@ -43,7 +43,8 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
     const { sortedPageNumbers, seekTarget } = useQuranPages({
       pageNumbers,
     });
-    useQuranSeek({ target: seekTarget });
+    // Juz pages have no ?ayah deep links, so audio seeks never cover the page.
+    const seekSettled = useQuranSeek({ target: seekTarget, hold: false });
     const {
       surahNumber: audioSurahNumber,
       activeAyahIndex: audioAyahIndex,
@@ -111,13 +112,7 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
       if (!seekTarget) return new Set<number>();
       const targetIndex = sortedPageNumbers.indexOf(seekTarget.page);
       if (targetIndex === -1) return new Set<number>();
-      return new Set(
-        [
-          sortedPageNumbers[targetIndex - 1],
-          sortedPageNumbers[targetIndex],
-          sortedPageNumbers[targetIndex + 1],
-        ].filter((page): page is number => page !== undefined),
-      );
+      return new Set([seekTarget.page]);
     }, [seekTarget, sortedPageNumbers]);
 
     const pageFilter = useMemo(
@@ -155,6 +150,7 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
             estimatedHeight={estimatePageHeight(pageNumber)}
             scrollMarginTop={SCROLL_MARGIN_TOP}
             forceMount={forcePages.has(pageNumber)}
+            suspendMount={!!seekTarget && !seekSettled}
           >
             <QuranPageRenderer
               fontSize={fontSize}

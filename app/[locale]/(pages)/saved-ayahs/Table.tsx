@@ -12,6 +12,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { showAppLoader } from "@/lib/loading";
 import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
 export default function SavedAyahsTable() {
@@ -22,12 +23,15 @@ export default function SavedAyahsTable() {
   const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
 
   const handleNavigate = (ayah: any) => {
-    router.push(
-      localizePath(
-        language,
-        `/read-quran/surah/${ayah.SurahNumber}?ayah=${ayah.ayahNumberEn}`,
-      ),
+    const href = localizePath(
+      language,
+      `/read-quran/surah/${ayah.SurahNumber}?ayah=${ayah.ayahNumberEn}`,
     );
+
+    // Paint the themed cover before the route changes so the ayah is only
+    // revealed once the reader has settled on it.
+    showAppLoader();
+    requestAnimationFrame(() => router.push(href));
   };
 
   const getShareUrl = (ayah: any) => {

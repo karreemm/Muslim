@@ -33,8 +33,13 @@ test("updates the reading progress by the last visible line", async ({ page }) =
     waitUntil: "domcontentloaded",
   });
   await page.waitForSelector("#page-586 .relative.z-10", { timeout: 120_000 });
+  await expect(page.locator("#app-loader")).toHaveAttribute(
+    "data-visible",
+    "false",
+    { timeout: 30_000 },
+  );
   await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(300);
 
   const surahLineCount = 12; // At-Takwir, page 586
   const top = await readLineProgress(page);

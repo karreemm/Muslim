@@ -17,6 +17,11 @@ interface UseQuranSeekOptions {
    * Keeps the loading cover up so the first page frame is never flashed.
    */
   pending?: boolean;
+  /**
+   * Whether to keep the app loading cover up while settling. Audio-player
+   * seeks pass false so playback never covers the reader.
+   */
+  hold?: boolean;
 }
 
 /** Matches the fixed navbar height used by the reader scroll offsets. */
@@ -24,11 +29,13 @@ const HEADER_HEIGHT = 64;
 /** Breathing room between the reading controls and the target ayah. */
 const HEADER_GAP = 16;
 /** Keep the cover up long enough for the surrounding pages to mount. */
-const MIN_SETTLE_MS = 700;
+const MIN_SETTLE_MS = 500;
 const FONT_WAIT_MS = 1500;
-const MAX_SETTLE_MS = 5000;
+const MAX_SETTLE_MS = 8000;
 const TICK_MS = 100;
 const STABLE_TICKS = 3;
+/** Stay aligned this long after the last movement before revealing the page. */
+const STABLE_GRACE_MS = 600;
 const LOCATE_INTERVAL_MS = 50;
 const MAX_LOCATE_TRIES = 80;
 
@@ -67,12 +74,16 @@ function ayahOffset(ayahId: string): number | null {
  * surrounding page heights settle. That hides every intermediate scroll and
  * placeholder frame, so only the settled page is ever revealed.
  */
-export function useQuranSeek({ target, pending = false }: UseQuranSeekOptions) {
+export function useQuranSeek({
+  target,
+  pending = false,
+  hold = true,
+}: UseQuranSeekOptions) {
   const [settledKey, setSettledKey] = useState<string | null>(null);
 
   const targetKey = target?.key ?? null;
   const settled = targetKey !== null && settledKey === targetKey;
-  const holding = !settled && (pending || targetKey !== null);
+  const holding = hold && !settled && (pending || targetKey !== null);
 
   useEffect(() => {
     if (!holding) return;
@@ -97,10 +108,19 @@ export function useQuranSeek({ target, pending = false }: UseQuranSeekOptions) {
     let finished = false;
     let retries = 0;
     let stableTicks = 0;
+    let stableSince = 0;
     let fontsSettled = false;
     let locatedAt = 0;
     const timers = new Set<ReturnType<typeof setTimeout>>();
     const ayahId = `ayah-${ayahNumber}-${surahNumber}`;
+
+    // Audio seeks have no cover to hide behind, so settle quickly; deep links
+    // keep the stricter window that lets the page heights fully stabilise.
+    const minSettle = hold ? MIN_SETTLE_MS : 150;
+    const maxSettle = hold ? MAX_SETTLE_MS : 3000;
+    const stableGrace = hold ? STABLE_GRACE_MS : 200;
+    const stableTicksNeeded = hold ? STABLE_TICKS : 2;
+    const fontWait = hold ? FONT_WAIT_MS : 800;
 
     const later = (callback: () => void, delay: number) => {
       const timer = setTimeout(() => {
@@ -128,7 +148,7 @@ export function useQuranSeek({ target, pending = false }: UseQuranSeekOptions) {
       const delta = ayahOffset(ayahId);
       if (delta === null) {
         // The page remounted between ticks; locate it again.
-        if (Date.now() - locatedAt >= MAX_SETTLE_MS) {
+        if (Date.now() - locatedAt >= maxSettle) {
           finish();
           return;
         }
@@ -139,20 +159,25 @@ export function useQuranSeek({ target, pending = false }: UseQuranSeekOptions) {
 
       if (Math.abs(delta) < 1) {
         stableTicks += 1;
+        if (stableTicks >= stableTicksNeeded && stableSince === 0) {
+          stableSince = Date.now();
+        }
       } else {
         stableTicks = 0;
+        stableSince = 0;
         window.scrollBy({ top: delta, behavior: "auto" });
       }
 
       const elapsed = Date.now() - locatedAt;
-      if (elapsed >= MAX_SETTLE_MS) {
+      if (elapsed >= maxSettle) {
         finish();
         return;
       }
       if (
         fontsSettled &&
-        elapsed >= MIN_SETTLE_MS &&
-        stableTicks >= STABLE_TICKS
+        elapsed >= minSettle &&
+        stableSince > 0 &&
+        Date.now() - stableSince >= stableGrace
       ) {
         finish();
         return;
@@ -180,7 +205,7 @@ export function useQuranSeek({ target, pending = false }: UseQuranSeekOptions) {
       });
       later(() => {
         fontsSettled = true;
-      }, FONT_WAIT_MS);
+      }, fontWait);
       settle();
     };
 
@@ -194,7 +219,7 @@ export function useQuranSeek({ target, pending = false }: UseQuranSeekOptions) {
       for (const timer of timers) clearTimeout(timer);
       timers.clear();
     };
-  }, [targetKey, page, surahNumber, ayahNumber]);
+  }, [targetKey, page, surahNumber, ayahNumber, hold]);
 
   return settled;
 }

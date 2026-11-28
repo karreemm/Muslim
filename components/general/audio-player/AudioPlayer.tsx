@@ -626,6 +626,16 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   const nextAyahDisabled = repeatRange ? currentAyahIndex >= repeatRange.end : isLastAyah;
   const currentAyah = currentAyahIndex + 1;
 
+  const handleNextAyah = () => {
+    next();
+    triggerScrollToAyah();
+  };
+
+  const handlePreviousAyah = () => {
+    previous();
+    triggerScrollToAyah();
+  };
+
   const handleClose = () => {
     setIsPlayerVisible(false);
     setContextIsPlaying(false);
@@ -779,7 +789,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
               {isRepeatModeActive || skipMode === "verse" ? (
                 <>
                   <PlayerIconButton
-                    onClick={previous}
+                    onClick={handlePreviousAyah}
                     disabled={prevAyahDisabled}
                     tooltip={t("listenQuran.player.previousVerse")}
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${prevAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary"}`}
@@ -805,7 +815,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
                   <PlayerIconButton
                     tooltip={t("listenQuran.player.nextVerse")}
-                    onClick={next}
+                    onClick={handleNextAyah}
                     disabled={nextAyahDisabled}
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${nextAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary"}`}
                   >
@@ -884,7 +894,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
               className="flex items-center gap-2 shrink-0 mx-auto absolute left-1/2 -translate-x-1/2"
             >
               <PlayerIconButton
-                onClick={previous}
+                onClick={handlePreviousAyah}
                 disabled={prevAyahDisabled}
                 tooltip={t("listenQuran.player.previousVerse")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${prevAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary hover:scale-110 active:scale-95"}`}
@@ -929,7 +939,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
               </PlayerIconButton>
 
               <PlayerIconButton
-                onClick={next}
+                onClick={handleNextAyah}
                 disabled={nextAyahDisabled}
                 tooltip={t("listenQuran.player.nextVerse")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${nextAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary hover:scale-110 active:scale-95"}`}
