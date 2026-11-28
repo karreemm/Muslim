@@ -1,5 +1,5 @@
 {
-  "version": "d114ee92d207",
+  "version": "af88d379b63f",
   "source": {
     "layout": "qpc-v2-15-lines.db",
     "words": "qpc-v2.json",
@@ -4254,7 +4254,11 @@
       "endPage": 1,
       "startAyah": 1,
       "endAyah": 7,
-      "ayahCount": 7
+      "ayahCount": 7,
+      "pageLineCounts": [
+        7
+      ],
+      "lineCount": 7
     },
     {
       "number": 2,
@@ -4266,7 +4270,58 @@
       "endPage": 49,
       "startAyah": 1,
       "endAyah": 286,
-      "ayahCount": 286
+      "ayahCount": 286,
+      "pageLineCounts": [
+        6,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 711
     },
     {
       "number": 3,
@@ -4278,7 +4333,37 @@
       "endPage": 76,
       "startAyah": 1,
       "endAyah": 200,
-      "ayahCount": 200
+      "ayahCount": 200,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 402
     },
     {
       "number": 4,
@@ -4290,7 +4375,40 @@
       "endPage": 106,
       "startAyah": 1,
       "endAyah": 176,
-      "ayahCount": 176
+      "ayahCount": 176,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        5
+      ],
+      "lineCount": 439
     },
     {
       "number": 5,
@@ -4302,7 +4420,32 @@
       "endPage": 127,
       "startAyah": 1,
       "endAyah": 120,
-      "ayahCount": 120
+      "ayahCount": 120,
+      "pageLineCounts": [
+        8,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 323
     },
     {
       "number": 6,
@@ -4314,7 +4457,33 @@
       "endPage": 150,
       "startAyah": 1,
       "endAyah": 165,
-      "ayahCount": 165
+      "ayahCount": 165,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 343
     },
     {
       "number": 7,
@@ -4326,7 +4495,36 @@
       "endPage": 176,
       "startAyah": 1,
       "endAyah": 206,
-      "ayahCount": 206
+      "ayahCount": 206,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 388
     },
     {
       "number": 8,
@@ -4338,7 +4536,20 @@
       "endPage": 186,
       "startAyah": 1,
       "endAyah": 75,
-      "ayahCount": 75
+      "ayahCount": 75,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 148
     },
     {
       "number": 9,
@@ -4350,7 +4561,31 @@
       "endPage": 207,
       "startAyah": 1,
       "endAyah": 129,
-      "ayahCount": 129
+      "ayahCount": 129,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 313
     },
     {
       "number": 10,
@@ -4362,7 +4597,24 @@
       "endPage": 221,
       "startAyah": 1,
       "endAyah": 109,
-      "ayahCount": 109
+      "ayahCount": 109,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 200
     },
     {
       "number": 11,
@@ -4374,7 +4626,25 @@
       "endPage": 235,
       "startAyah": 1,
       "endAyah": 123,
-      "ayahCount": 123
+      "ayahCount": 123,
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        8
+      ],
+      "lineCount": 210
     },
     {
       "number": 12,
@@ -4386,7 +4656,24 @@
       "endPage": 248,
       "startAyah": 1,
       "endAyah": 111,
-      "ayahCount": 111
+      "ayahCount": 111,
+      "pageLineCounts": [
+        5,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 200
     },
     {
       "number": 13,
@@ -4398,7 +4685,17 @@
       "endPage": 255,
       "startAyah": 1,
       "endAyah": 43,
-      "ayahCount": 43
+      "ayahCount": 43,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        2
+      ],
+      "lineCount": 90
     },
     {
       "number": 14,
@@ -4410,7 +4707,17 @@
       "endPage": 261,
       "startAyah": 1,
       "endAyah": 52,
-      "ayahCount": 52
+      "ayahCount": 52,
+      "pageLineCounts": [
+        11,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 101
     },
     {
       "number": 15,
@@ -4422,7 +4729,16 @@
       "endPage": 267,
       "startAyah": 1,
       "endAyah": 99,
-      "ayahCount": 99
+      "ayahCount": 99,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 79
     },
     {
       "number": 16,
@@ -4434,7 +4750,25 @@
       "endPage": 281,
       "startAyah": 1,
       "endAyah": 128,
-      "ayahCount": 128
+      "ayahCount": 128,
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 217
     },
     {
       "number": 17,
@@ -4446,7 +4780,22 @@
       "endPage": 293,
       "startAyah": 1,
       "endAyah": 111,
-      "ayahCount": 111
+      "ayahCount": 111,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        9
+      ],
+      "lineCount": 172
     },
     {
       "number": 18,
@@ -4458,7 +4807,22 @@
       "endPage": 304,
       "startAyah": 1,
       "endAyah": 110,
-      "ayahCount": 110
+      "ayahCount": 110,
+      "pageLineCounts": [
+        4,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 169
     },
     {
       "number": 19,
@@ -4470,7 +4834,18 @@
       "endPage": 312,
       "startAyah": 1,
       "endAyah": 98,
-      "ayahCount": 98
+      "ayahCount": 98,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        4
+      ],
+      "lineCount": 107
     },
     {
       "number": 20,
@@ -4482,7 +4857,20 @@
       "endPage": 321,
       "startAyah": 1,
       "endAyah": 135,
-      "ayahCount": 135
+      "ayahCount": 135,
+      "pageLineCounts": [
+        9,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 144
     },
     {
       "number": 21,
@@ -4494,7 +4882,20 @@
       "endPage": 331,
       "startAyah": 1,
       "endAyah": 112,
-      "ayahCount": 112
+      "ayahCount": 112,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 147
     },
     {
       "number": 22,
@@ -4506,7 +4907,20 @@
       "endPage": 341,
       "startAyah": 1,
       "endAyah": 78,
-      "ayahCount": 78
+      "ayahCount": 78,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 148
     },
     {
       "number": 23,
@@ -4518,7 +4932,18 @@
       "endPage": 349,
       "startAyah": 1,
       "endAyah": 118,
-      "ayahCount": 118
+      "ayahCount": 118,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 118
     },
     {
       "number": 24,
@@ -4530,7 +4955,20 @@
       "endPage": 359,
       "startAyah": 1,
       "endAyah": 64,
-      "ayahCount": 64
+      "ayahCount": 64,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        10
+      ],
+      "lineCount": 144
     },
     {
       "number": 25,
@@ -4542,7 +4980,18 @@
       "endPage": 366,
       "startAyah": 1,
       "endAyah": 77,
-      "ayahCount": 77
+      "ayahCount": 77,
+      "pageLineCounts": [
+        3,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 107
     },
     {
       "number": 26,
@@ -4554,7 +5003,20 @@
       "endPage": 376,
       "startAyah": 1,
       "endAyah": 227,
-      "ayahCount": 227
+      "ayahCount": 227,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 148
     },
     {
       "number": 27,
@@ -4566,7 +5028,19 @@
       "endPage": 385,
       "startAyah": 1,
       "endAyah": 93,
-      "ayahCount": 93
+      "ayahCount": 93,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        7
+      ],
+      "lineCount": 126
     },
     {
       "number": 28,
@@ -4578,7 +5052,22 @@
       "endPage": 396,
       "startAyah": 1,
       "endAyah": 88,
-      "ayahCount": 88
+      "ayahCount": 88,
+      "pageLineCounts": [
+        6,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        7
+      ],
+      "lineCount": 163
     },
     {
       "number": 29,
@@ -4590,7 +5079,19 @@
       "endPage": 404,
       "startAyah": 1,
       "endAyah": 69,
-      "ayahCount": 69
+      "ayahCount": 69,
+      "pageLineCounts": [
+        6,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        9
+      ],
+      "lineCount": 120
     },
     {
       "number": 30,
@@ -4602,7 +5103,17 @@
       "endPage": 410,
       "startAyah": 1,
       "endAyah": 60,
-      "ayahCount": 60
+      "ayahCount": 60,
+      "pageLineCounts": [
+        4,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 94
     },
     {
       "number": 31,
@@ -4614,7 +5125,14 @@
       "endPage": 414,
       "startAyah": 1,
       "endAyah": 34,
-      "ayahCount": 34
+      "ayahCount": 34,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 57
     },
     {
       "number": 32,
@@ -4626,7 +5144,13 @@
       "endPage": 417,
       "startAyah": 1,
       "endAyah": 30,
-      "ayahCount": 30
+      "ayahCount": 30,
+      "pageLineCounts": [
+        14,
+        15,
+        14
+      ],
+      "lineCount": 43
     },
     {
       "number": 33,
@@ -4638,7 +5162,20 @@
       "endPage": 427,
       "startAyah": 1,
       "endAyah": 73,
-      "ayahCount": 73
+      "ayahCount": 73,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 149
     },
     {
       "number": 34,
@@ -4650,7 +5187,17 @@
       "endPage": 434,
       "startAyah": 1,
       "endAyah": 54,
-      "ayahCount": 54
+      "ayahCount": 54,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        7
+      ],
+      "lineCount": 95
     },
     {
       "number": 35,
@@ -4662,7 +5209,17 @@
       "endPage": 440,
       "startAyah": 1,
       "endAyah": 45,
-      "ayahCount": 45
+      "ayahCount": 45,
+      "pageLineCounts": [
+        6,
+        15,
+        15,
+        15,
+        15,
+        15,
+        3
+      ],
+      "lineCount": 84
     },
     {
       "number": 36,
@@ -4674,7 +5231,16 @@
       "endPage": 445,
       "startAyah": 1,
       "endAyah": 83,
-      "ayahCount": 83
+      "ayahCount": 83,
+      "pageLineCounts": [
+        10,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 84
     },
     {
       "number": 37,
@@ -4686,7 +5252,17 @@
       "endPage": 452,
       "startAyah": 1,
       "endAyah": 182,
-      "ayahCount": 182
+      "ayahCount": 182,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 103
     },
     {
       "number": 38,
@@ -4698,7 +5274,16 @@
       "endPage": 458,
       "startAyah": 1,
       "endAyah": 88,
-      "ayahCount": 88
+      "ayahCount": 88,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        3
+      ],
+      "lineCount": 77
     },
     {
       "number": 39,
@@ -4710,7 +5295,20 @@
       "endPage": 467,
       "startAyah": 1,
       "endAyah": 75,
-      "ayahCount": 75
+      "ayahCount": 75,
+      "pageLineCounts": [
+        10,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        2
+      ],
+      "lineCount": 132
     },
     {
       "number": 40,
@@ -4722,7 +5320,20 @@
       "endPage": 476,
       "startAyah": 1,
       "endAyah": 85,
-      "ayahCount": 85
+      "ayahCount": 85,
+      "pageLineCounts": [
+        11,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 146
     },
     {
       "number": 41,
@@ -4734,7 +5345,16 @@
       "endPage": 482,
       "startAyah": 1,
       "endAyah": 54,
-      "ayahCount": 54
+      "ayahCount": 54,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 88
     },
     {
       "number": 42,
@@ -4746,7 +5366,17 @@
       "endPage": 489,
       "startAyah": 1,
       "endAyah": 53,
-      "ayahCount": 53
+      "ayahCount": 53,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        4
+      ],
+      "lineCount": 92
     },
     {
       "number": 43,
@@ -4758,7 +5388,17 @@
       "endPage": 495,
       "startAyah": 1,
       "endAyah": 89,
-      "ayahCount": 89
+      "ayahCount": 89,
+      "pageLineCounts": [
+        9,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 99
     },
     {
       "number": 44,
@@ -4770,7 +5410,13 @@
       "endPage": 498,
       "startAyah": 1,
       "endAyah": 59,
-      "ayahCount": 59
+      "ayahCount": 59,
+      "pageLineCounts": [
+        13,
+        15,
+        14
+      ],
+      "lineCount": 42
     },
     {
       "number": 45,
@@ -4782,7 +5428,14 @@
       "endPage": 502,
       "startAyah": 1,
       "endAyah": 37,
-      "ayahCount": 37
+      "ayahCount": 37,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 50
     },
     {
       "number": 46,
@@ -4794,7 +5447,15 @@
       "endPage": 506,
       "startAyah": 1,
       "endAyah": 35,
-      "ayahCount": 35
+      "ayahCount": 35,
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 66
     },
     {
       "number": 47,
@@ -4806,7 +5467,14 @@
       "endPage": 510,
       "startAyah": 1,
       "endAyah": 38,
-      "ayahCount": 38
+      "ayahCount": 38,
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 59
     },
     {
       "number": 48,
@@ -4818,7 +5486,15 @@
       "endPage": 515,
       "startAyah": 1,
       "endAyah": 29,
-      "ayahCount": 29
+      "ayahCount": 29,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 64
     },
     {
       "number": 49,
@@ -4830,7 +5506,13 @@
       "endPage": 517,
       "startAyah": 1,
       "endAyah": 18,
-      "ayahCount": 18
+      "ayahCount": 18,
+      "pageLineCounts": [
+        7,
+        15,
+        15
+      ],
+      "lineCount": 37
     },
     {
       "number": 50,
@@ -4842,7 +5524,13 @@
       "endPage": 520,
       "startAyah": 1,
       "endAyah": 45,
-      "ayahCount": 45
+      "ayahCount": 45,
+      "pageLineCounts": [
+        13,
+        15,
+        11
+      ],
+      "lineCount": 39
     },
     {
       "number": 51,
@@ -4854,7 +5542,14 @@
       "endPage": 523,
       "startAyah": 1,
       "endAyah": 60,
-      "ayahCount": 60
+      "ayahCount": 60,
+      "pageLineCounts": [
+        2,
+        15,
+        15,
+        7
+      ],
+      "lineCount": 39
     },
     {
       "number": 52,
@@ -4866,7 +5561,13 @@
       "endPage": 525,
       "startAyah": 1,
       "endAyah": 49,
-      "ayahCount": 49
+      "ayahCount": 49,
+      "pageLineCounts": [
+        6,
+        15,
+        14
+      ],
+      "lineCount": 35
     },
     {
       "number": 53,
@@ -4878,7 +5579,13 @@
       "endPage": 528,
       "startAyah": 1,
       "endAyah": 62,
-      "ayahCount": 62
+      "ayahCount": 62,
+      "pageLineCounts": [
+        14,
+        15,
+        9
+      ],
+      "lineCount": 38
     },
     {
       "number": 54,
@@ -4890,7 +5597,14 @@
       "endPage": 531,
       "startAyah": 1,
       "endAyah": 55,
-      "ayahCount": 55
+      "ayahCount": 55,
+      "pageLineCounts": [
+        4,
+        15,
+        15,
+        4
+      ],
+      "lineCount": 38
     },
     {
       "number": 55,
@@ -4902,7 +5616,14 @@
       "endPage": 534,
       "startAyah": 1,
       "endAyah": 78,
-      "ayahCount": 78
+      "ayahCount": 78,
+      "pageLineCounts": [
+        9,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 45
     },
     {
       "number": 56,
@@ -4914,7 +5635,14 @@
       "endPage": 537,
       "startAyah": 1,
       "endAyah": 96,
-      "ayahCount": 96
+      "ayahCount": 96,
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        10
+      ],
+      "lineCount": 47
     },
     {
       "number": 57,
@@ -4926,7 +5654,15 @@
       "endPage": 541,
       "startAyah": 1,
       "endAyah": 29,
-      "ayahCount": 29
+      "ayahCount": 29,
+      "pageLineCounts": [
+        3,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 63
     },
     {
       "number": 58,
@@ -4938,7 +5674,14 @@
       "endPage": 545,
       "startAyah": 1,
       "endAyah": 22,
-      "ayahCount": 22
+      "ayahCount": 22,
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 49
     },
     {
       "number": 59,
@@ -4950,7 +5693,14 @@
       "endPage": 548,
       "startAyah": 1,
       "endAyah": 24,
-      "ayahCount": 24
+      "ayahCount": 24,
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 51
     },
     {
       "number": 60,
@@ -4962,7 +5712,13 @@
       "endPage": 551,
       "startAyah": 1,
       "endAyah": 13,
-      "ayahCount": 13
+      "ayahCount": 13,
+      "pageLineCounts": [
+        14,
+        15,
+        6
+      ],
+      "lineCount": 35
     },
     {
       "number": 61,
@@ -4974,7 +5730,12 @@
       "endPage": 552,
       "startAyah": 1,
       "endAyah": 14,
-      "ayahCount": 14
+      "ayahCount": 14,
+      "pageLineCounts": [
+        7,
+        15
+      ],
+      "lineCount": 22
     },
     {
       "number": 62,
@@ -4986,7 +5747,12 @@
       "endPage": 554,
       "startAyah": 1,
       "endAyah": 11,
-      "ayahCount": 11
+      "ayahCount": 11,
+      "pageLineCounts": [
+        13,
+        6
+      ],
+      "lineCount": 19
     },
     {
       "number": 63,
@@ -4998,7 +5764,12 @@
       "endPage": 555,
       "startAyah": 1,
       "endAyah": 11,
-      "ayahCount": 11
+      "ayahCount": 11,
+      "pageLineCounts": [
+        7,
+        14
+      ],
+      "lineCount": 21
     },
     {
       "number": 64,
@@ -5010,7 +5781,12 @@
       "endPage": 557,
       "startAyah": 1,
       "endAyah": 18,
-      "ayahCount": 18
+      "ayahCount": 18,
+      "pageLineCounts": [
+        14,
+        14
+      ],
+      "lineCount": 28
     },
     {
       "number": 65,
@@ -5022,7 +5798,12 @@
       "endPage": 559,
       "startAyah": 1,
       "endAyah": 12,
-      "ayahCount": 12
+      "ayahCount": 12,
+      "pageLineCounts": [
+        14,
+        15
+      ],
+      "lineCount": 29
     },
     {
       "number": 66,
@@ -5034,7 +5815,12 @@
       "endPage": 561,
       "startAyah": 1,
       "endAyah": 12,
-      "ayahCount": 12
+      "ayahCount": 12,
+      "pageLineCounts": [
+        13,
+        15
+      ],
+      "lineCount": 28
     },
     {
       "number": 67,
@@ -5046,7 +5832,13 @@
       "endPage": 564,
       "startAyah": 1,
       "endAyah": 30,
-      "ayahCount": 30
+      "ayahCount": 30,
+      "pageLineCounts": [
+        13,
+        15,
+        5
+      ],
+      "lineCount": 33
     },
     {
       "number": 68,
@@ -5058,7 +5850,13 @@
       "endPage": 566,
       "startAyah": 1,
       "endAyah": 52,
-      "ayahCount": 52
+      "ayahCount": 52,
+      "pageLineCounts": [
+        8,
+        15,
+        9
+      ],
+      "lineCount": 32
     },
     {
       "number": 69,
@@ -5070,7 +5868,13 @@
       "endPage": 568,
       "startAyah": 1,
       "endAyah": 52,
-      "ayahCount": 52
+      "ayahCount": 52,
+      "pageLineCounts": [
+        4,
+        15,
+        8
+      ],
+      "lineCount": 27
     },
     {
       "number": 70,
@@ -5082,7 +5886,13 @@
       "endPage": 570,
       "startAyah": 1,
       "endAyah": 44,
-      "ayahCount": 44
+      "ayahCount": 44,
+      "pageLineCounts": [
+        5,
+        15,
+        4
+      ],
+      "lineCount": 24
     },
     {
       "number": 71,
@@ -5094,7 +5904,12 @@
       "endPage": 571,
       "startAyah": 1,
       "endAyah": 28,
-      "ayahCount": 28
+      "ayahCount": 28,
+      "pageLineCounts": [
+        9,
+        15
+      ],
+      "lineCount": 24
     },
     {
       "number": 72,
@@ -5106,7 +5921,12 @@
       "endPage": 573,
       "startAyah": 1,
       "endAyah": 28,
-      "ayahCount": 28
+      "ayahCount": 28,
+      "pageLineCounts": [
+        13,
+        15
+      ],
+      "lineCount": 28
     },
     {
       "number": 73,
@@ -5118,7 +5938,12 @@
       "endPage": 575,
       "startAyah": 1,
       "endAyah": 20,
-      "ayahCount": 20
+      "ayahCount": 20,
+      "pageLineCounts": [
+        13,
+        7
+      ],
+      "lineCount": 20
     },
     {
       "number": 74,
@@ -5130,7 +5955,13 @@
       "endPage": 577,
       "startAyah": 1,
       "endAyah": 56,
-      "ayahCount": 56
+      "ayahCount": 56,
+      "pageLineCounts": [
+        6,
+        15,
+        5
+      ],
+      "lineCount": 26
     },
     {
       "number": 75,
@@ -5142,7 +5973,12 @@
       "endPage": 578,
       "startAyah": 1,
       "endAyah": 40,
-      "ayahCount": 40
+      "ayahCount": 40,
+      "pageLineCounts": [
+        8,
+        9
+      ],
+      "lineCount": 17
     },
     {
       "number": 76,
@@ -5154,7 +5990,13 @@
       "endPage": 580,
       "startAyah": 1,
       "endAyah": 31,
-      "ayahCount": 31
+      "ayahCount": 31,
+      "pageLineCounts": [
+        4,
+        15,
+        6
+      ],
+      "lineCount": 25
     },
     {
       "number": 77,
@@ -5166,7 +6008,12 @@
       "endPage": 581,
       "startAyah": 1,
       "endAyah": 50,
-      "ayahCount": 50
+      "ayahCount": 50,
+      "pageLineCounts": [
+        7,
+        15
+      ],
+      "lineCount": 22
     },
     {
       "number": 78,
@@ -5178,7 +6025,12 @@
       "endPage": 583,
       "startAyah": 1,
       "endAyah": 40,
-      "ayahCount": 40
+      "ayahCount": 40,
+      "pageLineCounts": [
+        13,
+        7
+      ],
+      "lineCount": 20
     },
     {
       "number": 79,
@@ -5190,7 +6042,12 @@
       "endPage": 584,
       "startAyah": 1,
       "endAyah": 46,
-      "ayahCount": 46
+      "ayahCount": 46,
+      "pageLineCounts": [
+        6,
+        14
+      ],
+      "lineCount": 20
     },
     {
       "number": 80,
@@ -5202,7 +6059,12 @@
       "endPage": 586,
       "startAyah": 1,
       "endAyah": 42,
-      "ayahCount": 42
+      "ayahCount": 42,
+      "pageLineCounts": [
+        14,
+        1
+      ],
+      "lineCount": 15
     },
     {
       "number": 81,
@@ -5214,7 +6076,11 @@
       "endPage": 586,
       "startAyah": 1,
       "endAyah": 29,
-      "ayahCount": 29
+      "ayahCount": 29,
+      "pageLineCounts": [
+        12
+      ],
+      "lineCount": 12
     },
     {
       "number": 82,
@@ -5226,7 +6092,11 @@
       "endPage": 587,
       "startAyah": 1,
       "endAyah": 19,
-      "ayahCount": 19
+      "ayahCount": 19,
+      "pageLineCounts": [
+        9
+      ],
+      "lineCount": 9
     },
     {
       "number": 83,
@@ -5238,7 +6108,13 @@
       "endPage": 589,
       "startAyah": 1,
       "endAyah": 36,
-      "ayahCount": 36
+      "ayahCount": 36,
+      "pageLineCounts": [
+        2,
+        15,
+        2
+      ],
+      "lineCount": 19
     },
     {
       "number": 84,
@@ -5250,7 +6126,12 @@
       "endPage": 590,
       "startAyah": 1,
       "endAyah": 25,
-      "ayahCount": 25
+      "ayahCount": 25,
+      "pageLineCounts": [
+        11,
+        1
+      ],
+      "lineCount": 12
     },
     {
       "number": 85,
@@ -5262,7 +6143,11 @@
       "endPage": 590,
       "startAyah": 1,
       "endAyah": 22,
-      "ayahCount": 22
+      "ayahCount": 22,
+      "pageLineCounts": [
+        12
+      ],
+      "lineCount": 12
     },
     {
       "number": 86,
@@ -5274,7 +6159,11 @@
       "endPage": 591,
       "startAyah": 1,
       "endAyah": 17,
-      "ayahCount": 17
+      "ayahCount": 17,
+      "pageLineCounts": [
+        7
+      ],
+      "lineCount": 7
     },
     {
       "number": 87,
@@ -5286,7 +6175,12 @@
       "endPage": 592,
       "startAyah": 1,
       "endAyah": 19,
-      "ayahCount": 19
+      "ayahCount": 19,
+      "pageLineCounts": [
+        4,
+        4
+      ],
+      "lineCount": 8
     },
     {
       "number": 88,
@@ -5298,7 +6192,12 @@
       "endPage": 593,
       "startAyah": 1,
       "endAyah": 26,
-      "ayahCount": 26
+      "ayahCount": 26,
+      "pageLineCounts": [
+        9,
+        2
+      ],
+      "lineCount": 11
     },
     {
       "number": 89,
@@ -5310,7 +6209,12 @@
       "endPage": 594,
       "startAyah": 1,
       "endAyah": 30,
-      "ayahCount": 30
+      "ayahCount": 30,
+      "pageLineCounts": [
+        11,
+        5
+      ],
+      "lineCount": 16
     },
     {
       "number": 90,
@@ -5322,7 +6226,12 @@
       "endPage": 595,
       "startAyah": 1,
       "endAyah": 20,
-      "ayahCount": 20
+      "ayahCount": 20,
+      "pageLineCounts": [
+        8,
+        1
+      ],
+      "lineCount": 9
     },
     {
       "number": 91,
@@ -5334,7 +6243,11 @@
       "endPage": 595,
       "startAyah": 1,
       "endAyah": 15,
-      "ayahCount": 15
+      "ayahCount": 15,
+      "pageLineCounts": [
+        7
+      ],
+      "lineCount": 7
     },
     {
       "number": 92,
@@ -5346,7 +6259,12 @@
       "endPage": 596,
       "startAyah": 1,
       "endAyah": 21,
-      "ayahCount": 21
+      "ayahCount": 21,
+      "pageLineCounts": [
+        3,
+        5
+      ],
+      "lineCount": 8
     },
     {
       "number": 93,
@@ -5358,7 +6276,11 @@
       "endPage": 596,
       "startAyah": 1,
       "endAyah": 11,
-      "ayahCount": 11
+      "ayahCount": 11,
+      "pageLineCounts": [
+        5
+      ],
+      "lineCount": 5
     },
     {
       "number": 94,
@@ -5370,7 +6292,12 @@
       "endPage": 597,
       "startAyah": 1,
       "endAyah": 8,
-      "ayahCount": 8
+      "ayahCount": 8,
+      "pageLineCounts": [
+        1,
+        2
+      ],
+      "lineCount": 3
     },
     {
       "number": 95,
@@ -5382,7 +6309,11 @@
       "endPage": 597,
       "startAyah": 1,
       "endAyah": 8,
-      "ayahCount": 8
+      "ayahCount": 8,
+      "pageLineCounts": [
+        4
+      ],
+      "lineCount": 4
     },
     {
       "number": 96,
@@ -5394,7 +6325,12 @@
       "endPage": 598,
       "startAyah": 1,
       "endAyah": 19,
-      "ayahCount": 19
+      "ayahCount": 19,
+      "pageLineCounts": [
+        5,
+        3
+      ],
+      "lineCount": 8
     },
     {
       "number": 97,
@@ -5406,7 +6342,11 @@
       "endPage": 598,
       "startAyah": 1,
       "endAyah": 5,
-      "ayahCount": 5
+      "ayahCount": 5,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 98,
@@ -5418,7 +6358,12 @@
       "endPage": 599,
       "startAyah": 1,
       "endAyah": 8,
-      "ayahCount": 8
+      "ayahCount": 8,
+      "pageLineCounts": [
+        5,
+        5
+      ],
+      "lineCount": 10
     },
     {
       "number": 99,
@@ -5430,7 +6375,11 @@
       "endPage": 599,
       "startAyah": 1,
       "endAyah": 8,
-      "ayahCount": 8
+      "ayahCount": 8,
+      "pageLineCounts": [
+        4
+      ],
+      "lineCount": 4
     },
     {
       "number": 100,
@@ -5442,7 +6391,12 @@
       "endPage": 600,
       "startAyah": 1,
       "endAyah": 11,
-      "ayahCount": 11
+      "ayahCount": 11,
+      "pageLineCounts": [
+        2,
+        3
+      ],
+      "lineCount": 5
     },
     {
       "number": 101,
@@ -5454,7 +6408,11 @@
       "endPage": 600,
       "startAyah": 1,
       "endAyah": 11,
-      "ayahCount": 11
+      "ayahCount": 11,
+      "pageLineCounts": [
+        5
+      ],
+      "lineCount": 5
     },
     {
       "number": 102,
@@ -5466,7 +6424,11 @@
       "endPage": 600,
       "startAyah": 1,
       "endAyah": 8,
-      "ayahCount": 8
+      "ayahCount": 8,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 103,
@@ -5478,7 +6440,11 @@
       "endPage": 601,
       "startAyah": 1,
       "endAyah": 3,
-      "ayahCount": 3
+      "ayahCount": 3,
+      "pageLineCounts": [
+        2
+      ],
+      "lineCount": 2
     },
     {
       "number": 104,
@@ -5490,7 +6456,11 @@
       "endPage": 601,
       "startAyah": 1,
       "endAyah": 9,
-      "ayahCount": 9
+      "ayahCount": 9,
+      "pageLineCounts": [
+        4
+      ],
+      "lineCount": 4
     },
     {
       "number": 105,
@@ -5502,7 +6472,11 @@
       "endPage": 601,
       "startAyah": 1,
       "endAyah": 5,
-      "ayahCount": 5
+      "ayahCount": 5,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 106,
@@ -5514,7 +6488,11 @@
       "endPage": 602,
       "startAyah": 1,
       "endAyah": 4,
-      "ayahCount": 4
+      "ayahCount": 4,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 107,
@@ -5526,7 +6504,11 @@
       "endPage": 602,
       "startAyah": 1,
       "endAyah": 7,
-      "ayahCount": 7
+      "ayahCount": 7,
+      "pageLineCounts": [
+        4
+      ],
+      "lineCount": 4
     },
     {
       "number": 108,
@@ -5538,7 +6520,11 @@
       "endPage": 602,
       "startAyah": 1,
       "endAyah": 3,
-      "ayahCount": 3
+      "ayahCount": 3,
+      "pageLineCounts": [
+        2
+      ],
+      "lineCount": 2
     },
     {
       "number": 109,
@@ -5550,7 +6536,11 @@
       "endPage": 603,
       "startAyah": 1,
       "endAyah": 6,
-      "ayahCount": 6
+      "ayahCount": 6,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 110,
@@ -5562,7 +6552,11 @@
       "endPage": 603,
       "startAyah": 1,
       "endAyah": 3,
-      "ayahCount": 3
+      "ayahCount": 3,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 111,
@@ -5574,7 +6568,11 @@
       "endPage": 603,
       "startAyah": 1,
       "endAyah": 5,
-      "ayahCount": 5
+      "ayahCount": 5,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 112,
@@ -5586,7 +6584,11 @@
       "endPage": 604,
       "startAyah": 1,
       "endAyah": 4,
-      "ayahCount": 4
+      "ayahCount": 4,
+      "pageLineCounts": [
+        2
+      ],
+      "lineCount": 2
     },
     {
       "number": 113,
@@ -5598,7 +6600,11 @@
       "endPage": 604,
       "startAyah": 1,
       "endAyah": 5,
-      "ayahCount": 5
+      "ayahCount": 5,
+      "pageLineCounts": [
+        3
+      ],
+      "lineCount": 3
     },
     {
       "number": 114,
@@ -5610,7 +6616,11 @@
       "endPage": 604,
       "startAyah": 1,
       "endAyah": 6,
-      "ayahCount": 6
+      "ayahCount": 6,
+      "pageLineCounts": [
+        4
+      ],
+      "lineCount": 4
     }
   ],
   "juzs": [
@@ -5633,7 +6643,31 @@
       "surahs": [
         1,
         2
-      ]
+      ],
+      "pageLineCounts": [
+        7,
+        6,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 298
     },
     {
       "number": 2,
@@ -5648,7 +6682,30 @@
       ],
       "surahs": [
         2
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 300
     },
     {
       "number": 3,
@@ -5669,7 +6726,31 @@
       "surahs": [
         2,
         3
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        2
+      ],
+      "lineCount": 300
     },
     {
       "number": 4,
@@ -5690,7 +6771,30 @@
       "surahs": [
         3,
         4
-      ]
+      ],
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 297
     },
     {
       "number": 5,
@@ -5705,7 +6809,30 @@
       ],
       "surahs": [
         4
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 300
     },
     {
       "number": 6,
@@ -5726,7 +6853,30 @@
       "surahs": [
         4,
         5
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        9
+      ],
+      "lineCount": 292
     },
     {
       "number": 7,
@@ -5747,7 +6897,31 @@
       "surahs": [
         5,
         6
-      ]
+      ],
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 305
     },
     {
       "number": 8,
@@ -5768,7 +6942,30 @@
       "surahs": [
         6,
         7
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 298
     },
     {
       "number": 9,
@@ -5789,7 +6986,30 @@
       "surahs": [
         7,
         8
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 298
     },
     {
       "number": 10,
@@ -5810,7 +7030,30 @@
       "surahs": [
         8,
         9
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13
+      ],
+      "lineCount": 297
     },
     {
       "number": 11,
@@ -5837,7 +7080,31 @@
         9,
         10,
         11
-      ]
+      ],
+      "pageLineCounts": [
+        3,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13
+      ],
+      "lineCount": 299
     },
     {
       "number": 12,
@@ -5858,7 +7125,30 @@
       "surahs": [
         11,
         12
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 298
     },
     {
       "number": 13,
@@ -5885,7 +7175,30 @@
         12,
         13,
         14
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 14,
@@ -5906,7 +7219,30 @@
       "surahs": [
         15,
         16
-      ]
+      ],
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 15,
@@ -5927,7 +7263,30 @@
       "surahs": [
         17,
         18
-      ]
+      ],
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 16,
@@ -5954,7 +7313,30 @@
         18,
         19,
         20
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 17,
@@ -5975,7 +7357,30 @@
       "surahs": [
         21,
         22
-      ]
+      ],
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14
+      ],
+      "lineCount": 295
     },
     {
       "number": 18,
@@ -6002,7 +7407,30 @@
         23,
         24,
         25
-      ]
+      ],
+      "pageLineCounts": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15
+      ],
+      "lineCount": 295
     },
     {
       "number": 19,
@@ -6029,7 +7457,30 @@
         25,
         26,
         27
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 20,
@@ -6056,7 +7507,30 @@
         27,
         28,
         29
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 21,
@@ -6095,7 +7569,30 @@
         31,
         32,
         33
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        14,
+        14,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 292
     },
     {
       "number": 22,
@@ -6128,7 +7625,30 @@
         34,
         35,
         36
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15
+      ],
+      "lineCount": 294
     },
     {
       "number": 23,
@@ -6161,7 +7681,30 @@
         37,
         38,
         39
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 294
     },
     {
       "number": 24,
@@ -6188,7 +7731,30 @@
         39,
         40,
         41
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 296
     },
     {
       "number": 25,
@@ -6227,7 +7793,31 @@
         43,
         44,
         45
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        13,
+        15,
+        14,
+        14,
+        15,
+        15,
+        6
+      ],
+      "lineCount": 298
     },
     {
       "number": 26,
@@ -6272,7 +7862,30 @@
         49,
         50,
         51
-      ]
+      ],
+      "pageLineCounts": [
+        7,
+        15,
+        15,
+        15,
+        14,
+        14,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        13,
+        15,
+        15,
+        13,
+        15,
+        13,
+        15
+      ],
+      "lineCount": 282
     },
     {
       "number": 27,
@@ -6323,7 +7936,30 @@
         55,
         56,
         57
-      ]
+      ],
+      "pageLineCounts": [
+        15,
+        13,
+        15,
+        14,
+        14,
+        15,
+        13,
+        15,
+        15,
+        13,
+        15,
+        15,
+        13,
+        15,
+        15,
+        13,
+        15,
+        15,
+        15,
+        15
+      ],
+      "lineCount": 288
     },
     {
       "number": 28,
@@ -6386,7 +8022,30 @@
         64,
         65,
         66
-      ]
+      ],
+      "pageLineCounts": [
+        13,
+        15,
+        15,
+        13,
+        15,
+        15,
+        14,
+        14,
+        15,
+        13,
+        15,
+        13,
+        13,
+        14,
+        14,
+        14,
+        14,
+        15,
+        13,
+        15
+      ],
+      "lineCount": 282
     },
     {
       "number": 29,
@@ -6461,7 +8120,30 @@
         75,
         76,
         77
-      ]
+      ],
+      "pageLineCounts": [
+        13,
+        15,
+        13,
+        15,
+        13,
+        15,
+        13,
+        15,
+        13,
+        15,
+        13,
+        15,
+        13,
+        13,
+        15,
+        13,
+        13,
+        15,
+        13,
+        15
+      ],
+      "lineCount": 278
     },
     {
       "number": 30,
@@ -6692,7 +8374,33 @@
         112,
         113,
         114
-      ]
+      ],
+      "pageLineCounts": [
+        13,
+        13,
+        14,
+        14,
+        13,
+        11,
+        15,
+        13,
+        13,
+        11,
+        13,
+        13,
+        13,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        9,
+        9,
+        9,
+        9
+      ],
+      "lineCount": 271
     }
   ],
   "verseToPages": {

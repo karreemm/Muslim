@@ -53,8 +53,20 @@ const index = readJson<{
   wordCount: number;
   logicalWordCount: number;
   verseCount: number;
-  surahs: unknown[];
-  juzs: unknown[];
+  surahs: Array<{
+    number: number;
+    startPage: number;
+    endPage: number;
+    pageLineCounts: number[];
+    lineCount: number;
+  }>;
+  juzs: Array<{
+    number: number;
+    startPage: number;
+    endPage: number;
+    pageLineCounts: number[];
+    lineCount: number;
+  }>;
 }>(path.join(layoutDir, "index.json"));
 
 const pages = Array.from({ length: 604 }, (_, indexPosition) =>
@@ -135,6 +147,37 @@ describe("local Quran layout", () => {
       { verseKey: "8:6", glyphs: ["ﲌ", "ﲍ"] },
       { verseKey: "13:37", glyphs: ["ﱿ", "ﲀ"] },
     ]);
+  });
+
+  it("stores line progress metadata for every surah and juz", () => {
+    let surahLines = 0;
+    for (const surah of index.surahs) {
+      expect(surah.pageLineCounts).toHaveLength(
+        surah.endPage - surah.startPage + 1,
+      );
+      const total = surah.pageLineCounts.reduce(
+        (sum, count) => sum + count,
+        0,
+      );
+      expect(total).toBe(surah.lineCount);
+      surahLines += total;
+    }
+    expect(surahLines).toBe(8820);
+
+    expect(index.surahs.find((surah) => surah.number === 112)).toMatchObject({
+      lineCount: 2,
+      pageLineCounts: [2],
+    });
+    expect(index.juzs.find((juz) => juz.number === 30)?.lineCount).toBe(271);
+
+    for (const juz of index.juzs) {
+      expect(juz.pageLineCounts).toHaveLength(
+        juz.endPage - juz.startPage + 1,
+      );
+      expect(
+        juz.pageLineCounts.reduce((sum, count) => sum + count, 0),
+      ).toBe(juz.lineCount);
+    }
   });
 
   it("uses every word exactly once in order", () => {

@@ -15,6 +15,10 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  pageLineCountsForJuz,
+  pageLineCountsForSurah,
+} from "./lib/quran-line-progress.mjs";
+import {
   buildLogicalWordsHash,
   compareLogicalWordKeys,
   groupLogicalWordRuns,
@@ -223,6 +227,28 @@ async function main() {
     fail(
       `Logical word hash mismatch: index.json says ${index.source?.logicalWordsSha256}, committed pages hash to ${logicalWordsSha256}`,
     );
+  }
+
+  const pagesMap = new Map(pages.map((page) => [page.page_number, page.lines]));
+  for (const surah of index.surahs) {
+    const counts = pageLineCountsForSurah(pagesMap, surah);
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    if (
+      JSON.stringify(counts) !== JSON.stringify(surah.pageLineCounts) ||
+      total !== surah.lineCount
+    ) {
+      fail(`Surah ${surah.number} line progress metadata is out of date`);
+    }
+  }
+  for (const juz of index.juzs) {
+    const counts = pageLineCountsForJuz(pagesMap, juz);
+    const total = counts.reduce((sum, count) => sum + count, 0);
+    if (
+      JSON.stringify(counts) !== JSON.stringify(juz.pageLineCounts) ||
+      total !== juz.lineCount
+    ) {
+      fail(`Juz ${juz.number} line progress metadata is out of date`);
+    }
   }
 
   const scriptSources = await readHashInputs(ROOT);

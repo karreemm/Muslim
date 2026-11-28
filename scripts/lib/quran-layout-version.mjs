@@ -23,6 +23,7 @@ const HASHED_FILES = [
   "scripts/build-quran-layout.mjs",
   "scripts/lib/quran-layout-version.mjs",
   "scripts/lib/quran-logical-words.mjs",
+  "scripts/lib/quran-line-progress.mjs",
 ];
 
 function sortKeysDeep(value) {

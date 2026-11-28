@@ -46,6 +46,7 @@ import {
   compareLogicalWordKeys,
   groupLogicalWordRuns,
 } from "./lib/quran-logical-words.mjs";
+import { applyLineProgress } from "./lib/quran-line-progress.mjs";
 import {
   computeLayoutHash,
   indexPayload,
@@ -247,6 +248,11 @@ async function readCommittedLayout() {
 async function rehashExistingOutput() {
   const { index, pages, buildReport, validationReport } =
     await readCommittedLayout();
+
+  applyLineProgress(
+    index,
+    new Map(pages.map((page) => [page.page_number, page.lines])),
+  );
 
   const version = await computeVersion(pages, index);
   if (!LAYOUT_VERSION_PATTERN.test(version)) {
@@ -889,6 +895,8 @@ async function main() {
       surahs: [...new Set(verseRanges.map((range) => range.surah))],
     });
   }
+
+  applyLineProgress({ surahs, juzs }, pages);
 
   const verseToPages = {};
   for (const key of [...versePages.keys()].sort((a, b) => {

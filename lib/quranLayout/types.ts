@@ -60,6 +60,9 @@ export interface SurahIndexEntry {
   startAyah: number;
   endAyah: number;
   ayahCount: number;
+  /** Ayah lines in the surah view, aligned with startPage..endPage. */
+  pageLineCounts: number[];
+  lineCount: number;
 }
 
 export interface JuzIndexEntry {
@@ -68,6 +71,9 @@ export interface JuzIndexEntry {
   endPage: number;
   verseRanges: JuzVerseRange[];
   surahs: number[];
+  /** Ayah lines in the juz view, aligned with startPage..endPage. */
+  pageLineCounts: number[];
+  lineCount: number;
 }
 
 export interface QuranLayoutIndex {
