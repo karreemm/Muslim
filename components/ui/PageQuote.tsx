@@ -1,5 +1,6 @@
 "use client";
 
+import { quranPageFontPath } from "@/lib/quranLayout/config";
 import { useQuranPageFont } from "@/hooks/readQuran/useQuranPageFont";
 import type { RouteQuote } from "@/constants/routeQuotes";
 import { cn } from "./cn";
@@ -28,7 +29,7 @@ export function PageQuote({ quote, className }: PageQuoteProps) {
         rel="preload"
         as="font"
         type="font/woff2"
-        href={`/quran-fonts/p${quote.page}.woff2`}
+        href={quranPageFontPath(quote.page)}
         crossOrigin="anonymous"
       />
       <blockquote

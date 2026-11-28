@@ -36,7 +36,8 @@ Status colors (`success`, `info`, `live`) do not shift with the palette.
 |---|---|---|
 | UI | Kufam (`--font-kufam`) | `next/font`, swap, preloaded |
 | Quran | Amiri Quran (`--font-amiri-quran`) | `next/font`, swap, not preloaded |
-| Quran pages | `public/quran-fonts/p{N}.woff2` | lazy per page via `useQuranPageFont` |
+| Quran pages | `public/fonts/pages/p{N}.woff2` | lazy per page via `useQuranPageFont` |
+| Surah names | `public/fonts/surah-names/sura_names.woff2` | Quran Foundation ligature font; preloaded on Quran routes |
 
 Quran text never truncates, ellipsizes, or uses `line-clamp`. No uppercase,
 tracking, or italics on Arabic. Arabic line-height ≥ 1.6.
@@ -129,7 +130,7 @@ route at 1440 px, plus 320/768 px on the layout-critical routes.
   `data/searchQuran/quran-index.json` (plus the Quran.com v4 `code_v2` text).
   Never type Quran text by hand.
 - Quotes render with the same per-page mushaf font as the reader
-  (`/quran-fonts/p{page}.woff2` + `code_v2`), preloaded with the HTML. The quote
+  (`/fonts/pages/p{page}.woff2` + `code_v2`), preloaded with the HTML. The quote
   stays hidden until that font is ready, so the Amiri fallback never flashes;
   if the font cannot load, the Uthmani text is shown instead. A hidden Uthmani
   copy is exposed to screen readers.

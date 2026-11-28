@@ -44,6 +44,9 @@ jobs:
       - name: Unit and integration tests
         run: npm run test
 
+      - name: Validate Quran layout
+        run: npm run check:quran-layout
+
       - name: Build
         run: npm run build
 

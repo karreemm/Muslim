@@ -1,0 +1,29 @@
+{
+  "version": "d114ee92d207",
+  "pageCount": 604,
+  "lineCount": 9046,
+  "ayahLineCount": 8820,
+  "basmalaLineCount": 112,
+  "surahNameLineCount": 114,
+  "wordCount": 83668,
+  "logicalWordCount": 83665,
+  "verseCount": 6236,
+  "missingGlyphs": [],
+  "widthOutlierCount": 2,
+  "widthOutliers": [
+    {
+      "page": 254,
+      "line": 6,
+      "median": 38779,
+      "width": 40369,
+      "difference": 0.04100157301632327
+    },
+    {
+      "page": 254,
+      "line": 7,
+      "median": 38779,
+      "width": 37030,
+      "difference": 0.04510173031795559
+    }
+  ]
+}

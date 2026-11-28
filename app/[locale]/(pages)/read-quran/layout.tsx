@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { createMetadata } from "@/lib/seo";
+import { QURAN_SURAH_NAMES_FONT_PATH } from "@/lib/quranLayout/config";
 import { isLocale, translate } from "@/lib/i18n";
 
 export async function generateMetadata({
@@ -19,5 +20,16 @@ export async function generateMetadata({
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <link
+        rel="preload"
+        href={QURAN_SURAH_NAMES_FONT_PATH}
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <div data-quran-reader>{children}</div>
+    </>
+  );
 }

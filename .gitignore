@@ -44,3 +44,7 @@ next-env.d.ts
 
 # test folders
 /EnhanceReading
+
+# Quran layout sources (download locally; see data/layout/README.md)
+/data/layout/*
+!/data/layout/README.md

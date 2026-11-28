@@ -1,27 +1,33 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { quranPageFontPath } from "@/lib/quranLayout/config";
 
 export const useQuranPageFont = (pageNumber: number | undefined) => {
   const [fontReady, setFontReady] = useState(false);
   const [fontLoadTried, setFontLoadTried] = useState(false);
+  const [fontReadyPage, setFontReadyPage] = useState<number | null>(null);
+  const [fontTriedPage, setFontTriedPage] = useState<number | null>(null);
 
-  const isSpecialPage = pageNumber === 1 || pageNumber === 2;
   const pageFontName = pageNumber ? `p${pageNumber}-font` : null;
 
   useEffect(() => {
     if (!pageNumber) {
       setFontReady(true);
       setFontLoadTried(true);
+      setFontReadyPage(null);
+      setFontTriedPage(null);
       return;
     }
 
     let isMounted = true;
     setFontReady(false);
     setFontLoadTried(false);
+    setFontReadyPage(null);
+    setFontTriedPage(null);
 
     const fontName = `p${pageNumber}-font`;
-    const fontUrl = `/quran-fonts/p${pageNumber}.woff2`;
+    const fontUrl = quranPageFontPath(pageNumber);
     const styleId = `quran-font-${pageNumber}`;
 
     if (!document.getElementById(styleId)) {
@@ -40,12 +46,16 @@ export const useQuranPageFont = (pageNumber: number | undefined) => {
           loadedFonts.length > 0 || document.fonts.check(`1em ${fontName}`);
         setFontReady(isLoaded);
         setFontLoadTried(true);
+        setFontReadyPage(isLoaded ? pageNumber : null);
+        setFontTriedPage(pageNumber);
       })
       .catch(() => {
         if (!isMounted) return;
 
         setFontReady(false);
         setFontLoadTried(true);
+        setFontReadyPage(null);
+        setFontTriedPage(pageNumber);
       });
 
     return () => {
@@ -53,28 +63,53 @@ export const useQuranPageFont = (pageNumber: number | undefined) => {
     };
   }, [pageNumber]);
 
-  return { fontReady, fontLoadTried, pageFontName, isSpecialPage };
+  const fontReadyForPage =
+    pageNumber === undefined ? true : fontReady && fontReadyPage === pageNumber;
+  const fontTriedForPage =
+    pageNumber === undefined ? true : fontLoadTried && fontTriedPage === pageNumber;
+
+  return {
+    fontReady,
+    fontLoadTried,
+    fontReadyPage,
+    fontTriedPage,
+    fontReadyForPage,
+    fontTriedForPage,
+    pageFontName,
+  };
 };
+
+export function prefetchQuranPageFont(pageNumber: number | undefined) {
+  if (!pageNumber || typeof window === "undefined") return null;
+
+  // A mounted page injects its own @font-face style and calls
+  // document.fonts.load, so prefetching again would race a second request for
+  // the same file.
+  if (document.getElementById(`quran-font-${pageNumber}`)) return null;
+
+  const attribute = `data-quran-font-prefetch-${pageNumber}`;
+  if (document.head.querySelector(`link[${attribute}]`)) return null;
+
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.as = "font";
+  link.type = "font/woff2";
+  link.href = quranPageFontPath(pageNumber);
+  link.crossOrigin = "anonymous";
+  link.setAttribute(attribute, "");
+  document.head.appendChild(link);
+  return link;
+}
 
 export const useQuranFontPrefetch = (pageNumber: number | undefined) => {
   useEffect(() => {
     if (!pageNumber || typeof window === "undefined") return;
 
-    const attribute = `data-quran-font-prefetch-${pageNumber}`;
-    if (document.head.querySelector(`link[${attribute}]`)) return;
-
     let timeoutId: ReturnType<typeof setTimeout> | null = null;
     let link: HTMLLinkElement | null = null;
 
     const addPrefetch = () => {
-      link = document.createElement("link");
-      link.rel = "prefetch";
-      link.as = "font";
-      link.type = "font/woff2";
-      link.href = `/quran-fonts/p${pageNumber}.woff2`;
-      link.crossOrigin = "anonymous";
-      link.setAttribute(attribute, "");
-      document.head.appendChild(link);
+      link = prefetchQuranPageFont(pageNumber);
     };
 
     if ("requestIdleCallback" in window) {

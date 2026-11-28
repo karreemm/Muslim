@@ -1,0 +1,1675 @@
+{
+  "version": "d114ee92d207",
+  "page_number": 434,
+  "lines": [
+    {
+      "line_number": 1,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59490,
+          "verse_key": "34:49",
+          "position": 1,
+          "logical_word_key": "34:49:1",
+          "code_v2": "ﱁ",
+          "text_uthmani": "قُلْ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59491,
+          "verse_key": "34:49",
+          "position": 2,
+          "logical_word_key": "34:49:2",
+          "code_v2": "ﱂ",
+          "text_uthmani": "جَآءَ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59492,
+          "verse_key": "34:49",
+          "position": 3,
+          "logical_word_key": "34:49:3",
+          "code_v2": "ﱃ",
+          "text_uthmani": "ٱلْحَقُّ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59493,
+          "verse_key": "34:49",
+          "position": 4,
+          "logical_word_key": "34:49:4",
+          "code_v2": "ﱄ",
+          "text_uthmani": "وَمَا",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59494,
+          "verse_key": "34:49",
+          "position": 5,
+          "logical_word_key": "34:49:5",
+          "code_v2": "ﱅ",
+          "text_uthmani": "يُبْدِئُ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59495,
+          "verse_key": "34:49",
+          "position": 6,
+          "logical_word_key": "34:49:6",
+          "code_v2": "ﱆ",
+          "text_uthmani": "ٱلْبَـٰطِلُ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59496,
+          "verse_key": "34:49",
+          "position": 7,
+          "logical_word_key": "34:49:7",
+          "code_v2": "ﱇ",
+          "text_uthmani": "وَمَا",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59497,
+          "verse_key": "34:49",
+          "position": 8,
+          "logical_word_key": "34:49:8",
+          "code_v2": "ﱈ",
+          "text_uthmani": "يُعِيدُ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59498,
+          "verse_key": "34:49",
+          "position": 9,
+          "logical_word_key": "34:49:9",
+          "code_v2": "ﱉ",
+          "text_uthmani": "٤٩",
+          "char_type_name": "end",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59499,
+          "verse_key": "34:50",
+          "position": 1,
+          "logical_word_key": "34:50:1",
+          "code_v2": "ﱊ",
+          "text_uthmani": "قُلْ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59500,
+          "verse_key": "34:50",
+          "position": 2,
+          "logical_word_key": "34:50:2",
+          "code_v2": "ﱋ",
+          "text_uthmani": "إِن",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        },
+        {
+          "id": 59501,
+          "verse_key": "34:50",
+          "position": 3,
+          "logical_word_key": "34:50:3",
+          "code_v2": "ﱌ",
+          "text_uthmani": "ضَلَلْتُ",
+          "char_type_name": "word",
+          "line_number": 1,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 2,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59502,
+          "verse_key": "34:50",
+          "position": 4,
+          "logical_word_key": "34:50:4",
+          "code_v2": "ﱍ",
+          "text_uthmani": "فَإِنَّمَآ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59503,
+          "verse_key": "34:50",
+          "position": 5,
+          "logical_word_key": "34:50:5",
+          "code_v2": "ﱎ",
+          "text_uthmani": "أَضِلُّ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59504,
+          "verse_key": "34:50",
+          "position": 6,
+          "logical_word_key": "34:50:6",
+          "code_v2": "ﱏ",
+          "text_uthmani": "عَلَىٰ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59505,
+          "verse_key": "34:50",
+          "position": 7,
+          "logical_word_key": "34:50:7",
+          "code_v2": "ﱐﱑ",
+          "text_uthmani": "نَفْسِى ۖ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59506,
+          "verse_key": "34:50",
+          "position": 8,
+          "logical_word_key": "34:50:8",
+          "code_v2": "ﱒ",
+          "text_uthmani": "وَإِنِ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59507,
+          "verse_key": "34:50",
+          "position": 9,
+          "logical_word_key": "34:50:9",
+          "code_v2": "ﱓ",
+          "text_uthmani": "ٱهْتَدَيْتُ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59508,
+          "verse_key": "34:50",
+          "position": 10,
+          "logical_word_key": "34:50:10",
+          "code_v2": "ﱔ",
+          "text_uthmani": "فَبِمَا",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59509,
+          "verse_key": "34:50",
+          "position": 11,
+          "logical_word_key": "34:50:11",
+          "code_v2": "ﱕ",
+          "text_uthmani": "يُوحِىٓ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59510,
+          "verse_key": "34:50",
+          "position": 12,
+          "logical_word_key": "34:50:12",
+          "code_v2": "ﱖ",
+          "text_uthmani": "إِلَىَّ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59511,
+          "verse_key": "34:50",
+          "position": 13,
+          "logical_word_key": "34:50:13",
+          "code_v2": "ﱗﱘ",
+          "text_uthmani": "رَبِّىٓ ۚ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        },
+        {
+          "id": 59512,
+          "verse_key": "34:50",
+          "position": 14,
+          "logical_word_key": "34:50:14",
+          "code_v2": "ﱙ",
+          "text_uthmani": "إِنَّهُۥ",
+          "char_type_name": "word",
+          "line_number": 2,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 3,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59513,
+          "verse_key": "34:50",
+          "position": 15,
+          "logical_word_key": "34:50:15",
+          "code_v2": "ﱚ",
+          "text_uthmani": "سَمِيعٌۭ",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59514,
+          "verse_key": "34:50",
+          "position": 16,
+          "logical_word_key": "34:50:16",
+          "code_v2": "ﱛ",
+          "text_uthmani": "قَرِيبٌۭ",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59515,
+          "verse_key": "34:50",
+          "position": 17,
+          "logical_word_key": "34:50:17",
+          "code_v2": "ﱜ",
+          "text_uthmani": "٥٠",
+          "char_type_name": "end",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59516,
+          "verse_key": "34:51",
+          "position": 1,
+          "logical_word_key": "34:51:1",
+          "code_v2": "ﱝ",
+          "text_uthmani": "وَلَوْ",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59517,
+          "verse_key": "34:51",
+          "position": 2,
+          "logical_word_key": "34:51:2",
+          "code_v2": "ﱞ",
+          "text_uthmani": "تَرَىٰٓ",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59518,
+          "verse_key": "34:51",
+          "position": 3,
+          "logical_word_key": "34:51:3",
+          "code_v2": "ﱟ",
+          "text_uthmani": "إِذْ",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59519,
+          "verse_key": "34:51",
+          "position": 4,
+          "logical_word_key": "34:51:4",
+          "code_v2": "ﱠ",
+          "text_uthmani": "فَزِعُوا۟",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59520,
+          "verse_key": "34:51",
+          "position": 5,
+          "logical_word_key": "34:51:5",
+          "code_v2": "ﱡ",
+          "text_uthmani": "فَلَا",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59521,
+          "verse_key": "34:51",
+          "position": 6,
+          "logical_word_key": "34:51:6",
+          "code_v2": "ﱢ",
+          "text_uthmani": "فَوْتَ",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59522,
+          "verse_key": "34:51",
+          "position": 7,
+          "logical_word_key": "34:51:7",
+          "code_v2": "ﱣ",
+          "text_uthmani": "وَأُخِذُوا۟",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        },
+        {
+          "id": 59523,
+          "verse_key": "34:51",
+          "position": 8,
+          "logical_word_key": "34:51:8",
+          "code_v2": "ﱤ",
+          "text_uthmani": "مِن",
+          "char_type_name": "word",
+          "line_number": 3,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 4,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59524,
+          "verse_key": "34:51",
+          "position": 9,
+          "logical_word_key": "34:51:9",
+          "code_v2": "ﱥ",
+          "text_uthmani": "مَّكَانٍۢ",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59525,
+          "verse_key": "34:51",
+          "position": 10,
+          "logical_word_key": "34:51:10",
+          "code_v2": "ﱦ",
+          "text_uthmani": "قَرِيبٍۢ",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59526,
+          "verse_key": "34:51",
+          "position": 11,
+          "logical_word_key": "34:51:11",
+          "code_v2": "ﱧ",
+          "text_uthmani": "٥١",
+          "char_type_name": "end",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59527,
+          "verse_key": "34:52",
+          "position": 1,
+          "logical_word_key": "34:52:1",
+          "code_v2": "ﱨ",
+          "text_uthmani": "وَقَالُوٓا۟",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59528,
+          "verse_key": "34:52",
+          "position": 2,
+          "logical_word_key": "34:52:2",
+          "code_v2": "ﱩ",
+          "text_uthmani": "ءَامَنَّا",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59529,
+          "verse_key": "34:52",
+          "position": 3,
+          "logical_word_key": "34:52:3",
+          "code_v2": "ﱪ",
+          "text_uthmani": "بِهِۦ",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59530,
+          "verse_key": "34:52",
+          "position": 4,
+          "logical_word_key": "34:52:4",
+          "code_v2": "ﱫ",
+          "text_uthmani": "وَأَنَّىٰ",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59531,
+          "verse_key": "34:52",
+          "position": 5,
+          "logical_word_key": "34:52:5",
+          "code_v2": "ﱬ",
+          "text_uthmani": "لَهُمُ",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59532,
+          "verse_key": "34:52",
+          "position": 6,
+          "logical_word_key": "34:52:6",
+          "code_v2": "ﱭ",
+          "text_uthmani": "ٱلتَّنَاوُشُ",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        },
+        {
+          "id": 59533,
+          "verse_key": "34:52",
+          "position": 7,
+          "logical_word_key": "34:52:7",
+          "code_v2": "ﱮ",
+          "text_uthmani": "مِن",
+          "char_type_name": "word",
+          "line_number": 4,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 5,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59534,
+          "verse_key": "34:52",
+          "position": 8,
+          "logical_word_key": "34:52:8",
+          "code_v2": "ﱯ",
+          "text_uthmani": "مَّكَانٍۭ",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59535,
+          "verse_key": "34:52",
+          "position": 9,
+          "logical_word_key": "34:52:9",
+          "code_v2": "ﱰ",
+          "text_uthmani": "بَعِيدٍۢ",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59536,
+          "verse_key": "34:52",
+          "position": 10,
+          "logical_word_key": "34:52:10",
+          "code_v2": "ﱱ",
+          "text_uthmani": "٥٢",
+          "char_type_name": "end",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59537,
+          "verse_key": "34:53",
+          "position": 1,
+          "logical_word_key": "34:53:1",
+          "code_v2": "ﱲ",
+          "text_uthmani": "وَقَدْ",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59538,
+          "verse_key": "34:53",
+          "position": 2,
+          "logical_word_key": "34:53:2",
+          "code_v2": "ﱳ",
+          "text_uthmani": "كَفَرُوا۟",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59539,
+          "verse_key": "34:53",
+          "position": 3,
+          "logical_word_key": "34:53:3",
+          "code_v2": "ﱴ",
+          "text_uthmani": "بِهِۦ",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59540,
+          "verse_key": "34:53",
+          "position": 4,
+          "logical_word_key": "34:53:4",
+          "code_v2": "ﱵ",
+          "text_uthmani": "مِن",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59541,
+          "verse_key": "34:53",
+          "position": 5,
+          "logical_word_key": "34:53:5",
+          "code_v2": "ﱶﱷ",
+          "text_uthmani": "قَبْلُ ۖ",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        },
+        {
+          "id": 59542,
+          "verse_key": "34:53",
+          "position": 6,
+          "logical_word_key": "34:53:6",
+          "code_v2": "ﱸ",
+          "text_uthmani": "وَيَقْذِفُونَ",
+          "char_type_name": "word",
+          "line_number": 5,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 6,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59543,
+          "verse_key": "34:53",
+          "position": 7,
+          "logical_word_key": "34:53:7",
+          "code_v2": "ﱹ",
+          "text_uthmani": "بِٱلْغَيْبِ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59544,
+          "verse_key": "34:53",
+          "position": 8,
+          "logical_word_key": "34:53:8",
+          "code_v2": "ﱺ",
+          "text_uthmani": "مِن",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59545,
+          "verse_key": "34:53",
+          "position": 9,
+          "logical_word_key": "34:53:9",
+          "code_v2": "ﱻ",
+          "text_uthmani": "مَّكَانٍۭ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59546,
+          "verse_key": "34:53",
+          "position": 10,
+          "logical_word_key": "34:53:10",
+          "code_v2": "ﱼ",
+          "text_uthmani": "بَعِيدٍۢ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59547,
+          "verse_key": "34:53",
+          "position": 11,
+          "logical_word_key": "34:53:11",
+          "code_v2": "ﱽ",
+          "text_uthmani": "٥٣",
+          "char_type_name": "end",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59548,
+          "verse_key": "34:54",
+          "position": 1,
+          "logical_word_key": "34:54:1",
+          "code_v2": "ﱾ",
+          "text_uthmani": "وَحِيلَ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59549,
+          "verse_key": "34:54",
+          "position": 2,
+          "logical_word_key": "34:54:2",
+          "code_v2": "ﱿ",
+          "text_uthmani": "بَيْنَهُمْ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59550,
+          "verse_key": "34:54",
+          "position": 3,
+          "logical_word_key": "34:54:3",
+          "code_v2": "ﲀ",
+          "text_uthmani": "وَبَيْنَ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59551,
+          "verse_key": "34:54",
+          "position": 4,
+          "logical_word_key": "34:54:4",
+          "code_v2": "ﲁ",
+          "text_uthmani": "مَا",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        },
+        {
+          "id": 59552,
+          "verse_key": "34:54",
+          "position": 5,
+          "logical_word_key": "34:54:5",
+          "code_v2": "ﲂ",
+          "text_uthmani": "يَشْتَهُونَ",
+          "char_type_name": "word",
+          "line_number": 6,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 7,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 34,
+      "words": [
+        {
+          "id": 59553,
+          "verse_key": "34:54",
+          "position": 6,
+          "logical_word_key": "34:54:6",
+          "code_v2": "ﲃ",
+          "text_uthmani": "كَمَا",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59554,
+          "verse_key": "34:54",
+          "position": 7,
+          "logical_word_key": "34:54:7",
+          "code_v2": "ﲄ",
+          "text_uthmani": "فُعِلَ",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59555,
+          "verse_key": "34:54",
+          "position": 8,
+          "logical_word_key": "34:54:8",
+          "code_v2": "ﲅ",
+          "text_uthmani": "بِأَشْيَاعِهِم",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59556,
+          "verse_key": "34:54",
+          "position": 9,
+          "logical_word_key": "34:54:9",
+          "code_v2": "ﲆ",
+          "text_uthmani": "مِّن",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59557,
+          "verse_key": "34:54",
+          "position": 10,
+          "logical_word_key": "34:54:10",
+          "code_v2": "ﲇﲈ",
+          "text_uthmani": "قَبْلُ ۚ",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59558,
+          "verse_key": "34:54",
+          "position": 11,
+          "logical_word_key": "34:54:11",
+          "code_v2": "ﲉ",
+          "text_uthmani": "إِنَّهُمْ",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59559,
+          "verse_key": "34:54",
+          "position": 12,
+          "logical_word_key": "34:54:12",
+          "code_v2": "ﲊ",
+          "text_uthmani": "كَانُوا۟",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59560,
+          "verse_key": "34:54",
+          "position": 13,
+          "logical_word_key": "34:54:13",
+          "code_v2": "ﲋ",
+          "text_uthmani": "فِى",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59561,
+          "verse_key": "34:54",
+          "position": 14,
+          "logical_word_key": "34:54:14",
+          "code_v2": "ﲌ",
+          "text_uthmani": "شَكٍّۢ",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59562,
+          "verse_key": "34:54",
+          "position": 15,
+          "logical_word_key": "34:54:15",
+          "code_v2": "ﲍ",
+          "text_uthmani": "مُّرِيبٍۭ",
+          "char_type_name": "word",
+          "line_number": 7,
+          "page_number": 434
+        },
+        {
+          "id": 59563,
+          "verse_key": "34:54",
+          "position": 16,
+          "logical_word_key": "34:54:16",
+          "code_v2": "ﲎ",
+          "text_uthmani": "٥٤",
+          "char_type_name": "end",
+          "line_number": 7,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 8,
+      "line_type": "surah_name",
+      "is_centered": true,
+      "surah_number": 35,
+      "words": []
+    },
+    {
+      "line_number": 9,
+      "line_type": "basmallah",
+      "is_centered": true,
+      "surah_number": 35,
+      "words": []
+    },
+    {
+      "line_number": 10,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 35,
+      "words": [
+        {
+          "id": 59564,
+          "verse_key": "35:1",
+          "position": 1,
+          "logical_word_key": "35:1:1",
+          "code_v2": "ﲏ",
+          "text_uthmani": "ٱلْحَمْدُ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59565,
+          "verse_key": "35:1",
+          "position": 2,
+          "logical_word_key": "35:1:2",
+          "code_v2": "ﲐ",
+          "text_uthmani": "لِلَّهِ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59566,
+          "verse_key": "35:1",
+          "position": 3,
+          "logical_word_key": "35:1:3",
+          "code_v2": "ﲑ",
+          "text_uthmani": "فَاطِرِ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59567,
+          "verse_key": "35:1",
+          "position": 4,
+          "logical_word_key": "35:1:4",
+          "code_v2": "ﲒ",
+          "text_uthmani": "ٱلسَّمَـٰوَٰتِ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59568,
+          "verse_key": "35:1",
+          "position": 5,
+          "logical_word_key": "35:1:5",
+          "code_v2": "ﲓ",
+          "text_uthmani": "وَٱلْأَرْضِ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59569,
+          "verse_key": "35:1",
+          "position": 6,
+          "logical_word_key": "35:1:6",
+          "code_v2": "ﲔ",
+          "text_uthmani": "جَاعِلِ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59570,
+          "verse_key": "35:1",
+          "position": 7,
+          "logical_word_key": "35:1:7",
+          "code_v2": "ﲕ",
+          "text_uthmani": "ٱلْمَلَـٰٓئِكَةِ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59571,
+          "verse_key": "35:1",
+          "position": 8,
+          "logical_word_key": "35:1:8",
+          "code_v2": "ﲖ",
+          "text_uthmani": "رُسُلًا",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        },
+        {
+          "id": 59572,
+          "verse_key": "35:1",
+          "position": 9,
+          "logical_word_key": "35:1:9",
+          "code_v2": "ﲗ",
+          "text_uthmani": "أُو۟لِىٓ",
+          "char_type_name": "word",
+          "line_number": 10,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 11,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 35,
+      "words": [
+        {
+          "id": 59573,
+          "verse_key": "35:1",
+          "position": 10,
+          "logical_word_key": "35:1:10",
+          "code_v2": "ﲘ",
+          "text_uthmani": "أَجْنِحَةٍۢ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59574,
+          "verse_key": "35:1",
+          "position": 11,
+          "logical_word_key": "35:1:11",
+          "code_v2": "ﲙ",
+          "text_uthmani": "مَّثْنَىٰ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59575,
+          "verse_key": "35:1",
+          "position": 12,
+          "logical_word_key": "35:1:12",
+          "code_v2": "ﲚ",
+          "text_uthmani": "وَثُلَـٰثَ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59576,
+          "verse_key": "35:1",
+          "position": 13,
+          "logical_word_key": "35:1:13",
+          "code_v2": "ﲛﲜ",
+          "text_uthmani": "وَرُبَـٰعَ ۚ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59577,
+          "verse_key": "35:1",
+          "position": 14,
+          "logical_word_key": "35:1:14",
+          "code_v2": "ﲝ",
+          "text_uthmani": "يَزِيدُ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59578,
+          "verse_key": "35:1",
+          "position": 15,
+          "logical_word_key": "35:1:15",
+          "code_v2": "ﲞ",
+          "text_uthmani": "فِى",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59579,
+          "verse_key": "35:1",
+          "position": 16,
+          "logical_word_key": "35:1:16",
+          "code_v2": "ﲟ",
+          "text_uthmani": "ٱلْخَلْقِ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59580,
+          "verse_key": "35:1",
+          "position": 17,
+          "logical_word_key": "35:1:17",
+          "code_v2": "ﲠ",
+          "text_uthmani": "مَا",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59581,
+          "verse_key": "35:1",
+          "position": 18,
+          "logical_word_key": "35:1:18",
+          "code_v2": "ﲡﲢ",
+          "text_uthmani": "يَشَآءُ ۚ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59582,
+          "verse_key": "35:1",
+          "position": 19,
+          "logical_word_key": "35:1:19",
+          "code_v2": "ﲣ",
+          "text_uthmani": "إِنَّ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59583,
+          "verse_key": "35:1",
+          "position": 20,
+          "logical_word_key": "35:1:20",
+          "code_v2": "ﲤ",
+          "text_uthmani": "ٱللَّهَ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        },
+        {
+          "id": 59584,
+          "verse_key": "35:1",
+          "position": 21,
+          "logical_word_key": "35:1:21",
+          "code_v2": "ﲥ",
+          "text_uthmani": "عَلَىٰ",
+          "char_type_name": "word",
+          "line_number": 11,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 12,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 35,
+      "words": [
+        {
+          "id": 59585,
+          "verse_key": "35:1",
+          "position": 22,
+          "logical_word_key": "35:1:22",
+          "code_v2": "ﲦ",
+          "text_uthmani": "كُلِّ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59586,
+          "verse_key": "35:1",
+          "position": 23,
+          "logical_word_key": "35:1:23",
+          "code_v2": "ﲧ",
+          "text_uthmani": "شَىْءٍۢ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59587,
+          "verse_key": "35:1",
+          "position": 24,
+          "logical_word_key": "35:1:24",
+          "code_v2": "ﲨ",
+          "text_uthmani": "قَدِيرٌۭ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59588,
+          "verse_key": "35:1",
+          "position": 25,
+          "logical_word_key": "35:1:25",
+          "code_v2": "ﲩ",
+          "text_uthmani": "١",
+          "char_type_name": "end",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59589,
+          "verse_key": "35:2",
+          "position": 1,
+          "logical_word_key": "35:2:1",
+          "code_v2": "ﲪ",
+          "text_uthmani": "مَّا",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59590,
+          "verse_key": "35:2",
+          "position": 2,
+          "logical_word_key": "35:2:2",
+          "code_v2": "ﲫ",
+          "text_uthmani": "يَفْتَحِ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59591,
+          "verse_key": "35:2",
+          "position": 3,
+          "logical_word_key": "35:2:3",
+          "code_v2": "ﲬ",
+          "text_uthmani": "ٱللَّهُ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59592,
+          "verse_key": "35:2",
+          "position": 4,
+          "logical_word_key": "35:2:4",
+          "code_v2": "ﲭ",
+          "text_uthmani": "لِلنَّاسِ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59593,
+          "verse_key": "35:2",
+          "position": 5,
+          "logical_word_key": "35:2:5",
+          "code_v2": "ﲮ",
+          "text_uthmani": "مِن",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59594,
+          "verse_key": "35:2",
+          "position": 6,
+          "logical_word_key": "35:2:6",
+          "code_v2": "ﲯ",
+          "text_uthmani": "رَّحْمَةٍۢ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59595,
+          "verse_key": "35:2",
+          "position": 7,
+          "logical_word_key": "35:2:7",
+          "code_v2": "ﲰ",
+          "text_uthmani": "فَلَا",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59596,
+          "verse_key": "35:2",
+          "position": 8,
+          "logical_word_key": "35:2:8",
+          "code_v2": "ﲱ",
+          "text_uthmani": "مُمْسِكَ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        },
+        {
+          "id": 59597,
+          "verse_key": "35:2",
+          "position": 9,
+          "logical_word_key": "35:2:9",
+          "code_v2": "ﲲﲳ",
+          "text_uthmani": "لَهَا ۖ",
+          "char_type_name": "word",
+          "line_number": 12,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 13,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 35,
+      "words": [
+        {
+          "id": 59598,
+          "verse_key": "35:2",
+          "position": 10,
+          "logical_word_key": "35:2:10",
+          "code_v2": "ﲴ",
+          "text_uthmani": "وَمَا",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59599,
+          "verse_key": "35:2",
+          "position": 11,
+          "logical_word_key": "35:2:11",
+          "code_v2": "ﲵ",
+          "text_uthmani": "يُمْسِكْ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59600,
+          "verse_key": "35:2",
+          "position": 12,
+          "logical_word_key": "35:2:12",
+          "code_v2": "ﲶ",
+          "text_uthmani": "فَلَا",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59601,
+          "verse_key": "35:2",
+          "position": 13,
+          "logical_word_key": "35:2:13",
+          "code_v2": "ﲷ",
+          "text_uthmani": "مُرْسِلَ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59602,
+          "verse_key": "35:2",
+          "position": 14,
+          "logical_word_key": "35:2:14",
+          "code_v2": "ﲸ",
+          "text_uthmani": "لَهُۥ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59603,
+          "verse_key": "35:2",
+          "position": 15,
+          "logical_word_key": "35:2:15",
+          "code_v2": "ﲹ",
+          "text_uthmani": "مِنۢ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59604,
+          "verse_key": "35:2",
+          "position": 16,
+          "logical_word_key": "35:2:16",
+          "code_v2": "ﲺﲻ",
+          "text_uthmani": "بَعْدِهِۦ ۚ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59605,
+          "verse_key": "35:2",
+          "position": 17,
+          "logical_word_key": "35:2:17",
+          "code_v2": "ﲼ",
+          "text_uthmani": "وَهُوَ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59606,
+          "verse_key": "35:2",
+          "position": 18,
+          "logical_word_key": "35:2:18",
+          "code_v2": "ﲽ",
+          "text_uthmani": "ٱلْعَزِيزُ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59607,
+          "verse_key": "35:2",
+          "position": 19,
+          "logical_word_key": "35:2:19",
+          "code_v2": "ﲾ",
+          "text_uthmani": "ٱلْحَكِيمُ",
+          "char_type_name": "word",
+          "line_number": 13,
+          "page_number": 434
+        },
+        {
+          "id": 59608,
+          "verse_key": "35:2",
+          "position": 20,
+          "logical_word_key": "35:2:20",
+          "code_v2": "ﲿ",
+          "text_uthmani": "٢",
+          "char_type_name": "end",
+          "line_number": 13,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 14,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 35,
+      "words": [
+        {
+          "id": 59609,
+          "verse_key": "35:3",
+          "position": 1,
+          "logical_word_key": "35:3:1",
+          "code_v2": "ﳀ",
+          "text_uthmani": "يَـٰٓأَيُّهَا",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59610,
+          "verse_key": "35:3",
+          "position": 2,
+          "logical_word_key": "35:3:2",
+          "code_v2": "ﳁ",
+          "text_uthmani": "ٱلنَّاسُ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59611,
+          "verse_key": "35:3",
+          "position": 3,
+          "logical_word_key": "35:3:3",
+          "code_v2": "ﳂ",
+          "text_uthmani": "ٱذْكُرُوا۟",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59612,
+          "verse_key": "35:3",
+          "position": 4,
+          "logical_word_key": "35:3:4",
+          "code_v2": "ﳃ",
+          "text_uthmani": "نِعْمَتَ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59613,
+          "verse_key": "35:3",
+          "position": 5,
+          "logical_word_key": "35:3:5",
+          "code_v2": "ﳄ",
+          "text_uthmani": "ٱللَّهِ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59614,
+          "verse_key": "35:3",
+          "position": 6,
+          "logical_word_key": "35:3:6",
+          "code_v2": "ﳅﳆ",
+          "text_uthmani": "عَلَيْكُمْ ۚ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59615,
+          "verse_key": "35:3",
+          "position": 7,
+          "logical_word_key": "35:3:7",
+          "code_v2": "ﳇ",
+          "text_uthmani": "هَلْ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59616,
+          "verse_key": "35:3",
+          "position": 8,
+          "logical_word_key": "35:3:8",
+          "code_v2": "ﳈ",
+          "text_uthmani": "مِنْ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59617,
+          "verse_key": "35:3",
+          "position": 9,
+          "logical_word_key": "35:3:9",
+          "code_v2": "ﳉ",
+          "text_uthmani": "خَـٰلِقٍ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59618,
+          "verse_key": "35:3",
+          "position": 10,
+          "logical_word_key": "35:3:10",
+          "code_v2": "ﳊ",
+          "text_uthmani": "غَيْرُ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        },
+        {
+          "id": 59619,
+          "verse_key": "35:3",
+          "position": 11,
+          "logical_word_key": "35:3:11",
+          "code_v2": "ﳋ",
+          "text_uthmani": "ٱللَّهِ",
+          "char_type_name": "word",
+          "line_number": 14,
+          "page_number": 434
+        }
+      ]
+    },
+    {
+      "line_number": 15,
+      "line_type": "ayah",
+      "is_centered": false,
+      "surah_number": 35,
+      "words": [
+        {
+          "id": 59620,
+          "verse_key": "35:3",
+          "position": 12,
+          "logical_word_key": "35:3:12",
+          "code_v2": "ﳌ",
+          "text_uthmani": "يَرْزُقُكُم",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59621,
+          "verse_key": "35:3",
+          "position": 13,
+          "logical_word_key": "35:3:13",
+          "code_v2": "ﳍ",
+          "text_uthmani": "مِّنَ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59622,
+          "verse_key": "35:3",
+          "position": 14,
+          "logical_word_key": "35:3:14",
+          "code_v2": "ﳎ",
+          "text_uthmani": "ٱلسَّمَآءِ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59623,
+          "verse_key": "35:3",
+          "position": 15,
+          "logical_word_key": "35:3:15",
+          "code_v2": "ﳏﳐ",
+          "text_uthmani": "وَٱلْأَرْضِ ۚ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59624,
+          "verse_key": "35:3",
+          "position": 16,
+          "logical_word_key": "35:3:16",
+          "code_v2": "ﳑ",
+          "text_uthmani": "لَآ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59625,
+          "verse_key": "35:3",
+          "position": 17,
+          "logical_word_key": "35:3:17",
+          "code_v2": "ﳒ",
+          "text_uthmani": "إِلَـٰهَ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59626,
+          "verse_key": "35:3",
+          "position": 18,
+          "logical_word_key": "35:3:18",
+          "code_v2": "ﳓ",
+          "text_uthmani": "إِلَّا",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59627,
+          "verse_key": "35:3",
+          "position": 19,
+          "logical_word_key": "35:3:19",
+          "code_v2": "ﳔﳕ",
+          "text_uthmani": "هُوَ ۖ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59628,
+          "verse_key": "35:3",
+          "position": 20,
+          "logical_word_key": "35:3:20",
+          "code_v2": "ﳖ",
+          "text_uthmani": "فَأَنَّىٰ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59629,
+          "verse_key": "35:3",
+          "position": 21,
+          "logical_word_key": "35:3:21",
+          "code_v2": "ﳗ",
+          "text_uthmani": "تُؤْفَكُونَ",
+          "char_type_name": "word",
+          "line_number": 15,
+          "page_number": 434
+        },
+        {
+          "id": 59630,
+          "verse_key": "35:3",
+          "position": 22,
+          "logical_word_key": "35:3:22",
+          "code_v2": "ﳘ",
+          "text_uthmani": "٣",
+          "char_type_name": "end",
+          "line_number": 15,
+          "page_number": 434
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+html:has([data-quran-reader]) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-padding-top: calc(
+    64px + var(--quran-reading-controls-height, 0px) + 1rem
+  );
+}
+
+html:has([data-quran-reader])::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
 @custom-variant dark (&:is([data-theme="dark"] *));
 
 @theme {
@@ -795,6 +809,27 @@ input[type="number"] {
   font-family: var(--font-amiri-quran), "Amiri Quran", "Amiri", serif;
   direction: rtl;
   line-height: 2.2;
+}
+
+@font-face {
+  font-family: "surahnames";
+  src: url("/fonts/surah-names/sura_names.woff2?v=1") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.surah-name-glyph {
+  font-family: "surahnames", "Amiri Quran", serif;
+  font-weight: normal;
+  font-style: normal;
+  direction: rtl;
+  white-space: nowrap;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  font-feature-settings:
+    "liga" 1,
+    "clig" 1,
+    "dlig" 1;
 }
 
 .quran-clamp {

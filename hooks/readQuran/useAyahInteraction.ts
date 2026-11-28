@@ -4,7 +4,7 @@ import { useState, useCallback } from "react";
 import { surahNames } from "@/constants/quranData";
 import { useSavedAyahs } from "@/context/features/SavedAyahsContext";
 import { toArabicNumber } from "@/utils/helpers";
-import type { QuranVerse } from "./useQuranPageLines";
+import type { QuranVerse } from "@/lib/quranLayout/types";
 
 const getSurahAndAyah = (verseKey: string | null) => {
   if (!verseKey) return { surah: 0, ayah: 0 };
@@ -19,7 +19,10 @@ interface SelectedAyahInfo {
   surahNameEn?: string;
 }
 
-export const useAyahInteraction = (verses: QuranVerse[]) => {
+export const useAyahInteraction = (
+  verses: QuranVerse[],
+  resolveVerse?: (verseKey: string) => Promise<QuranVerse | undefined>,
+) => {
   const { saveAyah } = useSavedAyahs();
   const [hoveredVerseKey, setHoveredVerseKey] = useState<string | null>(null);
   const [selectedVerseKey, setSelectedVerseKey] = useState<string | null>(null);
@@ -60,12 +63,14 @@ export const useAyahInteraction = (verses: QuranVerse[]) => {
     setSelectedVerseKey(null);
   }, []);
 
-  const handleSaveAyah = useCallback(() => {
+  const handleSaveAyah = useCallback(async () => {
     if (!selectedVerseKey) return;
 
     const { surah: surahNumber, ayah: ayahNumber } = getSurahAndAyah(selectedVerseKey);
 
-    const verse = verses.find((v) => v.verse_key === selectedVerseKey);
+    const verse =
+      (resolveVerse ? await resolveVerse(selectedVerseKey) : undefined) ??
+      verses.find((v) => v.verse_key === selectedVerseKey);
     if (!verse) return;
 
     const text = verse.words.map((word) => word.text_uthmani || word.code_v2).join(" ");
@@ -83,7 +88,7 @@ export const useAyahInteraction = (verses: QuranVerse[]) => {
     });
 
     // The popover shows a success state and closes itself after a short delay.
-  }, [selectedVerseKey, verses, saveAyah]);
+  }, [selectedVerseKey, verses, resolveVerse, saveAyah]);
 
   const handleOpenTafseer = useCallback(() => {
     setShowTafseerModal(true);

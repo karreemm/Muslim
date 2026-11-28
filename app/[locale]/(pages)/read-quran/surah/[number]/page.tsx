@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useState, useRef, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useLanguage } from "@/context/general/LanguageContext";
-import GetSurah from "@/lib/services/readQuran/GetSurah";
 import { useQuranNavigation } from "@/hooks/readQuran";
+import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import QuranMultiPageRenderer from "../../components/surah/QuranMultiPageRenderer";
 import QuranReadingControls from "../../components/general/QuranReadingControls";
 import ReadingProgressBar from "@/components/layout/navbar/ReadingProgressBar";
@@ -26,41 +27,44 @@ export default function SurahPage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const navigation = useQuranNavigation("surah");
+  const searchParams = useSearchParams();
   const { playSurah } = useQuranAudio();
-  const [surahVerses, setSurahVerses] = useState<any>(null);
+  const { index } = useQuranLayoutIndex();
   const quranContentRef = useRef<HTMLDivElement>(null);
   const { fontSize, lineHeight } = useContainerFontSize(quranContentRef);
 
-  const [loadedPages, setLoadedPages] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
-  const handleLoadedPagesChange = useCallback((loaded: number, total: number) => {
-    setLoadedPages(loaded);
-    setTotalPages(total);
-  }, []);
+  const [currentPage, setCurrentPage] = useState<number | null>(null);
 
   const currentSurah = navigation.navigationData.current as SurahData | undefined;
   const nextSurah = navigation.navigationData.next as SurahData | undefined;
   const prevSurah = navigation.navigationData.prev as SurahData | undefined;
+  const highlightedAyahNumber = Number.parseInt(searchParams.get("ayah") || "0", 10);
 
-  useEffect(() => {
-    if (navigation.number) {
-      const fetchSurahData = async () => {
-        try {
-          const data = await GetSurah(navigation.number!);
-          setSurahVerses(data);
-        } catch (error) {
-          console.error("Error fetching Surah:", error);
-        }
-      };
-      fetchSurahData();
+  const surahIndex = useMemo(
+    () => index?.surahs.find((entry) => entry.number === navigation.currentNumber),
+    [index, navigation.currentNumber],
+  );
+
+  const pageNumbers = useMemo(() => {
+    if (!surahIndex) return [];
+    const pages: number[] = [];
+    for (let page = surahIndex.startPage; page <= surahIndex.endPage; page += 1) {
+      pages.push(page);
     }
-  }, [navigation.number]);
+    return pages;
+  }, [surahIndex]);
+
+  const prependSurahHeaders = useMemo(() => {
+    if (!surahIndex || surahIndex.headerPage >= surahIndex.startPage) return undefined;
+    return [{ surahNumber: surahIndex.number }];
+  }, [surahIndex]);
 
   return (
     <>
       <ReadingProgressBar
-        totalPages={totalPages || undefined}
-        loadedPages={loadedPages || undefined}
+        totalPages={pageNumbers.length || undefined}
+        currentPage={currentPage ?? pageNumbers[0]}
+        startPage={pageNumbers[0]}
       />
 
       <PageShell
@@ -75,6 +79,7 @@ export default function SurahPage() {
             language={language}
             title={currentSurah[language as keyof SurahData]?.toString() ?? ""}
             playLabel={t("readQuran.listenSurah")}
+            playDisabled={!surahIndex}
             onPlay={() => playSurah(currentSurah.number)}
             previousLabel={t("common.previous")}
             nextLabel={t("common.next")}
@@ -103,21 +108,13 @@ export default function SurahPage() {
         {/* Quran Content */}
         <div ref={quranContentRef} className="w-[92%] lg:w-full max-w-4xl mx-auto mt-8">
           <QuranMultiPageRenderer
-            verses={surahVerses}
+            pageNumbers={pageNumbers}
+            surahNumber={navigation.currentNumber || currentSurah?.number || 0}
             fontSize={fontSize}
             lineHeight={lineHeight}
-            surahHeaders={
-              currentSurah
-                ? [
-                    {
-                      surahNumber: currentSurah.number,
-                      firstAyah: 1,
-                      lastAyah: currentSurah.ayahs,
-                    },
-                  ]
-                : undefined
-            }
-            onLoadedPagesChange={handleLoadedPagesChange}
+            highlightedAyahNumber={highlightedAyahNumber}
+            prependSurahHeaders={prependSurahHeaders}
+            onActivePageChange={setCurrentPage}
           />
         </div>
       </PageShell>

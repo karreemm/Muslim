@@ -1,142 +1,102 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
+import { useQuranLayoutIndex } from "./useQuranLayoutIndex";
 
-export const useQuranPages = (
-  verses: any[],
-  onLoadedPagesChange?: (loadedPages: number, totalPages: number) => void,
-) => {
-  const searchParams = useSearchParams();
-  const highlightedAyahNumber = parseInt(searchParams.get("ayah") || "0", 10);
+export interface QuranSeekTarget {
+  page: number;
+  surahNumber: number;
+  ayahNumber: number;
+  key: string;
+}
+
+interface UseQuranPagesOptions {
+  pageNumbers: number[];
+  highlightedSurahNumber?: number;
+  highlightedAyahNumber?: number;
+}
+
+export const useQuranPages = ({
+  pageNumbers,
+  highlightedSurahNumber = 0,
+  highlightedAyahNumber = 0,
+}: UseQuranPagesOptions) => {
+  const { index } = useQuranLayoutIndex();
   const {
     activeAyahIndex,
     surahNumber: audioSurahNumber,
     isPlayerVisible,
     scrollToAyahTrigger,
   } = useQuranAudio();
-  const [visiblePages, setVisiblePages] = useState(3);
-  const loadingMoreRef = useRef(false);
+  const [seekTarget, setSeekTarget] = useState<QuranSeekTarget | null>(null);
+  const lastTriggerRef = useRef(scrollToAyahTrigger);
 
-  const pages = useMemo(() => {
-    if (!verses) return {} as Record<number, any[]>;
+  const sortedPageNumbers = useMemo(
+    () => Array.from(new Set(pageNumbers)).sort((a, b) => a - b),
+    [pageNumbers],
+  );
 
-    const pageNumbersSet = new Set<number>();
-    verses.forEach((verse) => {
-      verse.words.forEach((word: any) => {
-        if (word.page_number) pageNumbersSet.add(word.page_number);
-      });
-    });
-
-    const pageNumbers = Array.from(pageNumbersSet).sort((a, b) => a - b);
-    const groupedPages: Record<number, any[]> = {};
-    pageNumbers.forEach((pageNum) => {
-      groupedPages[pageNum] = verses;
-    });
-
-    return groupedPages;
-  }, [verses]);
-
-  const sortedPageNumbers = useMemo(() => {
-    return Object.keys(pages).sort((a, b) => parseInt(a) - parseInt(b));
-  }, [pages]);
-
-  const highlightedPage = useMemo(() => {
-    if (!verses || verses.length === 0) return null;
-
-    if (isPlayerVisible && audioSurahNumber && activeAyahIndex !== undefined) {
-      const targetAyahStr = (activeAyahIndex + 1).toString();
-      const targetSurahStr = audioSurahNumber.toString();
-      const verse = verses.find((v) => {
-        if (!v.verse_key) return false;
-        const [vSurah, vAyah] = v.verse_key.split(":");
-        return vSurah === targetSurahStr && vAyah === targetAyahStr;
-      });
-      if (verse?.page_number) return verse.page_number;
+  const queryTarget = useMemo<QuranSeekTarget | null>(() => {
+    if (!index || highlightedSurahNumber <= 0 || highlightedAyahNumber <= 0) {
+      return null;
     }
-
-    if (highlightedAyahNumber) {
-      const verse = verses.find(
-        (v) => v.verse_key?.split(":")[1] === highlightedAyahNumber.toString(),
-      );
-      return verse?.page_number ?? null;
-    }
-
-    return null;
-  }, [isPlayerVisible, audioSurahNumber, activeAyahIndex, highlightedAyahNumber, verses]);
-
-  useEffect(() => {
-    if (highlightedPage && sortedPageNumbers.length > 0) {
-      const pageIndex = sortedPageNumbers.indexOf(highlightedPage.toString());
-      if (pageIndex !== -1) {
-        setVisiblePages(Math.max(3, pageIndex + 2));
-      }
-    }
-  }, [highlightedPage, sortedPageNumbers]);
-
-  useEffect(() => {
-    if (!highlightedPage) {
-      setVisiblePages(3);
-    }
-  }, [verses, highlightedPage]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (loadingMoreRef.current) return;
-
-      const scrollPercentage =
-        (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-
-      if (scrollPercentage > 0.7 && visiblePages < sortedPageNumbers.length) {
-        loadingMoreRef.current = true;
-        requestAnimationFrame(() => {
-          setVisiblePages((prev) => Math.min(prev + 2, sortedPageNumbers.length));
-          loadingMoreRef.current = false;
-        });
-      }
+    const page =
+      index.verseToPages[`${highlightedSurahNumber}:${highlightedAyahNumber}`]?.[0];
+    if (!page) return null;
+    return {
+      page,
+      surahNumber: highlightedSurahNumber,
+      ayahNumber: highlightedAyahNumber,
+      key: `query:${highlightedSurahNumber}:${highlightedAyahNumber}:${page}`,
     };
+  }, [index, highlightedSurahNumber, highlightedAyahNumber]);
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [visiblePages, sortedPageNumbers.length]);
-
-  useEffect(() => {
-    if (onLoadedPagesChange) {
-      const loaded = Math.min(visiblePages, sortedPageNumbers.length);
-      onLoadedPagesChange(loaded, sortedPageNumbers.length);
+  const audioPage = useMemo(() => {
+    if (!index || !isPlayerVisible || !audioSurahNumber || activeAyahIndex === undefined) {
+      return null;
     }
-  }, [visiblePages, sortedPageNumbers, onLoadedPagesChange]);
+    return index.verseToPages[`${audioSurahNumber}:${activeAyahIndex + 1}`]?.[0] ?? null;
+  }, [index, isPlayerVisible, audioSurahNumber, activeAyahIndex]);
 
   useEffect(() => {
+    if (queryTarget) setSeekTarget(queryTarget);
+  }, [queryTarget]);
+
+  useEffect(() => {
+    if (scrollToAyahTrigger === lastTriggerRef.current) return;
+    lastTriggerRef.current = scrollToAyahTrigger;
+
     if (
-      isPlayerVisible &&
-      audioSurahNumber &&
-      activeAyahIndex !== undefined &&
-      scrollToAyahTrigger > 0
+      !index ||
+      !isPlayerVisible ||
+      !audioSurahNumber ||
+      activeAyahIndex === undefined
     ) {
-      let retries = 0;
-      const targetAyah = activeAyahIndex + 1;
-      const targetSurah = audioSurahNumber;
-
-      const tryScroll = () => {
-        const element = document.getElementById(`ayah-${targetAyah}-${targetSurah}`);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "center" });
-        } else if (retries < 10) {
-          retries++;
-          setTimeout(tryScroll, 100);
-        }
-      };
-      tryScroll();
+      return;
     }
-  }, [scrollToAyahTrigger]);
+
+    const page = index.verseToPages[`${audioSurahNumber}:${activeAyahIndex + 1}`]?.[0];
+    if (!page) return;
+
+    setSeekTarget({
+      page,
+      surahNumber: audioSurahNumber,
+      ayahNumber: activeAyahIndex + 1,
+      key: `audio:${audioSurahNumber}:${activeAyahIndex + 1}:${page}:${scrollToAyahTrigger}`,
+    });
+  }, [
+    scrollToAyahTrigger,
+    index,
+    isPlayerVisible,
+    audioSurahNumber,
+    activeAyahIndex,
+  ]);
 
   return {
-    pages,
     sortedPageNumbers,
-    visiblePages,
-    highlightedAyahNumber,
-    highlightedPage,
+    highlightedPage: queryTarget?.page ?? audioPage,
+    queryTarget,
+    seekTarget,
   };
 };

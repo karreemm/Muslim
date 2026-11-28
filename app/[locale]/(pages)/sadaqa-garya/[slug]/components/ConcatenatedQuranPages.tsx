@@ -33,11 +33,6 @@ export default function ConcatenatedQuranPages({
     return Array.from(pageSet).sort((a, b) => a - b);
   }, [verses]);
 
-  const surahHeaders =
-    startAyah === 1
-      ? [{ surahNumber, firstAyah: startAyah, lastAyah: endAyah }]
-      : undefined;
-
   const versesByPage = useMemo(() => {
     const map: Record<number, SadaqaQuranVerse[]> = {};
     pageNumbers.forEach((pageNum) => {
@@ -67,7 +62,6 @@ export default function ConcatenatedQuranPages({
               lineHeight={lineHeight}
               pageNumber={pageNum}
               highlightedAyahNumber={0}
-              surahHeaders={surahHeaders}
               readOnly
               forceTopSurahHeaderNumber={
                 idx === 0 && startAyah !== 1 ? surahNumber : undefined

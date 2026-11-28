@@ -76,6 +76,7 @@ export default function AyahImagePreview({
   const loadingStartRef = useRef<number | null>(null);
   const loadingHideTimerRef = useRef<number | null>(null);
   const [showMinLoadingSkeleton, setShowMinLoadingSkeleton] = useState(false);
+  const [layoutReady, setLayoutReady] = useState(false);
 
   const { fontSize, lineHeight } = useContainerFontSize(contentRef);
   const { fontReady, fontLoadTried } = useQuranPageFont(ayahData?.pageNumber);
@@ -120,8 +121,12 @@ export default function AyahImagePreview({
   }, []);
 
   useEffect(() => {
-    onFontReadyChange(!ayahData || (fontLoadTried && fontReady));
-  }, [ayahData, fontLoadTried, fontReady, onFontReadyChange]);
+    setLayoutReady(false);
+  }, [ayahData?.pageNumber, ayahData]);
+
+  useEffect(() => {
+    onFontReadyChange(!ayahData || (fontLoadTried && fontReady && layoutReady));
+  }, [ayahData, fontLoadTried, fontReady, layoutReady, onFontReadyChange]);
 
   const paletteVars = useMemo(() => {
     if (paletteMode !== "custom") {
@@ -248,6 +253,7 @@ export default function AyahImagePreview({
                 imageMode
                 showPageNumber={showPageNumber}
                 onHeaderReadyChange={onHeaderReadyChange}
+                onLayoutReadyChange={setLayoutReady}
                 requireColoredHeaderForReady={isExportMode}
                 fixedHeaderTypography={isExportMode}
                 loadingSkeletonVariant="ayah-image"

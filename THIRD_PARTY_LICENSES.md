@@ -46,3 +46,32 @@ Notable exceptions:
 
 Full license texts remain available in each package’s repository and
 `node_modules`.
+
+## Third-party Quran assets
+
+The license for this project applies only to its own code. It does not apply to
+the assets below, which remain the property of their respective owners.
+
+- Quran page fonts (QCF V2), `public/fonts/pages/`:
+  © King Fahd Glorious Quran Printing Complex (KFGQPC), Madinah.
+  https://qurancomplex.gov.sa
+  Used unmodified. Not for sale.
+- Mushaf layout, KFGQPC V2 (1421H print), `data/layout/`:
+  from the Quranic Universal Library (QUL) by Tarteel.
+  https://qul.tarteel.ai/resources/mushaf-layout/10
+  Not tracked in Git; download it locally before regenerating the layout.
+- QPC V2 Glyph word-by-word data, `data/layout/`:
+  from QUL by Tarteel.
+  https://qul.tarteel.ai/resources/quran-script/61
+  Not tracked in Git; download it locally before regenerating the layout.
+- Word-level Uthmani text, character types, juz ranges, and the source word
+  boundaries used to derive `logical_word_key`:
+  fetched at build time from the Quran.com API by Quran Foundation.
+  https://api.quran.com
+  The API responses are not stored as source data in this repository; only the
+  derived layout JSON is committed. Regenerating the layout therefore requires
+  network access to the Quran.com API. The committed layout, including
+  `logical_word_key`, is sufficient to run the app offline.
+
+Files generated from this data are covered by the same notice.
+This repository grants no rights to these assets.

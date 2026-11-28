@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useLanguage } from "@/context/general/LanguageContext";
-import GetJuz from "@/lib/services/readQuran/GetJuz";
 import { useQuranNavigation } from "@/hooks/readQuran";
+import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import JuzMultiPageRenderer from "../../components/juz/JuzMultiPageRenderer";
 import QuranReadingControls from "../../components/general/QuranReadingControls";
 import ReadingProgressBar from "@/components/layout/navbar/ReadingProgressBar";
@@ -27,39 +27,53 @@ export default function JuzPage() {
   const { t } = useTranslation();
   const navigation = useQuranNavigation("juz");
   const { playSurah } = useQuranAudio();
-  const [juzVerses, setJuzVerses] = useState<any>(null);
+  const { index } = useQuranLayoutIndex();
   const quranContentRef = useRef<HTMLDivElement>(null);
   const { fontSize, lineHeight } = useContainerFontSize(quranContentRef);
 
-  const [loadedPages, setLoadedPages] = useState(0);
-  const [totalPages, setTotalPages] = useState(0);
-  const handleLoadedPagesChange = useCallback((loaded: number, total: number) => {
-    setLoadedPages(loaded);
-    setTotalPages(total);
-  }, []);
+  const [currentPage, setCurrentPage] = useState<number | null>(null);
 
   const nextJuz = navigation.navigationData.next as JuzData | undefined;
   const prevJuz = navigation.navigationData.prev as JuzData | undefined;
 
-  useEffect(() => {
-    if (navigation.number) {
-      const fetchJuzData = async () => {
-        try {
-          const data = await GetJuz(navigation.number!);
-          setJuzVerses(data);
-        } catch (error) {
-          console.error("Error fetching Juz:", error);
-        }
-      };
-      fetchJuzData();
+  const juzIndex = useMemo(
+    () => index?.juzs.find((entry) => entry.number === navigation.currentNumber),
+    [index, navigation.currentNumber],
+  );
+
+  const pageNumbers = useMemo(() => {
+    if (!juzIndex) return [];
+    const pages: number[] = [];
+    for (let page = juzIndex.startPage; page <= juzIndex.endPage; page += 1) {
+      pages.push(page);
     }
-  }, [navigation.number]);
+    return pages;
+  }, [juzIndex]);
+
+  const prependSurahHeaders = useMemo(() => {
+    if (!index || !juzIndex) return undefined;
+    const headers = index.surahs
+      .filter(
+        (surah) =>
+          surah.headerPage < juzIndex.startPage &&
+          surah.startPage >= juzIndex.startPage &&
+          surah.startPage <= juzIndex.endPage,
+      )
+      .map((surah) => ({ surahNumber: surah.number }));
+    return headers.length > 0 ? headers : undefined;
+  }, [index, juzIndex]);
+
+  const verseRanges = useMemo(
+    () => juzIndex?.verseRanges ?? [],
+    [juzIndex],
+  );
 
   return (
     <>
       <ReadingProgressBar
-        totalPages={totalPages || undefined}
-        loadedPages={loadedPages || undefined}
+        totalPages={pageNumbers.length || undefined}
+        currentPage={currentPage ?? pageNumbers[0]}
+        startPage={pageNumbers[0]}
       />
 
       <PageShell
@@ -71,16 +85,12 @@ export default function JuzPage() {
       >
         <QuranReadingControls
           language={language}
-          title={t("readQuran.juzWithNumber", { number: navigation.number ?? "" })}
+          title={t("readQuran.juzWithNumber", { number: navigation.currentNumber || "" })}
           playLabel={t("readQuran.listen")}
-          playDisabled={!juzVerses || juzVerses.length === 0}
+          playDisabled={!juzIndex}
           onPlay={() => {
-            if (!juzVerses || juzVerses.length === 0) return;
-
-            const uniqueSurahs = Array.from(
-              new Set(juzVerses.map((v: any) => parseInt(v.verse_key.split(":")[0]))),
-            ) as number[];
-            playSurah(uniqueSurahs[0], undefined, uniqueSurahs);
+            if (!juzIndex || juzIndex.surahs.length === 0) return;
+            playSurah(juzIndex.surahs[0], undefined, juzIndex.surahs);
           }}
           previousLabel={t("common.previous")}
           nextLabel={t("common.next")}
@@ -105,10 +115,13 @@ export default function JuzPage() {
 
         <div ref={quranContentRef} className="w-[92%] lg:w-full max-w-4xl mx-auto mt-8">
           <JuzMultiPageRenderer
-            verses={juzVerses}
+            pageNumbers={pageNumbers}
+            juzNumber={navigation.currentNumber}
+            verseRanges={verseRanges}
             fontSize={fontSize}
             lineHeight={lineHeight}
-            onLoadedPagesChange={handleLoadedPagesChange}
+            prependSurahHeaders={prependSurahHeaders}
+            onActivePageChange={setCurrentPage}
           />
         </div>
       </PageShell>

@@ -1,16 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import GetSurah from "@/lib/services/readQuran/GetSurah";
+import type { QuranWord } from "@/lib/quranLayout/types";
 
-export interface SadaqaQuranWord {
-  id: number;
-  position: number;
-  text_uthmani: string;
-  code_v2: string;
-  line_number: number;
-  page_number: number;
-  char_type_name: string;
-}
+export type SadaqaQuranWord = QuranWord;
 
 export interface SadaqaQuranVerse {
   id: number;
@@ -53,21 +47,10 @@ export default function useSadaqaSurahVerses() {
 
       try {
         const results = await Promise.all(
-          uniqueSurahNumbers.map(async (surahNumber) => {
-            const response = await fetch(
-              `https://api.quran.com/api/v4/verses/by_chapter/${surahNumber}?words=true&word_fields=text_uthmani,code_v2,line_number,page_number&per_page=1000`,
-            );
-
-            if (!response.ok) {
-              throw new Error(`Failed to fetch surah ${surahNumber}`);
-            }
-
-            const data = await response.json();
-            return {
-              surahNumber,
-              verses: (data.verses || []) as SadaqaQuranVerse[],
-            };
-          }),
+          uniqueSurahNumbers.map(async (surahNumber) => ({
+            surahNumber,
+            verses: (await GetSurah(String(surahNumber))) as SadaqaQuranVerse[],
+          })),
         );
 
         if (!isMounted) return;

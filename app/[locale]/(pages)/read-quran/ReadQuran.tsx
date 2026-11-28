@@ -4,6 +4,7 @@ import { useLanguage } from "../../../../context/general/LanguageContext";
 import Link from "@/components/i18n/LocalizedLink";
 import { surahNames, juzNames } from "../../../../constants/quranData";
 import QuranNavbar from "./components/general/QuranNavbar";
+import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
@@ -55,6 +56,11 @@ export default function ReadQuran() {
                 <Link
                   key={surah.number}
                   href={`/read-quran/surah/${surah.number}`}
+                  aria-label={
+                    language === "ar"
+                      ? `${surah.number}. ${surah.ar}`
+                      : `${surah.number}. ${surah.ar} - ${surah.en}`
+                  }
                   className="group relative overflow-hidden surface-card p-5 
                     transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 
                     hover:border-primary/30 backdrop-blur-sm"
@@ -70,11 +76,20 @@ export default function ReadQuran() {
                         {surah.number}
                       </div>
 
-                      <div>
-                        <h3 className="type-subsection group-hover:text-primary transition-colors ">
-                          {surah[language as keyof typeof surah]}
+                      <div
+                        className={
+                          language === "en" ? "flex flex-col items-start text-left" : ""
+                        }
+                      >
+                        <h3 className="type-subsection text-2xl leading-tight group-hover:text-primary transition-colors sm:text-3xl">
+                          <SurahNameGlyph
+                            surahNumber={surah.number}
+                            className={language === "en" ? "-ml-2" : undefined}
+                          />
                         </h3>
-                        <p className="text-sm text-muted-foreground mt-0.5">{surah.en}</p>
+                        {language === "en" ? (
+                          <p className="text-xs text-muted-foreground mt-0.5">{surah.en}</p>
+                        ) : null}
                       </div>
                     </div>
 

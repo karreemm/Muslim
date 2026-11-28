@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import NextImage from "next/image";
+import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
 import { useHeaderColor } from "@/hooks/general/useHeaderColor";
 import useMediaQuery from "@/hooks/general/useMediaQuery";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -15,6 +16,7 @@ interface QuranSurahHeaderProps {
   fallbackDelayMs?: number;
   requireColoredReady?: boolean;
   fixedTypography?: boolean;
+  showBasmala?: boolean;
 }
 
 export default function QuranSurahHeader({
@@ -26,11 +28,10 @@ export default function QuranSurahHeader({
   fallbackDelayMs = 5000,
   requireColoredReady = false,
   fixedTypography = false,
+  showBasmala = true,
 }: QuranSurahHeaderProps) {
   const isMobile = useMediaQuery("(max-width: 500px)");
   const { t } = useTranslation();
-  const isAtTawbah = surahNumber === 9;
-  const isFatiha = surahNumber === 1;
   const headerContainerRef = useRef<HTMLDivElement>(null);
   const [headerWidth, setHeaderWidth] = useState(0);
   const [displayColoredSrc, setDisplayColoredSrc] = useState<string | null>(null);
@@ -38,7 +39,7 @@ export default function QuranSurahHeader({
   const [isResolvingHeader, setIsResolvingHeader] = useState(true);
 
   const coloredSrc = useHeaderColor(
-    "/surah-header-4.webp",
+    "/images/surah-header.webp",
     {
       strokeVar: "--primary",
       bgVar: "--quran-highlight-soft",
@@ -115,29 +116,29 @@ export default function QuranSurahHeader({
   }, []);
 
   const titleFontSize = fixedTypography
-    ? 40
+    ? 70
     : headerWidth > 0
       ? Math.min(
-          isMobile ? 24 : 40,
-          Math.max(isMobile ? 12 : 16, headerWidth * (isMobile ? 0.05 : 0.045)),
+          isMobile ? 36 : 70,
+          Math.max(isMobile ? 24 : 36, headerWidth * (isMobile ? 0.095 : 0.0875)),
         )
-      : 20;
+      : 36;
 
   const basmalaFontSize = fixedTypography
-    ? 40
+    ? 44
     : headerWidth > 0
       ? Math.min(
-          isMobile ? 26 : 40,
-          Math.max(isMobile ? 14 : 20, headerWidth * (isMobile ? 0.055 : 0.045)),
+          isMobile ? 28 : 44,
+          Math.max(isMobile ? 14 : 20, headerWidth * (isMobile ? 0.06 : 0.055)),
         )
-      : 22;
+      : 24;
 
   return (
     <div className="w-full flex flex-col items-center" dir="rtl">
       <div ref={headerContainerRef} className="relative w-full">
         {!isResolvingHeader && (
           <NextImage
-            src="/surah-header-4.webp"
+            src="/images/surah-header.webp"
             alt={t("readQuran.surahAlt", { name: surahNameAr })}
             width={2012}
             height={291}
@@ -169,19 +170,19 @@ export default function QuranSurahHeader({
 
         <div className="absolute inset-0 flex items-center justify-center">
           <p
-            className="font font-bold leading-none"
+            className="leading-none"
             style={{
               color: usePrimaryText ? "hsl(var(--primary))" : "hsl(var(--foreground))",
               fontSize: `${titleFontSize}px`,
-              transform: "translateY(0.18em)",
+              transform: "translateY(-0.1em)",
             }}
           >
-            {t("readQuran.surahAlt", { name: surahNameAr })}
+            <SurahNameGlyph surahNumber={surahNumber} withPrefix />
           </p>
         </div>
       </div>
 
-      {!isFatiha && !isAtTawbah && (
+      {showBasmala && (
         <p
           className="mt-2 text-center"
           style={{

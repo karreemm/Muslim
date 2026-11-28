@@ -1,35 +1,50 @@
 "use client";
 
 import styles from "@/app/styles/modules/QuranText.module.css";
-import { memo, Fragment, useMemo } from "react";
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { QURAN_PAGE_GUTTER } from "@/components/quran/QuranPageSlot";
 import { AyahPopover } from "./AyahPopover";
 import { surahNames } from "@/constants/quranData";
 import QuranSurahHeader from "./QuranSurahHeader";
+import { QuranBasmalaLine } from "@/components/quran/QuranBasmalaLine";
 import { useQuranPageFont } from "@/hooks/readQuran/useQuranPageFont";
-import { useQuranPageLines } from "@/hooks/readQuran/useQuranPageLines";
+import { useQuranPageLayout } from "@/hooks/readQuran/useQuranPageLayout";
+import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useAyahInteraction } from "@/hooks/readQuran/useAyahInteraction";
-import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useWordRangeSelection } from "@/hooks/generateAyahImage/Usewordrangeselection";
-import type { QuranVerse } from "@/hooks/readQuran";
+import { buildWordKeysFilter, getVerseByKey } from "@/lib/quranLayout/client";
+import type {
+  QuranLayoutLine,
+  QuranLayoutWord,
+  QuranPageFilter,
+  QuranVerse,
+} from "@/lib/quranLayout/types";
 import { TafseerModal } from "@/components/modals/TafseerModal";
 import { TranslationModal } from "@/components/modals/TranslationModal";
 import { useNavigateToAyahImage } from "@/hooks/generateAyahImage";
 
-interface SurahHeaderInfo {
-  surahNumber: number;
-  firstAyah: number;
-  lastAyah: number;
-}
-
 interface QuranPageRendererProps {
-  verses: QuranVerse[];
   fontSize: number;
   lineHeight: number;
   pageNumber?: number;
   showPageNumber?: boolean;
   imageLinePaddingClass?: string;
   highlightedAyahNumber?: number;
-  surahHeaders?: SurahHeaderInfo[];
+  highlightedSurahNumber?: number;
+  playingSurahNumber?: number;
+  playingAyahNumber?: number;
+  onRequestHifz?: (surahNumber: number, ayahNumber: number) => void;
+  filter?: QuranPageFilter;
+  verses?: QuranVerse[];
+  prependSurahHeaders?: { surahNumber: number }[];
   forceTopSurahHeaderNumber?: number;
   headerColorScopeElement?: HTMLElement | null;
   paletteHueToken?: number;
@@ -37,6 +52,7 @@ interface QuranPageRendererProps {
   forcePrimaryText?: boolean;
   readOnly?: boolean;
   onHeaderReadyChange?: (ready: boolean) => void;
+  onLayoutReadyChange?: (ready: boolean) => void;
   requireColoredHeaderForReady?: boolean;
   fixedHeaderTypography?: boolean;
   loadingSkeletonVariant?: "default" | "ayah-image";
@@ -80,8 +96,13 @@ const QuranPageSkeleton = ({
     className={`w-full flex flex-col items-center animate-pulse ${
       variant === "ayah-image"
         ? "py-1 px-0 bg-transparent border-0 shadow-none mb-0"
-        : "py-6 px-4 bg-card/50 rounded-2xl border-2 border-border/50 shadow-inner mb-6"
+        : "max-w-[800px] py-6 bg-card/50 rounded-2xl border-2 border-border/50 shadow-inner mb-6"
     }`}
+    style={
+      variant === "ayah-image"
+        ? undefined
+        : { paddingInline: QURAN_PAGE_GUTTER }
+    }
   >
     <div
       className={`w-full flex flex-col items-center ${
@@ -116,35 +137,97 @@ const QuranPageSkeleton = ({
   </div>
 );
 
+function groupWordsForJustification(words: QuranLayoutWord[]) {
+  const groups: QuranLayoutWord[][] = [];
+  for (const word of words) {
+    const current = groups.at(-1);
+    if (current && current[0].logical_word_key === word.logical_word_key) {
+      current.push(word);
+    } else {
+      groups.push([word]);
+    }
+  }
+  return groups;
+}
+
+const widestLineCache = new Map<string, number>();
+
+function buildWidestLineKey(
+  pageNumber: number | undefined,
+  fontKey: string,
+  lines: QuranLayoutLine[],
+) {
+  let wordCount = 0;
+  let charCount = 0;
+  for (const line of lines) {
+    if (line.line_type !== "ayah") continue;
+    for (const word of line.words) {
+      wordCount += 1;
+      charCount += (word.code_v2?.length ?? 0) + (word.text_uthmani?.length ?? 0);
+    }
+  }
+  // The fingerprint makes the cached width invalidate if the generated page
+  // data changes, without hashing the full text on every render.
+  return `${pageNumber ?? 0}:${fontKey}:${lines.length}:${wordCount}:${charCount}`;
+}
+
 const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
   ({
-    verses,
     fontSize,
     lineHeight,
     pageNumber,
     showPageNumber = true,
     imageLinePaddingClass = "px-2",
     highlightedAyahNumber = 0,
-    surahHeaders,
+    highlightedSurahNumber = 0,
+    playingSurahNumber = 0,
+    playingAyahNumber = 0,
+    onRequestHifz,
+    filter,
+    verses,
+    prependSurahHeaders,
     forceTopSurahHeaderNumber,
     headerColorScopeElement,
     imageMode = false,
     forcePrimaryText = false,
     readOnly = false,
     onHeaderReadyChange,
+    onLayoutReadyChange,
     requireColoredHeaderForReady = false,
     fixedHeaderTypography = false,
     loadingSkeletonVariant = "default",
     wordRangeSelection,
   }) => {
-    const { fontReady, fontLoadTried, pageFontName, isSpecialPage } =
-      useQuranPageFont(pageNumber);
-    const { lineOrder, lines } = useQuranPageLines(verses, pageNumber);
-    const { surahNumber, activeAyahIndex, isPlayerVisible, requestHifzFromAyah } =
-      useQuranAudio();
+    const {
+      fontReadyForPage,
+      fontTriedForPage,
+      pageFontName,
+    } = useQuranPageFont(pageNumber);
+    const { index } = useQuranLayoutIndex();
 
-    const playingSurahStr = isPlayerVisible ? surahNumber?.toString() : undefined;
-    const highlightedAyah = activeAyahIndex + 1;
+    const effectiveFilter = useMemo<QuranPageFilter>(() => {
+      if (filter) return filter;
+      if (verses) return buildWordKeysFilter(verses);
+      return { kind: "all" };
+    }, [filter, verses]);
+
+    const { filtered, status, error, reload } = useQuranPageLayout(
+      pageNumber,
+      effectiveFilter,
+    );
+    const playingSurahStr = playingSurahNumber
+      ? playingSurahNumber.toString()
+      : undefined;
+    const highlightedAyah = playingAyahNumber;
+    const pageVerses = useMemo(() => filtered?.verses ?? [], [filtered]);
+
+    const resolveVerse = useCallback(async (verseKey: string) => {
+      try {
+        return await getVerseByKey(verseKey);
+      } catch {
+        return undefined;
+      }
+    }, []);
 
     const {
       hoveredVerseKey,
@@ -165,7 +248,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       setShowTranslationModal,
       handleOpenTafseer,
       handleOpenTranslation,
-    } = useAyahInteraction(verses);
+    } = useAyahInteraction(pageVerses, resolveVerse);
 
     const navigateToAyahImage = useNavigateToAyahImage();
 
@@ -187,12 +270,12 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
 
     const totalSelectableWords = useMemo(
       () =>
-        verses.reduce(
+        pageVerses.reduce(
           (count, verse) =>
             count + verse.words.filter((word) => word.char_type_name !== "end").length,
           0,
         ),
-      [verses],
+      [pageVerses],
     );
 
     const {
@@ -207,11 +290,127 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       handleSelectableWordClick,
     } = useWordRangeSelection(wordRangeSelection, totalSelectableWords);
 
-    if (!fontLoadTried && pageNumber) {
+    const layoutReady =
+      status === "ready" &&
+      !!filtered &&
+      (!pageNumber || filtered.page.page_number === pageNumber);
+    const pageFontActive = !!pageFontName && fontReadyForPage;
+
+    const contentRef = useRef<HTMLDivElement>(null);
+    const measureContextRef = useRef<CanvasRenderingContext2D | null>(null);
+    const [containerWidth, setContainerWidth] = useState(0);
+    const [fittedFontSize, setFittedFontSize] = useState(fontSize);
+
+    useEffect(() => {
+      const element = contentRef.current;
+      if (!element) return;
+
+      const observer = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          setContainerWidth(entry.contentRect.width);
+        }
+      });
+      observer.observe(element);
+      setContainerWidth(element.getBoundingClientRect().width);
+      return () => observer.disconnect();
+    }, [layoutReady]);
+
+    useLayoutEffect(() => {
+      if (!layoutReady || !contentRef.current || !filtered) return;
+
+      const content = contentRef.current;
+      const available =
+        (containerWidth || content.clientWidth) - (imageMode ? 16 : 0);
+      if (available <= 0) return;
+
+      if (!measureContextRef.current) {
+        measureContextRef.current = document
+          .createElement("canvas")
+          .getContext("2d");
+      }
+      const context = measureContextRef.current;
+      if (!context) return;
+
+      const referenceSize = 100;
+      const fontKey = pageFontActive ? pageFontName : "fallback";
+      const cacheKey = buildWidestLineKey(pageNumber, fontKey, filtered.lines);
+      let widestLine = widestLineCache.get(cacheKey);
+
+      if (widestLine === undefined) {
+        const fontFamily = pageFontActive
+          ? `'${pageFontName}'`
+          : "'Amiri Quran', 'Amiri', serif";
+        context.font = `${referenceSize}px ${fontFamily}`;
+        widestLine = 0;
+        for (const line of filtered.lines) {
+          if (line.line_type !== "ayah" || line.words.length === 0) continue;
+          const text = pageFontActive
+            ? line.words.map((word) => word.code_v2 || "").join("")
+            : line.words.map((word) => word.text_uthmani || "").join(" ");
+          widestLine = Math.max(widestLine, context.measureText(text).width);
+        }
+        if (widestLine > 0) widestLineCache.set(cacheKey, widestLine);
+      }
+
+      if (!widestLine || widestLine <= 0) return;
+
+      const nextSize = Math.max(
+        7,
+        Math.min(fontSize, referenceSize * (available / widestLine) * 0.99),
+      );
+      if (Math.abs(nextSize - fittedFontSize) > 0.25) {
+        setFittedFontSize(nextSize);
+      }
+    }, [
+      containerWidth,
+      filtered,
+      fittedFontSize,
+      fontSize,
+      imageMode,
+      layoutReady,
+      pageFontActive,
+      pageFontName,
+    ]);
+
+    useEffect(() => {
+      onLayoutReadyChange?.(!!layoutReady);
+    }, [layoutReady, onLayoutReadyChange]);
+
+    const hasFlushLines = useMemo(
+      () =>
+        !!filtered?.lines.some(
+          (line) =>
+            line.line_type === "ayah" &&
+            !line.is_centered &&
+            line.words.length > 0,
+        ),
+      [filtered],
+    );
+
+    if (status === "error") {
+      return (
+        <div className="w-full flex flex-col items-center gap-3 py-10 px-4 text-center">
+          <p className="text-sm text-muted-foreground">
+            {error?.message ?? "Failed to load this Quran page."}
+          </p>
+          <button
+            type="button"
+            onClick={reload}
+            className="rounded-full border border-border px-4 py-2 text-sm font-semibold hover:border-primary/40 hover:text-primary"
+          >
+            Retry
+          </button>
+        </div>
+      );
+    }
+
+    if (pageNumber && (!layoutReady || !fontTriedForPage)) {
       const hasSurahHeader =
         loadingSkeletonVariant === "ayah-image"
-          ? !!forceTopSurahHeaderNumber || !!surahHeaders?.length
-          : !!surahHeaders?.length;
+          ? !!forceTopSurahHeaderNumber || !!prependSurahHeaders?.length
+          : !!prependSurahHeaders?.length ||
+            !!forceTopSurahHeaderNumber ||
+            !!filtered?.lines.some((line) => line.line_type === "surah_name");
 
       return (
         <QuranPageSkeleton
@@ -221,51 +420,513 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       );
     }
 
-    const headerLineMap = new Map<string, SurahHeaderInfo>();
-    if (surahHeaders?.length) {
-      surahHeaders.forEach((header) => {
-        const line = lineOrder.find((ln) =>
-          lines[ln]?.some(
-            (chunk) =>
-              chunk.verseKey?.split(":")[0] === header.surahNumber.toString() &&
-              chunk.verseKey?.split(":")[1] === "1",
-          ),
-        );
-        if (line) headerLineMap.set(line, header);
-      });
-    }
-
-    const firstLineOfPage = lineOrder[0];
-    const forcedTopHeaderInfo = forceTopSurahHeaderNumber
-      ? surahNames.find((s) => s.number === forceTopSurahHeaderNumber)
-      : null;
-    let isFirstChunkOfPage = true;
+    const suppressLayoutHeaders = forceTopSurahHeaderNumber !== undefined;
     const seenAyahs = new Set<string>();
     let globalSelectableWordIndex = -1;
+
+    const isVerseHighlighted = (verseKey: string) => {
+      const [wordSurah, wordAyah] = verseKey.split(":");
+      const byPlayer =
+        !!playingSurahStr &&
+        wordSurah === playingSurahStr &&
+        wordAyah === highlightedAyah.toString();
+      if (byPlayer) return true;
+      return (
+        highlightedSurahNumber > 0 &&
+        highlightedAyahNumber > 0 &&
+        wordSurah === highlightedSurahNumber.toString() &&
+        wordAyah === highlightedAyahNumber.toString()
+      );
+    };
+
+    const getWordStateClass = (verseKey: string) => {
+      const isHighlighted = isVerseHighlighted(verseKey);
+      const isHovered =
+        hoveredVerseKey === verseKey || selectedVerseKey === verseKey;
+      return [
+        "rounded transition-all duration-200",
+        isHighlighted ? "text-primary" : "",
+        allowAyahInteraction ? "cursor-pointer" : "",
+        !isHighlighted && allowAyahInteraction && isHovered
+          ? "text-primary"
+          : allowAyahInteraction
+            ? "hover:text-primary"
+            : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+    };
+
+    const renderWord = (word: QuranLayoutWord, includeAyahId: boolean) => {
+      const isAyahNumber = word.char_type_name === "end";
+
+      if (!isAyahNumber) {
+        globalSelectableWordIndex += 1;
+      }
+
+      const wordRangeIndex = globalSelectableWordIndex;
+      const isSelectedWord =
+        !isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        wordRangeIndex >= normalizedSelectionStart &&
+        wordRangeIndex <= normalizedSelectionEnd;
+      const isUnselectedWord =
+        !isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        !isSelectedWord;
+      const isSelectionStartWord =
+        !isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        wordRangeIndex === normalizedSelectionStart;
+      const isSelectionEndWord =
+        !isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        wordRangeIndex === normalizedSelectionEnd;
+      const isCollapsedSelection =
+        normalizedSelectionStart === normalizedSelectionEnd;
+      const isSelectedAyahNumber =
+        isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        wordRangeIndex >= normalizedSelectionStart &&
+        wordRangeIndex <= normalizedSelectionEnd;
+
+      const isPrevInSelection =
+        !isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        wordRangeIndex > 0 &&
+        wordRangeIndex - 1 >= normalizedSelectionStart &&
+        wordRangeIndex - 1 <= normalizedSelectionEnd;
+      const isNextInSelection =
+        !isAyahNumber &&
+        isWordRangeSelectionEnabled &&
+        wordRangeIndex < maxSelectableWordIndex &&
+        wordRangeIndex + 1 >= normalizedSelectionStart &&
+        wordRangeIndex + 1 <= normalizedSelectionEnd;
+
+      const [wordSurah, wordAyah] = word.verse_key.split(":");
+      const ayahId =
+        includeAyahId && !isAyahNumber && wordSurah && wordAyah
+          ? `ayah-${wordAyah}-${wordSurah}`
+          : undefined;
+
+      if (isAyahNumber) {
+        return (
+          <span
+            key={word.id}
+            data-verse-key={word.verse_key}
+            data-logical-word-key={word.logical_word_key}
+            data-quran-word=""
+            className={`relative inline-block align-baseline ${getWordStateClass(word.verse_key)}`}
+            style={{ fontFamily: pageFontActive ? "inherit" : undefined }}
+          >
+            {pageFontActive ? (
+              <span
+                className="inline-block align-baseline"
+                style={
+                  isWordRangeSelectionEnabled
+                    ? {
+                        opacity: isSelectedAyahNumber ? 1 : 0.45,
+                        fontFamily: "inherit",
+                      }
+                    : { fontFamily: "inherit" }
+                }
+                dangerouslySetInnerHTML={{
+                  __html: word.code_v2 || word.text_uthmani,
+                }}
+              />
+            ) : (
+              <span
+                className={`${styles.ayahNumberWrapper} inline-flex items-center gap-1 mx-1`}
+              >
+                <span
+                  className="text-sm"
+                  style={{
+                    color: forcePrimaryText ? "hsl(var(--primary))" : undefined,
+                    opacity: 0.6,
+                  }}
+                >
+                  ﴿
+                </span>
+                <span
+                  dangerouslySetInnerHTML={{ __html: word.text_uthmani }}
+                  className={styles.ayahNumberText}
+                />
+                <span
+                  className="text-sm"
+                  style={{
+                    color: forcePrimaryText ? "hsl(var(--primary))" : undefined,
+                    opacity: 0.6,
+                  }}
+                >
+                  ﴾
+                </span>
+              </span>
+            )}
+          </span>
+        );
+      }
+
+      const wordContent = (
+        <>
+          <span
+            ref={(element) => {
+              if (isWordRangeSelectionEnabled) {
+                wordRefs.current[wordRangeIndex] = element;
+              }
+            }}
+            data-word-range-index={
+              isWordRangeSelectionEnabled ? wordRangeIndex : undefined
+            }
+            className={`${styles.quranWord} ${
+              isWordRangeSelectionEnabled
+                ? "relative inline-block rounded-[0.1em] px-[0.08em]"
+                : ""
+            } ${
+              isSelectedWord && isWordRangeSelectionEnabled && !isPrevInSelection
+                ? "rounded-s-[0.1em]"
+                : ""
+            } ${
+              isSelectedWord && isWordRangeSelectionEnabled && !isNextInSelection
+                ? "rounded-e-[0.1em]"
+                : ""
+            }`}
+            style={
+              isWordRangeSelectionEnabled
+                ? {
+                    backgroundImage: isSelectedWord
+                      ? "linear-gradient(to bottom, hsl(var(--primary) / 0.18), hsl(var(--primary) / 0.18))"
+                      : "none",
+                    backgroundSize: "100% 45%",
+                    backgroundPosition: "0 92%",
+                    backgroundRepeat: "no-repeat",
+                    boxShadow: isSelectedWord
+                      ? "inset 0 -2px 0 0 hsl(var(--primary) / 0.55)"
+                      : "none",
+                    opacity: isUnselectedWord ? 0.45 : 1,
+                    cursor: "pointer",
+                    fontFamily: "inherit",
+                    transition: "opacity 0.3s ease, box-shadow 0.15s ease",
+                    WebkitUserSelect: "none",
+                    userSelect: "none",
+                  }
+                : pageFontActive
+                  ? { fontFamily: "inherit" }
+                  : undefined
+            }
+            onMouseEnter={(event) => {
+              if (isWordRangeSelectionEnabled && !isSelectedWord) {
+                event.currentTarget.style.backgroundImage =
+                  "linear-gradient(to bottom, hsl(var(--primary) / 0.1), hsl(var(--primary) / 0.1))";
+              }
+            }}
+            onMouseLeave={(event) => {
+              if (isWordRangeSelectionEnabled && !isSelectedWord) {
+                event.currentTarget.style.backgroundImage = "none";
+                event.currentTarget.style.boxShadow = "none";
+              }
+            }}
+            onClick={() =>
+              isWordRangeSelectionEnabled && handleSelectableWordClick(wordRangeIndex)
+            }
+            dangerouslySetInnerHTML={{
+              __html: pageFontActive
+                ? word.code_v2 || word.text_uthmani
+                : word.text_uthmani,
+            }}
+          />
+
+          {isSelectionStartWord && (
+            <span
+              role="slider"
+              aria-label="Selection start"
+              aria-valuemin={1}
+              aria-valuemax={totalSelectableWords}
+              aria-valuenow={normalizedSelectionStart + 1}
+              className={`
+                absolute right-0 bottom-0 z-30 translate-x-1/2
+                flex flex-col items-center justify-between
+                h-[1.4em] w-5 cursor-ew-resize
+                transition-transform duration-150 ease-out
+                hover:scale-110
+                ${activeHandle === "start" ? "scale-125" : ""}
+              `}
+              style={{
+                touchAction: "none",
+                WebkitUserSelect: "none",
+                userSelect: "none",
+                padding: "0 6px",
+              }}
+              onPointerDown={(event) => startSelectionDrag(event, "start")}
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
+                style={{
+                  backgroundColor: "hsl(var(--quran-surface-foreground))",
+                  borderColor: "hsl(var(--quran-surface) / 0.95)",
+                }}
+              />
+              <span
+                className="w-[2px] flex-1"
+                style={{
+                  backgroundColor: "hsl(var(--quran-surface-foreground) / 0.9)",
+                }}
+              />
+              <span
+                className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
+                style={{
+                  backgroundColor: "hsl(var(--quran-surface-foreground))",
+                  borderColor: "hsl(var(--quran-surface) / 0.95)",
+                }}
+              />
+            </span>
+          )}
+
+          {isSelectionEndWord && !isCollapsedSelection && (
+            <span
+              role="slider"
+              aria-label="Selection end"
+              aria-valuemin={1}
+              aria-valuemax={totalSelectableWords}
+              aria-valuenow={normalizedSelectionEnd + 1}
+              className={`
+                absolute left-0 bottom-0 z-30 -translate-x-1/2
+                flex flex-col items-center justify-between
+                h-[1.4em] w-5 cursor-ew-resize
+                transition-transform duration-150 ease-out
+                hover:scale-110
+                ${activeHandle === "end" ? "scale-125" : ""}
+              `}
+              style={{
+                touchAction: "none",
+                WebkitUserSelect: "none",
+                userSelect: "none",
+                padding: "0 6px",
+              }}
+              onPointerDown={(event) => startSelectionDrag(event, "end")}
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
+                style={{
+                  backgroundColor: "hsl(var(--quran-surface-foreground))",
+                  borderColor: "hsl(var(--quran-surface) / 0.95)",
+                }}
+              />
+              <span
+                className="w-[2px] flex-1"
+                style={{
+                  backgroundColor: "hsl(var(--quran-surface-foreground) / 0.9)",
+                }}
+              />
+              <span
+                className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
+                style={{
+                  backgroundColor: "hsl(var(--quran-surface-foreground))",
+                  borderColor: "hsl(var(--quran-surface) / 0.95)",
+                }}
+              />
+            </span>
+          )}
+        </>
+      );
+
+      return (
+        <span
+          key={word.id}
+          id={ayahId}
+          data-verse-key={word.verse_key}
+          data-logical-word-key={word.logical_word_key}
+          data-quran-word=""
+          className={`relative inline-block align-baseline ${getWordStateClass(word.verse_key)}`}
+          style={{ fontFamily: pageFontActive ? "inherit" : undefined }}
+        >
+          {wordContent}
+        </span>
+      );
+    };
+
+    const renderHeader = (
+      headerSurahNumber: number,
+      key: string,
+      showBasmala = false,
+      inGrid = false,
+    ) => {
+      const info = surahNames.find((surah) => surah.number === headerSurahNumber);
+      if (!info) return null;
+      const surahHasBasmala =
+        index?.surahs.find((surah) => surah.number === headerSurahNumber)
+          ?.basmalaPage != null;
+      return (
+        <div
+          key={key}
+          className="w-full mb-5"
+          style={{
+            fontFamily: "var(--font-amiri-quran), 'Amiri', serif",
+            ...(inGrid
+              ? {
+                  gridColumn: "1 / -1",
+                  width: "100%",
+                  contain: hasFlushLines ? "inline-size" : undefined,
+                }
+              : {}),
+          }}
+        >
+          <QuranSurahHeader
+            surahNameAr={info.arTashkeel}
+            surahNumber={headerSurahNumber}
+            colorScopeElement={headerColorScopeElement}
+            usePrimaryText={forcePrimaryText}
+            onReadyChange={onHeaderReadyChange}
+            requireColoredReady={requireColoredHeaderForReady}
+            fixedTypography={fixedHeaderTypography}
+            showBasmala={showBasmala && surahHasBasmala}
+          />
+        </div>
+      );
+    };
+
+    const getVerseKeyFromTarget = (target: EventTarget | null) => {
+      if (!(target instanceof Element)) return undefined;
+      return target.closest<HTMLElement>("[data-verse-key]")?.dataset.verseKey;
+    };
+
+    const handleDelegatedClick = (event: React.MouseEvent<HTMLDivElement>) => {
+      if (!allowAyahInteraction) return;
+      const verseKey = getVerseKeyFromTarget(event.target);
+      if (verseKey) handleWordClick(event, verseKey);
+    };
+
+    const handleDelegatedMouseOver = (event: React.MouseEvent<HTMLDivElement>) => {
+      if (!allowAyahInteraction) return;
+      const verseKey = getVerseKeyFromTarget(event.target);
+      if (verseKey) setHoveredVerseKey(verseKey);
+    };
+
+    const handleDelegatedMouseOut = (event: React.MouseEvent<HTMLDivElement>) => {
+      if (!allowAyahInteraction) return;
+      const currentKey = getVerseKeyFromTarget(event.target);
+      const nextKey = getVerseKeyFromTarget(event.relatedTarget);
+      if (currentKey !== nextKey) setHoveredVerseKey(null);
+    };
+
+    const renderLine = (line: QuranLayoutLine) => {
+      if (line.line_type === "surah_name") {
+        if (suppressLayoutHeaders || line.surah_number === null) return null;
+        return renderHeader(
+          line.surah_number,
+          `surah-${line.line_number}`,
+          false,
+          true,
+        );
+      }
+
+      if (line.line_type === "basmallah") {
+        if (suppressLayoutHeaders) return null;
+        return (
+          <div
+            key={`basmala-${line.line_number}`}
+            className="w-full"
+            style={{
+              marginBottom: "max(2.5rem, 1.25em)",
+              gridColumn: "1 / -1",
+              width: "100%",
+              contain: hasFlushLines ? "inline-size" : undefined,
+            }}
+          >
+            <QuranBasmalaLine />
+          </div>
+        );
+      }
+
+      if (line.words.length === 0) return null;
+
+      const groups = groupWordsForJustification(line.words);
+
+      return (
+        <div
+          key={line.line_number}
+          data-quran-line={line.line_number}
+          data-line-centered={line.is_centered ? "true" : "false"}
+          className={
+            imageMode
+              ? `${imageLinePaddingClass} mb-1 leading-relaxed`
+              : "mb-2 leading-loose"
+          }
+          style={{
+            gridColumn: hasFlushLines ? 2 : 1,
+            display: "flex",
+            direction: "rtl",
+            alignItems: "baseline",
+            justifyContent: line.is_centered ? "center" : "space-between",
+            whiteSpace: "nowrap",
+            lineHeight,
+            gap: pageFontActive ? 0 : "0.25em",
+            ...(line.is_centered && hasFlushLines
+              ? { contain: "inline-size" as const }
+              : {}),
+          }}
+        >
+          {groups.map((group) => {
+            const firstWord = group[0];
+            const isFirstWordOfAyah =
+              !!firstWord.verse_key && !seenAyahs.has(firstWord.verse_key);
+            if (isFirstWordOfAyah) seenAyahs.add(firstWord.verse_key);
+
+            if (group.length === 1) {
+              return renderWord(firstWord, isFirstWordOfAyah);
+            }
+
+            const [wordSurah, wordAyah] = firstWord.verse_key.split(":");
+            return (
+              <span
+                key={`${firstWord.id}-joined`}
+                id={
+                  isFirstWordOfAyah
+                    ? `ayah-${wordAyah}-${wordSurah}`
+                    : undefined
+                }
+                data-verse-key={firstWord.verse_key}
+                data-logical-word-key={firstWord.logical_word_key}
+                data-quran-word=""
+                className={`relative inline-block align-baseline ${getWordStateClass(firstWord.verse_key)}`}
+                style={{
+                  fontFamily: pageFontActive ? "inherit" : undefined,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {group.map((word) => renderWord(word, false))}
+              </span>
+            );
+          })}
+        </div>
+      );
+    };
 
     return (
       <div
         className={`w-full flex flex-col items-center relative ${
           imageMode
-            ? "h-full justify-start py-0 px-0 bg-transparent border-0 shadow-none mb-0 backdrop-blur-none"
-            : "justify-center py-6 px-4 bg-card/40 rounded-2xl border border-border/50 shadow-lg shadow-primary/5 mb-6 backdrop-blur-sm"
+            ? "h-full max-w-none justify-start py-0 px-0 bg-transparent border-0 shadow-none mb-0 backdrop-blur-none"
+            : "max-w-[800px] justify-center py-6 bg-card/40 rounded-2xl border border-border/50 shadow-lg shadow-primary/5 mb-6 backdrop-blur-sm"
         }`}
-        style={{ direction: "rtl" }}
+        style={{
+          direction: "rtl",
+          ...(imageMode ? {} : { paddingInline: QURAN_PAGE_GUTTER }),
+        }}
       >
         {!imageMode && (
           <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-primary/5 rounded-2xl pointer-events-none" />
         )}
         <div
-          className={`relative z-10 text-center w-full ${
+          ref={contentRef}
+          className={`relative z-10 w-full ${
             imageMode ? "h-full max-w-none" : "max-w-[800px]"
           }`}
           style={{
-            fontFamily:
-              pageFontName && fontReady
-                ? `'${pageFontName}'`
-                : "var(--font-amiri-quran), 'Amiri', serif",
-            fontSize: `${fontSize}px`,
-            lineHeight: lineHeight,
+            fontFamily: pageFontActive
+              ? `'${pageFontName}'`
+              : "var(--font-amiri-quran), 'Amiri', serif",
+            fontSize: `${fittedFontSize}px`,
+            lineHeight,
             color: forcePrimaryText
               ? "hsl(var(--primary))"
               : imageMode
@@ -275,487 +936,58 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             WebkitUserSelect:
               isWordRangeSelectionEnabled && imageMode ? "none" : undefined,
           }}
+          onClick={allowAyahInteraction ? handleDelegatedClick : undefined}
+          onMouseOver={allowAyahInteraction ? handleDelegatedMouseOver : undefined}
+          onMouseOut={allowAyahInteraction ? handleDelegatedMouseOut : undefined}
           onPointerMove={
             isWordRangeSelectionEnabled ? handleSelectionPointerMove : undefined
           }
           onPointerUp={isWordRangeSelectionEnabled ? endSelectionDrag : undefined}
           onPointerCancel={isWordRangeSelectionEnabled ? endSelectionDrag : undefined}
         >
-          {forcedTopHeaderInfo && (
+          {forceTopSurahHeaderNumber !== undefined &&
+            renderHeader(forceTopSurahHeaderNumber, "forced-top-header", true)}
+
+          {!suppressLayoutHeaders &&
+            prependSurahHeaders?.map((header) =>
+              renderHeader(header.surahNumber, `prepend-${header.surahNumber}`),
+            )}
+
+          <div
+            className="w-full"
+            style={{
+              display: "grid",
+              gridTemplateColumns: hasFlushLines
+                ? "1fr max-content 1fr"
+                : "1fr",
+            }}
+          >
+            {filtered?.lines.map(renderLine)}
+          </div>
+
+          {pageNumber && showPageNumber && (
             <div
-              className="w-full mb-12"
-              style={{ fontFamily: "var(--font-amiri-quran), 'Amiri Quran', serif" }}
+              className={`font-medium w-full text-center ${
+                imageMode
+                  ? "mt-2 pt-2 border-t border-border/20"
+                  : "mt-6 pt-4 border-t border-border/30"
+              } ${forcePrimaryText ? "" : "text-muted-foreground"}`}
+              style={{
+                fontSize: "clamp(8px, 0.34em, 24px)",
+                ...(forcePrimaryText
+                  ? { color: "hsl(var(--primary))", opacity: 0.7 }
+                  : imageMode
+                    ? {
+                        color: "hsl(var(--quran-surface-foreground))",
+                        opacity: 0.65,
+                      }
+                    : {}),
+              }}
             >
-              <QuranSurahHeader
-                surahNameAr={forcedTopHeaderInfo.arTashkeel}
-                surahNumber={forcedTopHeaderInfo.number}
-                colorScopeElement={headerColorScopeElement}
-                usePrimaryText={forcePrimaryText}
-                onReadyChange={onHeaderReadyChange}
-                requireColoredReady={requireColoredHeaderForReady}
-                fixedTypography={fixedHeaderTypography}
-              />
+              {pageNumber}
             </div>
           )}
-
-          {lineOrder.map((lineNumber) => {
-            const headerForLine = headerLineMap.get(lineNumber) ?? null;
-            const surahHeaderInfo = headerForLine
-              ? surahNames.find((s) => s.number === headerForLine.surahNumber)
-              : null;
-
-            const isHeaderAtTop = lineNumber === firstLineOfPage;
-
-            return (
-              <Fragment key={lineNumber}>
-                {surahHeaderInfo && headerForLine && (
-                  <div
-                    key={`header-${lineNumber}`}
-                    className={`w-full mb-12 ${isHeaderAtTop ? "" : "mt-8"}`}
-                    style={{ fontFamily: "var(--font-amiri-quran), 'Amiri', serif" }}
-                  >
-                    <QuranSurahHeader
-                      surahNameAr={surahHeaderInfo.arTashkeel}
-                      surahNumber={headerForLine.surahNumber}
-                      colorScopeElement={headerColorScopeElement}
-                      usePrimaryText={forcePrimaryText}
-                      onReadyChange={onHeaderReadyChange}
-                      requireColoredReady={requireColoredHeaderForReady}
-                      fixedTypography={fixedHeaderTypography}
-                    />
-                  </div>
-                )}
-                <div
-                  key={lineNumber}
-                  className={`w-full block ${
-                    imageMode
-                      ? `${imageLinePaddingClass} mb-1 leading-relaxed`
-                      : "px-4 mb-2 leading-loose"
-                  }`}
-                  style={
-                    pageFontName && fontReady
-                      ? {
-                          textAlign: "center",
-                          width: "100%",
-                          wordSpacing: "0",
-                          letterSpacing: "0",
-                        }
-                      : isSpecialPage
-                        ? {
-                            textAlign: "center",
-                            width: "100%",
-                            wordSpacing: "0",
-                            letterSpacing: "0",
-                          }
-                        : {
-                            textAlignLast: "justify",
-                            textAlign: "justify",
-                            width: "100%",
-                          }
-                  }
-                >
-                  {lines[lineNumber]?.map((chunk, chunkIndex) => {
-                    const chunkSurah = chunk.verseKey?.split(":")[0];
-                    const chunkAyah = chunk.verseKey?.split(":")[1];
-                    const isHighlightedByPlayer =
-                      !!playingSurahStr &&
-                      chunkSurah === playingSurahStr &&
-                      chunkAyah === highlightedAyah.toString();
-                    const isHighlightedByNavigation =
-                      highlightedAyahNumber > 0 &&
-                      chunkAyah === highlightedAyahNumber.toString();
-                    const isHighlighted =
-                      isHighlightedByPlayer || isHighlightedByNavigation;
-
-                    const applySpaceFix = isFirstChunkOfPage;
-                    if (isFirstChunkOfPage) isFirstChunkOfPage = false;
-
-                    const isFirstChunkOfThisAyah =
-                      chunk.verseKey && !seenAyahs.has(chunk.verseKey);
-                    if (chunk.verseKey) seenAyahs.add(chunk.verseKey);
-
-                    return (
-                      <span
-                        key={`${lineNumber}-${chunkIndex}`}
-                        id={
-                          isFirstChunkOfThisAyah
-                            ? `ayah-${chunkAyah}-${chunkSurah}`
-                            : undefined
-                        }
-                        className={`rounded transition-all duration-200 px-0.5
-                          ${isHighlighted ? "text-primary" : ""}
-                          ${allowAyahInteraction ? "cursor-pointer" : ""}
-                          ${
-                            allowAyahInteraction &&
-                            (hoveredVerseKey === chunk.verseKey ||
-                              selectedVerseKey === chunk.verseKey)
-                              ? "text-primary"
-                              : allowAyahInteraction
-                                ? "hover:text-primary"
-                                : ""
-                          }`}
-                        style={
-                          forcePrimaryText && !isHighlighted
-                            ? { color: "hsl(var(--primary))" }
-                            : undefined
-                        }
-                        onMouseEnter={() =>
-                          allowAyahInteraction &&
-                          chunk.verseKey &&
-                          setHoveredVerseKey(chunk.verseKey)
-                        }
-                        onMouseLeave={() =>
-                          allowAyahInteraction && setHoveredVerseKey(null)
-                        }
-                        onClick={(e) => {
-                          if (!allowAyahInteraction) return;
-                          handleWordClick(e, chunk.verseKey);
-                        }}
-                      >
-                        {pageFontName && fontReady && !isWordRangeSelectionEnabled
-                          ? applySpaceFix
-                            ? chunk.words
-                                .map((word) => word.code_v2 || "")
-                                .reduce(
-                                  (acc, curr, idx) =>
-                                    idx === 1 ? acc + " " + curr : acc + curr,
-                                  "",
-                                )
-                            : chunk.words.map((word) => word.code_v2 || "").join("")
-                          : chunk.words.map((word, wordIndex) => {
-                              const isAyahNumber = word.char_type_name === "end";
-
-                              if (!isAyahNumber) {
-                                globalSelectableWordIndex += 1;
-                              }
-
-                              const wordRangeIndex = globalSelectableWordIndex;
-                              const isSelectedWord =
-                                !isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                wordRangeIndex >= normalizedSelectionStart &&
-                                wordRangeIndex <= normalizedSelectionEnd;
-                              const isUnselectedWord =
-                                !isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                !isSelectedWord;
-                              const isSelectionStartWord =
-                                !isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                wordRangeIndex === normalizedSelectionStart;
-                              const isSelectionEndWord =
-                                !isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                wordRangeIndex === normalizedSelectionEnd;
-                              const isCollapsedSelection =
-                                normalizedSelectionStart === normalizedSelectionEnd;
-                              const isSelectedAyahNumber =
-                                isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                wordRangeIndex >= normalizedSelectionStart &&
-                                wordRangeIndex <= normalizedSelectionEnd;
-
-                              const isPrevInSelection =
-                                !isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                wordRangeIndex > 0 &&
-                                wordRangeIndex - 1 >= normalizedSelectionStart &&
-                                wordRangeIndex - 1 <= normalizedSelectionEnd;
-                              const isNextInSelection =
-                                !isAyahNumber &&
-                                isWordRangeSelectionEnabled &&
-                                wordRangeIndex < maxSelectableWordIndex &&
-                                wordRangeIndex + 1 >= normalizedSelectionStart &&
-                                wordRangeIndex + 1 <= normalizedSelectionEnd;
-
-                              return (
-                                <span
-                                  key={`${word.id}-${wordIndex}`}
-                                  className="relative inline-block align-baseline"
-                                >
-                                  {isAyahNumber ? (
-                                    pageFontName && fontReady ? (
-                                      <span
-                                        className="inline-block align-baseline"
-                                        style={
-                                          isWordRangeSelectionEnabled
-                                            ? {
-                                                opacity: isSelectedAyahNumber ? 1 : 0.45,
-                                                fontFamily: "inherit",
-                                              }
-                                            : { fontFamily: "inherit" }
-                                        }
-                                        dangerouslySetInnerHTML={{
-                                          __html: word.code_v2 || word.text_uthmani,
-                                        }}
-                                      />
-                                    ) : (
-                                      <span
-                                        className={`${styles.ayahNumberWrapper} inline-flex items-center gap-1 mx-1`}
-                                        style={
-                                          pageFontName && fontReady
-                                            ? { fontFamily: "inherit" }
-                                            : undefined
-                                        }
-                                      >
-                                        <span
-                                          className="text-sm"
-                                          style={{
-                                            color: forcePrimaryText
-                                              ? "hsl(var(--primary))"
-                                              : undefined,
-                                            opacity: 0.6,
-                                          }}
-                                        >
-                                          ﴿
-                                        </span>
-                                        <span
-                                          dangerouslySetInnerHTML={{
-                                            __html: word.text_uthmani,
-                                          }}
-                                          className={styles.ayahNumberText}
-                                          style={
-                                            pageFontName && fontReady
-                                              ? { fontFamily: "inherit" }
-                                              : undefined
-                                          }
-                                        />
-                                        <span
-                                          className="text-sm"
-                                          style={{
-                                            color: forcePrimaryText
-                                              ? "hsl(var(--primary))"
-                                              : undefined,
-                                            opacity: 0.6,
-                                          }}
-                                        >
-                                          ﴾
-                                        </span>
-                                      </span>
-                                    )
-                                  ) : (
-                                    <span
-                                      ref={(element) => {
-                                        if (isWordRangeSelectionEnabled) {
-                                          wordRefs.current[wordRangeIndex] = element;
-                                        }
-                                      }}
-                                      data-word-range-index={
-                                        isWordRangeSelectionEnabled
-                                          ? wordRangeIndex
-                                          : undefined
-                                      }
-                                      className={`${styles.quranWord} ${
-                                        isWordRangeSelectionEnabled
-                                          ? "relative inline-block rounded-[0.1em] px-[0.08em]"
-                                          : ""
-                                      } ${
-                                        isSelectedWord &&
-                                        isWordRangeSelectionEnabled &&
-                                        !isPrevInSelection
-                                          ? "rounded-s-[0.1em]"
-                                          : ""
-                                      } ${
-                                        isSelectedWord &&
-                                        isWordRangeSelectionEnabled &&
-                                        !isNextInSelection
-                                          ? "rounded-e-[0.1em]"
-                                          : ""
-                                      }`}
-                                      style={
-                                        isWordRangeSelectionEnabled
-                                          ? {
-                                              backgroundImage: isSelectedWord
-                                                ? "linear-gradient(to bottom, hsl(var(--primary) / 0.18), hsl(var(--primary) / 0.18))"
-                                                : "none",
-                                              backgroundSize: "100% 45%",
-                                              backgroundPosition: "0 92%",
-                                              backgroundRepeat: "no-repeat",
-                                              boxShadow: isSelectedWord
-                                                ? "inset 0 -2px 0 0 hsl(var(--primary) / 0.55)"
-                                                : "none",
-                                              opacity: isUnselectedWord ? 0.45 : 1,
-                                              cursor: "pointer",
-                                              fontFamily: "inherit",
-                                              transition:
-                                                "opacity 0.3s ease, box-shadow 0.15s ease",
-                                              WebkitUserSelect: "none",
-                                              userSelect: "none",
-                                            }
-                                          : pageFontName && fontReady
-                                            ? { fontFamily: "inherit" }
-                                            : undefined
-                                      }
-                                      onMouseEnter={(e) => {
-                                        if (
-                                          isWordRangeSelectionEnabled &&
-                                          !isSelectedWord
-                                        ) {
-                                          e.currentTarget.style.backgroundImage =
-                                            "linear-gradient(to bottom, hsl(var(--primary) / 0.1), hsl(var(--primary) / 0.1))";
-                                        }
-                                      }}
-                                      onMouseLeave={(e) => {
-                                        if (
-                                          isWordRangeSelectionEnabled &&
-                                          !isSelectedWord
-                                        ) {
-                                          e.currentTarget.style.backgroundImage = "none";
-                                          e.currentTarget.style.boxShadow = "none";
-                                        }
-                                      }}
-                                      onClick={() =>
-                                        isWordRangeSelectionEnabled &&
-                                        handleSelectableWordClick(wordRangeIndex)
-                                      }
-                                      dangerouslySetInnerHTML={{
-                                        __html:
-                                          pageFontName && fontReady
-                                            ? word.code_v2 || word.text_uthmani
-                                            : word.text_uthmani,
-                                      }}
-                                    />
-                                  )}
-
-                                  {!isAyahNumber && isSelectionStartWord && (
-                                    <span
-                                      role="slider"
-                                      aria-label="Selection start"
-                                      aria-valuemin={1}
-                                      aria-valuemax={totalSelectableWords}
-                                      aria-valuenow={normalizedSelectionStart + 1}
-                                      className={`
-                                        absolute right-0 bottom-0 z-30 translate-x-1/2
-                                        flex flex-col items-center justify-between
-                                        h-[1.4em] w-5 cursor-ew-resize
-                                        transition-transform duration-150 ease-out
-                                        hover:scale-110
-                                        ${activeHandle === "start" ? "scale-125" : ""}
-                                      `}
-                                      style={{
-                                        touchAction: "none",
-                                        WebkitUserSelect: "none",
-                                        userSelect: "none",
-                                        padding: "0 6px",
-                                      }}
-                                      onPointerDown={(event) =>
-                                        startSelectionDrag(event, "start")
-                                      }
-                                    >
-                                      <span
-                                        className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
-                                        style={{
-                                          backgroundColor:
-                                            "hsl(var(--quran-surface-foreground))",
-                                          borderColor: "hsl(var(--quran-surface) / 0.95)",
-                                        }}
-                                      />
-                                      <span
-                                        className="w-[2px] flex-1"
-                                        style={{
-                                          backgroundColor:
-                                            "hsl(var(--quran-surface-foreground) / 0.9)",
-                                        }}
-                                      />
-                                      <span
-                                        className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
-                                        style={{
-                                          backgroundColor:
-                                            "hsl(var(--quran-surface-foreground))",
-                                          borderColor: "hsl(var(--quran-surface) / 0.95)",
-                                        }}
-                                      />
-                                    </span>
-                                  )}
-
-                                  {!isAyahNumber &&
-                                    isSelectionEndWord &&
-                                    !isCollapsedSelection && (
-                                      <span
-                                        role="slider"
-                                        aria-label="Selection end"
-                                        aria-valuemin={1}
-                                        aria-valuemax={totalSelectableWords}
-                                        aria-valuenow={normalizedSelectionEnd + 1}
-                                        className={`
-                                          absolute left-0 bottom-0 z-30 -translate-x-1/2
-                                          flex flex-col items-center justify-between
-                                          h-[1.4em] w-5 cursor-ew-resize
-                                          transition-transform duration-150 ease-out
-                                          hover:scale-110
-                                          ${activeHandle === "end" ? "scale-125" : ""}
-                                        `}
-                                        style={{
-                                          touchAction: "none",
-                                          WebkitUserSelect: "none",
-                                          userSelect: "none",
-                                          padding: "0 6px",
-                                        }}
-                                        onPointerDown={(event) =>
-                                          startSelectionDrag(event, "end")
-                                        }
-                                      >
-                                        <span
-                                          className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
-                                          style={{
-                                            backgroundColor:
-                                              "hsl(var(--quran-surface-foreground))",
-                                            borderColor:
-                                              "hsl(var(--quran-surface) / 0.95)",
-                                          }}
-                                        />
-                                        <span
-                                          className="w-[2px] flex-1"
-                                          style={{
-                                            backgroundColor:
-                                              "hsl(var(--quran-surface-foreground) / 0.9)",
-                                          }}
-                                        />
-                                        <span
-                                          className="w-2.5 h-2.5 rounded-full border-2 shadow-selection"
-                                          style={{
-                                            backgroundColor:
-                                              "hsl(var(--quran-surface-foreground))",
-                                            borderColor:
-                                              "hsl(var(--quran-surface) / 0.95)",
-                                          }}
-                                        />
-                                      </span>
-                                    )}
-                                  {!isAyahNumber && " "}
-                                </span>
-                              );
-                            })}
-                      </span>
-                    );
-                  })}
-                </div>
-              </Fragment>
-            );
-          })}
         </div>
-
-        {pageNumber && showPageNumber && (
-          <div
-            className={`text-sm font-medium w-full text-center ${
-              imageMode
-                ? "mt-2 pt-2 border-t border-border/20"
-                : "mt-6 pt-4 border-t border-border/30"
-            } ${forcePrimaryText ? "" : "text-muted-foreground"}`}
-            style={
-              forcePrimaryText
-                ? { color: "hsl(var(--primary))", opacity: 0.7 }
-                : imageMode
-                  ? {
-                      color: "hsl(var(--quran-surface-foreground))",
-                      opacity: 0.65,
-                    }
-                  : undefined
-            }
-          >
-            {pageNumber}
-          </div>
-        )}
 
         {selectedVerseKey && (
           <AyahPopover
@@ -770,7 +1002,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             onConvertToImage={handleConvertToImage}
             onStartHifz={() => {
               handleClosePopover();
-              requestHifzFromAyah(selectedSurahNumber, selectedAyahNumber);
+              onRequestHifz?.(selectedSurahNumber, selectedAyahNumber);
             }}
             surahNameAr={selectedSurahNameAr}
             surahNameEn={selectedSurahNameEn}

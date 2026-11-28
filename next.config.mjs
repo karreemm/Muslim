@@ -70,7 +70,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/quran-fonts/:path*",
+        source: "/fonts/:path*",
         headers: [
           {
             key: "Cache-Control",
@@ -80,6 +80,37 @@ const nextConfig = {
       },
       {
         source: "/icons/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      // Vercel ignores query strings for static-file cache keys but includes
+      // the deployment URL; see docs/operations.md for the layout cache.
+      {
+        source: "/layout/:path*",
+        missing: [{ type: "query", key: "v" }],
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, must-revalidate",
+          },
+        ],
+      },
+      {
+        source: "/layout/:path*",
+        has: [{ type: "query", key: "v" }],
         headers: [
           {
             key: "Cache-Control",

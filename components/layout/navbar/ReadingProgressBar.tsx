@@ -6,11 +6,15 @@ import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
 interface ReadingProgressBarProps {
   totalPages?: number;
   loadedPages?: number;
+  currentPage?: number;
+  startPage?: number;
 }
 
 export default function ReadingProgressBar({
   totalPages,
   loadedPages,
+  currentPage,
+  startPage = 1,
 }: ReadingProgressBarProps = {}) {
   const [progress, setProgress] = useState(0);
   const mainNavbarOffset = useMainNavbarOffset();
@@ -64,6 +68,18 @@ export default function ReadingProgressBar({
     };
   }, []);
 
+  const pageProgress =
+    currentPage && totalPages && totalPages > 0
+      ? Math.min(
+          100,
+          Math.max(
+            0,
+            ((currentPage - startPage + 1) / totalPages) * 100,
+          ),
+        )
+      : null;
+  const displayedProgress = pageProgress ?? progress;
+
   return (
     <div
       className="fixed left-0 right-0 z-30 h-1 bg-transparent transition-[top] duration-300 ease-in-out"
@@ -74,7 +90,7 @@ export default function ReadingProgressBar({
     >
       <div
         className="h-full bg-player-track-active transition-[width] duration-75 ease-out"
-        style={{ width: `${progress}%` }}
+        style={{ width: `${displayedProgress}%` }}
       />
     </div>
   );

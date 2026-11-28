@@ -20,7 +20,6 @@ vi.mock("@/hooks/readQuran/useQuranPageFont", () => ({
     fontReady: false,
     fontLoadTried: true,
     pageFontName: null,
-    isSpecialPage: false,
   }),
 }));
 

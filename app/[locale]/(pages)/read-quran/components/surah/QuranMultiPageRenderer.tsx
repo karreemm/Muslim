@@ -1,143 +1,219 @@
 "use client";
 
-import { memo, useRef, useEffect } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import QuranPageRenderer from "../general/QuranPageRenderer";
+import { QuranPageSlot } from "@/components/quran/QuranPageSlot";
 import { useQuranPages } from "@/hooks/readQuran/useQuranPages";
+import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
+import { useQuranViewportAnchor } from "@/hooks/readQuran/useQuranViewportAnchor";
+import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
+import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
-
-interface SurahHeaderInfo {
-  surahNumber: number;
-  firstAyah: number;
-  lastAyah: number;
-}
+import { prefetchQuranPage } from "@/lib/quranLayout/client";
 
 interface QuranMultiPageRendererProps {
-  verses: any[];
+  pageNumbers: number[];
+  surahNumber: number;
   fontSize: number;
   lineHeight: number;
-  surahHeaders?: SurahHeaderInfo[];
-  onLoadedPagesChange?: (loadedPages: number, totalPages: number) => void;
+  highlightedAyahNumber?: number;
+  prependSurahHeaders?: { surahNumber: number }[];
+  onActivePageChange?: (pageNumber: number) => void;
 }
 
+const SCROLL_MARGIN_TOP =
+  "calc(64px + var(--quran-reading-controls-height, 0px) + 1rem)";
+
 const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
-  ({ verses, fontSize, lineHeight, surahHeaders, onLoadedPagesChange }) => {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const lastScrolledTargetRef = useRef<string | null>(null);
-    const lastScrolledPageRef = useRef<string | null>(null);
+  ({
+    pageNumbers,
+    surahNumber,
+    fontSize,
+    lineHeight,
+    highlightedAyahNumber = 0,
+    prependSurahHeaders,
+    onActivePageChange,
+  }) => {
+    const { index } = useQuranLayoutIndex();
+    const { sortedPageNumbers, highlightedPage, queryTarget, seekTarget } =
+      useQuranPages({
+        pageNumbers,
+        highlightedSurahNumber: surahNumber,
+        highlightedAyahNumber,
+      });
+    const effectiveSeekTarget =
+      seekTarget?.key.startsWith("audio:")
+        ? seekTarget
+        : queryTarget ?? seekTarget;
+    const [seekCompleted, setSeekCompleted] = useState(false);
     const {
-      pages,
-      sortedPageNumbers,
-      visiblePages,
-      highlightedAyahNumber,
-      highlightedPage,
-    } = useQuranPages(verses, onLoadedPagesChange);
+      surahNumber: audioSurahNumber,
+      activeAyahIndex: audioAyahIndex,
+      isPlayerVisible,
+      requestHifzFromAyah,
+    } = useQuranAudio();
+    const activeAudioAyah = isPlayerVisible ? audioAyahIndex + 1 : 0;
+    const activeAudioPage =
+      isPlayerVisible && audioSurahNumber
+        ? index?.verseToPages[`${audioSurahNumber}:${activeAudioAyah}`]?.[0]
+        : undefined;
 
-    const nextPageNumber = sortedPageNumbers[visiblePages]
-      ? parseInt(sortedPageNumbers[visiblePages])
-      : undefined;
+    const pageMetaMap = useMemo(() => {
+      return new Map((index?.pages ?? []).map((page) => [page.page, page]));
+    }, [index]);
+
+    const estimatePageHeight = useCallback(
+      (pageNumber: number) => {
+        const meta = pageMetaMap.get(pageNumber);
+        const lineHeightPx = fontSize * lineHeight;
+        const header = meta?.hasSurahName ? fontSize * 2.8 : 0;
+        const basmala = meta?.hasBasmala ? fontSize * 3.6 : 0;
+        const ayahLines = meta?.ayahLineCount ?? 15;
+        const footer = fontSize * 1.4;
+        const padding = 50;
+        const cardMargin = 24;
+        return Math.max(
+          300,
+          Math.round(
+            header +
+              basmala +
+              ayahLines * (lineHeightPx + 8) +
+              footer +
+              padding +
+              cardMargin,
+          ),
+        );
+      },
+      [fontSize, lineHeight, pageMetaMap],
+    );
+
+    const nextPageNumber = useMemo(() => {
+      if (!effectiveSeekTarget) return sortedPageNumbers[1];
+      const targetIndex = sortedPageNumbers.indexOf(effectiveSeekTarget.page);
+      if (targetIndex === -1) return sortedPageNumbers[1];
+      return sortedPageNumbers[targetIndex + 2] ?? sortedPageNumbers[targetIndex + 1];
+    }, [effectiveSeekTarget, sortedPageNumbers]);
+
+    const previousPageNumber = useMemo(() => {
+      if (!effectiveSeekTarget) return undefined;
+      const targetIndex = sortedPageNumbers.indexOf(effectiveSeekTarget.page);
+      return targetIndex > 0 ? sortedPageNumbers[targetIndex - 1] : undefined;
+    }, [effectiveSeekTarget, sortedPageNumbers]);
+
     useQuranFontPrefetch(nextPageNumber);
+    useQuranFontPrefetch(previousPageNumber);
+    useEffect(() => {
+      prefetchQuranPage(nextPageNumber);
+    }, [nextPageNumber]);
+    useEffect(() => {
+      prefetchQuranPage(previousPageNumber);
+    }, [previousPageNumber]);
+
+    const forcePages = useMemo(() => {
+      if (!effectiveSeekTarget) return new Set<number>();
+      const targetIndex = sortedPageNumbers.indexOf(effectiveSeekTarget.page);
+      if (targetIndex === -1) return new Set<number>();
+      return new Set(
+        [
+          sortedPageNumbers[targetIndex - 1],
+          sortedPageNumbers[targetIndex],
+          sortedPageNumbers[targetIndex + 1],
+        ].filter((page): page is number => page !== undefined),
+      );
+    }, [effectiveSeekTarget, sortedPageNumbers]);
+
+    const pageFilter = useMemo(
+      () => ({ kind: "surah" as const, surahNumber }),
+      [surahNumber],
+    );
+
+    const containerRef = useRef<HTMLDivElement>(null);
+    const preferredAnchorId = effectiveSeekTarget
+      ? `ayah-${effectiveSeekTarget.ayahNumber}-${effectiveSeekTarget.surahNumber}`
+      : undefined;
+    useQuranViewportAnchor(containerRef, preferredAnchorId);
+
+    useActiveQuranPage(sortedPageNumbers, onActivePageChange);
 
     useEffect(() => {
-      lastScrolledTargetRef.current = null;
-      lastScrolledPageRef.current = null;
-    }, [highlightedAyahNumber, highlightedPage]);
+      setSeekCompleted(false);
+    }, [effectiveSeekTarget?.key]);
 
     useEffect(() => {
-      if (highlightedAyahNumber > 0 && highlightedPage > 0) {
-        const pageIndex = sortedPageNumbers.indexOf(highlightedPage.toString());
-        if (pageIndex === -1 || visiblePages < pageIndex + 1) {
+      if (!effectiveSeekTarget) return;
+
+      let cancelled = false;
+      let retries = 0;
+
+      const pageElement = document.getElementById(
+        `page-${effectiveSeekTarget.page}`,
+      );
+      pageElement?.scrollIntoView({ behavior: "auto", block: "start" });
+
+      const ayahId = `ayah-${effectiveSeekTarget.ayahNumber}-${effectiveSeekTarget.surahNumber}`;
+      const maxRetries = 80;
+
+      const tryScroll = () => {
+        if (cancelled) return;
+        const ayahElement = document.getElementById(ayahId);
+        if (ayahElement) {
+          ayahElement.scrollIntoView({ behavior: "auto", block: "center" });
+          setSeekCompleted(true);
           return;
         }
-
-        // Jump to the page as soon as it is mounted. Page fonts load lazily, so
-        // waiting for the exact ayah can take several seconds on a long surah.
-        if (lastScrolledPageRef.current !== highlightedPage.toString()) {
-          const pageElement = document.getElementById(`page-${highlightedPage}`);
-          if (pageElement) {
-            lastScrolledPageRef.current = highlightedPage.toString();
-            pageElement.scrollIntoView({ behavior: "auto", block: "start" });
-          }
+        if (retries < maxRetries) {
+          retries += 1;
+          setTimeout(tryScroll, 100);
+        } else {
+          setSeekCompleted(true);
         }
+      };
 
-        const matchingVerse = verses?.find(
-          (verse) =>
-            parseInt(verse.verse_key?.split(":")[1] || "0") === highlightedAyahNumber,
-        );
+      const timer = setTimeout(tryScroll, 120);
 
-        if (matchingVerse) {
-          const surahNum = matchingVerse.verse_key?.split(":")[0];
-          const ayahId = `ayah-${highlightedAyahNumber}-${surahNum}`;
-          const targetKey = `${ayahId}:${highlightedPage}`;
-
-          if (lastScrolledTargetRef.current === targetKey) {
-            return;
-          }
-
-          let retries = 0;
-          // Deep links can land on a page whose font loads after the first
-          // render, and the reader mounts pages progressively. Keep trying long
-          // enough to cover that instead of giving up and leaving the user at
-          // the top of the surah.
-          const maxRetries = 80;
-          let cancelled = false;
-
-          const tryScroll = () => {
-            if (cancelled) return;
-
-            const ayahElement = document.getElementById(ayahId);
-            if (ayahElement) {
-              lastScrolledTargetRef.current = targetKey;
-              // Jump instead of smooth-scrolling: a deep link can be tens of
-              // thousands of pixels down, and smooth scrolling there looks like
-              // nothing happened.
-              ayahElement.scrollIntoView({
-                behavior: "auto",
-                block: "center",
-              });
-              return;
-            }
-
-            if (retries < maxRetries) {
-              retries += 1;
-              setTimeout(tryScroll, 100);
-            }
-          };
-
-          const scrollTimer = setTimeout(tryScroll, 120);
-
-          return () => {
-            cancelled = true;
-            clearTimeout(scrollTimer);
-          };
-        }
-      }
-    }, [highlightedPage, highlightedAyahNumber, verses, visiblePages, sortedPageNumbers]);
+      return () => {
+        cancelled = true;
+        clearTimeout(timer);
+      };
+    }, [effectiveSeekTarget]);
 
     return (
-      <div ref={containerRef} className="flex flex-col gap-8 w-full items-center">
-        {sortedPageNumbers.slice(0, visiblePages).map((pageNum) => (
-          <div
-            key={pageNum}
-            id={`page-${pageNum}`}
-            className="w-full flex justify-center"
+      <div
+        ref={containerRef}
+        className="flex flex-col gap-8 w-full items-center"
+        style={{ overflowAnchor: "none" }}
+      >
+        {sortedPageNumbers.map((pageNumber) => (
+          <QuranPageSlot
+            key={pageNumber}
+            pageNumber={pageNumber}
+            estimatedHeight={estimatePageHeight(pageNumber)}
+            scrollMarginTop={SCROLL_MARGIN_TOP}
+            forceMount={forcePages.has(pageNumber)}
+            suspendMount={!!effectiveSeekTarget && !seekCompleted}
           >
             <QuranPageRenderer
-              verses={pages[parseInt(pageNum)]}
               fontSize={fontSize}
               lineHeight={lineHeight}
-              pageNumber={parseInt(pageNum)}
+              pageNumber={pageNumber}
+              filter={pageFilter}
+              highlightedSurahNumber={surahNumber}
               highlightedAyahNumber={
-                parseInt(pageNum) === highlightedPage ? highlightedAyahNumber : 0
+                pageNumber === highlightedPage ? highlightedAyahNumber : 0
               }
-              surahHeaders={surahHeaders}
+              playingSurahNumber={
+                pageNumber === activeAudioPage ? audioSurahNumber ?? 0 : 0
+              }
+              playingAyahNumber={
+                pageNumber === activeAudioPage ? activeAudioAyah : 0
+              }
+              onRequestHifz={requestHifzFromAyah}
+              prependSurahHeaders={
+                pageNumber === sortedPageNumbers[0] ? prependSurahHeaders : undefined
+              }
             />
-          </div>
+          </QuranPageSlot>
         ))}
-        {visiblePages < sortedPageNumbers.length && (
-          <div className="w-full text-center py-6">
-            <p className="text-muted-foreground">...</p>
-          </div>
-        )}
       </div>
     );
   },

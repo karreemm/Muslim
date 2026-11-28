@@ -64,6 +64,31 @@ not duplicate them in the dashboard. Production strips `console.log`/`debug`.
 **Rollback:** Vercel → Deployments → previous → Promote to Production. Then revert
 the commit. Database changes are additive, so no schema rollback is needed.
 
+## Quran layout cache
+
+The generated layout is static under `public/layout/`: `index.json`,
+`pages/{1..604}.json`, and the build/validation reports. The app requests every
+layout file with `?v=<content hash>` from `lib/quranLayout/generated.ts`.
+`next.config.mjs` sends `Cache-Control: public, max-age=31536000, immutable` only
+when `?v=` is present; requests without it get `no-cache, must-revalidate`.
+
+Vercel's CDN cache key includes the deployment URL but ignores query strings for
+static files
+([Vercel cache keys](https://vercel.com/docs/caching/cdn-cache/purge)). A new
+deployment therefore gets fresh static entries, while `?v=` still separates
+browser caches. If the layout is served by another CDN, confirm that CDN includes
+the query string in its cache key; otherwise rely on deployment-scoped
+invalidation.
+
+Regenerate with `npm run build:quran-layout`; use
+`npm run build:quran-layout:rehash` when only build logic changed and the
+committed data is unchanged. `npm run check:quran-layout` fails if the files and
+the generated hash disagree and runs in CI without the QUL sources.
+
+The QUL files needed only for a full regeneration live in `data/layout/` and are
+not tracked in Git. See `data/layout/README.md` for the exact filenames and
+download links. Normal builds, tests, CI, and deployment do not need them.
+
 ## Monitoring
 
 Vercel function logs are the only sink (no external tracker). Watch for:

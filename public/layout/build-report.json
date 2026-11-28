@@ -1,0 +1,82 @@
+{
+  "version": "d114ee92d207",
+  "pageCount": 604,
+  "lineCount": 9046,
+  "ayahLineCount": 8820,
+  "basmalaLineCount": 112,
+  "surahNameLineCount": 114,
+  "wordCount": 83668,
+  "apiWordCount": 83665,
+  "logicalWordCount": 83665,
+  "verseCount": 6236,
+  "splitVerses": [
+    {
+      "verse_key": "8:6",
+      "api_position": 4,
+      "api_text_uthmani": "بَعْدَ مَا",
+      "qul_words": [
+        {
+          "id": 23780,
+          "location": "8:6:4",
+          "code_v2": "ﲌ"
+        },
+        {
+          "id": 23781,
+          "location": "8:6:5",
+          "code_v2": "ﲍ"
+        }
+      ]
+    },
+    {
+      "verse_key": "13:37",
+      "api_position": 8,
+      "api_text_uthmani": "بَعْدَ مَا",
+      "qul_words": [
+        {
+          "id": 34301,
+          "location": "13:37:8",
+          "code_v2": "ﱿ"
+        },
+        {
+          "id": 34302,
+          "location": "13:37:9",
+          "code_v2": "ﲀ"
+        }
+      ]
+    },
+    {
+      "verse_key": "2:181",
+      "api_position": 3,
+      "api_text_uthmani": "بَعْدَ مَا",
+      "qul_words": [
+        {
+          "id": 3476,
+          "location": "2:181:3",
+          "code_v2": "ﳀ"
+        },
+        {
+          "id": 3477,
+          "location": "2:181:4",
+          "code_v2": "ﳁ"
+        }
+      ]
+    }
+  ],
+  "wordCountDifferences": [
+    {
+      "verse_key": "8:6",
+      "qul_words": 13,
+      "api_words": 12
+    },
+    {
+      "verse_key": "13:37",
+      "qul_words": 21,
+      "api_words": 20
+    },
+    {
+      "verse_key": "2:181",
+      "qul_words": 15,
+      "api_words": 14
+    }
+  ]
+}

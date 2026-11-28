@@ -30,7 +30,11 @@ export default defineConfig({
     },
     {
       name: "webkit",
-      testMatch: ["**/cross-browser.spec.ts"],
+      testMatch: [
+        "**/cross-browser.spec.ts",
+        "**/quran-rotation.spec.ts",
+        "**/quran-justification.spec.ts",
+      ],
       use: { ...devices["Desktop Safari"] },
     },
   ],

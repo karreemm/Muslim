@@ -7,7 +7,7 @@ export type RouteQuote = {
   text: string;
   /** Glyph text for the QCF page font, one entry per word. */
   codeV2: readonly string[];
-  /** Madinah mushaf page, selects /quran-fonts/p{page}.woff2. */
+  /** Madinah mushaf page, selects /fonts/pages/p{page}.woff2. */
   page: number;
   surah: number;
   ayah: number;
