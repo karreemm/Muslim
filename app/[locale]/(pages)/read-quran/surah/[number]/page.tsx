@@ -34,6 +34,7 @@ export default function SurahPage() {
   const { fontSize, lineHeight } = useContainerFontSize(quranContentRef);
 
   const [currentPage, setCurrentPage] = useState<number | null>(null);
+  const [lineProgress, setLineProgress] = useState<number | null>(0);
 
   const currentSurah = navigation.navigationData.current as SurahData | undefined;
   const nextSurah = navigation.navigationData.next as SurahData | undefined;
@@ -65,6 +66,7 @@ export default function SurahPage() {
         totalPages={pageNumbers.length || undefined}
         currentPage={currentPage ?? pageNumbers[0]}
         startPage={pageNumbers[0]}
+        lineProgress={lineProgress}
       />
 
       <PageShell
@@ -115,6 +117,7 @@ export default function SurahPage() {
             highlightedAyahNumber={highlightedAyahNumber}
             prependSurahHeaders={prependSurahHeaders}
             onActivePageChange={setCurrentPage}
+            onLineProgressChange={setLineProgress}
           />
         </div>
       </PageShell>

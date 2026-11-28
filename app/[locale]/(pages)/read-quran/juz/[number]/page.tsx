@@ -32,6 +32,7 @@ export default function JuzPage() {
   const { fontSize, lineHeight } = useContainerFontSize(quranContentRef);
 
   const [currentPage, setCurrentPage] = useState<number | null>(null);
+  const [lineProgress, setLineProgress] = useState<number | null>(0);
 
   const nextJuz = navigation.navigationData.next as JuzData | undefined;
   const prevJuz = navigation.navigationData.prev as JuzData | undefined;
@@ -74,6 +75,7 @@ export default function JuzPage() {
         totalPages={pageNumbers.length || undefined}
         currentPage={currentPage ?? pageNumbers[0]}
         startPage={pageNumbers[0]}
+        lineProgress={lineProgress}
       />
 
       <PageShell
@@ -122,6 +124,7 @@ export default function JuzPage() {
             lineHeight={lineHeight}
             prependSurahHeaders={prependSurahHeaders}
             onActivePageChange={setCurrentPage}
+            onLineProgressChange={setLineProgress}
           />
         </div>
       </PageShell>

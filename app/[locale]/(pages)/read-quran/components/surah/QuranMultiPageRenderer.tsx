@@ -7,6 +7,7 @@ import { useQuranPages } from "@/hooks/readQuran/useQuranPages";
 import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useQuranViewportAnchor } from "@/hooks/readQuran/useQuranViewportAnchor";
 import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
+import { useQuranLineProgress } from "@/hooks/readQuran/useQuranLineProgress";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
@@ -19,6 +20,7 @@ interface QuranMultiPageRendererProps {
   highlightedAyahNumber?: number;
   prependSurahHeaders?: { surahNumber: number }[];
   onActivePageChange?: (pageNumber: number) => void;
+  onLineProgressChange?: (progress: number | null) => void;
 }
 
 const SCROLL_MARGIN_TOP =
@@ -33,6 +35,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
     highlightedAyahNumber = 0,
     prependSurahHeaders,
     onActivePageChange,
+    onLineProgressChange,
   }) => {
     const { index } = useQuranLayoutIndex();
     const { sortedPageNumbers, highlightedPage, queryTarget, seekTarget } =
@@ -134,6 +137,17 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
     useQuranViewportAnchor(containerRef, preferredAnchorId);
 
     useActiveQuranPage(sortedPageNumbers, onActivePageChange);
+
+    const surahProgress = index?.surahs.find(
+      (surah) => surah.number === surahNumber,
+    );
+    useQuranLineProgress({
+      containerRef,
+      startPage: surahProgress?.startPage,
+      pageLineCounts: surahProgress?.pageLineCounts,
+      totalLines: surahProgress?.lineCount,
+      onProgressChange: onLineProgressChange,
+    });
 
     useEffect(() => {
       setSeekCompleted(false);

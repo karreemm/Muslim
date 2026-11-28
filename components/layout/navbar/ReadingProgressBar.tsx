@@ -8,6 +8,7 @@ interface ReadingProgressBarProps {
   loadedPages?: number;
   currentPage?: number;
   startPage?: number;
+  lineProgress?: number | null;
 }
 
 export default function ReadingProgressBar({
@@ -15,6 +16,7 @@ export default function ReadingProgressBar({
   loadedPages,
   currentPage,
   startPage = 1,
+  lineProgress,
 }: ReadingProgressBarProps = {}) {
   const [progress, setProgress] = useState(0);
   const mainNavbarOffset = useMainNavbarOffset();
@@ -78,7 +80,7 @@ export default function ReadingProgressBar({
           ),
         )
       : null;
-  const displayedProgress = pageProgress ?? progress;
+  const displayedProgress = lineProgress ?? pageProgress ?? progress;
 
   return (
     <div
