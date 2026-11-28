@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPalette, faChevronDown, faCheck } from "@fortawesome/free-solid-svg-icons";
+
 import { usePalette } from "../../../context/general/PaletteContext";
 import { useLanguage } from "../../../context/general/LanguageContext";
 import { PALETTE_PRESETS, PaletteMode } from "@/utils/paletteEngine";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { IconCheck, IconChevronDown, IconPalette } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type Props = { className?: string };
 
@@ -89,8 +90,8 @@ export default function PaletteDropdown({ className = "" }: Props) {
           className="w-3.5 h-3.5 rounded-full border border-white/40 flex-shrink-0"
           style={{ background: `hsl(${sliderHue},70%,48%)` }}
         />
-        <FontAwesomeIcon
-          icon={faChevronDown}
+        <AppIcon
+          icon={IconChevronDown}
           className={`text-xs text-muted-foreground transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
@@ -104,7 +105,7 @@ export default function PaletteDropdown({ className = "" }: Props) {
           }`}
         >
           <div className="flex items-center gap-2 border-b border-border/50 px-3 py-2.5 bg-muted/30">
-            <FontAwesomeIcon icon={faPalette} className="text-xs text-primary" />
+            <AppIcon icon={IconPalette} className="text-xs text-primary" />
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t("common.palette")}
             </span>
@@ -130,8 +131,8 @@ export default function PaletteDropdown({ className = "" }: Props) {
                     }}
                   >
                     {isActive && (
-                      <FontAwesomeIcon
-                        icon={faCheck}
+                      <AppIcon
+                        icon={IconCheck}
                         className="absolute inset-0 m-auto text-[8px] text-white"
                       />
                     )}

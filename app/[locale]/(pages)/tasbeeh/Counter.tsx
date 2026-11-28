@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faAngleUp, faAngleDown, faRotateRight } from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useTasbeeh } from "../../../../context/features/TasbeehContext";
 import { toArabicNumber, toEnglishNumber } from "../../../../utils/helpers";
@@ -12,6 +11,8 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
+import { IconChevronDown, IconChevronUp, IconRotateClockwise } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 const Counter = () => {
   const { language } = useLanguage();
@@ -130,7 +131,7 @@ const Counter = () => {
                   title={t("common.reset")}
                   aria-label={t("common.reset")}
                 >
-                  <FontAwesomeIcon icon={faRotateRight} className="text-lg" />
+                  <AppIcon icon={IconRotateClockwise} className="text-lg" />
                 </button>
               </div>
             </div>
@@ -206,8 +207,8 @@ const Counter = () => {
                   aria-label={t("tasbeeh.decrement")}
                   className={`group w-16 h-16 lg:w-20 lg:h-20 rounded-full flex justify-center items-center bg-muted border-2 border-border shadow-lg transition-all duration-200 active:scale-95 ${count === 0 ? "opacity-50 cursor-not-allowed" : "hover:border-primary/50 hover:shadow-xl hover:-translate-y-1"} ${isButtonDownClicked ? "scale-95 border-accent" : ""}`}
                 >
-                  <FontAwesomeIcon
-                    icon={faAngleDown}
+                  <AppIcon
+                    icon={IconChevronDown}
                     className={`text-2xl lg:text-3xl text-muted-foreground transition-all duration-200 ${isButtonDownClicked ? "text-accent scale-110" : "group-hover:text-foreground"}`}
                   />
                 </button>
@@ -223,8 +224,8 @@ const Counter = () => {
                   <div className="absolute inset-6 rounded-full border-2 border-primary-foreground/10" />
 
                   <div className="flex flex-col items-center gap-1">
-                    <FontAwesomeIcon
-                      icon={faAngleUp}
+                    <AppIcon
+                      icon={IconChevronUp}
                       className={`text-5xl lg:text-6xl text-primary-foreground transition-transform duration-200 ${isButtonUpClicked ? "scale-110" : "group-hover:-translate-y-1"}`}
                     />
                     <span className="text-primary-foreground/80 text-xs lg:text-sm font-medium">

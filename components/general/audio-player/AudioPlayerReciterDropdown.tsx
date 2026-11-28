@@ -1,11 +1,11 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, faMicrophone } from "@fortawesome/free-solid-svg-icons";
 import { reciters } from "@/constants/recitersData";
 import PlayerIconButton from "@/components/general/PlayerIconButton";
 import { STORAGE_KEYS, writeString } from "@/lib/storage";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { IconChevronDown, IconMicrophone } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AudioPlayerReciterDropdownProps {
   language: string;
@@ -56,8 +56,8 @@ export default function AudioPlayerReciterDropdown({
         >
           <div className="w-2 h-2 rounded-full bg-primary" />
           <span>{reciterName}</span>
-          <FontAwesomeIcon
-            icon={faChevronDown}
+          <AppIcon
+            icon={IconChevronDown}
             className={`text-xs transition-transform duration-200 ${showReciterDropdown ? "rotate-180" : ""}`}
           />
         </button>
@@ -69,7 +69,7 @@ export default function AudioPlayerReciterDropdown({
           tooltip={t("listenQuran.player.changeReciter")}
           className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${showReciterDropdown && !isListenPage ? "text-primary bg-secondary ring-2 ring-primary/20" : isListenPage ? "cursor-not-allowed text-muted-foreground/40" : "text-muted-foreground hover:text-primary hover:bg-secondary"}`}
         >
-          <FontAwesomeIcon icon={faMicrophone} className="text-sm" />
+          <AppIcon icon={IconMicrophone} className="text-sm" />
         </PlayerIconButton>
       )}
 

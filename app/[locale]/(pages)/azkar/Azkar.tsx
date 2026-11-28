@@ -8,38 +8,38 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { useZekrCounter } from "@/context/features/ZekrCounterContext";
 import { fetchAzkarCategoryCount } from "@/lib/services/azkar/GetAzkar";
 import { toArabicNumber } from "@/utils/helpers";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSun,
-  faMoon,
-  faPrayingHands,
-  faBed,
-  faStarAndCrescent,
-  faBookOpen,
-  faAlarmClock,
-  faBookQuran,
-  faScroll,
-  faArrowRight,
-  faArrowLeft,
-  faCheckCircle,
-} from "@fortawesome/free-solid-svg-icons";
-import { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+
 import { CategoryCardSkeleton } from "./components/CategoryCardSkeleton";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
+import {
+  IconAlarm,
+  IconArrowLeft,
+  IconArrowRight,
+  IconBed,
+  IconBook,
+  IconBook2,
+  IconCircleCheckFilled,
+  IconMoon,
+  IconPray,
+  IconScript,
+  IconSun,
+} from "@tabler/icons-react";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
-const categoryIcons: Record<string, IconDefinition> = {
-  morning_azkar: faSun,
-  evening_azkar: faMoon,
-  post_salah_azkar: faPrayingHands,
-  tasbeeh: faStarAndCrescent,
-  sleep_azkar: faBed,
-  wake_up_azkar: faAlarmClock,
-  quranic_duas: faBookQuran,
-  prophets_duas: faScroll,
-  default: faBookOpen,
+const categoryIcons: Record<string, TablerIcon> = {
+  morning_azkar: IconSun,
+  evening_azkar: IconMoon,
+  post_salah_azkar: IconPray,
+  tasbeeh: IconMoon,
+  sleep_azkar: IconBed,
+  wake_up_azkar: IconAlarm,
+  quranic_duas: IconBook,
+  prophets_duas: IconScript,
+  default: IconBook2,
 };
 
 export default function AzkarCategoriesPage() {
@@ -126,7 +126,7 @@ export default function AzkarCategoriesPage() {
                         : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110"
                     }`}
                   >
-                    <FontAwesomeIcon icon={icon} className="text-2xl" />
+                    <AppIcon icon={icon} className="text-2xl" />
                   </div>
 
                   <div className="flex-1">
@@ -148,8 +148,8 @@ export default function AzkarCategoriesPage() {
                         / {display(totalCount)} {t("azkar.completed")}
                       </span>
                       {isCategoryDone && (
-                        <FontAwesomeIcon
-                          icon={faCheckCircle}
+                        <AppIcon
+                          icon={IconCircleCheckFilled}
                           className="mx-2 text-primary"
                         />
                       )}
@@ -158,8 +158,8 @@ export default function AzkarCategoriesPage() {
 
                   <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <FontAwesomeIcon
-                        icon={isArabic ? faArrowLeft : faArrowRight}
+                      <AppIcon
+                        icon={isArabic ? IconArrowLeft : IconArrowRight}
                         className="text-sm"
                       />
                     </div>

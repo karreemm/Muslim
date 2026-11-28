@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload } from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "@/context/general/LanguageContext";
 import { usePalette } from "@/context/general/PaletteContext";
 import { useTheme } from "@/context/general/ThemeContext";
@@ -16,6 +15,8 @@ import AyahImagePreview from "./components/AyahImagePreview";
 import AyahSelectorSection from "./components/AyahSelectorSection";
 import { surahNames } from "@/constants/quranData";
 import { toArabicNumber } from "@/utils/helpers";
+import { IconDownload } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function GenerateAyahImage() {
   const { language } = useLanguage();
@@ -266,7 +267,7 @@ export default function GenerateAyahImage() {
               t("generateAyahImage.exporting")
             ) : (
               <span className="inline-flex items-center gap-2">
-                <FontAwesomeIcon icon={faDownload} />
+                <AppIcon icon={IconDownload} />
                 <span className="mt-1">{t("generateAyahImage.downloadPng")}</span>
               </span>
             )}

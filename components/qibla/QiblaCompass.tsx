@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Compass as CompassIcon, Loader2, LocateFixed, MapPin } from "lucide-react";
+
 import GovernorateSelector from "@/app/[locale]/(pages)/prayer-times/components/GovernorateSelector";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -19,6 +19,12 @@ import {
 } from "@/hooks/useQibla";
 import { findNearestGovernorate } from "@/lib/location";
 import { getArrowAlignmentError, normalizeDegrees, toRadians } from "@/lib/qibla";
+import {
+  IconCompass,
+  IconCurrentLocation,
+  IconLoader2,
+  IconMapPin,
+} from "@tabler/icons-react";
 
 const COMPASS_TICKS = Array.from({ length: 36 }, (_, index) => index * 10);
 const COMPASS_NUMBERS = Array.from({ length: 12 }, (_, index) => index * 30);
@@ -307,7 +313,7 @@ export function QiblaCompass() {
             {locationRequesting ? (
               <div className="mb-5 flex w-full max-w-sm items-center justify-center gap-2 rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-sm font-medium text-muted-foreground">
                 <span>{t("qibla.locating")}</span>
-                <Loader2
+                <IconLoader2
                   className="h-4 w-4 motion-safe:animate-spin"
                   aria-hidden="true"
                 />
@@ -320,7 +326,7 @@ export function QiblaCompass() {
                     role="group"
                     aria-label={t("qibla.location")}
                   >
-                    <MapPin
+                    <IconMapPin
                       className="h-4 w-4 shrink-0 text-muted-foreground"
                       aria-hidden="true"
                     />
@@ -387,12 +393,12 @@ export function QiblaCompass() {
                         className="w-full border-primary/30 bg-primary/10 text-foreground hover:bg-primary/15 sm:w-auto sm:min-w-52"
                       >
                         {compassRequesting ? (
-                          <Loader2
+                          <IconLoader2
                             className="h-4 w-4 motion-safe:animate-spin"
                             aria-hidden="true"
                           />
                         ) : (
-                          <CompassIcon className="h-4 w-4" aria-hidden="true" />
+                          <IconCompass className="h-4 w-4" aria-hidden="true" />
                         )}
                         <span>{compassActionLabel}</span>
                       </Button>
@@ -406,7 +412,7 @@ export function QiblaCompass() {
                       size="lg"
                       className="w-full border-primary/30 bg-primary/10 text-foreground hover:bg-primary/15 sm:w-auto sm:min-w-52"
                     >
-                      <LocateFixed className="h-4 w-4" aria-hidden="true" />
+                      <IconCurrentLocation className="h-4 w-4" aria-hidden="true" />
                       <span>{t("qibla.useMyLocation")}</span>
                     </Button>
                   </div>
@@ -576,7 +582,7 @@ export function QiblaCompass() {
                         aria-hidden="true"
                       />
                       <image
-                        href="/qibla/kaaba.png"
+                        href="/images/kaaba.png"
                         x="0"
                         y="0"
                         width="40"

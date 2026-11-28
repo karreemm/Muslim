@@ -8,24 +8,9 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { reciters } from "@/constants/recitersData";
 import { surahNames } from "@/constants/quranData";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import SkipIcon from "@/components/general/audio-player/SkipIcon";
-import {
-  faPlay,
-  faPause,
-  faStepBackward,
-  faStepForward,
-  faDownload,
-  faCheck,
-  faExclamationTriangle,
-  faXmark,
-  faArrowUp,
-  faEllipsisVertical,
-  faVolumeHigh,
-  faVolumeMute,
-  faSpinner,
-  faRepeat,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useSurahData, useAudioPlayer, useSurahDownload } from "@/hooks/listenQuran";
 import PlayerIconButton from "@/components/general/PlayerIconButton";
 import { ClipLoader } from "react-spinners";
@@ -41,6 +26,23 @@ import {
   PLAYBACK_SPEED_OPTIONS,
 } from "@/components/general/audio-player/types";
 import { toArabicNumber } from "@/utils/helpers";
+import {
+  IconAlertTriangle,
+  IconArrowUp,
+  IconCheck,
+  IconDotsVertical,
+  IconDownload,
+  IconLoader2,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconPlayerSkipBack,
+  IconPlayerSkipForward,
+  IconRepeat,
+  IconVolume,
+  IconVolumeOff,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface RepeatPanelInitial {
   startAyah?: number;
@@ -664,8 +666,8 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                   className="w-5 h-5 rounded-full flex items-center justify-center shrink-0"
                   style={{ background: "hsl(var(--primary) / 0.12)" }}
                 >
-                  <FontAwesomeIcon
-                    icon={faRepeat}
+                  <AppIcon
+                    icon={IconRepeat}
                     className="text-[10px] animate-spin"
                     style={{
                       color: "hsl(var(--primary))",
@@ -724,7 +726,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                   e.currentTarget.style.color = "hsl(var(--primary) / 0.6)";
                 }}
               >
-                <FontAwesomeIcon icon={faXmark} className="text-[10px]" />
+                <AppIcon icon={IconX} className="text-[10px]" />
               </button>
             </div>
           </div>
@@ -747,23 +749,13 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         <div className="py-2.5 px-4 max-w-7xl mx-auto w-full">
           <div className="flex md:hidden items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
-              <div
-                className={`relative w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground text-sm font-bold shrink-0 shadow-md ${isPlaying ? "animate-pulse" : ""}`}
-              >
-                {surahNumber}
-                {isPlaying && (
-                  <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-live rounded-full border-2 border-background animate-pulse" />
-                )}
-                {loading && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-primary/80 rounded-xl">
-                    <ClipLoader color="hsl(var(--primary-foreground))" size={16} />
-                  </div>
-                )}
-              </div>
               <div className="min-w-0 flex flex-col justify-center flex-1">
-                <h3 className="text-sm font-bold text-foreground truncate leading-tight">
-                  {t("listenQuran.player.surahWithName", { name: surahName })}
-                </h3>
+                <div className="flex items-center gap-2 min-w-0">
+                  {loading && <ClipLoader color="hsl(var(--primary))" size={12} />}
+                  <h3 className="text-sm font-bold text-foreground truncate leading-tight">
+                    {t("listenQuran.player.surahWithName", { name: surahName })}
+                  </h3>
+                </div>
                 <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
                   <span className="truncate font-medium">{reciterName}</span>
                 </div>
@@ -778,7 +770,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     tooltip={t("listenQuran.player.close")}
                     className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
                   >
-                    <FontAwesomeIcon icon={faXmark} className="text-xs" />
+                    <AppIcon icon={IconX} className="text-xs" />
                   </PlayerIconButton>
                   <div className="w-px h-5 bg-border mx-1" />
                 </>
@@ -792,7 +784,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     tooltip={t("listenQuran.player.previousVerse")}
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${prevAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary"}`}
                   >
-                    <FontAwesomeIcon icon={faStepBackward} className="text-xs" />
+                    <AppIcon icon={IconPlayerSkipBack} className="text-xs" />
                   </PlayerIconButton>
 
                   <PlayerIconButton
@@ -802,13 +794,10 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     className={`w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/25 transition-all active:scale-95 ${isBuffering ? "opacity-80" : "hover:scale-105"}`}
                   >
                     {isBuffering ? (
-                      <FontAwesomeIcon
-                        icon={faSpinner}
-                        className="animate-spin text-sm"
-                      />
+                      <AppIcon icon={IconLoader2} className="animate-spin text-sm" />
                     ) : (
-                      <FontAwesomeIcon
-                        icon={isPlaying ? faPause : faPlay}
+                      <AppIcon
+                        icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
                         className={`text-sm ${!isPlaying ? "ml-0.5" : ""}`}
                       />
                     )}
@@ -820,7 +809,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     disabled={nextAyahDisabled}
                     className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${nextAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary"}`}
                   >
-                    <FontAwesomeIcon icon={faStepForward} className="text-xs" />
+                    <AppIcon icon={IconPlayerSkipForward} className="text-xs" />
                   </PlayerIconButton>
                 </>
               ) : (
@@ -840,13 +829,10 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     className={`w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/25 transition-all active:scale-95 ${isBuffering ? "opacity-80" : "hover:scale-105"}`}
                   >
                     {isBuffering ? (
-                      <FontAwesomeIcon
-                        icon={faSpinner}
-                        className="animate-spin text-sm"
-                      />
+                      <AppIcon icon={IconLoader2} className="animate-spin text-sm" />
                     ) : (
-                      <FontAwesomeIcon
-                        icon={isPlaying ? faPause : faPlay}
+                      <AppIcon
+                        icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
                         className={`text-sm ${!isPlaying ? "ml-0.5" : ""}`}
                       />
                     )}
@@ -869,31 +855,20 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                 onClick={() => setShowMobileSheet(true)}
                 className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-all"
               >
-                <FontAwesomeIcon icon={faEllipsisVertical} className="text-xs" />
+                <AppIcon icon={IconDotsVertical} className="text-xs" />
               </PlayerIconButton>
             </div>
           </div>
 
           <div className="hidden md:flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div
-                className={`relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground font-bold shrink-0 shadow-md ${isPlaying ? "animate-pulse" : ""}`}
-              >
-                {surahNumber}
-                {isPlaying && (
-                  <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-live rounded-full border-2 border-background animate-pulse" />
-                )}
-                {loading && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-primary/80 rounded-xl">
-                    <ClipLoader color="hsl(var(--primary-foreground))" size={18} />
-                  </div>
-                )}
-              </div>
-
               <div className="min-w-0 flex flex-col justify-center">
-                <h3 className="text-base font-bold text-foreground truncate leading-tight">
-                  {t("listenQuran.player.surahWithName", { name: surahName })}
-                </h3>
+                <div className="flex items-center gap-2 min-w-0">
+                  {loading && <ClipLoader color="hsl(var(--primary))" size={12} />}
+                  <h3 className="text-base font-bold text-foreground truncate leading-tight">
+                    {t("listenQuran.player.surahWithName", { name: surahName })}
+                  </h3>
+                </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                   <span className="truncate font-medium">{reciterName}</span>
                   <span className="text-border">|</span>
@@ -914,7 +889,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                 tooltip={t("listenQuran.player.previousVerse")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${prevAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary hover:scale-110 active:scale-95"}`}
               >
-                <FontAwesomeIcon icon={faStepBackward} className="text-sm" />
+                <AppIcon icon={IconPlayerSkipBack} className="text-sm" />
               </PlayerIconButton>
 
               <PlayerIconButton
@@ -935,10 +910,10 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                 className={`w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/30 transition-all duration-200 active:scale-95 ${isBuffering ? "opacity-80 cursor-wait" : "hover:scale-105 hover:shadow-primary/40"}`}
               >
                 {isBuffering ? (
-                  <FontAwesomeIcon icon={faSpinner} className="animate-spin text-base" />
+                  <AppIcon icon={IconLoader2} className="animate-spin text-base" />
                 ) : (
-                  <FontAwesomeIcon
-                    icon={isPlaying ? faPause : faPlay}
+                  <AppIcon
+                    icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
                     className={`text-base ${!isPlaying ? "ml-0.5" : ""}`}
                   />
                 )}
@@ -959,7 +934,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                 tooltip={t("listenQuran.player.nextVerse")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${nextAyahDisabled ? "text-muted-foreground/30 cursor-not-allowed" : "text-foreground hover:text-primary hover:bg-secondary hover:scale-110 active:scale-95"}`}
               >
-                <FontAwesomeIcon icon={faStepForward} className="text-sm" />
+                <AppIcon icon={IconPlayerSkipForward} className="text-sm" />
               </PlayerIconButton>
             </div>
 
@@ -974,8 +949,8 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                 }
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${isMuted ? "text-destructive bg-destructive/10" : "text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110"}`}
               >
-                <FontAwesomeIcon
-                  icon={isMuted ? faVolumeMute : faVolumeHigh}
+                <AppIcon
+                  icon={isMuted ? IconVolumeOff : IconVolume}
                   className="text-sm"
                 />
               </PlayerIconButton>
@@ -1034,13 +1009,13 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                 tooltip={t("listenQuran.player.downloadSurah")}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${downloadStatus === "success" ? "text-success bg-success/10" : downloadStatus === "error" ? "text-destructive bg-destructive/10" : "text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110"}`}
               >
-                <FontAwesomeIcon
+                <AppIcon
                   icon={
                     downloadStatus === "success"
-                      ? faCheck
+                      ? IconCheck
                       : downloadStatus === "error"
-                        ? faExclamationTriangle
-                        : faDownload
+                        ? IconAlertTriangle
+                        : IconDownload
                   }
                   className={`text-sm ${downloadStatus === "downloading" ? "animate-bounce" : ""}`}
                 />
@@ -1054,7 +1029,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                   tooltip={t("listenQuran.player.jumpToAyah")}
                   className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-200 hover:scale-110"
                 >
-                  <FontAwesomeIcon icon={faArrowUp} className="text-sm" />
+                  <AppIcon icon={IconArrowUp} className="text-sm" />
                 </PlayerIconButton>
               )}
 
@@ -1076,7 +1051,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                   tooltip={t("listenQuran.player.repeatMode")}
                   className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${isRepeatModeActive ? "text-primary bg-primary/10 ring-2 ring-primary/20" : "text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110"}`}
                 >
-                  <FontAwesomeIcon icon={faRepeat} className="text-sm" />
+                  <AppIcon icon={IconRepeat} className="text-sm" />
                 </PlayerIconButton>
 
                 {showRepeatDropdown && (
@@ -1108,7 +1083,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     tooltip={t("listenQuran.player.close")}
                     className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all duration-200 hover:rotate-90 ml-1"
                   >
-                    <FontAwesomeIcon icon={faXmark} className="text-base" />
+                    <AppIcon icon={IconX} className="text-base" />
                   </PlayerIconButton>
                 </>
               )}
@@ -1137,7 +1112,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         setPlaybackRate={setPlaybackRate}
         setReciterId={setReciterId}
         mobileSheetRef={mobileSheetRef}
-        surahNumber={surahNumber}
         surahName={surahName}
         reciterName={reciterName}
         currentAyahIndex={currentAyahIndex}

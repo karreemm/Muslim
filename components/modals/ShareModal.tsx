@@ -1,25 +1,23 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faShareNodes,
-  faCopy,
-  faCheck,
-  faLink,
-  faEnvelope,
-  faX,
-} from "@fortawesome/free-solid-svg-icons";
-import {
-  faFacebook,
-  faWhatsapp,
-  faTelegram,
-  faLinkedin,
-  faXTwitter,
-} from "@fortawesome/free-brands-svg-icons";
 import { useState, Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import { useLanguage } from "../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import {
+  IconBrandFacebook,
+  IconBrandLinkedin,
+  IconBrandTelegram,
+  IconBrandWhatsapp,
+  IconBrandX,
+  IconCheck,
+  IconCopy,
+  IconLink,
+  IconMail,
+  IconShare2,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface ShareModalProps {
   url: string;
@@ -47,7 +45,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
   const shareOptions = [
     {
       name: "WhatsApp",
-      icon: faWhatsapp,
+      icon: IconBrandWhatsapp,
       color: "bg-green-500 hover:bg-green-600",
       action: () =>
         window.open(
@@ -57,7 +55,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
     },
     {
       name: "Telegram",
-      icon: faTelegram,
+      icon: IconBrandTelegram,
       color: "bg-sky-500 hover:bg-sky-600",
       action: () =>
         window.open(
@@ -67,7 +65,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
     },
     {
       name: "Facebook",
-      icon: faFacebook,
+      icon: IconBrandFacebook,
       color: "bg-blue-600 hover:bg-blue-700",
       action: () =>
         window.open(
@@ -77,7 +75,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
     },
     {
       name: "LinkedIn",
-      icon: faLinkedin,
+      icon: IconBrandLinkedin,
       color: "bg-blue-700 hover:bg-blue-800",
       action: () =>
         window.open(
@@ -87,7 +85,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
     },
     {
       name: "X (Twitter)",
-      icon: faXTwitter,
+      icon: IconBrandX,
       color: "bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600",
       action: () =>
         window.open(
@@ -104,8 +102,8 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
         className={`flex items-center justify-center group text-${iconSize} transition-all duration-200 hover:scale-110 active:scale-95`}
         aria-label="Share"
       >
-        <FontAwesomeIcon
-          icon={faShareNodes}
+        <AppIcon
+          icon={IconShare2}
           className="text-primary hover:text-primary/80 transition-all duration-200"
         />
       </button>
@@ -147,7 +145,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
                       className="absolute top-4 right-4 text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/20 rounded-full w-9 h-9 inline-flex justify-center items-center transition-all duration-200 hover:scale-110 active:scale-95"
                       aria-label="Close"
                     >
-                      <FontAwesomeIcon icon={faX} className="text-lg" />
+                      <AppIcon icon={IconX} className="text-lg" />
                     </button>
 
                     <div className="relative flex flex-col items-center text-center">
@@ -177,8 +175,8 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
                             : "bg-primary group-hover:scale-105"
                         }`}
                       >
-                        <FontAwesomeIcon
-                          icon={copied ? faCheck : faLink}
+                        <AppIcon
+                          icon={copied ? IconCheck : IconLink}
                           className="text-primary-foreground text-xl"
                         />
                       </div>
@@ -222,10 +220,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
                           <div
                             className={`w-12 h-12 rounded-xl ${option.color} flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110`}
                           >
-                            <FontAwesomeIcon
-                              icon={option.icon}
-                              className="text-white text-xl"
-                            />
+                            <AppIcon icon={option.icon} className="text-white text-xl" />
                           </div>
                           <span className="text-xs font-semibold text-muted-foreground group-hover:text-foreground transition-colors">
                             {option.name}

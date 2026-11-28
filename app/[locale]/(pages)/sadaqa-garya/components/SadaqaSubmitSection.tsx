@@ -1,7 +1,7 @@
 "use client";
 
-import { Send } from "lucide-react";
 import { translate } from "@/hooks/general/useTranslation";
+import { IconSend } from "@tabler/icons-react";
 
 interface SadaqaSubmitSectionProps {
   mounted: boolean;
@@ -51,7 +51,7 @@ export default function SadaqaSubmitSection({
           ) : (
             <>
               <span>{generateText}</span>
-              <Send className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <IconSend className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </>
           )}
         </div>

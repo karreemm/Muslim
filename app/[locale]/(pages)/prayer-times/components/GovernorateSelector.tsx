@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown, faLocationDot, faCheck } from "@fortawesome/free-solid-svg-icons";
+
 import { egyptianGovernorates } from "@/constants/egyptianGovernorates";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { IconCheck, IconChevronDown, IconMapPin } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface GovernorateSelectorProps {
   selectedGovernorate: { en: string; ar: string };
@@ -66,8 +67,8 @@ const GovernorateSelector: React.FC<GovernorateSelectorProps> = ({
           </span>
         </div>
 
-        <FontAwesomeIcon
-          icon={faChevronDown}
+        <AppIcon
+          icon={IconChevronDown}
           className={`text-xs text-muted-foreground transition-transform duration-200 ml-2 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
@@ -98,8 +99,8 @@ const GovernorateSelector: React.FC<GovernorateSelectorProps> = ({
                     className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${isSelected ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
                   >
                     {isSelected && (
-                      <FontAwesomeIcon
-                        icon={faCheck}
+                      <AppIcon
+                        icon={IconCheck}
                         className="text-[10px] text-primary-foreground"
                       />
                     )}

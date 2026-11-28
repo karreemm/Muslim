@@ -14,7 +14,7 @@ export const SITE_URL = (
 export const SITE_NAME = "Muslim";
 
 export const OG_IMAGE = {
-  url: "/screenshot.png",
+  url: "/readme-images/app.png",
   width: 1920,
   height: 970,
   alt: "Muslim — Quran, Hadith, Azkar & Prayer Times",

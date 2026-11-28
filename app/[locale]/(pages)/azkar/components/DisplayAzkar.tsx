@@ -1,13 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/context/general/LanguageContext";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faHeart as notLoved } from "@fortawesome/free-regular-svg-icons";
-import {
-  faHeart as loved,
-  faShareNodes,
-  faHashtag,
-} from "@fortawesome/free-solid-svg-icons";
+
 import ShareModal from "@/components/modals/ShareModal";
 import useMediaQuery from "@/hooks/general/useMediaQuery";
 import { useAzkarCategory } from "@/hooks/azkar/useAzkarCategory";
@@ -18,6 +12,8 @@ import { localizePath } from "@/lib/i18n";
 import { AzkarCardSkeleton } from "./AzkarCardSkeleton";
 import ZekrCounter from "./ZekrCounter";
 import { toArabicNumber } from "@/utils/helpers";
+import { IconHash, IconHeart, IconHeartFilled, IconShare2 } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AzkarPageProps {
   startingNumber: number;
@@ -62,7 +58,7 @@ export default function DisplayAzkar({ startingNumber, categoryId }: AzkarPagePr
               <div className="relative z-10 p-6">
                 <div className="flex items-start justify-between mb-5">
                   <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold">
-                    <FontAwesomeIcon icon={faHashtag} className="text-xs" />
+                    <AppIcon icon={IconHash} className="text-xs" />
                     <span>
                       {isArabic ? `${toArabicNumber(azkar.number!)}` : `${azkar.number}`}
                     </span>
@@ -85,8 +81,8 @@ export default function DisplayAzkar({ startingNumber, categoryId }: AzkarPagePr
                           : "bg-secondary/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                       }`}
                     >
-                      <FontAwesomeIcon
-                        icon={fav ? loved : notLoved}
+                      <AppIcon
+                        icon={fav ? IconHeartFilled : IconHeart}
                         className="text-lg"
                       />
                     </button>

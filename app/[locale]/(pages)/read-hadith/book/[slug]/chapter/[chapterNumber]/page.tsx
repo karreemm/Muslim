@@ -7,24 +7,25 @@ import { useChapterHadiths } from "@/hooks/readHadith/useChapterHadiths";
 import { useChapterInfo } from "@/hooks/readHadith/useChapterInfo";
 import Pagination from "@/components/general/Pagination";
 import { HadithCardSkeleton } from "../../../../components/HadithCardSkeleton";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faMagnifyingGlass,
-  faHeart as solidHeart,
-  faXmark,
-  faBookOpen,
-  faCheckCircle,
-  faExclamationCircle,
-  faQuestionCircle,
-  faArrowLeft,
-  faArrowRight,
-} from "@fortawesome/free-solid-svg-icons";
-import { faHeart as regularHeart } from "@fortawesome/free-regular-svg-icons";
+
 import ShareModal from "../../../../../../../../components/modals/ShareModal";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
+import {
+  IconAlertCircle,
+  IconArrowLeft,
+  IconArrowRight,
+  IconBook2,
+  IconCircleCheckFilled,
+  IconHeart,
+  IconHeartFilled,
+  IconHelpCircle,
+  IconSearch,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function ChapterHadithsPage() {
   const params = useParams();
@@ -63,9 +64,9 @@ export default function ChapterHadithsPage() {
 
   const getStatusIcon = (status: string) => {
     const s = status.toLowerCase();
-    if (s === "sahih") return faCheckCircle;
-    if (s === "hasan") return faExclamationCircle;
-    return faQuestionCircle;
+    if (s === "sahih") return IconCircleCheckFilled;
+    if (s === "hasan") return IconAlertCircle;
+    return IconHelpCircle;
   };
 
   return (
@@ -142,7 +143,7 @@ export default function ChapterHadithsPage() {
                       shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30
                       hover:-translate-y-0.5 transition-all duration-300 active:translate-y-0"
                 >
-                  <FontAwesomeIcon icon={faMagnifyingGlass} />
+                  <AppIcon icon={IconSearch} />
                 </button>
                 {isSearching && (
                   <button
@@ -151,7 +152,7 @@ export default function ChapterHadithsPage() {
                         rounded-xl hover:bg-destructive/20 transition-all duration-300"
                     title={t("hadith.chapter.clearSearch")}
                   >
-                    <FontAwesomeIcon icon={faXmark} />
+                    <AppIcon icon={IconX} />
                   </button>
                 )}
               </div>
@@ -166,8 +167,8 @@ export default function ChapterHadithsPage() {
             onClick={clearHadithFilter}
             className="group inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors w-fit mx-auto"
           >
-            <FontAwesomeIcon
-              icon={isArabic ? faArrowRight : faArrowLeft}
+            <AppIcon
+              icon={isArabic ? IconArrowRight : IconArrowLeft}
               className="text-sm transition-transform group-hover:-translate-x-1"
             />
             <span className="font-medium">{t("hadith.viewAll")}</span>
@@ -192,7 +193,7 @@ export default function ChapterHadithsPage() {
           {hadiths.length === 0 ? (
             <div className="text-center py-20">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-muted text-muted-foreground mb-4">
-                <FontAwesomeIcon icon={faBookOpen} className="text-2xl" />
+                <AppIcon icon={IconBook2} className="text-2xl" />
               </div>
               <p className="text-xl text-muted-foreground">
                 {t("hadith.chapter.noHadithsFound")}
@@ -223,7 +224,7 @@ export default function ChapterHadithsPage() {
                                 : "bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20"
                           }`}
                         >
-                          <FontAwesomeIcon
+                          <AppIcon
                             icon={getStatusIcon(hadith.status)}
                             className="text-xs"
                           />
@@ -254,11 +255,11 @@ export default function ChapterHadithsPage() {
                             : "bg-secondary/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                         }`}
                       >
-                        <FontAwesomeIcon
+                        <AppIcon
                           icon={
                             isFavorite(hadith.hadithNumber, bookSlug)
-                              ? solidHeart
-                              : regularHeart
+                              ? IconHeartFilled
+                              : IconHeart
                           }
                           className="text-lg"
                         />

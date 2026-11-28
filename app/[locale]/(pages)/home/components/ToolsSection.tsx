@@ -1,8 +1,9 @@
 import Link from "@/components/i18n/LocalizedLink";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 import { GeometricPattern } from "@/utils/decorations";
 import { secondaryTools } from "@/constants/homeData";
 import type { TranslateFn } from "../types";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type ToolsSectionProps = {
   t: TranslateFn;
@@ -25,7 +26,7 @@ export default function ToolsSection({ t }: ToolsSectionProps) {
             className="group flex items-start gap-4 rounded-xl border border-border bg-background/70 p-4 transition-all duration-300 hover:bg-background hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5"
           >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary/50 text-secondary-foreground transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
-              <FontAwesomeIcon icon={tool.icon} className="text-base" />
+              <AppIcon icon={tool.icon} className="text-base" />
             </div>
             <div>
               <h3 className="mb-1 text-sm font-bold text-foreground group-hover:text-primary transition-colors">

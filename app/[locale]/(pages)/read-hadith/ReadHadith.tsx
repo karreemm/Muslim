@@ -11,12 +11,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faBookOpen,
-  faLayerGroup,
-  faArrowRight,
-} from "@fortawesome/free-solid-svg-icons";
+import { IconArrowRight, IconBook2, IconStack2 } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function ReadHadithPage() {
   const { language } = useLanguage();
@@ -48,7 +44,7 @@ export default function ReadHadithPage() {
         </div>
       ) : error ? (
         <ErrorState
-          icon={<FontAwesomeIcon icon={faBookOpen} className="text-3xl" />}
+          icon={<AppIcon icon={IconBook2} className="text-3xl" />}
           title={t("hadith.error")}
         />
       ) : (
@@ -69,10 +65,7 @@ export default function ReadHadithPage() {
                     className="w-14 h-14 flex-shrink-0 rounded-xl bg-secondary/30 overflow-hidden border border-border/50
                       group-hover:border-primary/30 transition-colors flex items-center justify-center"
                   >
-                    <FontAwesomeIcon
-                      icon={faBookOpen}
-                      className="text-3xl text-primary m-auto"
-                    />
+                    <AppIcon icon={IconBook2} className="text-3xl text-primary m-auto" />
                   </div>
                   <div className="flex-1">
                     <h2 className="type-subsection group-hover:text-primary transition-colors ">
@@ -111,7 +104,7 @@ export default function ReadHadithPage() {
                 className={`absolute top-6 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0 ${language === "ar" ? "left-4 rotate-180" : "right-4"}`}
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <FontAwesomeIcon icon={faArrowRight} className="text-sm" />
+                  <AppIcon icon={IconArrowRight} className="text-sm" />
                 </div>
               </div>
             </Link>

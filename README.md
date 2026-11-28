@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="./public/bismillah.png" alt="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ" width="400" />
+<img src="./public/readme-images/bismillah.png" alt="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ" width="400" />
 
 <br />
 <br />
 
-<img src="./public/logo.png" alt="Muslim" height="56" />
+<img src="./public/readme-images/logo.png" alt="Muslim" height="56" />
 
 <br />
 <br />
@@ -19,7 +19,7 @@
 
 <br />
 
-<img width="78%" src="./public/screenshot.png" alt="Muslim app — Quran, Hadith, Azkar and prayer times" />
+<img width="78%" src="./public/readme-images/app.png" alt="Muslim app — Quran, Hadith, Azkar and prayer times" />
 
 </div>
 
@@ -100,14 +100,21 @@ in the Supabase SQL editor.
 | [Testing](docs/testing.md) | Layers, commands, CI |
 | [API](docs/api.md) | Internal routes and integrations |
 | [Operations](docs/operations.md) | Environments, Supabase, deployment |
+| [Third-party licenses](THIRD_PARTY_LICENSES.md) | Dependency, font, image, and attribution obligations |
 
 ## Contributing
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md). In short: fork, branch from `main`, keep
 the change focused, add tests, update the affected docs, and open a PR.
 
+## Credits
+
+Quran page fonts and surah-name fonts provided by
+[Quran Foundation](https://quran.foundation/). Quran text, translations, hadith,
+recitations, and radio streams belong to their respective sources.
+
 ## License
 
-[MIT](./LICENSE) — use, modify, and distribute freely, including commercially,
+[MIT](./LICENSE) - use, modify, and distribute freely, including commercially,
 provided the copyright notice is kept. Quran text, translations, hadith,
 recitations, and radio streams belong to their respective sources.

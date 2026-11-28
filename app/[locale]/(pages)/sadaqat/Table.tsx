@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useSadaqaGarya } from "../../../../context/features/SadaqatContext";
-import { ExternalLink, Lock, Trash2, Users } from "lucide-react";
+
 import DataTable from "@/components/general/DataTable";
 import ShareModal from "../../../../components/modals/ShareModal";
 import { useRouter } from "next/navigation";
@@ -19,6 +19,7 @@ import {
   readLocalDeleteTokens,
   writeLocalDeleteTokens,
 } from "@/lib/sadaqaGarya/localDeleteTokens";
+import { IconExternalLink, IconLock, IconTrash, IconUsers } from "@tabler/icons-react";
 
 export default function DeceasedPersonsTable() {
   const {
@@ -141,7 +142,7 @@ export default function DeceasedPersonsTable() {
 
   const actions = [
     {
-      icon: <ExternalLink className="w-4 h-4" />,
+      icon: <IconExternalLink className="w-4 h-4" />,
       label: t("common.view"),
       variant: "primary" as const,
       onClick: (item: any) => handleNavigation(item.slug),
@@ -155,7 +156,7 @@ export default function DeceasedPersonsTable() {
         shareableUrls[item.slug] ? <ShareModal url={shareableUrls[item.slug]} /> : null,
     },
     {
-      icon: <Trash2 className="w-4 h-4" />,
+      icon: <IconTrash className="w-4 h-4" />,
       label: t("common.delete"),
       variant: "destructive" as const,
       onClick: openDeleteModal,
@@ -166,7 +167,7 @@ export default function DeceasedPersonsTable() {
             className="transition-all duration-200 text-destructive hover:bg-destructive/10 hover:scale-110"
             title={t("common.delete")}
           >
-            <Trash2 className="w-4 h-4" />
+            <IconTrash className="w-4 h-4" />
           </button>
         ) : (
           <button
@@ -174,7 +175,7 @@ export default function DeceasedPersonsTable() {
             className="text-muted-foreground/50 cursor-not-allowed"
             title={t("sadaqa.table.cannotDelete")}
           >
-            <Lock className="w-4 h-4" />
+            <IconLock className="w-4 h-4" />
           </button>
         ),
     },
@@ -204,10 +205,7 @@ export default function DeceasedPersonsTable() {
 
   return (
     <PageShell>
-      <PageHeader
-        title={t("sadaqa.table.title")}
-        subtitle={t("sadaqa.table.subtitle")}
-      />
+      <PageHeader title={t("sadaqa.table.title")} subtitle={t("sadaqa.table.subtitle")} />
 
       <DataTable
         columns={columns}

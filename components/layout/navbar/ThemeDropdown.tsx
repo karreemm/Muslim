@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faSun,
-  faMoon,
-  faChevronDown,
-  faCheck,
-  faPalette,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { useTheme } from "../../../context/general/ThemeContext";
 import { useLanguage } from "../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import {
+  IconCheck,
+  IconChevronDown,
+  IconMoon,
+  IconPalette,
+  IconSun,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type Props = {
   className?: string;
@@ -48,12 +49,12 @@ export default function ThemeDropdown({ className = "" }: Props) {
         className="group flex h-10 w-auto min-w-10 px-3 items-center justify-center gap-2 rounded-xl border border-border/50 bg-card/80 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-card hover:shadow-md hover:shadow-primary/5"
         aria-label={t("common.theme")}
       >
-        <FontAwesomeIcon
-          icon={theme === "dark" ? faMoon : faSun}
+        <AppIcon
+          icon={theme === "dark" ? IconMoon : IconSun}
           className="text-sm text-muted-foreground transition-all group-hover:text-primary group-hover:scale-110"
         />
-        <FontAwesomeIcon
-          icon={faChevronDown}
+        <AppIcon
+          icon={IconChevronDown}
           className={`text-xs text-muted-foreground transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
@@ -68,7 +69,7 @@ export default function ThemeDropdown({ className = "" }: Props) {
         >
           {/* Header */}
           <div className="flex items-center gap-2 border-b border-border/50 px-3 py-2.5 bg-muted/30">
-            <FontAwesomeIcon icon={faPalette} className="text-xs text-primary" />
+            <AppIcon icon={IconPalette} className="text-xs text-primary" />
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t("common.theme")}
             </span>
@@ -88,12 +89,12 @@ export default function ThemeDropdown({ className = "" }: Props) {
                 <div
                   className={`flex items-center justify-center w-6 h-6 rounded-md ${theme === "light" ? "bg-primary/20" : "bg-secondary/50"}`}
                 >
-                  <FontAwesomeIcon icon={faSun} className="text-xs text-primary" />
+                  <AppIcon icon={IconSun} className="text-xs text-primary" />
                 </div>
                 {t("common.light")}
               </span>
               {theme === "light" && (
-                <FontAwesomeIcon icon={faCheck} className="text-xs text-primary" />
+                <AppIcon icon={IconCheck} className="text-xs text-primary" />
               )}
             </button>
 
@@ -107,12 +108,12 @@ export default function ThemeDropdown({ className = "" }: Props) {
                 <div
                   className={`flex items-center justify-center w-6 h-6 rounded-md ${theme === "dark" ? "bg-primary/20" : "bg-secondary/50"}`}
                 >
-                  <FontAwesomeIcon icon={faMoon} className="text-xs text-primary" />
+                  <AppIcon icon={IconMoon} className="text-xs text-primary" />
                 </div>
                 {t("common.dark")}
               </span>
               {theme === "dark" && (
-                <FontAwesomeIcon icon={faCheck} className="text-xs text-primary" />
+                <AppIcon icon={IconCheck} className="text-xs text-primary" />
               )}
             </button>
           </div>

@@ -2,8 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMosqueLegacy } from "@/components/icons/faMosqueLegacy";
+import { MuslimLogo } from "@/components/icons/MuslimLogo";
 import { generateCSSVars } from "@/utils/paletteEngine";
 import QuranPageRenderer from "@/app/[locale]/(pages)/read-quran/components/general/QuranPageRenderer";
 import { useQuranPageFont } from "@/hooks/readQuran/useQuranPageFont";
@@ -287,8 +286,7 @@ export default function AyahImagePreview({
                 dir="ltr"
                 className="flex items-center justify-center gap-2 font-semibold"
               >
-                <FontAwesomeIcon
-                  icon={faMosqueLegacy}
+                <MuslimLogo
                   className="text-[hsl(var(--primary))]/30"
                   style={{
                     fontSize: isExportMode

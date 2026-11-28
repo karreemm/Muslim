@@ -4,12 +4,13 @@ import React, { useEffect, useState } from "react";
 import { useFavoriteSurahs } from "../../../../../context/favourites/FavoriteSurahsContext";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Share2, Trash2 } from "lucide-react";
+
 import DataTable from "@/components/general/DataTable";
 import ShareModal from "../../../../../components/modals/ShareModal";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
 export default function FavouriteSurahsTable() {
   const { favoriteSurahs, removeFavoriteSurah } = useFavoriteSurahs();
@@ -66,13 +67,13 @@ export default function FavouriteSurahsTable() {
 
   const actions = [
     {
-      icon: <ExternalLink className="w-4 h-4" />,
+      icon: <IconExternalLink className="w-4 h-4" />,
       label: t("common.goTo"),
       variant: "primary" as const,
       onClick: handleNavigate,
     },
     {
-      icon: <Share2 className="w-4 h-4" />,
+      icon: <IconShare2 className="w-4 h-4" />,
       label: t("common.share"),
       variant: "ghost" as const,
       onClick: () => {},
@@ -80,7 +81,7 @@ export default function FavouriteSurahsTable() {
         shareUrls[item.number] ? <ShareModal url={shareUrls[item.number]} /> : null,
     },
     {
-      icon: <Trash2 className="w-4 h-4" />,
+      icon: <IconTrash className="w-4 h-4" />,
       label: t("common.remove"),
       variant: "destructive" as const,
       onClick: (item: any) => setDeleteTarget(item),

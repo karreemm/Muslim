@@ -2,18 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faChevronDown,
-  faChevronUp,
-  faScissors,
-} from "@fortawesome/free-solid-svg-icons";
+
 import { surahNames } from "@/constants/quranData";
 import type { QuranVerse } from "@/hooks/readQuran";
 import GetSurah from "@/lib/services/readQuran/GetSurah";
 import SearchableDropdown from "./SearchableDropdown";
 import { PREDEFINED_AYAHS } from "../predefinedAyahs";
 import type { DropdownItem } from "@/types/ayahImage";
+import { IconChevronDown, IconChevronUp, IconScissors } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AyahSelectorSectionProps {
   language: string;
@@ -254,8 +251,8 @@ export default function AyahSelectorSection({
         aria-expanded={!isCollapsed}
       >
         <span>{title}</span>
-        <FontAwesomeIcon
-          icon={isCollapsed ? faChevronDown : faChevronUp}
+        <AppIcon
+          icon={isCollapsed ? IconChevronDown : IconChevronUp}
           className="text-xs text-muted-foreground"
         />
       </button>
@@ -424,7 +421,7 @@ export default function AyahSelectorSection({
 
               <label className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/40 px-3 py-2">
                 <span className="inline-flex items-center gap-2 text-xs text-foreground">
-                  <FontAwesomeIcon icon={faScissors} className="text-[11px]" />
+                  <AppIcon icon={IconScissors} className="text-[11px]" />
                   {specificPartLabel}
                 </span>
                 <input

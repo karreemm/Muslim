@@ -1,7 +1,7 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMobileScreen } from "@fortawesome/free-solid-svg-icons";
 import type { TranslateFn } from "../types";
 import { useLanguage } from "@/context/general/LanguageContext";
+import { IconDeviceMobile } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type InstallFlowSectionProps = {
   t: TranslateFn;
@@ -16,13 +16,11 @@ export default function InstallFlowSection({ t }: InstallFlowSectionProps) {
 
       <div className="relative flex flex-col gap-5">
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 text-xs font-semibold text-muted-foreground shadow-sm">
-          <FontAwesomeIcon icon={faMobileScreen} className="text-primary" />
+          <AppIcon icon={IconDeviceMobile} className="text-primary" />
           <span>{t("home.installFlow.badge")}</span>
         </div>
 
-        <h2 className="type-subsection">
-          {t("home.installFlow.heading")}
-        </h2>
+        <h2 className="type-subsection">{t("home.installFlow.heading")}</h2>
         <div className="grid grid-cols-1 gap-3">
           {[1, 2, 3].map((step) => (
             <div

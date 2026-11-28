@@ -2,28 +2,28 @@
 
 import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { AppIcon } from "@/components/icons/AppIcon";
+import { MuslimLogo } from "@/components/icons/MuslimLogo";
 import {
-  faBookmark,
-  faHeart,
-  faBars,
-  faX,
-  faBookOpen,
-  faHeadphones,
-  faHouse,
-  faClock,
-  faSeedling,
-  faListOl,
-  faSearch,
-  faImage,
-  faChevronDown,
-  faRadio,
-  faGears,
-  faHandsPraying,
-  faCompass,
-} from "@fortawesome/free-solid-svg-icons";
-import { faUssunnah } from "@fortawesome/free-brands-svg-icons";
-import { faMosqueLegacy } from "@/components/icons/faMosqueLegacy";
+  IconBookmarkFilled,
+  IconHeartFilled,
+  IconMenu2,
+  IconX,
+  IconBook2,
+  IconHeadphones,
+  IconHome,
+  IconClock,
+  IconSeedling,
+  IconListNumbers,
+  IconSearch,
+  IconPhoto,
+  IconChevronDown,
+  IconRadio,
+  IconSettings,
+  IconPray,
+  IconCompass,
+  IconBooks,
+} from "@tabler/icons-react";
 import { useLanguage } from "../../../context/general/LanguageContext";
 import Link from "@/components/i18n/LocalizedLink";
 import { stripLocaleFromPathname } from "@/lib/i18n";
@@ -34,29 +34,29 @@ import PaletteDropdown from "./PaletteDropdown";
 import NavDropdown from "./NavDropdown";
 
 const readLinks = (t: (key: string) => string) => [
-  { href: "/read-quran", label: t("navbar.readQuran"), icon: faBookOpen },
-  { href: "/read-hadith", label: t("navbar.hadith"), icon: faUssunnah },
-  { href: "/azkar", label: t("navbar.azkar"), icon: faHandsPraying },
+  { href: "/read-quran", label: t("navbar.readQuran"), icon: IconBook2 },
+  { href: "/read-hadith", label: t("navbar.hadith"), icon: IconBooks },
+  { href: "/azkar", label: t("navbar.azkar"), icon: IconPray },
 ];
 
 const listenLinks = (t: (key: string) => string) => [
-  { href: "/listen-quran", label: t("navbar.listenQuran"), icon: faBookOpen },
-  { href: "/radios", label: t("navbar.radios"), icon: faRadio },
+  { href: "/listen-quran", label: t("navbar.listenQuran"), icon: IconBook2 },
+  { href: "/radios", label: t("navbar.radios"), icon: IconRadio },
 ];
 
 const toolsLinks = (t: (key: string) => string) => [
-  { href: "/prayer-times", label: t("navbar.prayerTimes"), icon: faClock },
-  { href: "/qibla", label: t("navbar.qibla"), icon: faCompass },
-  { href: "/search-ayah", label: t("navbar.searchAyah"), icon: faSearch },
-  { href: "/generate-ayah-image", label: t("navbar.generateAyahImage"), icon: faImage },
-  { href: "/tasbeeh", label: t("navbar.tasbeeh"), icon: faListOl },
-  { href: "/sadaqa-garya", label: t("navbar.sadaqaGarya"), icon: faSeedling },
+  { href: "/prayer-times", label: t("navbar.prayerTimes"), icon: IconClock },
+  { href: "/qibla", label: t("navbar.qibla"), icon: IconCompass },
+  { href: "/search-ayah", label: t("navbar.searchAyah"), icon: IconSearch },
+  { href: "/generate-ayah-image", label: t("navbar.generateAyahImage"), icon: IconPhoto },
+  { href: "/tasbeeh", label: t("navbar.tasbeeh"), icon: IconListNumbers },
+  { href: "/sadaqa-garya", label: t("navbar.sadaqaGarya"), icon: IconSeedling },
 ];
 
 const utilityLinks = (t: (key: string) => string) => [
-  { href: "/saved-ayahs", label: t("navbar.savedAyahs"), icon: faBookmark },
-  { href: "/favourites", label: t("navbar.favourites"), icon: faHeart },
-  { href: "/sadaqat", label: t("navbar.yourSadaqat"), icon: faSeedling },
+  { href: "/saved-ayahs", label: t("navbar.savedAyahs"), icon: IconBookmarkFilled },
+  { href: "/favourites", label: t("navbar.favourites"), icon: IconHeartFilled },
+  { href: "/sadaqat", label: t("navbar.yourSadaqat"), icon: IconSeedling },
 ];
 
 export default function Navbar() {
@@ -195,7 +195,7 @@ export default function Navbar() {
             className="group flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
           >
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <FontAwesomeIcon icon={faMosqueLegacy} className="text-xl" />
+              <MuslimLogo className="text-xl" />
             </div>
             <span className="hidden md:inline-block text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-1">
               {t("navbar.title")}
@@ -209,7 +209,7 @@ export default function Navbar() {
               routes={readRoutes}
               isActive={isActive}
               isGroupActive={isReadActive()}
-              icon={faBookOpen}
+              icon={IconBook2}
             />
 
             <NavDropdown
@@ -217,7 +217,7 @@ export default function Navbar() {
               routes={listenRoutes}
               isActive={isActive}
               isGroupActive={isListenActive()}
-              icon={faHeadphones}
+              icon={IconHeadphones}
             />
 
             <NavDropdown
@@ -225,7 +225,7 @@ export default function Navbar() {
               routes={toolsRoutes}
               isActive={isActive}
               isGroupActive={isToolsActive()}
-              icon={faGears}
+              icon={IconSettings}
             />
           </div>
 
@@ -247,7 +247,7 @@ export default function Navbar() {
                 }`}
                 aria-label={label}
               >
-                <FontAwesomeIcon icon={icon} className="text-base" />
+                <AppIcon icon={icon} className="text-base" />
               </Link>
             ))}
 
@@ -261,10 +261,7 @@ export default function Navbar() {
               aria-label="Toggle Mobile Menu"
               aria-expanded={isMobileMenuOpen}
             >
-              <FontAwesomeIcon
-                icon={isMobileMenuOpen ? faX : faBars}
-                className="text-lg"
-              />
+              <AppIcon icon={isMobileMenuOpen ? IconX : IconMenu2} className="text-lg" />
             </button>
           </div>
         </div>
@@ -280,7 +277,7 @@ export default function Navbar() {
               {/* Home */}
               <Link href="/" className={mobileLinkClass(isActive("/", true))}>
                 <div className={iconBoxClass(isActive("/", true))}>
-                  <FontAwesomeIcon icon={faHouse} className="text-sm" />
+                  <AppIcon icon={IconHome} className="text-sm" />
                 </div>
                 <span>{t("navbar.home")}</span>
               </Link>
@@ -297,12 +294,12 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-3">
                     <div className={iconBoxClass(isReadActive())}>
-                      <FontAwesomeIcon icon={faBookOpen} className="text-sm" />
+                      <AppIcon icon={IconBook2} className="text-sm" />
                     </div>
                     <span>{t("navbar.read")}</span>
                   </div>
-                  <FontAwesomeIcon
-                    icon={faChevronDown}
+                  <AppIcon
+                    icon={IconChevronDown}
                     className={`text-xs transition-transform duration-200 ${
                       expandedMobileSections.read ? "rotate-180" : ""
                     }`}
@@ -324,7 +321,7 @@ export default function Navbar() {
                         className={nestedLinkClass(isActive(href))}
                       >
                         <div className={nestedIconBoxClass}>
-                          <FontAwesomeIcon icon={icon} className="text-sm" />
+                          <AppIcon icon={icon} className="text-sm" />
                         </div>
                         <span>{label}</span>
                       </Link>
@@ -345,12 +342,12 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-3">
                     <div className={iconBoxClass(isListenActive())}>
-                      <FontAwesomeIcon icon={faHeadphones} className="text-sm" />
+                      <AppIcon icon={IconHeadphones} className="text-sm" />
                     </div>
                     <span>{t("navbar.listen")}</span>
                   </div>
-                  <FontAwesomeIcon
-                    icon={faChevronDown}
+                  <AppIcon
+                    icon={IconChevronDown}
                     className={`text-xs transition-transform duration-200 ${
                       expandedMobileSections.listen ? "rotate-180" : ""
                     }`}
@@ -372,7 +369,7 @@ export default function Navbar() {
                         className={nestedLinkClass(isActive(href))}
                       >
                         <div className={nestedIconBoxClass}>
-                          <FontAwesomeIcon icon={icon} className="text-sm" />
+                          <AppIcon icon={icon} className="text-sm" />
                         </div>
                         <span>{label}</span>
                       </Link>
@@ -393,12 +390,12 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-3">
                     <div className={iconBoxClass(isToolsActive())}>
-                      <FontAwesomeIcon icon={faGears} className="text-sm" />
+                      <AppIcon icon={IconSettings} className="text-sm" />
                     </div>
                     <span>{t("navbar.tools")}</span>
                   </div>
-                  <FontAwesomeIcon
-                    icon={faChevronDown}
+                  <AppIcon
+                    icon={IconChevronDown}
                     className={`text-xs transition-transform duration-200 ${
                       expandedMobileSections.tools ? "rotate-180" : ""
                     }`}
@@ -420,7 +417,7 @@ export default function Navbar() {
                         className={nestedLinkClass(isActive(href))}
                       >
                         <div className={nestedIconBoxClass}>
-                          <FontAwesomeIcon icon={icon} className="text-sm" />
+                          <AppIcon icon={icon} className="text-sm" />
                         </div>
                         <span>{label}</span>
                       </Link>
@@ -434,7 +431,7 @@ export default function Navbar() {
               {utilityRoutes.map(({ href, label, icon }) => (
                 <Link key={href} href={href} className={mobileLinkClass(isActive(href))}>
                   <div className={iconBoxClass(isActive(href))}>
-                    <FontAwesomeIcon icon={icon} className="text-sm" />
+                    <AppIcon icon={icon} className="text-sm" />
                   </div>
                   <span>{label}</span>
                 </Link>

@@ -1,6 +1,5 @@
 "use client";
 
-import { AlertCircle, BookOpen, ChevronDown } from "lucide-react";
 import { ClipLoader } from "react-spinners";
 import Loading from "@/components/general/Loading";
 import { DiedSurahs } from "@/constants/sadaqaData";
@@ -8,6 +7,7 @@ import type { SadaqaQuranVerse } from "@/hooks/sadaqaGarya/useSadaqaSurahVerses"
 import { SADAQA_SURAH_CONFIG } from "@/hooks/sadaqaGarya";
 import ConcatenatedQuranPages from "./ConcatenatedQuranPages";
 import { translate } from "@/hooks/general/useTranslation";
+import { IconAlertCircle, IconBook2, IconChevronDown } from "@tabler/icons-react";
 
 interface SurahSectionProps {
   mounted: boolean;
@@ -88,7 +88,7 @@ export default function SurahSection({
                       }
                     `}
                   >
-                    <ChevronDown className="w-5 h-5" />
+                    <IconChevronDown className="w-5 h-5" />
                   </button>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export default function SurahSection({
                           </div>
                         ) : versesError ? (
                           <div className="flex items-center justify-center gap-2 py-8 text-destructive bg-destructive/10 rounded-xl">
-                            <AlertCircle className="w-5 h-5" />
+                            <IconAlertCircle className="w-5 h-5" />
                             <p>{versesError}</p>
                           </div>
                         ) : verses.length > 0 ? (
@@ -128,7 +128,7 @@ export default function SurahSection({
                           />
                         ) : (
                           <div className="text-center py-8 text-muted-foreground bg-muted/50 rounded-xl">
-                            <BookOpen className="w-12 h-12 mx-auto mb-2 opacity-50" />
+                            <IconBook2 className="w-12 h-12 mx-auto mb-2 opacity-50" />
                             <p>
                               {translate(language, "sadaqa.deceased.surahUnavailable")}
                             </p>

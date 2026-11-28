@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faX, faMagnifyingGlass, faBookOpen } from "@fortawesome/free-solid-svg-icons";
+
 import { surahNames } from "../../../../../constants/quranData";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
 import { toArabicNumber } from "../../../../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { IconBook2, IconSearch, IconX } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 interface SidebarProps {
   onSurahSelect: (surahNumber: number) => void;
@@ -64,10 +65,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border/70 bg-card text-primary transition-colors hover:border-primary/50 hover:bg-primary/10"
               aria-label={isExpanded ? "Collapse surah list" : "Expand surah list"}
             >
-              <FontAwesomeIcon
-                icon={isExpanded ? faX : faMagnifyingGlass}
-                className="text-lg"
-              />
+              <AppIcon icon={isExpanded ? IconX : IconSearch} className="text-lg" />
             </button>
 
             {isExpanded && (

@@ -4,18 +4,19 @@ import React from "react";
 import { useRadioPlayer } from "@/hooks/radio";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faPlay,
-  faPause,
-  faVolumeHigh,
-  faVolumeMute,
-  faSpinner,
-  faRadio,
-  faXmark,
-  faStar,
-} from "@fortawesome/free-solid-svg-icons";
+
 import PlayerIconButton from "@/components/general/PlayerIconButton";
+import {
+  IconLoader2,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconRadio,
+  IconStarFilled,
+  IconVolume,
+  IconVolumeOff,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function RadioPlayer() {
   const {
@@ -64,7 +65,7 @@ export default function RadioPlayer() {
             <div
               className={`relative w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground shrink-0 shadow-md ${isPlaying ? "animate-pulse" : ""}`}
             >
-              <FontAwesomeIcon icon={faRadio} className="text-sm" />
+              <AppIcon icon={IconRadio} className="text-sm" />
               {isPlaying && (
                 <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-live rounded-full border-2 border-background animate-pulse" />
               )}
@@ -103,10 +104,10 @@ export default function RadioPlayer() {
               className={`w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/25 transition-all active:scale-95 ${isConnecting ? "opacity-80" : "hover:scale-105"}`}
             >
               {isConnecting ? (
-                <FontAwesomeIcon icon={faSpinner} className="animate-spin text-sm" />
+                <AppIcon icon={IconLoader2} className="animate-spin text-sm" />
               ) : (
-                <FontAwesomeIcon
-                  icon={isPlaying ? faPause : faPlay}
+                <AppIcon
+                  icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
                   className={`text-sm ${!isPlaying ? "ml-0.5" : ""}`}
                 />
               )}
@@ -123,7 +124,7 @@ export default function RadioPlayer() {
               }
               className={`w-4 h-8 flex items-center justify-center transition-all ${currentStation && isFavorite(currentStation) ? "text-yellow-500" : "text-muted-foreground hover:text-yellow-500"}`}
             >
-              <FontAwesomeIcon icon={faStar} className="text-xs" />
+              <AppIcon icon={IconStarFilled} className="text-xs" />
             </PlayerIconButton>
 
             <div className="w-px h-5 bg-border mx-1" />
@@ -133,7 +134,7 @@ export default function RadioPlayer() {
               tooltip={t("common.close")}
               className="w-4 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
             >
-              <FontAwesomeIcon icon={faXmark} className="text-xs" />
+              <AppIcon icon={IconX} className="text-xs" />
             </PlayerIconButton>
           </div>
         </div>
@@ -144,7 +145,7 @@ export default function RadioPlayer() {
             <div
               className={`relative w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center text-primary-foreground shrink-0 shadow-md ${isPlaying ? "animate-pulse" : ""}`}
             >
-              <FontAwesomeIcon icon={faRadio} className="text-base" />
+              <AppIcon icon={IconRadio} className="text-base" />
               {isPlaying && (
                 <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-live rounded-full border-2 border-background animate-pulse" />
               )}
@@ -184,10 +185,10 @@ export default function RadioPlayer() {
               className={`w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/30 transition-all duration-200 active:scale-95 ${isConnecting ? "opacity-80 cursor-wait" : "hover:scale-105 hover:shadow-primary/40"}`}
             >
               {isConnecting ? (
-                <FontAwesomeIcon icon={faSpinner} className="animate-spin text-base" />
+                <AppIcon icon={IconLoader2} className="animate-spin text-base" />
               ) : (
-                <FontAwesomeIcon
-                  icon={isPlaying ? faPause : faPlay}
+                <AppIcon
+                  icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
                   className={`text-base ${!isPlaying ? "ml-0.5" : ""}`}
                 />
               )}
@@ -199,10 +200,7 @@ export default function RadioPlayer() {
               tooltip={isMuted ? t("radio.actions.unmute") : t("radio.actions.mute")}
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${isMuted ? "text-destructive bg-destructive/10" : "text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110"}`}
             >
-              <FontAwesomeIcon
-                icon={isMuted ? faVolumeMute : faVolumeHigh}
-                className="text-sm"
-              />
+              <AppIcon icon={isMuted ? IconVolumeOff : IconVolume} className="text-sm" />
             </PlayerIconButton>
 
             <div className="w-px h-5 bg-border mx-1" />
@@ -216,7 +214,7 @@ export default function RadioPlayer() {
               }
               className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${currentStation && isFavorite(currentStation) ? "text-yellow-500 bg-yellow-500/10" : "text-muted-foreground hover:text-yellow-500 hover:bg-yellow-500/10 hover:scale-110"}`}
             >
-              <FontAwesomeIcon icon={faStar} className="text-sm" />
+              <AppIcon icon={IconStarFilled} className="text-sm" />
             </PlayerIconButton>
 
             <div className="w-px h-5 bg-border mx-1" />
@@ -226,7 +224,7 @@ export default function RadioPlayer() {
               tooltip={t("common.close")}
               className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all duration-200 hover:rotate-90"
             >
-              <FontAwesomeIcon icon={faXmark} className="text-base" />
+              <AppIcon icon={IconX} className="text-base" />
             </PlayerIconButton>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import { User } from "lucide-react";
 import { translate } from "@/hooks/general/useTranslation";
+import { IconUser } from "@tabler/icons-react";
 
 interface SadaqaNameFieldsProps {
   mounted: boolean;
@@ -32,7 +32,7 @@ export default function SadaqaNameFields({
         `}
       >
         <label className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <User className="w-4 h-4 text-primary" />
+          <IconUser className="w-4 h-4 text-primary" />
           {nameEnLabel}
           <span className="text-destructive">*</span>
         </label>
@@ -61,7 +61,7 @@ export default function SadaqaNameFields({
         `}
       >
         <label className="flex items-center gap-2 text-sm font-semibold text-foreground">
-          <User className="w-4 h-4 text-primary" />
+          <IconUser className="w-4 h-4 text-primary" />
           {nameArLabel}
           <span className="text-destructive">*</span>
         </label>

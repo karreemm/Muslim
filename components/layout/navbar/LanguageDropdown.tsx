@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faEarthAfrica, faCheck, faChevronDown } from "@fortawesome/free-solid-svg-icons";
+
 import { useLanguage } from "../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { IconCheck, IconChevronDown, IconWorld } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 type Props = {
   className?: string;
@@ -46,8 +47,8 @@ export default function LanguageDropdown({ className = "" }: Props) {
         <span className="text-sm font-semibold text-muted-foreground group-hover:text-primary transition-colors">
           {language === "ar" ? "ع" : "EN"}
         </span>
-        <FontAwesomeIcon
-          icon={faChevronDown}
+        <AppIcon
+          icon={IconChevronDown}
           className={`block text-xs text-muted-foreground transition-transform duration-200 ${
             isOpen ? "rotate-180" : ""
           }`}
@@ -61,7 +62,7 @@ export default function LanguageDropdown({ className = "" }: Props) {
           }`}
         >
           <div className="flex items-center gap-2 border-b border-border/50 px-3 py-2.5 bg-muted/30">
-            <FontAwesomeIcon icon={faEarthAfrica} className="text-xs text-primary" />
+            <AppIcon icon={IconWorld} className="text-xs text-primary" />
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t("common.language")}
             </span>
@@ -83,7 +84,7 @@ export default function LanguageDropdown({ className = "" }: Props) {
                 {t("common.arabic")}
               </span>
               {language === "ar" && (
-                <FontAwesomeIcon icon={faCheck} className="text-xs text-primary" />
+                <AppIcon icon={IconCheck} className="text-xs text-primary" />
               )}
             </button>
 
@@ -102,7 +103,7 @@ export default function LanguageDropdown({ className = "" }: Props) {
                 {t("common.english")}
               </span>
               {language === "en" && (
-                <FontAwesomeIcon icon={faCheck} className="text-xs text-primary" />
+                <AppIcon icon={IconCheck} className="text-xs text-primary" />
               )}
             </button>
           </div>

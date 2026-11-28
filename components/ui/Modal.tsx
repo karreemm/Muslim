@@ -1,8 +1,9 @@
 "use client";
 
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
-import { X } from "lucide-react";
+
 import { cn } from "./cn";
+import { IconX } from "@tabler/icons-react";
 
 const sizeClasses = {
   sm: "max-w-sm",
@@ -52,7 +53,7 @@ export function Modal({
               aria-label={closeLabel}
               className="absolute end-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <X className="h-4 w-4" />
+              <IconX className="h-4 w-4" />
             </button>
           ) : null}
 

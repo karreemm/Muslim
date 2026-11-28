@@ -1,22 +1,23 @@
 import {
-  faBookOpen,
-  faSearch,
-  faRadio,
-  faListOl,
-  faSeedling,
-  faBookmark,
-  faImage,
-  faClock,
-  faCompass,
-  faHandsPraying,
-  faRepeat,
-} from "@fortawesome/free-solid-svg-icons";
-import { faUssunnah } from "@fortawesome/free-brands-svg-icons";
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+  IconBook2,
+  IconBookmarkFilled,
+  IconBooks,
+  IconClock,
+  IconCompass,
+  IconHeadphones,
+  IconListNumbers,
+  IconPhoto,
+  IconPray,
+  IconRadio,
+  IconRepeat,
+  IconSearch,
+  IconSeedling,
+} from "@tabler/icons-react";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
 
 export type HomeFeature = {
   href: string;
-  icon: IconDefinition;
+  icon: TablerIcon;
   title: string;
   desc: string;
   gradient: string;
@@ -24,7 +25,7 @@ export type HomeFeature = {
 
 export type HomeTool = {
   href: string;
-  icon: IconDefinition;
+  icon: TablerIcon;
   title: string;
   desc: string;
 };
@@ -32,63 +33,63 @@ export type HomeTool = {
 export const featuredFeatures: HomeFeature[] = [
   {
     href: "/read-quran",
-    icon: faBookOpen,
+    icon: IconBook2,
     title: "features.readQuran.title",
     desc: "features.readQuran.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
     href: "/listen-quran",
-    icon: faBookOpen,
+    icon: IconHeadphones,
     title: "features.listenQuran.title",
     desc: "features.listenQuran.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
     href: "/listen-quran",
-    icon: faRepeat,
+    icon: IconRepeat,
     title: "features.repeatHifz.title",
     desc: "features.repeatHifz.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
     href: "/prayer-times",
-    icon: faClock,
+    icon: IconClock,
     title: "features.prayerTimes.title",
     desc: "features.prayerTimes.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
     href: "/generate-ayah-image",
-    icon: faImage,
+    icon: IconPhoto,
     title: "features.ayahToImage.title",
     desc: "features.ayahToImage.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
     href: "/radios",
-    icon: faRadio,
+    icon: IconRadio,
     title: "features.listenRadio.title",
     desc: "features.listenRadio.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
     href: "/search-ayah",
-    icon: faSearch,
+    icon: IconSearch,
     title: "features.searchAyah.title",
     desc: "features.searchAyah.desc",
     gradient: "from-primary/30 to-primary/5",
   },
   {
     href: "/azkar",
-    icon: faHandsPraying,
+    icon: IconPray,
     title: "features.azkar.title",
     desc: "features.azkar.desc",
     gradient: "from-primary/50 to-primary/10",
   },
   {
     href: "/read-hadith",
-    icon: faUssunnah,
+    icon: IconBooks,
     title: "features.hadith.title",
     desc: "features.hadith.desc",
     gradient: "from-primary/20 to-primary/5",
@@ -98,25 +99,25 @@ export const featuredFeatures: HomeFeature[] = [
 export const secondaryTools: HomeTool[] = [
   {
     href: "/qibla",
-    icon: faCompass,
+    icon: IconCompass,
     title: "tools.qibla.title",
     desc: "tools.qibla.desc",
   },
   {
     href: "/tasbeeh",
-    icon: faListOl,
+    icon: IconListNumbers,
     title: "tools.tasbeeh.title",
     desc: "tools.tasbeeh.desc",
   },
   {
     href: "/sadaqa-garya",
-    icon: faSeedling,
+    icon: IconSeedling,
     title: "tools.sadaqaGarya.title",
     desc: "tools.sadaqaGarya.desc",
   },
   {
     href: "/favourites",
-    icon: faBookmark,
+    icon: IconBookmarkFilled,
     title: "tools.favourites.title",
     desc: "tools.favourites.desc",
   },

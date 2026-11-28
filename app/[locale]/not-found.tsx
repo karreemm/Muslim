@@ -2,9 +2,15 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Home, ArrowLeft, ArrowRight, AlertCircle } from "lucide-react";
+
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import {
+  IconAlertCircle,
+  IconArrowLeft,
+  IconArrowRight,
+  IconHome,
+} from "@tabler/icons-react";
 
 export default function NotFound() {
   const { language } = useLanguage();
@@ -80,7 +86,7 @@ export default function NotFound() {
               ${mounted ? "opacity-100" : "opacity-0"}
             `}
           >
-            <AlertCircle className="w-4 h-4" />
+            <IconAlertCircle className="w-4 h-4" />
             <span>{t("common.notFoundSuggestion")}</span>
           </div>
 
@@ -96,7 +102,7 @@ export default function NotFound() {
               className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-foreground text-background rounded-xl font-semibold overflow-hidden transition-all duration-300 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]"
             >
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <Home className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
+              <IconHome className="w-5 h-5 transition-transform group-hover:-translate-y-0.5" />
               <span>{t("common.backHome")}</span>
             </Link>
 
@@ -105,9 +111,9 @@ export default function NotFound() {
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-secondary/50 text-foreground border border-border rounded-xl font-semibold hover:bg-secondary transition-all duration-300 hover:border-primary/30"
             >
               {language === "en" ? (
-                <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                <IconArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
               ) : (
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                <IconArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
               )}
               <span>{t("common.goBack")}</span>
             </button>

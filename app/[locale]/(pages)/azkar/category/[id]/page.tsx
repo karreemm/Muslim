@@ -10,10 +10,11 @@ import DisplayZekr from "../../components/DisplayZekr";
 import DisplayAzkar from "../../components/DisplayAzkar";
 import { fetchAzkarCategoryCount } from "@/lib/services/azkar/GetAzkar";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPrayingHands, faSpinner } from "@fortawesome/free-solid-svg-icons";
+
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { IconLoader2, IconPray } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
 
 export default function CategoryPage() {
   const pathname = usePathname();
@@ -83,8 +84,8 @@ export default function CategoryPage() {
         {loading ? (
           <div className="flex justify-center items-center h-64">
             <div className="flex flex-col items-center gap-4">
-              <FontAwesomeIcon
-                icon={faSpinner}
+              <AppIcon
+                icon={IconLoader2}
                 className="text-4xl text-primary animate-spin"
               />
               <p className="text-muted-foreground">{t("common.loading")}</p>
