@@ -13,7 +13,6 @@ import SkipIcon from "@/components/general/audio-player/SkipIcon";
 
 import { useSurahData, useAudioPlayer, useSurahDownload } from "@/hooks/listenQuran";
 import PlayerIconButton from "@/components/general/PlayerIconButton";
-import { ClipLoader } from "react-spinners";
 import AudioPlayerProgressBar from "@/components/general/audio-player/AudioPlayerProgressBar";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import AudioPlayerMobileSheet from "@/components/general/audio-player/AudioPlayerMobileSheet";
@@ -761,7 +760,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
             <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
               <div className="min-w-0 flex flex-col justify-center flex-1">
                 <div className="flex items-center gap-2 min-w-0">
-                  {loading && <ClipLoader color="hsl(var(--primary))" size={12} />}
                   <h3 className="text-sm font-bold text-foreground truncate leading-tight">
                     {t("listenQuran.player.surahWithName", { name: surahName })}
                   </h3>
@@ -874,7 +872,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
             <div className="flex items-center gap-3 min-w-0 flex-1">
               <div className="min-w-0 flex flex-col justify-center">
                 <div className="flex items-center gap-2 min-w-0">
-                  {loading && <ClipLoader color="hsl(var(--primary))" size={12} />}
                   <h3 className="text-base font-bold text-foreground truncate leading-tight">
                     {t("listenQuran.player.surahWithName", { name: surahName })}
                   </h3>
