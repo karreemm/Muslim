@@ -30,5 +30,7 @@
   "listenSurah": "Listen to Surah",
   "surahAlt": "Surah {{name}}",
   "title": "The Holy Quran",
-  "subtitle": "Read the Quran and reflect on its verses"
+  "subtitle": "Read the Quran and reflect on its verses",
+  "surahsCount": "{{count}} surahs",
+  "juzsCount": "{{count}} juzs"
 }

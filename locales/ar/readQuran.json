@@ -30,5 +30,7 @@
   "surahAlt": "سُورَةُ {{name}}",
   "modalAyahTitle": "{{surah}} - الآية {{number}}",
   "title": "القرآن الكريم",
-  "subtitle": "اقرأ القرآن الكريم وتدبّر آياته"
+  "subtitle": "اقرأ القرآن الكريم وتدبّر آياته",
+  "surahsCount": "{{count}} سورة",
+  "juzsCount": "{{count}} جزء"
 }

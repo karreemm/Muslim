@@ -11,6 +11,7 @@ import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { matchesSearchTokens } from "@/utils/helpers";
 
 export default function ReadQuran() {
   const { language } = useLanguage();
@@ -19,15 +20,11 @@ export default function ReadQuran() {
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const filteredSurahs = surahNames.filter((surah) =>
-    (surah[language as keyof typeof surah] as string)
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase()),
+    matchesSearchTokens(`${surah.number} ${surah.ar} ${surah.en}`, searchTerm),
   );
 
   const filteredJuzs = juzNames.filter((juz) =>
-    juz.name[language as keyof typeof juz.name]
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase()),
+    matchesSearchTokens(`${juz.number} ${juz.name.ar} ${juz.name.en}`, searchTerm),
   );
 
   return (
@@ -46,8 +43,8 @@ export default function ReadQuran() {
         />
         <div className="mb-6 text-sm text-muted-foreground">
           {activeTab === "Surahs"
-            ? `${filteredSurahs.length} ${t("common.surahs")}`
-            : `${filteredJuzs.length} ${t("common.juzs")}`}
+            ? t("readQuran.surahsCount", { count: filteredSurahs.length })
+            : t("readQuran.juzsCount", { count: filteredJuzs.length })}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -88,7 +85,9 @@ export default function ReadQuran() {
                           />
                         </h3>
                         {language === "en" ? (
-                          <p className="text-xs text-muted-foreground mt-0.5">{surah.en}</p>
+                          <p className="text-xs text-muted-foreground mt-0.5">
+                            {surah.en}
+                          </p>
                         ) : null}
                       </div>
                     </div>
