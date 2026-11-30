@@ -17,7 +17,7 @@ server-side except Quran/hadith/radio reads proxied through these routes.
 | `/api/hadith` | GET | `HADITH_API_KEY` | Hadith proxy: `mode=books\|chapters\|hadiths` |
 | `/api/search-quran` | GET | query ≥ 2 letters, ≤ 200 chars | Local Quran index search |
 | `/api/tafseer` | GET | numeric bounds | Tafseer proxy, 1-day cache |
-| `/api/proxy` | GET | reciter allowlist + ayah bounds | Reciter audio via the CDN |
+| `/api/proxy` | GET | reciter allowlist + ayah bounds | Reciter audio via EveryAyah |
 | `/api/radio-proxy` | GET | host allowlist | Radio streams, `Range` supported |
 | `/api/download-audio` | POST | host allowlist, ≤ 300 URLs | Surah download |
 | `/api/sadaqa-garya` | GET, POST | create 8/min/IP | Owned memorials / create |
@@ -38,9 +38,10 @@ Rules:
 | Service | Base URL | Used for |
 |---|---|---|
 | Quran.com | `https://api.quran.com/api/v4` | Chapters, verses, translations |
-| AlQuran Cloud | `https://api.alquran.cloud/v1` | Audio and translation editions |
+| AlQuran Cloud | `https://api.alquran.cloud/v1` | Translation editions |
+| EveryAyah | `https://www.everyayah.com/data` | Per-ayah recitation audio |
 | Quran Tafseer | `http://api.quran-tafseer.com` | Arabic tafseer (HTTP, server-only) |
-| Islamic Network | `https://cdn.islamic.network` | Recitation audio files |
+| Islamic Network | `https://cdn.islamic.network` | Legacy audio host, allowlisted only |
 | Hadith API | `https://hadithapi.com/api` | Books, chapters, hadiths |
 | Aladhan | `https://api.aladhan.com/v1` | Prayer times |
 | Azkar API | `https://raw.githubusercontent.com/nawafalqari/azkar-api` | Azkar data |

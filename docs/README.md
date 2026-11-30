@@ -48,6 +48,7 @@ page is [`../README.md`](../README.md).
 | 2026-11-21 | read-only memorial verses, saved-ayah landing, save feedback | `review` | [Reader fixes](./changes/2026-11-21-reader-fixes.md) |
 | 2026-11-25 | cross-device Qibla finder, true-north compass | `review` | [Qibla finder](./changes/2026-11-25-qibla-finder.md) |
 | 2026-11-26 | Qibla redesign, one compass, governorate fallback | `review` | [Qibla redesign](./changes/2026-11-26-qibla-redesign.md) |
+| 2026-11-30 | EveryAyah per-ayah audio, 45-reciter catalogue | `review` | [EveryAyah audio](./changes/2026-11-30-everyayah-audio.md) |
 
 ## Workflow
 

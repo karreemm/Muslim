@@ -85,8 +85,8 @@ Internal API (details in [`api.md`](./api.md)):
 `/api/radio-proxy` · `/api/download-audio` · `/api/sadaqa-garya` ·
 `/api/sadaqa-garya/[slug]` · `/api/csp-report`
 
-External: Quran.com, AlQuran Cloud, Quran Tafseer, Islamic Network CDN, Hadith API,
-Aladhan, Azkar API, MP3Quran, Qurango, Supabase.
+External: Quran.com, AlQuran Cloud, EveryAyah, Quran Tafseer, Islamic Network CDN,
+Hadith API, Aladhan, Azkar API, MP3Quran, Qurango, Supabase.
 
 ## i18n and theme
 

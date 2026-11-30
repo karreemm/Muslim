@@ -16,7 +16,7 @@ function loadAudioDurations(reciterId: string): Promise<AudioDurationsSummary | 
   if (cached) return cached;
 
   const request = fetch(
-    `/data/listenQuran/durations/alquran-cloud/${encodeURIComponent(reciterId)}.json`,
+    `/data/listenQuran/durations/everyayah/${encodeURIComponent(reciterId)}.json`,
   )
     .then((response) => {
       if (!response.ok) {

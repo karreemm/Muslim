@@ -33,7 +33,7 @@ aggregate analytics.
 ## Features
 
 - **Quran** — all 114 surahs and 30 juz in the Uthmani script, with tafseer, saved
-  ayahs, favourites, copy/share, and 14 reciters with playback, repeat (hifz) mode,
+  ayahs, favourites, copy/share, and 45 reciters with playback, repeat (hifz) mode,
   and audio download.
 - **Ayah to image** — pick verses, choose one of 11 palettes, then download or
   share the result.
@@ -53,9 +53,9 @@ aggregate analytics.
 
 ## At a Glance
 
-| Quran | Reciters | Hadith collections | Azkar | Radio stations |
-|---|---|---|---|---|
-| 114 surahs | 14 | 7 | 127 | 126 |
+| Reciters | Hadith collections | Azkar | Radio stations |
+|---|---|---|---|
+| 45 | 7 | 127 | 126 |
 
 ## Tech Stack
 
@@ -110,8 +110,9 @@ the change focused, add tests, update the affected docs, and open a PR.
 ## Credits
 
 Quran page fonts and surah-name fonts provided by
-[Quran Foundation](https://quran.foundation/). Quran text, translations, hadith,
-recitations, and radio streams belong to their respective sources.
+[Quran Foundation](https://quran.foundation/). Recitation audio is provided by
+[EveryAyah](https://everyayah.com/). Quran text, translations, hadith, recitations,
+and radio streams belong to their respective sources.
 
 ## License
 

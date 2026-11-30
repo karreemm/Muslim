@@ -72,6 +72,13 @@ the assets below, which remain the property of their respective owners.
   derived layout JSON is committed. Regenerating the layout therefore requires
   network access to the Quran.com API. The committed layout, including
   `logical_word_key`, is sufficient to run the app offline.
+- Per-ayah recitation audio, `public/data/listenQuran/durations/everyayah/`:
+  from EveryAyah (https://everyayah.com/), served from the EveryAyah CDN.
+  The audio files are streamed from `www.everyayah.com` and are not stored or
+  redistributed in this repository. The committed JSON files contain only
+  durations, byte sizes, and checksums derived from those files. Each recitation
+  remains the property of its respective reciter and publisher; verify the
+  EveryAyah terms before any redistribution or commercial use.
 
 Files generated from this data are covered by the same notice.
 This repository grants no rights to these assets.

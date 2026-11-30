@@ -1,4 +1,6 @@
-import { fetchBlob, fetchJson } from "@/lib/http";
+import { surahNames } from "@/constants/quranData";
+import { getReciter } from "@/constants/recitersData";
+import { fetchBlob } from "@/lib/http";
 import { logger } from "@/lib/logger";
 
 export interface Ayah {
@@ -16,20 +18,39 @@ export interface Surah {
   ayahs: Ayah[];
 }
 
+export const EVERYAYAH_AUDIO_BASE = "https://www.everyayah.com/data";
+
+export function everyayahAyahFileName(surah: number, ayah: number) {
+  return `${String(surah).padStart(3, "0")}${String(ayah).padStart(3, "0")}.mp3`;
+}
+
+export function buildEveryayahAyahUrl(
+  folder: string,
+  surah: number,
+  ayah: number,
+) {
+  return `${EVERYAYAH_AUDIO_BASE}/${folder}/${everyayahAyahFileName(surah, ayah)}`;
+}
+
 export const fetchSurahByNumber = async (
   surahNumber: number,
   reciterId: string,
 ): Promise<Surah | null> => {
-  try {
-    const response = await fetchJson<{ data: Surah }>(
-      `https://api.alquran.cloud/v1/surah/${surahNumber}/${reciterId}`,
-    );
+  const surahMeta = surahNames[surahNumber - 1];
+  const reciter = getReciter(reciterId);
 
-    return response.data ?? null;
-  } catch (error) {
-    logger.error("Error fetching surah:", error);
-    return null;
-  }
+  if (!surahMeta || !reciter) return null;
+
+  return {
+    number: surahNumber,
+    englishName: surahMeta.en,
+    arabicName: surahMeta.ar,
+    reciterId,
+    ayahs: Array.from({ length: surahMeta.ayahs }, (_, index) => ({
+      number: index + 1,
+      audio: buildEveryayahAyahUrl(reciter.folder, surahNumber, index + 1),
+    })),
+  };
 };
 
 export const fetchAyahAudio = async (

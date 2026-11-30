@@ -1,7 +1,7 @@
 "use client";
 
-import { reciters } from "@/constants/recitersData";
 import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
+import ReciterPickerList from "@/components/general/audio-player/ReciterPickerList";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { STORAGE_KEYS, writeString } from "@/lib/storage";
 import {
@@ -325,28 +325,18 @@ export default function AudioPlayerMobileSheet({
             </button>
           </div>
           <div className="overflow-y-auto p-2">
-            {reciters.map((r) => (
-              <button
-                key={r.id}
-                onClick={() => {
-                  setReciterId(r.id);
-                  writeString(STORAGE_KEYS.preferredReciter, r.id);
-                  setShowReciterSheet(false);
-                  setShowMobileSheet(false);
-                }}
-                className="w-full text-left px-4 py-3 rounded-xl text-sm transition-all flex items-center gap-3 mb-1 text-foreground hover:bg-muted active:scale-[0.98]"
-              >
-                <div
-                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${r.id === reciterId ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
-                >
-                  <AppIcon
-                    icon={IconCheck}
-                    className={`text-[10px] text-primary-foreground ${r.id === reciterId ? "opacity-100" : "opacity-0"}`}
-                  />
-                </div>
-                {language === "ar" ? r.NameAr : r.NameEn}
-              </button>
-            ))}
+            <ReciterPickerList
+              language={language}
+              reciterId={reciterId}
+              variant="sheet"
+              maxHeightClass="max-h-[55vh]"
+              onSelect={(id) => {
+                setReciterId(id);
+                writeString(STORAGE_KEYS.preferredReciter, id);
+                setShowReciterSheet(false);
+                setShowMobileSheet(false);
+              }}
+            />
           </div>
         </div>
       )}

@@ -1,0 +1,107 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { IconSearch } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
+import { reciters } from "@/constants/recitersData";
+import { useTranslation } from "@/hooks/general/useTranslation";
+
+interface ReciterPickerListProps {
+  language: string;
+  reciterId: string;
+  onSelect: (reciterId: string) => void;
+  variant?: "popover" | "sheet";
+  maxHeightClass?: string;
+  autoFocus?: boolean;
+}
+
+function normalize(value: string) {
+  return value
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u064b-\u0652]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export default function ReciterPickerList({
+  language,
+  reciterId,
+  onSelect,
+  variant = "popover",
+  maxHeightClass = "max-h-72",
+  autoFocus = false,
+}: ReciterPickerListProps) {
+  const { t } = useTranslation();
+  const isArabic = language === "ar";
+  const [query, setQuery] = useState("");
+
+  const filtered = useMemo(() => {
+    const needle = normalize(query);
+    if (!needle) return reciters;
+    return reciters.filter(
+      (reciter) =>
+        normalize(reciter.NameEn).includes(needle) ||
+        normalize(reciter.NameAr).includes(needle),
+    );
+  }, [query]);
+
+  const itemClass =
+    variant === "sheet"
+      ? "w-full text-start px-4 py-3 rounded-xl text-sm transition-all flex items-center gap-3 mb-1 text-foreground hover:bg-muted active:scale-[0.98]"
+      : "w-full text-start px-4 py-3 text-sm transition-colors flex items-center gap-3 text-foreground hover:bg-muted";
+
+  return (
+    <div className="flex flex-col">
+      <div className="p-2 border-b border-border/60">
+        <label className="relative block">
+          <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+            <AppIcon icon={IconSearch} className="text-sm" />
+          </span>
+          <input
+            type="search"
+            value={query}
+            autoFocus={autoFocus}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder={t("listenQuran.player.searchReciter")}
+            className="w-full rounded-xl border border-border/60 bg-background/70 py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15"
+          />
+        </label>
+      </div>
+
+      <div className={`${maxHeightClass} overflow-y-auto py-1`}>
+        {filtered.map((reciter) => {
+          const isSelected = reciter.id === reciterId;
+          return (
+            <button
+              key={reciter.id}
+              type="button"
+              onClick={() => onSelect(reciter.id)}
+              className={`${itemClass} ${isSelected ? "bg-primary/10 text-primary font-semibold" : ""}`}
+            >
+              <span
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${isSelected ? "border-primary" : "border-muted-foreground/30"}`}
+                aria-hidden="true"
+              >
+                {isSelected ? <span className="h-2 w-2 rounded-full bg-primary" /> : null}
+              </span>
+
+              <span className="min-w-0 flex-1">
+                <span className="block break-words">
+                  {isArabic ? reciter.NameAr : reciter.NameEn}
+                </span>
+              </span>
+            </button>
+          );
+        })}
+
+        {filtered.length === 0 ? (
+          <p className="px-4 py-6 text-center text-sm text-muted-foreground">
+            {t("listenQuran.player.noReciters")}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+}

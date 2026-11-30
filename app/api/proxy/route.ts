@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { reciters } from "@/constants/recitersData";
+import { getReciter } from "@/constants/recitersData";
+import { everyayahAyahFileName, EVERYAYAH_AUDIO_BASE } from "@/lib/services/listenQuran/GetSurah";
 import { logger } from "@/lib/logger";
 
 const cumulativeAyahCounts = [
@@ -13,10 +14,20 @@ const cumulativeAyahCounts = [
   6138, 6146, 6157, 6168, 6176, 6185, 6193, 6197, 6204, 6211, 6216, 6220, 6225, 6230,
 ];
 
-const allowedReciters = new Set(reciters.map((reciter) => reciter.id));
-
 function invalidRequest(message: string) {
   return NextResponse.json({ error: message }, { status: 400 });
+}
+
+function surahForAbsoluteAyah(absoluteAyahNumber: number) {
+  for (let surah = 1; surah <= 114; surah += 1) {
+    if (absoluteAyahNumber <= cumulativeAyahCounts[surah]) {
+      return {
+        surahNumber: surah,
+        ayahNumber: absoluteAyahNumber - cumulativeAyahCounts[surah - 1],
+      };
+    }
+  }
+  return null;
 }
 
 export async function GET(req: Request) {
@@ -25,7 +36,8 @@ export async function GET(req: Request) {
   const rawSurahNumber = searchParams.get("surahNumber");
   const rawAyahNumber = searchParams.get("ayahNumber");
 
-  if (!allowedReciters.has(reciterId)) {
+  const reciter = getReciter(reciterId);
+  if (!reciter) {
     return invalidRequest("Invalid reciter");
   }
 
@@ -34,10 +46,10 @@ export async function GET(req: Request) {
     return invalidRequest("Invalid ayah number");
   }
 
-  let absoluteAyahNumber: number;
+  let surahNumber: number;
 
   if (rawSurahNumber) {
-    const surahNumber = Number.parseInt(rawSurahNumber, 10);
+    surahNumber = Number.parseInt(rawSurahNumber, 10);
     if (!Number.isInteger(surahNumber) || surahNumber < 1 || surahNumber > 114) {
       return invalidRequest("Invalid surah number");
     }
@@ -49,22 +61,19 @@ export async function GET(req: Request) {
     if (ayahNumber > ayahCount) {
       return invalidRequest("Invalid ayah number for this surah");
     }
-
-    absoluteAyahNumber = cumulativeAyahCounts[surahIndex] + ayahNumber;
   } else {
-    absoluteAyahNumber = ayahNumber;
-  }
-
-  if (absoluteAyahNumber < 1 || absoluteAyahNumber > 6236) {
-    return invalidRequest("Invalid ayah number");
+    const located = surahForAbsoluteAyah(ayahNumber);
+    if (!located) {
+      return invalidRequest("Invalid ayah number");
+    }
+    surahNumber = located.surahNumber;
   }
 
   try {
-    const url = `https://cdn.islamic.network/quran/audio/192/${encodeURIComponent(
-      reciterId,
-    )}/${absoluteAyahNumber}.mp3`;
-
-    const response = await fetch(url, { cache: "no-store" });
+    const file = everyayahAyahFileName(surahNumber, ayahNumber);
+    const response = await fetch(`${EVERYAYAH_AUDIO_BASE}/${reciter.folder}/${file}`, {
+      cache: "no-store",
+    });
 
     if (!response.ok) {
       logger.error("Audio upstream request failed:", response.status);

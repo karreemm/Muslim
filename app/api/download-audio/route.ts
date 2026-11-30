@@ -29,6 +29,7 @@ function isAllowedAudioUrl(rawUrl: string): boolean {
       "cdn.islamic.network",
       "server8.mp3quran.net",
       "download.quranicaudio.com",
+      "www.everyayah.com",
     ]);
     return allowedHosts.has(url.hostname);
   } catch {

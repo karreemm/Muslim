@@ -1,7 +1,7 @@
 "use client";
 
-import { reciters } from "@/constants/recitersData";
 import PlayerIconButton from "@/components/general/PlayerIconButton";
+import ReciterPickerList from "@/components/general/audio-player/ReciterPickerList";
 import { STORAGE_KEYS, writeString } from "@/lib/storage";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { IconChevronDown, IconMicrophone } from "@tabler/icons-react";
@@ -83,28 +83,16 @@ export default function AudioPlayerReciterDropdown({
               {t("listenQuran.player.selectReciter")}
             </span>
           </div>
-          <div className="max-h-72 overflow-y-auto py-1">
-            {reciters.map((r) => (
-              <button
-                key={r.id}
-                onClick={() => {
-                  onReciterChange(r.id);
-                  writeString(STORAGE_KEYS.preferredReciter, r.id);
-                  setShowReciterDropdown(false);
-                }}
-                className={`w-full text-left px-4 py-3 text-sm transition-colors flex items-center gap-3 ${r.id === reciterId ? "bg-primary/10 text-primary font-semibold border-r-2 border-primary" : "text-foreground hover:bg-muted"}`}
-              >
-                <div
-                  className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${r.id === reciterId ? "border-primary" : "border-muted-foreground/30"}`}
-                >
-                  {r.id === reciterId && (
-                    <div className="w-2 h-2 rounded-full bg-primary" />
-                  )}
-                </div>
-                {language === "ar" ? r.NameAr : r.NameEn}
-              </button>
-            ))}
-          </div>
+          <ReciterPickerList
+            language={language}
+            reciterId={reciterId}
+            autoFocus
+            onSelect={(id) => {
+              onReciterChange(id);
+              writeString(STORAGE_KEYS.preferredReciter, id);
+              setShowReciterDropdown(false);
+            }}
+          />
         </div>
       )}
     </div>
