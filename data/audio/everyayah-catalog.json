@@ -1,0 +1,1464 @@
+{
+  "generatedAt": "2026-11-29T20:55:24.079Z",
+  "provider": "everyAyah",
+  "bitratePriority": [
+    64,
+    128,
+    32,
+    192,
+    16
+  ],
+  "reciters": [
+    {
+      "id": "everyayah.abdul-basit-mujawwad",
+      "nameEn": "Abdul Basit Abdus-Samad (Mujawwad)",
+      "nameAr": "عبد الباسط عبد الصمد (المجود)",
+      "nameStatus": "filled",
+      "style": "Mujawwad",
+      "folders": [
+        {
+          "folder": "Abdul_Basit_Mujawwad_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abdul_Basit_Mujawwad_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.abdul-basit-murattal",
+      "nameEn": "Abdul Basit Abdus-Samad (Murattal)",
+      "nameAr": "عبد الباسط عبد الصمد (المرتل)",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Abdul_Basit_Murattal_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Abdul_Basit_Murattal_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abdul_Basit_Murattal_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Abdul_Basit_Murattal_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.muhsin-al-qasim",
+      "nameEn": "Abdul Muhsin Al-Qasim",
+      "nameAr": "عبد المحسن القاسم",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Muhsin_Al_Qasim_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Muhsin_Al_Qasim_192kbps",
+        "bitrate": 192
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.abdurrahmaansudais",
+      "nameEn": "Abdul Rahman Al-Sudais",
+      "nameAr": "عبد الرحمن السديس",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Abdurrahmaan_As-Sudais_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Abdurrahmaan_As-Sudais_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abdurrahmaan_As-Sudais_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Abdurrahmaan_As-Sudais_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.abdullah-matroud",
+      "nameEn": "Abdullah Al-Matroud",
+      "nameAr": "عبد الله المطرود",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Abdullah_Matroud_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abdullah_Matroud_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.abdullaah-3awwaad-al-juhaynee",
+      "nameEn": "Abdullah Awad Al-Juhani",
+      "nameAr": "عبد الله عواد الجهني",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.abdullahbasfar",
+      "nameEn": "Abdullah Basfar",
+      "nameAr": "عبد الله بصفر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Abdullah_Basfar_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Abdullah_Basfar_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Abdullah_Basfar_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abdullah_Basfar_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Abdullah_Basfar_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Abdullah_Basfar_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.shaatree",
+      "nameEn": "Abu Bakr Al-Shatri",
+      "nameAr": "أبو بكر الشاطري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Abu_Bakr_Ash-Shaatree_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Abu_Bakr_Ash-Shaatree_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Abu_Bakr_Ash-Shaatree_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Abu_Bakr_Ash-Shaatree_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.ahmedajamy",
+      "nameEn": "Ahmed Al-Ajmi",
+      "nameAr": "أحمد العجمي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "ahmed_ibn_ali_al_ajamy_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Ahmed_ibn_Ali_al-Ajamy_128kbps_ketaballah.net",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "ahmed_ibn_ali_al_ajamy_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.ahmed-neana",
+      "nameEn": "Ahmed Nuaina",
+      "nameAr": "أحمد نعينع",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ahmed_Neana_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ahmed_Neana_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.akram-al-alaqimy",
+      "nameEn": "Akram Al-Alaqimi",
+      "nameAr": "أكرم العلاقمي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Akram_AlAlaqimy_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Akram_AlAlaqimy_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.hudhaify",
+      "nameEn": "Ali Al-Hudhaifi",
+      "nameAr": "علي الحذيفي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Hudhaify_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Hudhaify_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Hudhaify_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Hudhaify_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Hudhaify_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Hudhaify_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.ali-hajjaj-alsuesy",
+      "nameEn": "Ali Hajjaj Al-Suwaisi",
+      "nameAr": "علي حجاج السويسي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ali_Hajjaj_AlSuesy_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ali_Hajjaj_AlSuesy_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.ali-jaber",
+      "nameEn": "Ali Jaber",
+      "nameAr": "علي جابر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ali_Jaber_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ali_Jaber_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.ayman-sowaid",
+      "nameEn": "Ayman Suwaid",
+      "nameAr": "أيمن سويد",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ayman_Sowaid_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ayman_Sowaid_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.aziz-alili",
+      "nameEn": "Aziz Alili",
+      "nameAr": "عزيز عليلي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "aziz_alili_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "aziz_alili_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.fares-abbad",
+      "nameEn": "Fares Abbad",
+      "nameAr": "فارس عباد",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Fares_Abbad_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Fares_Abbad_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.hanirifai",
+      "nameEn": "Hani Al-Rifai",
+      "nameAr": "هاني الرفاعي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Hani_Rifai_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Hani_Rifai_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Hani_Rifai_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Hani_Rifai_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.ibrahimakhbar",
+      "nameEn": "Ibrahim Al-Akhdar",
+      "nameAr": "إبراهيم الأخضر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ibrahim_Akhdar_64kbps",
+          "bitrate": 64,
+          "status": "missing",
+          "missing": 227,
+          "errors": 0
+        },
+        {
+          "folder": "Ibrahim_Akhdar_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ibrahim_Akhdar_32kbps",
+        "bitrate": 32
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.warsh-ibrahim-al-dosary",
+      "nameEn": "Ibrahim Al-Dosari",
+      "nameAr": "إبراهيم الدوسري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "warsh/warsh_ibrahim_aldosary_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "warsh/warsh_ibrahim_aldosary_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.karim-mansoori-iran",
+      "nameEn": "Karim Mansouri",
+      "nameAr": "كريم منصوري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Karim_Mansoori_40kbps",
+          "bitrate": 40,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Karim_Mansoori_40kbps",
+        "bitrate": 40
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.khalid-abdullah-al-qahtanee",
+      "nameEn": "Khalid Abdullah Al-Qahtani",
+      "nameAr": "خالد عبد الله القحطاني",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+        "bitrate": 192
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.khalefa-al-tunaiji",
+      "nameEn": "Khalifa Al-Tunaiji",
+      "nameAr": "خليفة الطنيجي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "khalefa_al_tunaiji_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "khalefa_al_tunaiji_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.mahermuaiqly",
+      "nameEn": "Maher Al-Muaiqly",
+      "nameAr": "ماهر المعيقلي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Maher_AlMuaiqly_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "MaherAlMuaiqly128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Maher_AlMuaiqly_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "MaherAlMuaiqly128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.mahmoud-ali-al-banna",
+      "nameEn": "Mahmoud Ali Al-Banna",
+      "nameAr": "محمود علي البنا",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "mahmoud_ali_al_banna_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "mahmoud_ali_al_banna_32kbps",
+        "bitrate": 32
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.husary",
+      "nameEn": "Mahmoud Khalil Al-Husary",
+      "nameAr": "محمود خليل الحصري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Husary_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Husary_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Husary_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Husary_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.husarymujawwad",
+      "nameEn": "Mahmoud Khalil Al-Husary (Mujawwad)",
+      "nameAr": "محمود خليل الحصري (المجود)",
+      "nameStatus": "filled",
+      "style": "Mujawwad",
+      "folders": [
+        {
+          "folder": "Husary_Mujawwad_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Husary_128kbps_Mujawwad",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Husary_Mujawwad_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Husary_128kbps_Mujawwad",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.husary-muallim",
+      "nameEn": "Mahmoud Khalil Al-Husary (Teaching)",
+      "nameAr": "محمود خليل الحصري (المعلم)",
+      "nameStatus": "filled",
+      "style": "Mu'allim",
+      "folders": [
+        {
+          "folder": "Husary_Muallim_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Husary_Muallim_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.alafasy",
+      "nameEn": "Mishary Rashid Alafasy",
+      "nameAr": "مشاري راشد العفاسي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Alafasy_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Alafasy_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Alafasy_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Alafasy_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.mohammad-al-tablaway",
+      "nameEn": "Mohamed Al-Tablawi",
+      "nameAr": "محمد الطبلاوي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Mohammad_al_Tablaway_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Mohammad_al_Tablaway_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Mohammad_al_Tablaway_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Mohammad_al_Tablaway_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.minshawy-mujawwad",
+      "nameEn": "Mohamed Siddiq Al-Minshawi (Mujawwad)",
+      "nameAr": "محمد صديق المنشاوي (المجود)",
+      "nameStatus": "filled",
+      "style": "Mujawwad",
+      "folders": [
+        {
+          "folder": "Minshawy_Mujawwad_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Minshawy_Mujawwad_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Minshawy_Mujawwad_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Minshawy_Mujawwad_192kbps",
+          "bitrate": 192,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.minshawi",
+      "nameEn": "Mohamed Siddiq Al-Minshawi (Murattal)",
+      "nameAr": "محمد صديق المنشاوي (المرتل)",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Minshawy_Murattal_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Menshawi_32kbps",
+          "bitrate": 32,
+          "status": "incomplete",
+          "missing": 303,
+          "errors": 0
+        },
+        {
+          "folder": "Menshawi_16kbps",
+          "bitrate": 16,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Minshawy_Murattal_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [
+        {
+          "folder": "Menshawi_16kbps",
+          "bitrate": 16,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.muhammad-abdulkareem",
+      "nameEn": "Muhammad Abdul Kareem",
+      "nameAr": "محمد عبد الكريم",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Muhammad_AbdulKareem_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Muhammad_AbdulKareem_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.muhammadayyoub",
+      "nameEn": "Muhammad Ayyub",
+      "nameAr": "محمد أيوب",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Muhammad_Ayyoub_64kbps",
+          "bitrate": 64,
+          "status": "incomplete",
+          "missing": 1,
+          "errors": 0
+        },
+        {
+          "folder": "Muhammad_Ayyoub_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Muhammad_Ayyoub_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Muhammad_Ayyoub_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [
+        {
+          "folder": "Muhammad_Ayyoub_32kbps",
+          "bitrate": 32,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.muhammadjibreel",
+      "nameEn": "Muhammad Jibreel",
+      "nameAr": "محمد جبريل",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Muhammad_Jibreel_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Muhammad_Jibreel_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Muhammad_Jibreel_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Muhammad_Jibreel_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.nasser-alqatami",
+      "nameEn": "Nasser Al-Qatami",
+      "nameAr": "ناصر القطامي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Nasser_Alqatami_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Nasser_Alqatami_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.ghamadi",
+      "nameEn": "Saad Al-Ghamdi",
+      "nameAr": "سعد الغامدي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Ghamadi_40kbps",
+          "bitrate": 40,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Ghamadi_40kbps",
+        "bitrate": 40
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.sahl-yassin",
+      "nameEn": "Sahl Yassin",
+      "nameAr": "سهل ياسين",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Sahl_Yassin_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Sahl_Yassin_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.salah-al-budair",
+      "nameEn": "Salah Al-Budair",
+      "nameAr": "صلاح البدير",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Salah_Al_Budair_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Salah_Al_Budair_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.salaah-abdulrahman-bukhatir",
+      "nameEn": "Salah Bukhatir",
+      "nameAr": "صلاح بو خاطر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Salaah_AbdulRahman_Bukhatir_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Salaah_AbdulRahman_Bukhatir_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "ar.saoodshuraym",
+      "nameEn": "Saud Al-Shuraim",
+      "nameAr": "سعود الشريم",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Saood_ash-Shuraym_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        },
+        {
+          "folder": "Saood_ash-Shuraym_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Saood_ash-Shuraym_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [
+        {
+          "folder": "Saood_ash-Shuraym_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.parhizgar",
+      "nameEn": "Shahriar Parhizgar",
+      "nameAr": "شهريار برهيزكار",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Parhizgar_48kbps",
+          "bitrate": 48,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Parhizgar_48kbps",
+        "bitrate": 48
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.yasser-ad-dussary",
+      "nameEn": "Yasser Al-Dosari",
+      "nameAr": "ياسر الدوسري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Yasser_Ad-Dussary_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Yasser_Ad-Dussary_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.yaser-salamah",
+      "nameEn": "Yasser Salamah",
+      "nameAr": "ياسر سلامة",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Yaser_Salamah_128kbps",
+          "bitrate": 128,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "Yaser_Salamah_128kbps",
+        "bitrate": 128
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    },
+    {
+      "id": "everyayah.warsh-yassin-al-jazaery",
+      "nameEn": "Yassin Al-Jazaery",
+      "nameAr": "ياسين الجزائري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "warsh/warsh_yassin_al_jazaery_64kbps",
+          "bitrate": 64,
+          "status": "complete",
+          "missing": 0,
+          "errors": 0
+        }
+      ],
+      "source": {
+        "provider": "everyAyah",
+        "folder": "warsh/warsh_yassin_al_jazaery_64kbps",
+        "bitrate": 64
+      },
+      "alternatives": [],
+      "complete": true,
+      "durations": "pending"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "everyayah.warsh-abdul-basit",
+      "nameEn": "(Warsh) Abdul Basit",
+      "nameAr": "",
+      "nameStatus": "needs-review",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "warsh/warsh_Abdul_Basit_128kbps",
+          "bitrate": 128,
+          "status": "incomplete",
+          "missing": 47,
+          "errors": 0
+        }
+      ],
+      "reason": "no complete EveryAyah folder"
+    },
+    {
+      "id": "everyayah.mustafa-ismail",
+      "nameEn": "Mustafa Ismail",
+      "nameAr": "",
+      "nameStatus": "needs-review",
+      "style": "Murattal",
+      "folders": [
+        {
+          "folder": "Mustafa_Ismail_48kbps",
+          "bitrate": 48,
+          "status": "incomplete",
+          "missing": 4220,
+          "errors": 0
+        }
+      ],
+      "reason": "no complete EveryAyah folder"
+    }
+  ],
+  "notes": [
+    {
+      "id": "everyayah.husary",
+      "name": "Husary",
+      "note": "Husary and Husary Mujawwad are different recordings; keep both."
+    },
+    {
+      "id": "ar.husarymujawwad",
+      "name": "Mahmoud Al-Husary (Mujawwad)",
+      "note": "Husary and Husary Mujawwad are different recordings; keep both."
+    },
+    {
+      "id": "everyayah.husary-muallim",
+      "name": "Husary (Muallim)",
+      "note": "Husary and Husary Mujawwad are different recordings; keep both."
+    }
+  ]
+}

@@ -1,0 +1,411 @@
+{
+  "generatedAt": "2026-11-29T22:37:16.575Z",
+  "provider": "everyAyah",
+  "reciters": [
+    {
+      "id": "everyayah.abdul-basit-mujawwad",
+      "nameEn": "Abdul Basit Abdus-Samad (Mujawwad)",
+      "nameAr": "عبد الباسط عبد الصمد (المجود)",
+      "nameStatus": "filled",
+      "style": "Mujawwad",
+      "folder": "Abdul_Basit_Mujawwad_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.abdul-basit-murattal",
+      "nameEn": "Abdul Basit Abdus-Samad (Murattal)",
+      "nameAr": "عبد الباسط عبد الصمد (المرتل)",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Abdul_Basit_Murattal_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.muhsin-al-qasim",
+      "nameEn": "Abdul Muhsin Al-Qasim",
+      "nameAr": "عبد المحسن القاسم",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Muhsin_Al_Qasim_192kbps",
+      "bitrate": 192
+    },
+    {
+      "id": "ar.abdurrahmaansudais",
+      "nameEn": "Abdul Rahman Al-Sudais",
+      "nameAr": "عبد الرحمن السديس",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Abdurrahmaan_As-Sudais_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.abdullah-matroud",
+      "nameEn": "Abdullah Al-Matroud",
+      "nameAr": "عبد الله المطرود",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Abdullah_Matroud_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.abdullaah-3awwaad-al-juhaynee",
+      "nameEn": "Abdullah Awad Al-Juhani",
+      "nameAr": "عبد الله عواد الجهني",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Abdullaah_3awwaad_Al-Juhaynee_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "ar.abdullahbasfar",
+      "nameEn": "Abdullah Basfar",
+      "nameAr": "عبد الله بصفر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Abdullah_Basfar_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.shaatree",
+      "nameEn": "Abu Bakr Al-Shatri",
+      "nameAr": "أبو بكر الشاطري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Abu_Bakr_Ash-Shaatree_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.ahmedajamy",
+      "nameEn": "Ahmed Al-Ajmi",
+      "nameAr": "أحمد العجمي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ahmed_ibn_Ali_al-Ajamy_64kbps_QuranExplorer.Com",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.ahmed-neana",
+      "nameEn": "Ahmed Nuaina",
+      "nameAr": "أحمد نعينع",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ahmed_Neana_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.akram-al-alaqimy",
+      "nameEn": "Akram Al-Alaqimi",
+      "nameAr": "أكرم العلاقمي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Akram_AlAlaqimy_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "ar.hudhaify",
+      "nameEn": "Ali Al-Hudhaifi",
+      "nameAr": "علي الحذيفي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Hudhaify_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.ali-hajjaj-alsuesy",
+      "nameEn": "Ali Hajjaj Al-Suwaisi",
+      "nameAr": "علي حجاج السويسي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ali_Hajjaj_AlSuesy_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.ali-jaber",
+      "nameEn": "Ali Jaber",
+      "nameAr": "علي جابر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ali_Jaber_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.ayman-sowaid",
+      "nameEn": "Ayman Suwaid",
+      "nameAr": "أيمن سويد",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ayman_Sowaid_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.aziz-alili",
+      "nameEn": "Aziz Alili",
+      "nameAr": "عزيز عليلي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "aziz_alili_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.fares-abbad",
+      "nameEn": "Fares Abbad",
+      "nameAr": "فارس عباد",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Fares_Abbad_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.hanirifai",
+      "nameEn": "Hani Al-Rifai",
+      "nameAr": "هاني الرفاعي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Hani_Rifai_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.ibrahimakhbar",
+      "nameEn": "Ibrahim Al-Akhdar",
+      "nameAr": "إبراهيم الأخضر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ibrahim_Akhdar_32kbps",
+      "bitrate": 32
+    },
+    {
+      "id": "everyayah.warsh-ibrahim-al-dosary",
+      "nameEn": "Ibrahim Al-Dosari",
+      "nameAr": "إبراهيم الدوسري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "warsh/warsh_ibrahim_aldosary_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.karim-mansoori-iran",
+      "nameEn": "Karim Mansouri",
+      "nameAr": "كريم منصوري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Karim_Mansoori_40kbps",
+      "bitrate": 40
+    },
+    {
+      "id": "everyayah.khalid-abdullah-al-qahtanee",
+      "nameEn": "Khalid Abdullah Al-Qahtani",
+      "nameAr": "خالد عبد الله القحطاني",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Khaalid_Abdullaah_al-Qahtaanee_192kbps",
+      "bitrate": 192
+    },
+    {
+      "id": "everyayah.khalefa-al-tunaiji",
+      "nameEn": "Khalifa Al-Tunaiji",
+      "nameAr": "خليفة الطنيجي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "khalefa_al_tunaiji_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.mahermuaiqly",
+      "nameEn": "Maher Al-Muaiqly",
+      "nameAr": "ماهر المعيقلي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Maher_AlMuaiqly_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.mahmoud-ali-al-banna",
+      "nameEn": "Mahmoud Ali Al-Banna",
+      "nameAr": "محمود علي البنا",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "mahmoud_ali_al_banna_32kbps",
+      "bitrate": 32
+    },
+    {
+      "id": "everyayah.husary",
+      "nameEn": "Mahmoud Khalil Al-Husary",
+      "nameAr": "محمود خليل الحصري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Husary_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.husarymujawwad",
+      "nameEn": "Mahmoud Khalil Al-Husary (Mujawwad)",
+      "nameAr": "محمود خليل الحصري (المجود)",
+      "nameStatus": "filled",
+      "style": "Mujawwad",
+      "folder": "Husary_Mujawwad_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.husary-muallim",
+      "nameEn": "Mahmoud Khalil Al-Husary (Teaching)",
+      "nameAr": "محمود خليل الحصري (المعلم)",
+      "nameStatus": "filled",
+      "style": "Mu'allim",
+      "folder": "Husary_Muallim_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "ar.alafasy",
+      "nameEn": "Mishary Rashid Alafasy",
+      "nameAr": "مشاري راشد العفاسي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Alafasy_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.mohammad-al-tablaway",
+      "nameEn": "Mohamed Al-Tablawi",
+      "nameAr": "محمد الطبلاوي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Mohammad_al_Tablaway_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.minshawy-mujawwad",
+      "nameEn": "Mohamed Siddiq Al-Minshawi (Mujawwad)",
+      "nameAr": "محمد صديق المنشاوي (المجود)",
+      "nameStatus": "filled",
+      "style": "Mujawwad",
+      "folder": "Minshawy_Mujawwad_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "ar.minshawi",
+      "nameEn": "Mohamed Siddiq Al-Minshawi (Murattal)",
+      "nameAr": "محمد صديق المنشاوي (المرتل)",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Minshawy_Murattal_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.muhammad-abdulkareem",
+      "nameEn": "Muhammad Abdul Kareem",
+      "nameAr": "محمد عبد الكريم",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Muhammad_AbdulKareem_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "ar.muhammadayyoub",
+      "nameEn": "Muhammad Ayyub",
+      "nameAr": "محمد أيوب",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Muhammad_Ayyoub_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "ar.muhammadjibreel",
+      "nameEn": "Muhammad Jibreel",
+      "nameAr": "محمد جبريل",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Muhammad_Jibreel_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.nasser-alqatami",
+      "nameEn": "Nasser Al-Qatami",
+      "nameAr": "ناصر القطامي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Nasser_Alqatami_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.ghamadi",
+      "nameEn": "Saad Al-Ghamdi",
+      "nameAr": "سعد الغامدي",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Ghamadi_40kbps",
+      "bitrate": 40
+    },
+    {
+      "id": "everyayah.sahl-yassin",
+      "nameEn": "Sahl Yassin",
+      "nameAr": "سهل ياسين",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Sahl_Yassin_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.salah-al-budair",
+      "nameEn": "Salah Al-Budair",
+      "nameAr": "صلاح البدير",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Salah_Al_Budair_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.salaah-abdulrahman-bukhatir",
+      "nameEn": "Salah Bukhatir",
+      "nameAr": "صلاح بو خاطر",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Salaah_AbdulRahman_Bukhatir_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "ar.saoodshuraym",
+      "nameEn": "Saud Al-Shuraim",
+      "nameAr": "سعود الشريم",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Saood_ash-Shuraym_64kbps",
+      "bitrate": 64
+    },
+    {
+      "id": "everyayah.parhizgar",
+      "nameEn": "Shahriar Parhizgar",
+      "nameAr": "شهريار برهيزكار",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Parhizgar_48kbps",
+      "bitrate": 48
+    },
+    {
+      "id": "everyayah.yasser-ad-dussary",
+      "nameEn": "Yasser Al-Dosari",
+      "nameAr": "ياسر الدوسري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Yasser_Ad-Dussary_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.yaser-salamah",
+      "nameEn": "Yasser Salamah",
+      "nameAr": "ياسر سلامة",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "Yaser_Salamah_128kbps",
+      "bitrate": 128
+    },
+    {
+      "id": "everyayah.warsh-yassin-al-jazaery",
+      "nameEn": "Yassin Al-Jazaery",
+      "nameAr": "ياسين الجزائري",
+      "nameStatus": "filled",
+      "style": "Murattal",
+      "folder": "warsh/warsh_yassin_al_jazaery_64kbps",
+      "bitrate": 64
+    }
+  ]
+}
