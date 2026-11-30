@@ -54,7 +54,8 @@ interface QuranAudioContextType {
   requestedAyahIndex: number | null;
   stopAfterAyahIndex: number | null;
   scrollToAyahTrigger: number;
-  triggerScrollToAyah: () => void;
+  scrollToAyahIndex: number | null;
+  triggerScrollToAyah: (ayahIndex?: number) => void;
   clearStopAfterAyah: () => void;
   repeatConfig: RepeatConfig | null;
   isRepeatModeActive: boolean;
@@ -87,6 +88,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
   const [requestedAyahIndex, setRequestedAyahIndex] = useState<number | null>(null);
   const [stopAfterAyahIndex, setStopAfterAyahIndex] = useState<number | null>(null);
   const [scrollToAyahTrigger, setScrollToAyahTrigger] = useState<number>(0);
+  const [scrollToAyahIndex, setScrollToAyahIndex] = useState<number | null>(null);
 
   const [repeatConfig, setRepeatConfig] = useState<RepeatConfig | null>(null);
   const [isRepeatModeActive, setIsRepeatModeActive] = useState<boolean>(false);
@@ -108,7 +110,8 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     writeNumber(STORAGE_KEYS.audioPlaybackRate, playbackRate);
   }, [playbackRate]);
 
-  const triggerScrollToAyah = useCallback(() => {
+  const triggerScrollToAyah = useCallback((ayahIndex?: number) => {
+    setScrollToAyahIndex(ayahIndex ?? null);
     setScrollToAyahTrigger((t) => t + 1);
   }, []);
 
@@ -169,25 +172,28 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, []);
 
-  const playSurah = useCallback((sNumber: number, rId?: string, queue: number[] = []) => {
-    setSurahNumber(sNumber);
-    setSurahQueue(queue);
-    if (rId) {
-      setReciterId(rId);
-      writeString(STORAGE_KEYS.preferredReciter, rId);
-    }
-    setActiveAyahIndex(0);
-    setRequestedAyahIndex(null);
-    setStopAfterAyahIndex(null);
-    setIsRepeatModeActive(false);
-    setRepeatConfig(null);
-    setHifzRequest(null);
-    setIsPlayerVisible(true);
-    setIsPlaying(true);
-    setPlayTrigger((t) => t + 1);
-    setScrollToAyahTrigger((t) => t + 1);
-    claim("read");
-  }, [claim]);
+  const playSurah = useCallback(
+    (sNumber: number, rId?: string, queue: number[] = []) => {
+      setSurahNumber(sNumber);
+      setSurahQueue(queue);
+      if (rId) {
+        setReciterId(rId);
+        writeString(STORAGE_KEYS.preferredReciter, rId);
+      }
+      setActiveAyahIndex(0);
+      setRequestedAyahIndex(null);
+      setStopAfterAyahIndex(null);
+      setIsRepeatModeActive(false);
+      setRepeatConfig(null);
+      setHifzRequest(null);
+      setIsPlayerVisible(true);
+      setIsPlaying(true);
+      setPlayTrigger((t) => t + 1);
+      triggerScrollToAyah(0);
+      claim("read");
+    },
+    [claim, triggerScrollToAyah],
+  );
 
   const playSurahAyah = useCallback(
     (
@@ -212,10 +218,10 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsPlayerVisible(true);
       setIsPlaying(true);
       setPlayAyahTrigger((t) => t + 1);
-      setScrollToAyahTrigger((t) => t + 1);
+      triggerScrollToAyah(ayahIndex);
       claim("read");
     },
-    [claim],
+    [claim, triggerScrollToAyah],
   );
 
   return (
@@ -236,6 +242,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
         requestedAyahIndex,
         stopAfterAyahIndex,
         scrollToAyahTrigger,
+        scrollToAyahIndex,
         triggerScrollToAyah,
         clearStopAfterAyah,
         repeatConfig,

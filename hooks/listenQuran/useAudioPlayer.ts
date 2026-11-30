@@ -78,6 +78,7 @@ export function useAudioPlayer(
   const transitionTriggeredRef = useRef<boolean>(false);
   const isTransitioningRef = useRef<boolean>(false);
   const seekingRef = useRef<boolean>(false);
+  const sliderValueRef = useRef<number>(0);
 
   const currentRepeatCountRef = useRef<number>(0);
   const repeatConfigRef = useRef<RepeatConfig | null>(repeatConfig);
@@ -678,8 +679,8 @@ export function useAudioPlayer(
     }
   };
 
-  const seekToAbsoluteTime = (targetTime: number) => {
-    if (!surah || cumulativeDurations.length === 0) return;
+  const seekToAbsoluteTime = (targetTime: number): number | null => {
+    if (!surah || cumulativeDurations.length === 0) return null;
 
     const lastAyahIndex = cumulativeDurations.length - 1;
     const totalDuration =
@@ -718,7 +719,7 @@ export function useAudioPlayer(
       // flag here or progress updates and end-of-ayah transitions stay frozen.
       seekingRef.current = false;
       setIsBuffering(false);
-      return;
+      return targetAyahIndex;
     }
 
     const shouldUsePrimary = targetAyahIndex % 2 === 0;
@@ -770,6 +771,8 @@ export function useAudioPlayer(
     } else {
       seekingRef.current = false;
     }
+
+    return targetAyahIndex;
   };
 
   const skipForward15 = () => {
@@ -781,26 +784,31 @@ export function useAudioPlayer(
   };
 
   const handleSliderChange = (value: number) => {
+    sliderValueRef.current = value;
     setCurrentTime(value);
   };
 
   const handleSliderMouseDown = () => {
+    sliderValueRef.current = currentTime;
     setIsDragging(true);
     seekingRef.current = true;
   };
 
-  const handleSliderMouseUp = () => {
+  const handleSliderMouseUp = (): number | null => {
     setIsDragging(false);
 
     if (!surah || cumulativeDurations.length === 0) {
       seekingRef.current = false;
-      return;
+      return null;
     }
 
-    seekToAbsoluteTime(currentTime);
+    // Read the latest slider value from the ref: on a fast drag the mouseup
+    // handler can run before React commits the final onChange state.
+    const targetIndex = seekToAbsoluteTime(sliderValueRef.current);
 
     transitionTriggeredRef.current = false;
     isTransitioningRef.current = false;
+    return targetIndex;
   };
 
   const formatTime = (time: number) => {

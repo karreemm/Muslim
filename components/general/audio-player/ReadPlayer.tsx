@@ -263,7 +263,7 @@ interface InnerProps {
   playAyahTrigger: number;
   requestedAyahIndex: number | null;
   stopAfterAyahIndex: number | null;
-  triggerScrollToAyah: () => void;
+  triggerScrollToAyah: (ayahIndex?: number) => void;
   clearStopAfterAyah: () => void;
   repeatConfig: RepeatConfig | null;
   isRepeatModeActive: boolean;
@@ -647,13 +647,20 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   const currentAyah = currentAyahIndex + 1;
 
   const handleNextAyah = () => {
+    const target = Math.min(currentAyahIndex + 1, totalAyahs - 1);
     next();
-    triggerScrollToAyah();
+    triggerScrollToAyah(target);
   };
 
   const handlePreviousAyah = () => {
+    const target = Math.max(currentAyahIndex - 1, 0);
     previous();
-    triggerScrollToAyah();
+    triggerScrollToAyah(target);
+  };
+
+  const handleSliderSeekEnd = () => {
+    const targetIndex = handleSliderMouseUp();
+    if (targetIndex !== null) triggerScrollToAyah(targetIndex);
   };
 
   const handleClose = () => {
@@ -777,10 +784,10 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
             progressPercentage={progressPercentage}
             onSeek={handleSliderChange}
             onPointerDown={handleSliderMouseDown}
-            onPointerUp={handleSliderMouseUp}
+            onPointerUp={handleSliderSeekEnd}
             onTouchStart={handleSliderMouseDown}
-            onTouchEnd={handleSliderMouseUp}
-            onJumpToAyah={triggerScrollToAyah}
+            onTouchEnd={handleSliderSeekEnd}
+            onJumpToAyah={() => {}}
           />
         }
         desktopTransport={
@@ -923,7 +930,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
             {isReadQuranPage && (
               <PlayerIconButton
-                onClick={triggerScrollToAyah}
+                onClick={() => triggerScrollToAyah()}
                 tooltip={t("listenQuran.player.jumpToAyah")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-200 hover:scale-110"
               >

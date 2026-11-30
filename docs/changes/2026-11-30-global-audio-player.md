@@ -58,6 +58,7 @@ related_docs:
 ## Architecture
 
 - `AudioSessionProvider` holds the active source and a stop registry. `claim(source)` stops the other sources before starting.
+- Progress-bar seeks publish the target ayah index together with the reader scroll trigger. The reader no longer waits on a fixed timeout and reads the previously published ayah when the main thread is busy after a far seek.
 - Playback engines stay intact: the read engine remains `useAudioPlayer`, listen owns one hidden `<audio>`, radio owns its own element.
 - The player wrapper selects a mode from `listenTrack` / `currentStation` / read state, so the UI cannot render two bars at once.
 - Removed `RadioPlayer`; radio controls live in the shared bar.
@@ -72,12 +73,13 @@ related_docs:
 | Start radio | Stops read/listen and shows the radio bar |
 | Read player on another surah page | Move-to-ayah hidden |
 | Listen route | Reciter change disabled, close hidden |
+| Seek to a far ayah | Audio and reader both use the seek's explicit ayah index; the reader lands on the playing ayah even under CPU load |
 
 ## Testing
 
 Commands: `npm run typecheck`, `npm run check:ui`, `npm run check:copy`, focused Playwright checks.
 
-Verified: listen bar without close/share on its route, reciter disabled, speed cycles 1x → 1.25x, close separated by a divider off-route, read bar appears after playing a surah with the repeat banner in the shell slot, move-to-ayah present on surah 1 and absent after navigating to surah 2, radio bar with station name plus "live broadcast" and a full-width static slider with no time labels, radio mobile has no options menu, mobile listen sheet opens without close/mute and closes when clicking outside, and the read info block renders through the shared component.
+Verified: listen bar without close/share on its route, reciter disabled, speed cycles 1x → 1.25x, close separated by a divider off-route, read bar appears after playing a surah with the repeat banner in the shell slot, move-to-ayah present on surah 1 and absent after navigating to surah 2, radio bar with station name plus "live broadcast" and a full-width static slider with no time labels, radio mobile has no options menu, mobile listen sheet opens without close/mute and closes when clicking outside, and the read info block renders through the shared component. Far progress-bar seeks were rechecked with CPU throttling: the audio, highlight, and reader scroll all land on the same ayah.
 
 ## Follow-ups
 
