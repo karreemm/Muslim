@@ -4,9 +4,9 @@ import { useState } from "react";
 
 import { surahNames } from "../../../../../constants/quranData";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
-import { toArabicNumber } from "../../../../../utils/helpers";
+import { toArabicNumber, matchesSearchTokens } from "../../../../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { IconBook2, IconSearch, IconX } from "@tabler/icons-react";
+import { IconSearch, IconX } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
 interface SidebarProps {
@@ -42,12 +42,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
   const filteredSurahNames = surahNames.filter((surah) => {
     if (availableSurahs && !availableSurahs.includes(surah.number)) return false;
-    const query = searchQuery.toLowerCase();
-    return (
-      surah.en.toLowerCase().includes(query) ||
-      surah.ar.includes(query) ||
-      surah.number.toString().includes(query)
-    );
+    return matchesSearchTokens(`${surah.en} ${surah.ar} ${surah.number}`, searchQuery);
   });
 
   const sidebarDirectionClass =

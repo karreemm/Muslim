@@ -52,3 +52,31 @@ export const removeDiacritics = (text: string): string => {
     .replace(/\s+/g, " ")
     .trim();
 };
+
+/**
+ * Normalizes text for bilingual Arabic/English search: lowercases, removes
+ * Arabic diacritics and alef/hamza variants, unifies `ة`/`ه` and `ى`/`ي`, and
+ * turns punctuation/hyphens into word breaks so `al-kahf`, `al kahf`, and
+ * `الكهف` can all match the same name.
+ */
+export const normalizeSearchText = (text: string): string => {
+  return removeDiacritics(text)
+    .toLowerCase()
+    .replace(/\u0629/g, "\u0647")
+    .replace(/\u0649/g, "\u064A")
+    .replace(/\u0624/g, "\u0648")
+    .replace(/\u0626/g, "\u064A")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+};
+
+/**
+ * Returns true when every token in `query` appears in `haystack`, after both
+ * sides are normalized for bilingual search.
+ */
+export const matchesSearchTokens = (haystack: string, query: string): boolean => {
+  const tokens = normalizeSearchText(query).split(" ").filter(Boolean);
+  if (tokens.length === 0) return true;
+  const normalized = normalizeSearchText(haystack);
+  return tokens.every((token) => normalized.includes(token));
+};

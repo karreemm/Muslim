@@ -33,11 +33,6 @@ export default function FilterDropdown({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const updatePosition = useCallback(() => {
     if (!buttonRef.current) return;
@@ -80,7 +75,7 @@ export default function FilterDropdown({
   }, [isOpen, setIsOpen]);
 
   const dropdown =
-    mounted && isOpen && !disabled
+    isOpen && !disabled && typeof document !== "undefined"
       ? createPortal(
           <div
             ref={dropdownRef}
@@ -110,25 +105,27 @@ export default function FilterDropdown({
       : null;
 
   return (
-    <div ref={containerRef} className="relative w-full">
-      <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+    <div ref={containerRef} className="relative flex w-full min-w-0 items-center gap-2">
+      <span className="shrink-0 whitespace-nowrap text-xs font-bold uppercase tracking-wider text-muted-foreground">
         {label}
       </span>
-      <button
-        ref={buttonRef}
-        type="button"
-        disabled={disabled}
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/70 px-4 py-2 text-sm text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-card disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <span className="truncate text-start">{selectedLabel}</span>
-        <AppIcon
-          icon={IconChevronDown}
-          className={`text-xs text-muted-foreground transition-transform duration-200 ${
-            isOpen ? "rotate-180" : ""
-          }`}
-        />
-      </button>
+      <div className="relative min-w-0 flex-1">
+        <button
+          ref={buttonRef}
+          type="button"
+          disabled={disabled}
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/70 px-4 py-2 text-sm text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-card disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <span className="truncate text-start">{selectedLabel}</span>
+          <AppIcon
+            icon={IconChevronDown}
+            className={`text-xs text-muted-foreground transition-transform duration-200 ${
+              isOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+      </div>
       {dropdown}
     </div>
   );

@@ -53,9 +53,9 @@ export default function ListenNavbar({ search, filters }: ListenNavbarProps) {
           )}
 
           {filters.length > 0 ? (
-            <div className="flex flex-wrap items-end gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               {filters.map((filter) => (
-                <div key={filter.key} className="w-full sm:w-52">
+                <div key={filter.key} className="w-full sm:w-64">
                   <FilterDropdown
                     label={filter.label}
                     selectedLabel={filter.selectedLabel}

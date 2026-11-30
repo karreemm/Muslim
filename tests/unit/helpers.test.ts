@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  matchesSearchTokens,
+  normalizeSearchText,
   removeDiacritics,
   slugify,
   toArabicNumber,
@@ -59,5 +61,38 @@ describe("removeDiacritics", () => {
 
   it("collapses repeated whitespace", () => {
     expect(removeDiacritics("a   b\n\tc")).toBe("a b c");
+  });
+});
+
+describe("normalizeSearchText", () => {
+  it("normalizes Arabic diacritics, alef forms, and ta marbuta", () => {
+    expect(normalizeSearchText("آل عِمران")).toBe("ال عمران");
+    expect(normalizeSearchText("سُورَة")).toBe("سوره");
+  });
+
+  it("turns English punctuation and hyphens into word breaks", () => {
+    expect(normalizeSearchText("Al-Kahf")).toBe("al kahf");
+    expect(normalizeSearchText("  Aal-Imran  ")).toBe("aal imran");
+  });
+});
+
+describe("matchesSearchTokens", () => {
+  const haystack = "Al-Kahf الكهف 18";
+
+  it("matches both English and Arabic names", () => {
+    expect(matchesSearchTokens(haystack, "kahf")).toBe(true);
+    expect(matchesSearchTokens(haystack, "al kahf")).toBe(true);
+    expect(matchesSearchTokens(haystack, "al-kahf")).toBe(true);
+    expect(matchesSearchTokens(haystack, "الكهف")).toBe(true);
+    expect(matchesSearchTokens(haystack, "كهف")).toBe(true);
+    expect(matchesSearchTokens(haystack, "18")).toBe(true);
+  });
+
+  it("requires every query token to match", () => {
+    expect(matchesSearchTokens(haystack, "al fatihah")).toBe(false);
+  });
+
+  it("treats an empty query as a match", () => {
+    expect(matchesSearchTokens(haystack, "   ")).toBe(true);
   });
 });
