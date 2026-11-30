@@ -21,7 +21,7 @@ All pages live under `/{ar|en}/...`; `/` redirects using the saved cookie, then
 |---|---|
 | `/` | Home |
 | `/read-quran`, `/read-quran/surah/[number]`, `/read-quran/juz/[number]` | Quran reading |
-| `/listen-quran`, `/listen-quran/reciter/[id]` | Reciters and audio |
+| `/listen-quran`, `/listen-quran/reciter/[id]`, `/listen-quran/reciter/[id]/[surah]` | Reciters, surah lists, full-surah audio |
 | `/read-hadith`, `/read-hadith/book/[slug]`, `.../chapter/[n]` | Hadith |
 | `/azkar`, `/azkar/category/[id]` | Azkar |
 | `/prayer-times` | Prayer times |

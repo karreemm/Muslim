@@ -33,8 +33,9 @@ aggregate analytics.
 ## Features
 
 - **Quran** — all 114 surahs and 30 juz in the Uthmani script, with tafseer, saved
-  ayahs, favourites, copy/share, and 45 reciters with playback, repeat (hifz) mode,
-  and audio download.
+  ayahs, favourites, copy/share, and 45 per-ayah reciters with repeat (hifz) mode.
+- **Listen** — 241 full-surah recitations across 18 rewayat and 5 styles, with
+  rewaya/style filters, 15-second seeking, sharing, and per-surah download.
 - **Ayah to image** — pick verses, choose one of 11 palettes, then download or
   share the result.
 - **Hadith** — 7 collections, browsable by book and chapter and searchable in both
@@ -55,7 +56,7 @@ aggregate analytics.
 
 | Reciters | Hadith collections | Azkar | Radio stations |
 |---|---|---|---|
-| 45 | 7 | 127 | 126 |
+| 45 + 241 | 7 | 127 | 126 |
 
 ## Tech Stack
 

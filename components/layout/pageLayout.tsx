@@ -18,19 +18,19 @@ const RadioPlayer = dynamic(() => import("../general/radio-player/RadioPlayer"),
 
 export default function PageLayout({ children }: { children: React.ReactNode }) {
   const currentPath = usePathname();
-  const listenQuranPage = currentPath.includes("listen-quran/reciter");
+  const listenPlayPage = /\/listen-quran\/reciter\/[^/]+\/[^/]+/.test(currentPath);
   const { currentStation } = useRadioPlayer();
   const isRadioActive = !!currentStation;
 
   return (
     <div
-      className={`flex flex-col ${listenQuranPage ? "h-screen overflow-hidden" : "min-h-screen"}`}
+      className={`flex flex-col ${listenPlayPage ? "h-screen overflow-hidden" : "min-h-screen"}`}
     >
       <Navbar />
       <main className="flex-1 flex flex-col">{children}</main>
       {!isRadioActive && <AudioPlayer />}
       {isRadioActive && <RadioPlayer />}
-      {!listenQuranPage && <Footer />}
+      {!listenPlayPage && <Footer />}
     </div>
   );
 }

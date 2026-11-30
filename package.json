@@ -33,7 +33,9 @@
     "audio:everyayah:health": "node scripts/audio/everyayah-health.mjs",
     "audio:everyayah:fast": "node scripts/audio/everyayah-fast-durations.mjs",
     "audio:everyayah:names": "node scripts/audio/apply-everyayah-names.mjs",
-    "audio:everyayah:verify": "node scripts/audio/everyayah-fast-durations.mjs --verify --require-clean"
+    "audio:everyayah:verify": "node scripts/audio/everyayah-fast-durations.mjs --verify --require-clean",
+    "audio:mp3quran:editions": "node scripts/audio/mp3quran-editions.mjs",
+    "audio:mp3quran:apply": "node scripts/audio/apply-mp3quran-editions.mjs"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",

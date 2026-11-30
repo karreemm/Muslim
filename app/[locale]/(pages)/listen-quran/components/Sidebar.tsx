@@ -14,6 +14,7 @@ interface SidebarProps {
   selectedSurah?: number | null;
   isExpanded: boolean;
   onToggle: (expanded: boolean) => void;
+  availableSurahs?: number[];
 }
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -21,6 +22,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   selectedSurah,
   isExpanded,
   onToggle,
+  availableSurahs,
 }) => {
   const { language } = useLanguage();
   const { t } = useTranslation();
@@ -39,6 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   };
 
   const filteredSurahNames = surahNames.filter((surah) => {
+    if (availableSurahs && !availableSurahs.includes(surah.number)) return false;
     const query = searchQuery.toLowerCase();
     return (
       surah.en.toLowerCase().includes(query) ||

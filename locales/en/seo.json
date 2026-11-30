@@ -18,7 +18,7 @@
   },
   "listenQuran": {
     "title": "Listen to Quran",
-    "description": "Listen to the Holy Quran with renowned reciters, ayah-level controls, Hifz repeat mode, and downloads."
+    "description": "Listen to the Holy Quran in full-surah recordings by renowned reciters, with rewaya and style filters, quick seeking, and downloads."
   },
   "radios": {
     "title": "Live Islamic Radio",
@@ -82,7 +82,7 @@
   },
   "reciter": {
     "title": "Listen to {{name}}",
-    "description": "Listen to the Holy Quran recited by {{name}} with ayah-level controls, repeat mode, and downloads."
+    "description": "Listen to full surahs of the Holy Quran recited by {{name}}, with quick seeking and downloads."
   },
   "azkarCategory": {
     "title": "{{name}}",

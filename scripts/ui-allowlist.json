@@ -8,7 +8,7 @@
     "app/[locale]/error.tsx",
     "app/[locale]/not-found.tsx",
     "app/[locale]/(pages)/home/components/HeroSection.tsx",
-    "app/[locale]/(pages)/listen-quran/reciter/[id]/page.tsx",
+    "app/[locale]/(pages)/listen-quran/reciter/[id]/[surah]/page.tsx",
     "app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader.tsx",
     "app/[locale]/(pages)/read-quran/components/general/QuranReadingControls.tsx",
     "app/[locale]/(pages)/sadaqa-garya/SadaqaGarya.tsx",
@@ -17,7 +17,6 @@
   ],
   "container": [
     "app/[locale]/(pages)/home/Home.tsx",
-    "app/[locale]/(pages)/listen-quran/reciter/[id]/page.tsx",
     "app/[locale]/(pages)/prayer-times/PrayTimes.tsx",
     "app/[locale]/(pages)/sadaqa-garya/[slug]/page.tsx",
     "app/[locale]/(pages)/search-ayah/loading.tsx"

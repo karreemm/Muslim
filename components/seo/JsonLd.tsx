@@ -1,6 +1,43 @@
 import { siteDescription, siteName, SITE_URL } from "@/lib/seo";
 import { localeDirections, locales, type Locale } from "@/lib/i18n";
 
+export function SurahAudioJsonLd({
+  name,
+  description,
+  contentUrl,
+  pageUrl,
+  locale,
+}: {
+  name: string;
+  description: string;
+  contentUrl: string;
+  pageUrl: string;
+  locale: Locale;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "AudioObject",
+    name,
+    description,
+    contentUrl,
+    encodingFormat: "audio/mpeg",
+    inLanguage: "ar",
+    isPartOf: {
+      "@type": "WebPage",
+      "@id": pageUrl,
+      url: pageUrl,
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      data-direction={localeDirections[locale]}
+    />
+  );
+}
+
 export function WebsiteJsonLd({ locale }: { locale: Locale }) {
   const name = siteName(locale);
   const description = siteDescription(locale);

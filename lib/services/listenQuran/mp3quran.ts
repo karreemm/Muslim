@@ -1,0 +1,89 @@
+export interface Mp3QuranEdition {
+  id: string;
+  reciterId: number;
+  moshafId: number;
+  nameAr: string;
+  nameEn: string;
+  rewayaId: number;
+  rewayaAr: string;
+  rewayaEn: string;
+  styleKey: string;
+  styleAr: string;
+  styleEn: string;
+  server: string;
+  surahTotal: number;
+  surahList: number[];
+  status: string;
+  notes: string;
+}
+
+export interface Mp3QuranRewaya {
+  id: number;
+  nameAr: string;
+  nameEn: string;
+}
+
+export interface Mp3QuranStyle {
+  key: string;
+  nameAr: string;
+  nameEn: string;
+}
+
+export interface Mp3QuranCatalog {
+  generatedAt: string;
+  provider: string;
+  excludedReciterIds: number[];
+  rewayat: Mp3QuranRewaya[];
+  styles: Mp3QuranStyle[];
+  editions: Mp3QuranEdition[];
+}
+
+export const MP3QURAN_CATALOG_PATH = "/data/listenQuran/mp3quran-catalog.json";
+
+export const DEFAULT_REWAYA_ID = 1;
+export const DEFAULT_STYLE_KEY = "murattal";
+export const DEFAULT_EDITION_ID = "mp3quran.123.123";
+
+/**
+ * Old Listen links used AlQuran Cloud ids. Keep them working by pointing each
+ * one at the matching mp3Quran edition (Hafs, murattal where available).
+ */
+export const LEGACY_RECITER_MAP: Record<string, string> = {
+  "ar.abdullahbasfar": "mp3quran.60.60",
+  "ar.abdurrahmaansudais": "mp3quran.54.54",
+  "ar.shaatree": "mp3quran.4.4",
+  "ar.ahmedajamy": "mp3quran.5.5",
+  "ar.alafasy": "mp3quran.123.123",
+  "ar.hanirifai": "mp3quran.89.89",
+  "ar.husarymujawwad": "mp3quran.118.119",
+  "ar.hudhaify": "mp3quran.74.74",
+  "ar.ibrahimakhbar": "mp3quran.1.1",
+  "ar.mahermuaiqly": "mp3quran.102.102",
+  "ar.muhammadayyoub": "mp3quran.109.109",
+  "ar.muhammadjibreel": "mp3quran.111.111",
+  "ar.saoodshuraym": "mp3quran.31.31",
+  "ar.minshawi": "mp3quran.112.112",
+};
+
+export function editionName(edition: Mp3QuranEdition, language: string) {
+  return language === "ar" ? edition.nameAr : edition.nameEn;
+}
+
+export function availableSurahs(edition: Mp3QuranEdition) {
+  return [...edition.surahList].sort((a, b) => a - b);
+}
+
+export function surahAudioUrl(edition: Mp3QuranEdition, surah: number) {
+  const base = edition.server.endsWith("/") ? edition.server : `${edition.server}/`;
+  return `${base}${String(surah).padStart(3, "0")}.mp3`;
+}
+
+export function findEdition(catalog: Mp3QuranCatalog, id: string) {
+  const direct = catalog.editions.find((edition) => edition.id === id);
+  if (direct) return direct;
+  const mapped = LEGACY_RECITER_MAP[id];
+  if (mapped) {
+    return catalog.editions.find((edition) => edition.id === mapped);
+  }
+  return undefined;
+}

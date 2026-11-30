@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
+import { useListenAudio } from "@/context/features/ListenAudioContext";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -37,6 +38,8 @@ import {
   IconPlayerSkipBack,
   IconPlayerSkipForward,
   IconRepeat,
+  IconShare2,
+  IconRotateClockwise2,
   IconVolume,
   IconVolumeOff,
   IconX,
@@ -60,7 +63,7 @@ interface AudioPlayerRefs {
   speedDropdownRef: React.RefObject<HTMLDivElement | null>;
 }
 
-export const AudioPlayer = () => {
+const ReadAudioPlayer = () => {
   const {
     surahNumber,
     reciterId,
@@ -397,6 +400,16 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     }
     togglePlayPause();
   };
+
+  useEffect(() => {
+    const handleExternalStop = () => {
+      audioPlayer.current?.pause();
+      nextAudioPlayer.current?.pause();
+      setIsPlayerVisible(false);
+    };
+    window.addEventListener("quran:stop", handleExternalStop);
+    return () => window.removeEventListener("quran:stop", handleExternalStop);
+  }, [audioPlayer, nextAudioPlayer, setIsPlayerVisible]);
 
   const { downloadSurah } = useSurahDownload(surah, surahNumber);
 
@@ -1133,4 +1146,208 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
       />
     </>
   );
+};
+
+function ListenModePlayer() {
+  const { language } = useLanguage();
+  const { t } = useTranslation();
+  const {
+    track,
+    isPlaying,
+    currentTime,
+    duration,
+    isMuted,
+    toggle,
+    seek,
+    skip,
+    toggleMute,
+  } = useListenAudio();
+  const [shared, setShared] = useState(false);
+
+  if (!track) return null;
+
+  const isArabic = language === "ar";
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const surahName = isArabic ? track.surahNameAr : track.surahNameEn;
+  const reciterName = isArabic ? track.reciterNameAr : track.reciterNameEn;
+
+  const handleDownload = () => {
+    const iframe = document.createElement("iframe");
+    iframe.name = "listen-download";
+    iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute;";
+    document.body.appendChild(iframe);
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/api/download-audio";
+    form.target = iframe.name;
+
+    const urls = document.createElement("input");
+    urls.type = "hidden";
+    urls.name = "urls";
+    urls.value = JSON.stringify([track.url]);
+    form.appendChild(urls);
+
+    const name = document.createElement("input");
+    name.type = "hidden";
+    name.name = "fileName";
+    name.value = `${track.reciterNameEn}-${String(track.surah).padStart(3, "0")}`;
+    form.appendChild(name);
+
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+    setTimeout(() => iframe.remove(), 10_000);
+  };
+
+  const handleShare = async () => {
+    try {
+      if (navigator.share) {
+        await navigator.share({
+          title: `${surahName} — ${reciterName}`,
+          url: window.location.href,
+        });
+        return;
+      }
+      await navigator.clipboard.writeText(window.location.href);
+      setShared(true);
+      setTimeout(() => setShared(false), 2000);
+    } catch {
+      // User cancelled.
+    }
+  };
+
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background/95 backdrop-blur-xl">
+      <div className="mx-auto w-[92%] max-w-7xl py-3">
+        <div className="flex items-center gap-3" dir="ltr">
+          <span
+            className="w-10 text-center text-xs tabular-nums text-muted-foreground"
+            dir="ltr"
+          >
+            {formatClock(currentTime)}
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={duration || 0}
+            step={0.1}
+            value={Math.min(currentTime, duration || 0)}
+            onChange={(event) => seek(Number(event.target.value))}
+            dir="ltr"
+            aria-label={t("listenQuran.catalog.playSurah")}
+            className="h-2 w-full cursor-pointer appearance-none rounded-full bg-muted accent-primary"
+            style={{
+              background: `linear-gradient(to right, var(--color-primary) ${progress}%, var(--color-muted) ${progress}%)`,
+            }}
+          />
+          <span
+            className="w-10 text-center text-xs tabular-nums text-muted-foreground"
+            dir="ltr"
+          >
+            {formatClock(duration)}
+          </span>
+        </div>
+
+        <div
+          className={`mt-2 flex items-center justify-between gap-3 ${
+            isArabic ? "flex-row-reverse" : ""
+          }`}
+        >
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={
+                isMuted ? t("listenQuran.player.unmute") : t("listenQuran.player.mute")
+              }
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            >
+              <AppIcon
+                icon={isMuted ? IconVolumeOff : IconVolume}
+                className="text-base"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={handleDownload}
+              aria-label={t("listenQuran.catalog.download")}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            >
+              <AppIcon icon={IconDownload} className="text-base" />
+            </button>
+            <button
+              type="button"
+              onClick={handleShare}
+              aria-label={t("listenQuran.catalog.share")}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            >
+              <AppIcon icon={IconShare2} className="text-base" />
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2" dir="ltr">
+            <button
+              type="button"
+              onClick={() => skip(-15)}
+              aria-label={t("listenQuran.player.back15", { seconds: 15 })}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            >
+              <AppIcon
+                icon={IconRotateClockwise2}
+                className="text-base ltr:-scale-x-100"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={
+                isPlaying
+                  ? t("listenQuran.player.pause")
+                  : t("listenQuran.player.play")
+              }
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-105"
+            >
+              <AppIcon
+                icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
+                className="text-xl"
+              />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => skip(15)}
+              aria-label={t("listenQuran.player.forward15", { seconds: 15 })}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            >
+              <AppIcon icon={IconRotateClockwise2} className="text-base" />
+            </button>
+          </div>
+
+          <div className="min-w-0 text-end">
+            <p className="truncate text-sm font-bold text-foreground">
+              {t("readQuran.surahWithName", { name: surahName })}
+            </p>
+            <p className="truncate text-xs text-muted-foreground">
+              {t("listenQuran.player.reciterTitle", { name: reciterName })}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function formatClock(value: number) {
+  if (!Number.isFinite(value) || value < 0) return "0:00";
+  const total = Math.floor(value);
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+export const AudioPlayer = () => {
+  const { track } = useListenAudio();
+  return track ? <ListenModePlayer /> : <ReadAudioPlayer />;
 };

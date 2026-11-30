@@ -40,6 +40,7 @@ Rules:
 | Quran.com | `https://api.quran.com/api/v4` | Chapters, verses, translations |
 | AlQuran Cloud | `https://api.alquran.cloud/v1` | Translation editions |
 | EveryAyah | `https://www.everyayah.com/data` | Per-ayah recitation audio |
+| mp3Quran | `https://cdn.mp3quran.net` | Full-surah recitation audio |
 | Quran Tafseer | `http://api.quran-tafseer.com` | Arabic tafseer (HTTP, server-only) |
 | Islamic Network | `https://cdn.islamic.network` | Legacy audio host, allowlisted only |
 | Hadith API | `https://hadithapi.com/api` | Books, chapters, hadiths |

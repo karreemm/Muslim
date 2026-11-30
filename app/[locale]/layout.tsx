@@ -13,6 +13,7 @@ import TasbeehContextProvider from "@/context/features/TasbeehContext";
 import { ThemeScript } from "@/utils/themeScript";
 import PageLayout from "@/components/layout/pageLayout";
 import { QuranAudioProvider } from "@/context/features/QuranAudioContext";
+import { ListenAudioProvider } from "@/context/features/ListenAudioContext";
 import { RadioProvider } from "@/context/features/RadioContext";
 import { Analytics } from "@vercel/analytics/next";
 import { WebsiteJsonLd } from "@/components/seo/JsonLd";
@@ -66,7 +67,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <ThemeContextProvider>
             <PaletteContextProvider>
               <QuranAudioProvider>
-                <RadioProvider>
+                <ListenAudioProvider>
+                  <RadioProvider>
                   <SavedAyahsProvider>
                     <FavoriteSurahsProvider>
                       <FavoriteHadithsProvider>
@@ -82,6 +84,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                     </FavoriteSurahsProvider>
                   </SavedAyahsProvider>
                 </RadioProvider>
+                </ListenAudioProvider>
               </QuranAudioProvider>
             </PaletteContextProvider>
           </ThemeContextProvider>

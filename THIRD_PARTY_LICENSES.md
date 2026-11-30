@@ -79,6 +79,13 @@ the assets below, which remain the property of their respective owners.
   durations, byte sizes, and checksums derived from those files. Each recitation
   remains the property of its respective reciter and publisher; verify the
   EveryAyah terms before any redistribution or commercial use.
+- Full-surah recitation audio, `public/data/listenQuran/mp3quran-catalog.json`:
+  from mp3Quran (https://mp3quran.net/), streamed from `cdn.mp3quran.net` and
+  `server*.mp3quran.net`. The audio files are not stored or redistributed in this
+  repository; the committed catalogue contains only reciter names, rewayat,
+  styles, and the list of available surahs. Recitations remain the property of
+  their respective reciters and publishers; verify the mp3Quran terms before any
+  redistribution or commercial use.
 
 Files generated from this data are covered by the same notice.
 This repository grants no rights to these assets.

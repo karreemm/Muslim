@@ -1,0 +1,76 @@
+"use client";
+
+import { useState } from "react";
+import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
+import { IconSearch } from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
+import FilterDropdown, { type FilterOption } from "./FilterDropdown";
+
+export interface ListenFilter {
+  key: string;
+  label: string;
+  selectedLabel: string;
+  items: FilterOption[];
+  onSelect: (value: string) => void;
+}
+
+interface ListenNavbarProps {
+  language: string;
+  search?: {
+    value: string;
+    onChange: (value: string) => void;
+    placeholder: string;
+  } | null;
+  filters: ListenFilter[];
+}
+
+export default function ListenNavbar({ search, filters }: ListenNavbarProps) {
+  const mainNavbarOffset = useMainNavbarOffset();
+  const [openFilter, setOpenFilter] = useState<string | null>(null);
+
+  return (
+    <div
+      className="sticky z-40 w-full border-b border-border bg-background/80 backdrop-blur-xl transition-[top] duration-300 ease-out"
+      style={{ top: `${mainNavbarOffset}px` }}
+    >
+      <div className="mx-auto w-[92%] max-w-7xl py-4">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          {search ? (
+            <div className="relative w-full lg:w-[400px]">
+              <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4">
+                <AppIcon icon={IconSearch} className="text-sm text-muted-foreground" />
+              </div>
+              <input
+                type="search"
+                value={search.value}
+                onChange={(event) => search.onChange(event.target.value)}
+                placeholder={search.placeholder}
+                className="surface-card w-full py-3 ps-11 pe-4 text-foreground placeholder:text-muted-foreground/60 transition-all duration-300 hover:border-border/80 focus:border-primary/50 focus:ring-2 focus:ring-primary/20"
+              />
+            </div>
+          ) : (
+            <span />
+          )}
+
+          {filters.length > 0 ? (
+            <div className="flex flex-wrap items-end gap-3">
+              {filters.map((filter) => (
+                <div key={filter.key} className="w-full sm:w-52">
+                  <FilterDropdown
+                    label={filter.label}
+                    selectedLabel={filter.selectedLabel}
+                    isOpen={openFilter === filter.key}
+                    setIsOpen={(open) => setOpenFilter(open ? filter.key : null)}
+                    items={filter.items}
+                    onSelect={filter.onSelect}
+                    disabled={filter.items.length <= 1}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  );
+}

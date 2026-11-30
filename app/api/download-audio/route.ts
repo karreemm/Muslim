@@ -28,6 +28,7 @@ function isAllowedAudioUrl(rawUrl: string): boolean {
     const allowedHosts = new Set([
       "cdn.islamic.network",
       "server8.mp3quran.net",
+      "cdn.mp3quran.net",
       "download.quranicaudio.com",
       "www.everyayah.com",
     ]);

@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { localizedUrl } from "@/lib/seo";
 import { locales, type Locale } from "@/lib/i18n";
 import { hadithBooks } from "@/constants/hadithData";
-import { reciters } from "@/constants/recitersData";
 import { AzkarCategories } from "@/constants/azkarData";
+import mp3quranIndex from "@/data/audio/mp3quran-index.json";
 
 type ChangeFrequency = "weekly" | "monthly";
 
@@ -70,9 +70,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hadithBooks.flatMap((book) =>
       localizedEntries(`/read-hadith/book/${book.slug}`, 0.6, "monthly", lastModified),
     ),
-    ...reciters.flatMap((reciter) =>
+    ...mp3quranIndex.editions.flatMap((edition) =>
       localizedEntries(
-        `/listen-quran/reciter/${reciter.id}`,
+        `/listen-quran/reciter/${edition.id}`,
         0.6,
         "monthly",
         lastModified,

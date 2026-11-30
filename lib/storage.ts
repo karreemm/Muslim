@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
   audioSkipMode: "audioSkipMode",
   audioRepeatSettings: "audioRepeatSettings",
   preferredReciter: "preferredReciter",
+  starredListenEditions: "starredListenEditions",
   tasbeehCount: "tasbeeh_count",
   tasbeehGoal: "tasbeeh_goal",
   tasbeehInputValue: "tasbeeh_input_value",

@@ -1,200 +1,244 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Link from "@/components/i18n/LocalizedLink";
 import { useLanguage } from "@/context/general/LanguageContext";
-import { useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
-import Sidebar from "../../components/Sidebar";
-import { useReciterSurahSelection, useFavoriteSurahActions } from "@/hooks/listenQuran";
 import { useTranslation } from "@/hooks/general/useTranslation";
-
-import ShareModal from "@/components/modals/ShareModal";
-import { useQuranAudio } from "@/context/features/QuranAudioContext";
-import { localizePath } from "@/lib/i18n";
 import { PageShell } from "@/components/ui/PageShell";
+import { PageHeader } from "@/components/ui/PageHeader";
+import ListenNavbar from "@/components/listen/ListenNavbar";
+import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
+import { surahNames } from "@/constants/quranData";
+import { localizePath } from "@/lib/i18n";
 import {
-  IconBookmarkFilled,
-  IconChevronLeft,
-  IconChevronRight,
-  IconHeart,
-  IconHeartFilled,
-  IconMicrophone,
-  IconPlayerPause,
-  IconPlayerPlay,
-  IconShare2,
-} from "@tabler/icons-react";
-import { AppIcon } from "@/components/icons/AppIcon";
+  availableSurahs,
+  editionName,
+  findEdition,
+} from "@/lib/services/listenQuran/mp3quran";
+import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalog";
 
-export default function ReciterPage() {
+export default function ListenReciterPage() {
+  const params = useParams<{ id: string }>();
+  const id = typeof params.id === "string" ? params.id : "";
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const { playSurah, isPlaying, surahNumber } = useQuranAudio();
-  const pathname = usePathname();
-  const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);
-  const initialPlayPathRef = useRef<string | null>(null);
+  const router = useRouter();
   const isArabic = language === "ar";
 
-  const {
-    reciterId,
-    selectedSurah,
-    selectedSurahNameEn,
-    selectedSurahNameAr,
-    reciterNameEn,
-    reciterNameAr,
-    handleSurahChange: handleReciterSurahChange,
-  } = useReciterSurahSelection();
+  const { catalog, loading, error } = useMp3QuranCatalog();
+  const edition = catalog ? findEdition(catalog, id) : undefined;
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
-    if (!reciterId || !selectedSurah) return;
+    if (!catalog || !edition) return;
+    if (id !== edition.id) {
+      router.replace(localizePath(language, `/listen-quran/reciter/${edition.id}`));
+    }
+  }, [catalog, edition, id, language, router]);
 
-    if (initialPlayPathRef.current === pathname) return;
+  const siblings = useMemo(() => {
+    if (!catalog || !edition) return [];
+    return catalog.editions.filter(
+      (item) => item.reciterId === edition.reciterId,
+    );
+  }, [catalog, edition]);
 
-    initialPlayPathRef.current = pathname;
-    playSurah(selectedSurah, reciterId);
-  }, [pathname, playSurah, reciterId, selectedSurah]);
-
-  const handleSurahChange = (id: number) => {
-    handleReciterSurahChange(id);
-    playSurah(id, reciterId || undefined);
-  };
-
-  const { isFavorite, toggleFavorite } = useFavoriteSurahActions(
-    selectedSurah || 1,
-    reciterId || "",
-    selectedSurahNameEn,
-    selectedSurahNameAr,
-    reciterNameEn,
-    reciterNameAr,
+  const rewayat = useMemo(
+    () =>
+      [...new Map(siblings.map((item) => [item.rewayaId, item])).values()].sort(
+        (a, b) => a.rewayaId - b.rewayaId,
+      ),
+    [siblings],
   );
 
-  const handlePreviousSurah = () => {
-    if (selectedSurah && selectedSurah > 1) handleSurahChange(selectedSurah - 1);
+  const styles = useMemo(
+    () => [...new Map(siblings.map((item) => [item.styleKey, item])).values()],
+    [siblings],
+  );
+
+  const pickEdition = (rewayaId: number, styleKey: string) => {
+    const candidate =
+      siblings.find(
+        (item) => item.rewayaId === rewayaId && item.styleKey === styleKey,
+      ) ??
+      siblings.find((item) => item.rewayaId === rewayaId) ??
+      siblings.find((item) => item.styleKey === styleKey);
+    if (candidate) {
+      router.replace(
+        localizePath(language, `/listen-quran/reciter/${candidate.id}`),
+      );
+    }
   };
 
-  const handleNextSurah = () => {
-    if (selectedSurah && selectedSurah < 114) handleSurahChange(selectedSurah + 1);
-  };
+  if (loading) {
+    return (
+      <PageShell>
+        <p className="py-20 text-center text-sm text-muted-foreground">
+          {t("listenQuran.catalog.loading")}
+        </p>
+      </PageShell>
+    );
+  }
 
-  const canGoPreviousSurah = selectedSurah ? selectedSurah > 1 : false;
-  const canGoNextSurah = selectedSurah ? selectedSurah < 114 : false;
-  const isCurrentlyPlaying = isPlaying && surahNumber === selectedSurah;
+  if (error || !edition) {
+    return (
+      <PageShell>
+        <p className="py-20 text-center text-sm text-muted-foreground">
+          {error
+            ? t("listenQuran.catalog.error")
+            : t("listenQuran.catalog.reciterNotFound")}
+        </p>
+        <div className="flex justify-center">
+          <Link href="/listen-quran" className="text-sm font-medium text-primary">
+            {t("listenQuran.catalog.backToReciters")}
+          </Link>
+        </div>
+      </PageShell>
+    );
+  }
+
+  const surahs = availableSurahs(edition);
+  const needle = query.trim().toLowerCase();
+  const visibleSurahs = needle
+    ? surahs.filter((surahNumber) => {
+        const meta = surahNames[surahNumber - 1];
+        return (
+          String(surahNumber).includes(needle) ||
+          meta?.en.toLowerCase().includes(needle) ||
+          meta?.ar.includes(query.trim())
+        );
+      })
+    : surahs;
+
+  const rewaya = isArabic ? edition.rewayaAr : edition.rewayaEn;
+  const style = isArabic ? edition.styleAr : edition.styleEn;
+
+  const filters = [
+    ...(rewayat.length > 1
+      ? [
+          {
+            key: "rewaya",
+            label: t("listenQuran.catalog.rewaya"),
+            selectedLabel: rewaya,
+            items: rewayat.map((item) => ({
+              value: String(item.rewayaId),
+              label: isArabic ? item.rewayaAr : item.rewayaEn,
+            })),
+            onSelect: (value: string) =>
+              pickEdition(Number(value), edition.styleKey),
+          },
+        ]
+      : []),
+    ...(styles.length > 1
+      ? [
+          {
+            key: "style",
+            label: t("listenQuran.catalog.style"),
+            selectedLabel: style,
+            items: styles.map((item) => ({
+              value: item.styleKey,
+              label: isArabic ? item.styleAr : item.styleEn,
+            })),
+            onSelect: (value: string) => pickEdition(edition.rewayaId, value),
+          },
+        ]
+      : []),
+  ];
 
   return (
-    <PageShell className="pb-0" width="full" flush containerClassName="p-0">
-      <div className="relative z-10 flex min-h-screen flex-1">
-        <Sidebar
-          onSurahSelect={handleSurahChange}
-          selectedSurah={selectedSurah}
-          isExpanded={isSidebarExpanded}
-          onToggle={setIsSidebarExpanded}
-        />
+    <>
+      <ListenNavbar
+        language={language}
+        search={{
+          value: query,
+          onChange: setQuery,
+          placeholder: t("listenQuran.sidebar.searchPlaceholder"),
+        }}
+        filters={filters}
+      />
 
-        <div
-          className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${
-            isSidebarExpanded
-              ? isArabic
-                ? "pr-16 lg:pr-80"
-                : "pl-16 lg:pl-80"
-              : isArabic
-                ? "pr-16"
-                : "pl-16"
-          }`}
-        >
-          <div className="flex-1 flex flex-col items-center justify-center px-3 py-6 sm:px-6 sm:py-10">
-            <div className="w-full max-w-4xl flex flex-col items-center gap-5 sm:gap-8">
-              <div className="flex items-center justify-center gap-4 sm:gap-8 w-full">
-                <button
-                  onClick={handlePreviousSurah}
-                  disabled={!canGoPreviousSurah}
-                  className={`group flex h-7 w-7 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl
-                    transition-all duration-300 border-2 ${
-                      canGoPreviousSurah
-                        ? "bg-card border-border text-primary shadow-lg hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 hover:bg-primary/5"
-                        : "bg-muted/50 border-transparent text-muted-foreground cursor-not-allowed opacity-50"
-                    }`}
-                  title={t("listenQuran.player.surahPrev")}
+      <PageShell>
+        <div className="page-stack">
+          <PageHeader
+            title={t("listenQuran.catalog.sheikh", {
+              name: editionName(edition, language),
+            })}
+            subtitle={
+              <>
+                {rewaya} <span className="font-semibold">({style})</span>
+              </>
+            }
+          />
+
+          <p className="text-sm text-muted-foreground">
+            {edition.surahTotal >= 114
+              ? t("listenQuran.catalog.completeMushaf")
+              : t("listenQuran.catalog.surahCountShort", {
+                  count: edition.surahTotal,
+                })}
+          </p>
+
+          {visibleSurahs.length === 0 ? (
+            <p className="py-10 text-center text-sm text-muted-foreground">
+              {t("common.noResults")}
+            </p>
+          ) : null}
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {visibleSurahs.map((surahNumber) => {
+              const meta = surahNames[surahNumber - 1];
+              if (!meta) return null;
+              return (
+                <Link
+                  key={surahNumber}
+                  href={`/listen-quran/reciter/${edition.id}/${surahNumber}`}
+                  className="group relative overflow-hidden surface-card p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
                 >
-                  <AppIcon
-                    icon={isArabic ? IconChevronRight : IconChevronLeft}
-                    className="text-base sm:text-2xl transition-transform group-hover:scale-110"
-                  />
-                </button>
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-                <div className="flex-1 text-center bg-card/80 backdrop-blur-xl px-4 py-5 sm:p-8 rounded-2xl sm:rounded-3xl border border-border/50 shadow-2xl shadow-primary/5 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/5 pointer-events-none" />
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-secondary/50 text-lg font-bold text-foreground transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+                        {isArabic ? surahNumber : surahNumber}
+                      </div>
 
-                  <div className="relative z-10">
-                    <h1 className="type-page mb-1 sm:mb-2 ">
-                      {t("readQuran.surahWithName", {
-                        name:
-                          (language === "ar"
-                            ? selectedSurahNameAr
-                            : selectedSurahNameEn) ?? "",
-                      })}
-                    </h1>
+                      <div
+                        className={
+                          language === "en"
+                            ? "flex flex-col items-start text-left"
+                            : ""
+                        }
+                      >
+                        <h3 className="type-subsection text-2xl leading-tight transition-colors group-hover:text-primary sm:text-3xl">
+                          <SurahNameGlyph
+                            surahNumber={surahNumber}
+                            className={language === "en" ? "-ml-2" : undefined}
+                          />
+                        </h3>
+                        {language === "en" ? (
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {meta.en}
+                          </p>
+                        ) : null}
+                      </div>
+                    </div>
 
-                    <div className="flex items-center justify-center gap-2 text-muted-foreground mt-2 sm:mt-4">
-                      <AppIcon icon={IconMicrophone} className="text-xs sm:text-sm" />
-                      <p className="text-sm sm:text-base md:text-lg">
-                        {t("listenQuran.player.reciterTitle", {
-                          name: language === "ar" ? reciterNameAr : reciterNameEn,
-                        })}
-                      </p>
+                    <div className="flex flex-col items-end gap-1">
+                      <span className="text-2xl font-bold text-primary/80 transition-colors group-hover:text-primary">
+                        {meta.ayahs}
+                      </span>
+                      <span className="text-xs uppercase tracking-wider text-muted-foreground">
+                        {t("common.ayahs")}
+                      </span>
                     </div>
                   </div>
-                </div>
-
-                <button
-                  onClick={handleNextSurah}
-                  disabled={!canGoNextSurah}
-                  className={`group flex h-7 w-7 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl
-                    transition-all duration-300 border-2 ${
-                      canGoNextSurah
-                        ? "bg-card border-border text-primary shadow-lg hover:shadow-xl hover:-translate-y-1 hover:border-primary/30 hover:bg-primary/5"
-                        : "bg-muted/50 border-transparent text-muted-foreground cursor-not-allowed opacity-50"
-                    }`}
-                  title={t("listenQuran.player.surahNext")}
-                >
-                  <AppIcon
-                    icon={isArabic ? IconChevronLeft : IconChevronRight}
-                    className="text-base sm:text-2xl transition-transform group-hover:scale-110"
-                  />
-                </button>
-              </div>
-
-              <div className="flex items-center gap-2 sm:gap-4 w-full justify-center">
-                <button
-                  onClick={toggleFavorite}
-                  className={`group flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold transition-all duration-300 ${
-                    isFavorite
-                      ? "bg-destructive/10 text-destructive border border-destructive/20 hover:bg-destructive/20"
-                      : "bg-card border border-border/50 text-foreground hover:border-destructive/30 hover:bg-destructive/5"
-                  }`}
-                >
-                  <AppIcon
-                    icon={isFavorite ? IconHeartFilled : IconHeart}
-                    className={`text-base sm:text-xl transition-transform group-hover:scale-110 ${!isFavorite && "group-hover:text-destructive"}`}
-                  />
-                  <span className=" whitespace-nowrap hidden md:inline-block">
-                    {isFavorite
-                      ? t("listenQuran.surahPlayer.saved")
-                      : t("listenQuran.surahPlayer.loveIt")}
-                  </span>
-                </button>
-
-                <ShareModal
-                  size="xl"
-                  url={`https://muslim-one.vercel.app${localizePath(
-                    language,
-                    `/listen-quran/reciter/${reciterId}?surah=${selectedSurah}`,
-                  )}`}
-                />
-              </div>
-            </div>
+                </Link>
+              );
+            })}
           </div>
-
-          <div className="h-24 shrink-0" />
         </div>
-      </div>
-    </PageShell>
+      </PageShell>
+    </>
   );
 }
