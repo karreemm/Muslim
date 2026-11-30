@@ -19,6 +19,7 @@ import {
   writeNumber,
   writeString,
 } from "@/lib/storage";
+import { useAudioSession } from "@/context/audio/AudioSessionContext";
 
 interface QuranAudioContextType {
   surahNumber: number | null;
@@ -93,6 +94,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const [playbackRate, setPlaybackRateState] = useState<PlaybackSpeed>(1);
   const setPlaybackRate = (rate: number) => setPlaybackRateState(rate as PlaybackSpeed);
+  const { claim } = useAudioSession();
 
   useEffect(() => {
     const saved = readNumber(STORAGE_KEYS.audioPlaybackRate, 1);
@@ -184,11 +186,8 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     setIsPlaying(true);
     setPlayTrigger((t) => t + 1);
     setScrollToAyahTrigger((t) => t + 1);
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("listen:stop"));
-      window.dispatchEvent(new CustomEvent("quran:started"));
-    }
-  }, []);
+    claim("read");
+  }, [claim]);
 
   const playSurahAyah = useCallback(
     (
@@ -214,12 +213,9 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsPlaying(true);
       setPlayAyahTrigger((t) => t + 1);
       setScrollToAyahTrigger((t) => t + 1);
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("listen:stop"));
-        window.dispatchEvent(new CustomEvent("quran:started"));
-      }
+      claim("read");
     },
-    [],
+    [claim],
   );
 
   return (

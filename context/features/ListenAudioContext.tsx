@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useAudioSession } from "@/context/audio/AudioSessionContext";
 
 export interface ListenTrack {
   editionId: string;
@@ -29,12 +30,14 @@ interface ListenAudioContextValue {
   currentTime: number;
   duration: number;
   isMuted: boolean;
+  playbackRate: number;
   playTrack: (track: ListenTrack, autoplay?: boolean) => void;
   stop: () => void;
   toggle: () => void;
   seek: (time: number) => void;
   skip: (seconds: number) => void;
   toggleMute: () => void;
+  setPlaybackRate: (rate: number) => void;
 }
 
 const ListenAudioContext = createContext<ListenAudioContextValue | null>(null);
@@ -46,6 +49,22 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isMuted, setIsMuted] = useState(false);
+  const [playbackRate, setPlaybackRateState] = useState(1);
+  const { claim, registerStop } = useAudioSession();
+
+  const stop = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    setTrack(null);
+    setIsPlaying(false);
+    setCurrentTime(0);
+    setDuration(0);
+  }, []);
+
+  useEffect(() => registerStop("listen", stop), [registerStop, stop]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -63,61 +82,38 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
     audio.addEventListener("pause", onPause);
     audio.addEventListener("ended", onEnded);
 
-    const stopAudio = () => {
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
-      setTrack(null);
-      setIsPlaying(false);
-      setCurrentTime(0);
-      setDuration(0);
-    };
-
-    window.addEventListener("listen:stop", stopAudio);
-    window.addEventListener("quran:started", stopAudio);
-
     return () => {
       audio.removeEventListener("timeupdate", onTime);
       audio.removeEventListener("loadedmetadata", onMeta);
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
       audio.removeEventListener("ended", onEnded);
-      window.removeEventListener("listen:stop", stopAudio);
-      window.removeEventListener("quran:started", stopAudio);
     };
   }, []);
 
-  const playTrack = useCallback((next: ListenTrack, autoplay = true) => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const playTrack = useCallback(
+    (next: ListenTrack, autoplay = true) => {
+      const audio = audioRef.current;
+      if (!audio) return;
 
-    window.dispatchEvent(new CustomEvent("quran:stop"));
+      claim("listen");
 
-    if (audio.src !== next.url) {
-      audio.src = next.url;
-      audio.load();
-    }
+      if (audio.src !== next.url) {
+        audio.src = next.url;
+        audio.load();
+      }
+      audio.playbackRate = playbackRate;
 
-    setTrack(next);
-    setCurrentTime(0);
-    setDuration(0);
+      setTrack(next);
+      setCurrentTime(0);
+      setDuration(0);
 
-    if (autoplay) {
-      void audio.play().catch(() => setIsPlaying(false));
-    }
-  }, []);
-
-  const stop = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.pause();
-    audio.removeAttribute("src");
-    audio.load();
-    setTrack(null);
-    setIsPlaying(false);
-    setCurrentTime(0);
-    setDuration(0);
-  }, []);
+      if (autoplay) {
+        void audio.play().catch(() => setIsPlaying(false));
+      }
+    },
+    [claim, playbackRate],
+  );
 
   const toggle = useCallback(() => {
     const audio = audioRef.current;
@@ -155,6 +151,13 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
     setIsMuted(audio.muted);
   }, []);
 
+  const setPlaybackRate = useCallback((rate: number) => {
+    setPlaybackRateState(rate);
+    if (audioRef.current) {
+      audioRef.current.playbackRate = rate;
+    }
+  }, []);
+
   return (
     <ListenAudioContext.Provider
       value={{
@@ -163,12 +166,14 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
         currentTime,
         duration,
         isMuted,
+        playbackRate,
         playTrack,
         stop,
         toggle,
         seek,
         skip,
         toggleMute,
+        setPlaybackRate,
       }}
     >
       {children}

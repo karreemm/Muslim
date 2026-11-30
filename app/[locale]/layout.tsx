@@ -14,6 +14,7 @@ import { ThemeScript } from "@/utils/themeScript";
 import PageLayout from "@/components/layout/pageLayout";
 import { QuranAudioProvider } from "@/context/features/QuranAudioContext";
 import { ListenAudioProvider } from "@/context/features/ListenAudioContext";
+import { AudioSessionProvider } from "@/context/audio/AudioSessionContext";
 import { RadioProvider } from "@/context/features/RadioContext";
 import { Analytics } from "@vercel/analytics/next";
 import { WebsiteJsonLd } from "@/components/seo/JsonLd";
@@ -66,9 +67,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <ThemeLoadingOverlay />
           <ThemeContextProvider>
             <PaletteContextProvider>
-              <QuranAudioProvider>
-                <ListenAudioProvider>
-                  <RadioProvider>
+              <AudioSessionProvider>
+                <QuranAudioProvider>
+                  <ListenAudioProvider>
+                    <RadioProvider>
                   <SavedAyahsProvider>
                     <FavoriteSurahsProvider>
                       <FavoriteHadithsProvider>
@@ -86,6 +88,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                 </RadioProvider>
                 </ListenAudioProvider>
               </QuranAudioProvider>
+              </AudioSessionProvider>
             </PaletteContextProvider>
           </ThemeContextProvider>
         </LanguageContextProvider>

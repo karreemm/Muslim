@@ -11,6 +11,7 @@ import React, {
 import { RadioStation } from "@/constants/radioStationsData";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { RadioPlayerContextType } from "@/types/radios";
+import { useAudioSession } from "@/context/audio/AudioSessionContext";
 
 const RadioContext = createContext<RadioPlayerContextType | null>(null);
 
@@ -39,6 +40,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const startupTimerRef = useRef<NodeJS.Timeout | null>(null);
   const userStoppedRef = useRef<boolean>(false);
   const currentStationRef = useRef<RadioStation | null>(null);
+  const { claim, registerStop } = useAudioSession();
 
   useEffect(() => {
     currentStationRef.current = currentStation;
@@ -94,13 +96,10 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [clearTimers, getAudio]);
 
   useEffect(() => {
-    const handleQuranStarted = () => {
-      internalStop();
-      setCurrentStation(null);
-    };
-    window.addEventListener("quran:started", handleQuranStarted);
-    return () => window.removeEventListener("quran:started", handleQuranStarted);
-  }, [internalStop]);
+    clearTimers();
+    return () => clearTimers();
+  }, [clearTimers]);
+
 
   const beginStreamRef = useRef<(station: RadioStation) => void>(() => {});
   const scheduleReconnectRef = useRef<() => void>(() => {});
@@ -187,7 +186,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       retryCountRef.current = 0;
       userStoppedRef.current = false;
 
-      window.dispatchEvent(new CustomEvent("radio:started"));
+      claim("radio");
 
       if (isChanging) {
         const audio = getAudio();
@@ -199,7 +198,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         beginStream(station);
       }
     },
-    [currentStation, isPlaying, getAudio, beginStream],
+    [currentStation, isPlaying, getAudio, beginStream, claim],
   );
 
   const togglePlayPause = useCallback(() => {
@@ -216,17 +215,19 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsConnecting(false);
       setError(null);
     } else {
-      window.dispatchEvent(new CustomEvent("radio:started"));
+      claim("radio");
       retryCountRef.current = 0;
       userStoppedRef.current = false;
       beginStream(currentStation);
     }
-  }, [currentStation, isPlaying, getAudio, clearTimers, beginStream]);
+  }, [currentStation, isPlaying, getAudio, clearTimers, beginStream, claim]);
 
   const stop = useCallback(() => {
     internalStop();
     setCurrentStation(null);
   }, [internalStop]);
+
+  useEffect(() => registerStop("radio", stop), [registerStop, stop]);
 
   const toggleMute = useCallback(() => {
     const audio = getAudio();

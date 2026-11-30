@@ -14,6 +14,8 @@ interface AudioPlayerProgressBarProps {
   onTouchStart: () => void;
   onTouchEnd: () => void;
   onJumpToAyah: () => void;
+  showTimes?: boolean;
+  disabled?: boolean;
 }
 
 export default function AudioPlayerProgressBar({
@@ -28,13 +30,17 @@ export default function AudioPlayerProgressBar({
   onTouchStart,
   onTouchEnd,
   onJumpToAyah,
+  showTimes = true,
+  disabled = false,
 }: AudioPlayerProgressBarProps) {
   return (
     <div className="px-4 pt-2 pb-1 max-w-7xl mx-auto w-full">
       <div dir="ltr" className="flex items-center gap-3">
-        <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] tabular-nums hidden sm:block">
-          {formatTime(currentTime)}
-        </span>
+        {showTimes ? (
+          <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] tabular-nums hidden sm:block">
+            {formatTime(currentTime)}
+          </span>
+        ) : null}
         <div className="flex-1 relative group h-5 flex items-center">
           <input
             ref={progressRef}
@@ -43,6 +49,7 @@ export default function AudioPlayerProgressBar({
             max={duration || 0}
             step="0.1"
             value={currentTime}
+            disabled={disabled}
             onChange={(e) => {
               onChange(parseFloat(e.target.value));
             }}
@@ -60,18 +67,22 @@ export default function AudioPlayerProgressBar({
               onTouchEnd();
               onJumpToAyah();
             }}
-            className={`w-full h-1.5 sm:h-2 rounded-full appearance-none cursor-pointer bg-muted accent-primary ${styles.audioSlider} transition-all`}
+            className={`w-full h-1.5 sm:h-2 rounded-full appearance-none bg-muted accent-primary ${styles.audioSlider} transition-all ${disabled ? "cursor-default" : "cursor-pointer"}`}
             style={{
               background: `linear-gradient(to right, hsl(var(--primary)) 0%, hsl(var(--primary)) ${progressPercentage}%, hsl(var(--muted)) ${progressPercentage}%, hsl(var(--muted)) 100%)`,
             }}
           />
         </div>
-        <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-right tabular-nums hidden sm:block">
-          {formatTime(duration)}
-        </span>
-        <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-right tabular-nums sm:hidden">
-          {formatTime(currentTime)}
-        </span>
+        {showTimes ? (
+          <>
+            <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-right tabular-nums hidden sm:block">
+              {formatTime(duration)}
+            </span>
+            <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-right tabular-nums sm:hidden">
+              {formatTime(currentTime)}
+            </span>
+          </>
+        ) : null}
       </div>
     </div>
   );

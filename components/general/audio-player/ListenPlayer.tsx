@@ -1,0 +1,414 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
+import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalog";
+import { useStarredEditions } from "@/hooks/listenQuran/useStarredEditions";
+import { useQuranAudio } from "@/context/features/QuranAudioContext";
+import { useListenAudio } from "@/context/features/ListenAudioContext";
+import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { useRadioPlayer } from "@/hooks/radio";
+import { usePathname } from "next/navigation";
+import { useLanguage } from "@/context/general/LanguageContext";
+import { useTranslation } from "@/hooks/general/useTranslation";
+import { reciters } from "@/constants/recitersData";
+import { surahNames } from "@/constants/quranData";
+
+import SkipIcon from "@/components/general/audio-player/SkipIcon";
+import PlayerProgress from "@/components/player/PlayerProgress";
+import PlayerInfo from "@/components/player/PlayerInfo";
+import PlayerMobileControls from "@/components/player/PlayerMobileControls";
+import PlayerShell from "@/components/player/PlayerShell";
+import PlayerSheet from "@/components/player/PlayerSheet";
+
+import { useSurahData, useAudioPlayer, useSurahDownload } from "@/hooks/listenQuran";
+import PlayerIconButton from "@/components/general/PlayerIconButton";
+import AudioPlayerProgressBar from "@/components/general/audio-player/AudioPlayerProgressBar";
+import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
+import AudioPlayerMobileSheet from "@/components/general/audio-player/AudioPlayerMobileSheet";
+import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
+import { useMediaQuery } from "@/hooks/general/useMediaQuery";
+import {
+  RepeatConfig,
+  RepeatRangeMode,
+  PlaybackSpeed,
+  PLAYBACK_SPEED_OPTIONS,
+} from "@/components/general/audio-player/types";
+import { toArabicNumber } from "@/utils/helpers";
+import type { Icon as TablerIcon } from "@tabler/icons-react";
+import {
+  IconAlertTriangle,
+  IconArrowUp,
+  IconCheck,
+  IconDotsVertical,
+  IconDownload,
+  IconLoader2,
+  IconMicrophone,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconPlayerSkipBack,
+  IconPlayerSkipForward,
+  IconRepeat,
+  IconRotateClockwise2,
+  IconSearch,
+  IconStarFilled,
+  IconVolume,
+  IconVolumeOff,
+  IconX,
+} from "@tabler/icons-react";
+import { AppIcon } from "@/components/icons/AppIcon";
+
+interface RepeatPanelInitial {
+  startAyah?: number;
+  mode?: RepeatRangeMode;
+  openEndPicker?: boolean;
+}
+
+interface AudioPlayerRefs {
+  dropdownRef: React.RefObject<HTMLDivElement | null>;
+  micBtnRef: React.RefObject<HTMLButtonElement | null>;
+  mobileSheetRef: React.RefObject<HTMLDivElement | null>;
+  progressRef: React.RefObject<HTMLInputElement | null>;
+  repeatBtnRef: React.RefObject<HTMLButtonElement | null>;
+  repeatDropdownRef: React.RefObject<HTMLDivElement | null>;
+  speedBtnRef: React.RefObject<HTMLButtonElement | null>;
+  speedDropdownRef: React.RefObject<HTMLDivElement | null>;
+}
+
+function ListenModePlayer() {
+  const { language } = useLanguage();
+  const { t } = useTranslation();
+  const pathname = usePathname();
+  const {
+    track,
+    isPlaying,
+    currentTime,
+    duration,
+    isMuted,
+    playbackRate,
+    toggle,
+    seek,
+    skip,
+    toggleMute,
+    setPlaybackRate,
+    stop,
+    playTrack,
+  } = useListenAudio();
+  const { catalog } = useMp3QuranCatalog();
+  const { starredIds, toggleStar } = useStarredEditions();
+  const [showReciterMenu, setShowReciterMenu] = useState(false);
+  const [reciterQuery, setReciterQuery] = useState("");
+  const [showMobileActions, setShowMobileActions] = useState(false);
+  const onOwnRoute = /\/listen-quran\/reciter\/[^/]+\/[^/]+/.test(pathname);
+  const speeds = [0.75, 1, 1.25, 1.5];
+
+  if (!track) return null;
+
+  const isArabic = language === "ar";
+  const surahName = isArabic ? track.surahNameAr : track.surahNameEn;
+  const reciterName = isArabic ? track.reciterNameAr : track.reciterNameEn;
+  const speedLabel = `${playbackRate}×`;
+
+  const cycleSpeed = () => {
+    const index = speeds.indexOf(playbackRate);
+    setPlaybackRate(speeds[(index + 1) % speeds.length]);
+  };
+
+  const reciterEditions = (() => {
+    if (!catalog) return [];
+    const needle = reciterQuery.trim().toLowerCase();
+    const starred = new Map(starredIds.map((id, index) => [id, index]));
+    return catalog.editions
+      .filter(
+        (edition) =>
+          !needle ||
+          edition.nameEn.toLowerCase().includes(needle) ||
+          edition.nameAr.includes(reciterQuery.trim()),
+      )
+      .sort((a, b) => {
+        const aStar = starred.get(a.id);
+        const bStar = starred.get(b.id);
+        if (aStar !== undefined || bStar !== undefined) {
+          if (aStar === undefined) return 1;
+          if (bStar === undefined) return -1;
+          return aStar - bStar;
+        }
+        return a.nameEn.localeCompare(b.nameEn);
+      })
+      .slice(0, 60);
+  })();
+
+  const selectEdition = (edition: (typeof reciterEditions)[number]) => {
+    const meta = surahNames[track.surah - 1];
+    if (!meta) return;
+    playTrack(
+      {
+        editionId: edition.id,
+        surah: track.surah,
+        url: `${edition.server.endsWith("/") ? edition.server : `${edition.server}/`}${String(track.surah).padStart(3, "0")}.mp3`,
+        reciterNameAr: edition.nameAr,
+        reciterNameEn: edition.nameEn,
+        rewayaAr: edition.rewayaAr,
+        rewayaEn: edition.rewayaEn,
+        styleAr: edition.styleAr,
+        styleEn: edition.styleEn,
+        surahNameAr: meta.ar,
+        surahNameEn: meta.en,
+      },
+      isPlaying,
+    );
+    setShowReciterMenu(false);
+  };
+
+  const handleDownload = () => {
+    const iframe = document.createElement("iframe");
+    iframe.name = "listen-download";
+    iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute;";
+    document.body.appendChild(iframe);
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "/api/download-audio";
+    form.target = iframe.name;
+
+    const urls = document.createElement("input");
+    urls.type = "hidden";
+    urls.name = "urls";
+    urls.value = JSON.stringify([track.url]);
+    form.appendChild(urls);
+
+    const name = document.createElement("input");
+    name.type = "hidden";
+    name.name = "fileName";
+    name.value = `${track.reciterNameEn}-${String(track.surah).padStart(3, "0")}`;
+    form.appendChild(name);
+
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+    setTimeout(() => iframe.remove(), 10_000);
+  };
+
+  const reciterMenu =
+    showReciterMenu && !onOwnRoute ? (
+      <div className="absolute inset-x-2 bottom-full z-[70] mb-2 overflow-hidden md:inset-x-auto md:end-4 md:w-80">
+        <div className="surface-panel overflow-hidden shadow-2xl">
+          <div className="border-b border-border/60 p-2">
+            <label className="relative block">
+              <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+                <AppIcon icon={IconSearch} className="text-sm" />
+              </span>
+              <input
+                type="search"
+                value={reciterQuery}
+                onChange={(event) => setReciterQuery(event.target.value)}
+                placeholder={t("listenQuran.player.searchReciter")}
+                className="surface-card w-full py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <div className="max-h-72 overflow-y-auto p-1">
+            {reciterEditions.map((edition) => {
+              const starred = starredIds.includes(edition.id);
+              return (
+                <div
+                  key={edition.id}
+                  className="flex items-center gap-1 rounded-lg px-2 py-1.5 hover:bg-muted"
+                >
+                  <button
+                    type="button"
+                    onClick={() => selectEdition(edition)}
+                    className="min-w-0 flex-1 text-start"
+                  >
+                    <span className="block truncate text-sm text-foreground">
+                      {isArabic ? edition.nameAr : edition.nameEn}
+                    </span>
+                    <span className="block truncate text-xs text-muted-foreground">
+                      {isArabic ? edition.rewayaAr : edition.rewayaEn}{" "}
+                      <span className="font-semibold">
+                        ({isArabic ? edition.styleAr : edition.styleEn})
+                      </span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleStar(edition.id)}
+                    aria-label={
+                      starred
+                        ? t("listenQuran.catalog.unstar")
+                        : t("listenQuran.catalog.star")
+                    }
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                      starred
+                        ? "bg-yellow-500/10 text-yellow-500"
+                        : "text-muted-foreground/30 hover:bg-yellow-500/10 hover:text-yellow-500"
+                    }`}
+                  >
+                    <AppIcon icon={IconStarFilled} className="text-sm" />
+                  </button>
+                </div>
+              );
+            })}
+
+            {reciterEditions.length === 0 ? (
+              <p className="px-3 py-4 text-center text-sm text-muted-foreground">
+                {t("listenQuran.player.noReciters")}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    ) : null;
+
+  return (
+    <PlayerShell
+      info={{
+        title: t("readQuran.surahWithName", { name: surahName }),
+        subtitle: t("listenQuran.player.reciterTitle", { name: reciterName }),
+      }}
+      progress={
+        <PlayerProgress currentTime={currentTime} duration={duration} onSeek={seek} />
+      }
+      desktopTransport={
+        <>
+          <PlayerIconButton
+            onClick={() => skip(-15)}
+            tooltip={t("listenQuran.player.back15", { seconds: 15 })}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all hover:bg-secondary hover:text-primary hover:scale-110"
+          >
+            <SkipIcon direction="backward" className="h-6 w-6" />
+          </PlayerIconButton>
+
+          <PlayerIconButton
+            onClick={toggle}
+            tooltip={
+              isPlaying ? t("listenQuran.player.pause") : t("listenQuran.player.play")
+            }
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-all hover:scale-105"
+          >
+            <AppIcon
+              icon={isPlaying ? IconPlayerPause : IconPlayerPlay}
+              className="text-xl"
+            />
+          </PlayerIconButton>
+
+          <PlayerIconButton
+            onClick={() => skip(15)}
+            tooltip={t("listenQuran.player.forward15", { seconds: 15 })}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-all hover:bg-secondary hover:text-primary hover:scale-110"
+          >
+            <SkipIcon direction="forward" className="h-6 w-6" />
+          </PlayerIconButton>
+        </>
+      }
+      desktopActions={
+        <>
+          <PlayerIconButton
+            onClick={toggleMute}
+            tooltip={
+              isMuted ? t("listenQuran.player.unmute") : t("listenQuran.player.mute")
+            }
+            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${isMuted ? "text-destructive bg-destructive/10" : "text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110"}`}
+          >
+            <AppIcon icon={isMuted ? IconVolumeOff : IconVolume} className="text-sm" />
+          </PlayerIconButton>
+
+          <button
+            type="button"
+            onClick={cycleSpeed}
+            aria-label={t("listenQuran.player.playbackSpeed")}
+            className="h-9 px-2.5 mt-1 min-w-[2.5rem] rounded-full flex items-center justify-center text-base font-bold tabular-nums text-muted-foreground transition-all duration-200 hover:text-primary hover:bg-secondary hover:scale-110"
+          >
+            {playbackRate}×
+          </button>
+
+          <PlayerIconButton
+            onClick={handleDownload}
+            tooltip={t("listenQuran.catalog.download")}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110 transition-all duration-200"
+          >
+            <AppIcon icon={IconDownload} className="text-sm" />
+          </PlayerIconButton>
+
+          <div className="w-px h-5 bg-border mx-1" />
+
+          <PlayerIconButton
+            onClick={() => setShowReciterMenu((value) => !value)}
+            disabled={onOwnRoute}
+            tooltip={t("listenQuran.player.changeReciter")}
+            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${showReciterMenu && !onOwnRoute ? "text-primary bg-secondary ring-2 ring-primary/20" : onOwnRoute ? "cursor-not-allowed text-muted-foreground/40" : "text-muted-foreground hover:text-primary hover:bg-secondary"}`}
+          >
+            <AppIcon icon={IconMicrophone} className="text-sm" />
+          </PlayerIconButton>
+
+          {!onOwnRoute ? (
+            <>
+              <div className="w-px h-5 bg-border mx-1" />
+              <PlayerIconButton
+                onClick={stop}
+                tooltip={t("listenQuran.player.close")}
+                className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all duration-200 hover:rotate-90 ml-1"
+              >
+                <AppIcon icon={IconX} className="text-base" />
+              </PlayerIconButton>
+            </>
+          ) : null}
+        </>
+      }
+      mobileControls={{
+        onToggle: toggle,
+        isPlaying,
+        playTooltip: isPlaying
+          ? t("listenQuran.player.pause")
+          : t("listenQuran.player.play"),
+        optionsTooltip: t("listenQuran.player.options"),
+        onOptions: () => setShowMobileActions((value) => !value),
+        close: !onOwnRoute
+          ? { onClick: stop, tooltip: t("listenQuran.player.close") }
+          : undefined,
+        back15: {
+          onClick: () => skip(-15),
+          tooltip: t("listenQuran.player.back15", { seconds: 15 }),
+        },
+        forward15: {
+          onClick: () => skip(15),
+          tooltip: t("listenQuran.player.forward15", { seconds: 15 }),
+        },
+      }}
+      mobileMenuOpen={showMobileActions}
+      mobileMenu={
+        <PlayerSheet
+          open={showMobileActions}
+          title={t("readQuran.surahWithName", { name: surahName })}
+          subtitle={t("listenQuran.player.reciterTitle", { name: reciterName })}
+          onClose={() => setShowMobileActions(false)}
+          actions={[
+            {
+              key: "reciter",
+              label: t("listenQuran.player.changeReciter"),
+              icon: IconMicrophone,
+              disabled: onOwnRoute,
+              onClick: () => setShowReciterMenu(true),
+            },
+            {
+              key: "download",
+              label: t("listenQuran.catalog.download"),
+              icon: IconDownload,
+              onClick: handleDownload,
+            },
+            {
+              key: "speed",
+              label: t("listenQuran.player.playbackSpeed"),
+              text: speedLabel,
+              onClick: cycleSpeed,
+            },
+          ]}
+        />
+      }
+      floatingMenu={reciterMenu}
+    />
+  );
+}
+
+export default ListenModePlayer;

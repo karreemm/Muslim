@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import Navbar from "./navbar/Navbar";
 import Footer from "./footer/Footer";
 import { usePathname } from "next/navigation";
-import { useRadioPlayer } from "@/hooks/radio";
 
 const AudioPlayer = dynamic(
   () =>
@@ -12,15 +11,9 @@ const AudioPlayer = dynamic(
   { ssr: false },
 );
 
-const RadioPlayer = dynamic(() => import("../general/radio-player/RadioPlayer"), {
-  ssr: false,
-});
-
 export default function PageLayout({ children }: { children: React.ReactNode }) {
   const currentPath = usePathname();
   const listenPlayPage = /\/listen-quran\/reciter\/[^/]+\/[^/]+/.test(currentPath);
-  const { currentStation } = useRadioPlayer();
-  const isRadioActive = !!currentStation;
 
   return (
     <div
@@ -28,8 +21,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
     >
       <Navbar />
       <main className="flex-1 flex flex-col">{children}</main>
-      {!isRadioActive && <AudioPlayer />}
-      {isRadioActive && <RadioPlayer />}
+      <AudioPlayer />
       {!listenPlayPage && <Footer />}
     </div>
   );
