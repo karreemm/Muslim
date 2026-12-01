@@ -22,12 +22,12 @@ export default function HeroSection({ t }: HeroSectionProps) {
 
       <div className="relative flex flex-col items-center justify-center text-center px-6 py-12 sm:py-16">
         <div className="mb-6 flex items-center justify-center gap-2">
-          <span className="md:hidden mt-1 text-primary text-3xl font-bold">
-            {t("home.brandName")}
-          </span>
           <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-lg shadow-primary/10">
             <MuslimLogo className="text-3xl sm:text-4xl" />
           </div>
+          <span className="md:hidden mt-1 text-primary text-3xl font-bold">
+            {t("home.brandName")}
+          </span>
         </div>
 
         <h1
