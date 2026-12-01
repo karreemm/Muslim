@@ -12,6 +12,7 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { surahNames } from "@/constants/quranData";
+import { localizePath } from "@/lib/i18n";
 import {
   editionReciterName,
   editionSearchText,
@@ -294,6 +295,10 @@ function ListenModePlayer() {
       info={{
         title: t("readQuran.surahWithName", { name: surahName }),
         subtitle: t("listenQuran.player.reciterTitle", { name: reciterName }),
+        href: localizePath(
+          language,
+          `/listen-quran/reciter/${track.editionId}/${track.surah}`,
+        ),
       }}
       progress={
         <PlayerProgress currentTime={currentTime} duration={duration} onSeek={seek} />

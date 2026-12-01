@@ -8,9 +8,10 @@ import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useListenAudio } from "@/context/features/ListenAudioContext";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
 import { useRadioPlayer } from "@/hooks/radio";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { localizePath } from "@/lib/i18n";
 import { reciters } from "@/constants/recitersData";
 import { surahNames } from "@/constants/quranData";
 
@@ -373,6 +374,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   setSkipMode,
 }) => {
   const { t } = useTranslation();
+  const router = useRouter();
   const displayNumber = (value: number) =>
     language === "ar" ? toArabicNumber(value) : String(value);
   const { surah, loading } = useSurahData(surahNumber, reciterId);
@@ -663,6 +665,19 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     if (targetIndex !== null) triggerScrollToAyah(targetIndex);
   };
 
+  const handleInfoClick = () => {
+    if (isReadQuranPage) {
+      triggerScrollToAyah();
+      return;
+    }
+    router.push(
+      localizePath(
+        language as "ar" | "en",
+        `/read-quran/surah/${surahNumber}?ayah=${currentAyahIndex + 1}`,
+      ),
+    );
+  };
+
   const handleClose = () => {
     setIsPlayerVisible(false);
     setContextIsPlaying(false);
@@ -774,6 +789,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
           title: t("listenQuran.player.surahWithName", { name: surahName }),
           subtitle: reciterName,
           badge: `${currentAyahIndex + 1}/${totalAyahs}`,
+          onClick: handleInfoClick,
         }}
         progress={
           <PlayerProgress
