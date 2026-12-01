@@ -11,7 +11,7 @@ import {
   TafseerBook,
   AyahTafseer,
 } from "@/lib/services/readQuran/GetTafseer";
-import { IconBook, IconBookmarkFilled, IconLoader2, IconX } from "@tabler/icons-react";
+import { IconQuestionMark, IconLoader2, IconX } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
 interface TafseerModalProps {
@@ -95,7 +95,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-background/80 backdrop-blur-xl" />
+            <div className="fixed inset-0 bg-background/30 backdrop-blur-sm" />
           </Transition.Child>
 
           <div className="fixed inset-0 overflow-y-auto">
@@ -135,7 +135,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                         {t("readQuran.tafseer.title")}
                       </Dialog.Title>
                       <div className="flex items-center gap-2 text-primary-foreground/90 text-sm sm:text-base bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
-                        <AppIcon icon={IconBookmarkFilled} className="text-xs" />
+                        <AppIcon icon={IconQuestionMark} className="text-xs" />
                         <span>
                           {t("readQuran.modalAyahTitle", {
                             surah: (language === "ar" ? surahNameAr : surahNameEn) ?? "",

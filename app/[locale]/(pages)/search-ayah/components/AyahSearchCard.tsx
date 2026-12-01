@@ -4,6 +4,8 @@ import React, { useState, useCallback, memo } from "react";
 
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { useRouter } from "next/navigation";
+import { localizePath } from "@/lib/i18n";
 import { TafseerModal } from "@/components/modals/TafseerModal";
 import { TranslationModal } from "@/components/modals/TranslationModal";
 import type { SearchAyah } from "@/types/searchAyah";
@@ -14,7 +16,13 @@ import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import { useNavigateToAyahImage } from "@/hooks/generateAyahImage";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
-import { IconBook, IconHeadphones, IconLanguage, IconPhoto } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconHeadphones,
+  IconLanguage,
+  IconPhoto,
+  IconQuestionMark,
+} from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
 interface AyahSearchCardProps {
@@ -26,6 +34,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
   ({ ayah, highlightKeyword }) => {
     const { language } = useLanguage();
     const { t } = useTranslation();
+    const router = useRouter();
     const { theme } = useTheme();
     const navigateToAyahImage = useNavigateToAyahImage();
     const isArabic = language === "ar";
@@ -66,6 +75,15 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
     const handleConvertToImage = useCallback(() => {
       navigateToAyahImage(ayah.surah.number, ayah.numberInSurah);
     }, [navigateToAyahImage, ayah.surah.number, ayah.numberInSurah]);
+
+    const handleOpenInQuran = useCallback(() => {
+      router.push(
+        localizePath(
+          language,
+          `/read-quran/surah/${ayah.surah.number}?ayah=${ayah.numberInSurah}`,
+        ),
+      );
+    }, [ayah.numberInSurah, ayah.surah.number, language, router]);
 
     const handleReciterChange = useCallback(
       (reciterId: string) => {
@@ -150,15 +168,26 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
 
             <div className="flex flex-wrap items-center gap-2">
               <button
+                onClick={handleOpenInQuran}
+                aria-label={t("searchAyah.openInQuran")}
+                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
+                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
+              >
+                <AppIcon icon={IconArrowUpRight} />
+                <span className="hidden sm:inline">{t("searchAyah.openInQuran")}</span>
+              </button>
+
+              <button
                 onClick={handleListenClick}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 ${
+                aria-label={t("searchAyah.listen")}
+                className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 sm:px-4 ${
                   isCurrentAyahPlaying
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
                     : "bg-secondary/50 text-foreground hover:bg-primary hover:text-primary-foreground border border-border/30 hover:border-primary/30"
                 }`}
               >
                 <AppIcon icon={IconHeadphones} />
-                <span>{t("searchAyah.listen")}</span>
+                <span className="hidden sm:inline">{t("searchAyah.listen")}</span>
                 {isCurrentAyahPlaying && (
                   <div className="flex gap-0.5 items-end h-3 ml-1">
                     {[0, 0.1, 0.2].map((delay) => (
@@ -178,29 +207,32 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
 
               <button
                 onClick={() => setShowTafseerModal(true)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
-                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label={t("searchAyah.tafseer")}
+                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
+                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
               >
-                <AppIcon icon={IconBook} />
-                <span>{t("searchAyah.tafseer")}</span>
+                <AppIcon icon={IconQuestionMark} />
+                <span className="hidden sm:inline">{t("searchAyah.tafseer")}</span>
               </button>
 
               <button
                 onClick={() => setShowTranslationModal(true)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
-                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label={t("searchAyah.translation")}
+                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
+                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
               >
                 <AppIcon icon={IconLanguage} />
-                <span>{t("searchAyah.translation")}</span>
+                <span className="hidden sm:inline">{t("searchAyah.translation")}</span>
               </button>
 
               <button
                 onClick={handleConvertToImage}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
-                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                aria-label={t("searchAyah.convertToImage")}
+                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
+                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
               >
                 <AppIcon icon={IconPhoto} />
-                <span>{t("searchAyah.convertToImage")}</span>
+                <span className="hidden sm:inline">{t("searchAyah.convertToImage")}</span>
               </button>
 
               <div className={`relative ${isArabic ? "lg:mr-auto" : "lg:ml-auto"}`}>

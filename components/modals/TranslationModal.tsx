@@ -84,7 +84,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-background/80 backdrop-blur-xl" />
+            <div className="fixed inset-0 bg-background/30 backdrop-blur-sm" />
           </Transition.Child>
 
           <div className="fixed inset-0 overflow-y-auto">

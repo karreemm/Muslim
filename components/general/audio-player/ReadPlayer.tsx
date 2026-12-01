@@ -680,7 +680,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     <>
       {showMobileSheet && (
         <div
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[199] md:hidden animate-in fade-in duration-200"
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[199] md:hidden animate-in fade-in duration-200"
           onClick={() => {
             setShowMobileSheet(false);
             setShowReciterSheet(false);

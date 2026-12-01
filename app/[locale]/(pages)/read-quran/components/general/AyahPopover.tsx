@@ -11,7 +11,7 @@ import { useAyahPopover } from "@/hooks/readQuran/useAyahPopover";
 import { useAyahPopoverPosition } from "@/hooks/readQuran/Useayahpopoverposition";
 import { useSavedAyahs } from "@/context/features/SavedAyahsContext";
 import {
-  IconBook,
+  IconQuestionMark,
   IconBookmarkFilled,
   IconCircleCheckFilled,
   IconHeadphones,
@@ -190,7 +190,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <AppIcon icon={IconBook} className="text-xs sm:text-sm" />
+                <AppIcon icon={IconQuestionMark} className="text-xs sm:text-sm" />
               </div>
               <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
                 {t("readQuran.popover.viewTafseer")}

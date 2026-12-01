@@ -68,7 +68,7 @@ export default function PlayerSheet({
     <>
       <div
         aria-hidden="true"
-        className="fixed inset-0 z-[499] bg-black/40 backdrop-blur-sm md:hidden"
+        className="fixed inset-0 z-[499] bg-black/30 backdrop-blur-sm md:hidden"
         onClick={onClose}
       />
       <div
