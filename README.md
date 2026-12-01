@@ -34,8 +34,7 @@ aggregate analytics.
 
 - **Quran** — all 114 surahs and 30 juz in the Uthmani script, with tafseer, saved
   ayahs, favourites, copy/share, and 45 per-ayah reciters with repeat (hifz) mode.
-- **Listen** — 241 full-surah recitations across 18 rewayat and 5 styles, with
-  rewaya/style filters, 15-second seeking, sharing, and per-surah download.
+- **Listen** — 241 full-surah reciters and 296 editions.
 - **Ayah to image** — pick verses, choose one of 11 palettes, then download or
   share the result.
 - **Hadith** — 7 collections, browsable by book and chapter and searchable in both
@@ -45,7 +44,8 @@ aggregate analytics.
 - **Qibla** — a live, screen-relative compass with a Kaaba destination marker.
 - **Prayer times** — location-based times, a live countdown to the next prayer, and
   Hijri and Gregorian dates.
-- **Live radio** — 126 stations across four categories, with favourites.
+- **Live radio** — 122 stations across thematic, reciter, and translation
+  categories.
 - **Sadaqah Jariyah** — create a memorial with a name and message. Each page
   includes Al-Fatihah, selected verses from Al-Baqarah, Al-Ikhlas, Ya-Sin, and
   duas; share the link, and delete it later with the owner token.
@@ -56,7 +56,7 @@ aggregate analytics.
 
 | Reciters | Hadith collections | Azkar | Radio stations |
 |---|---|---|---|
-| 45 + 241 | 7 | 127 | 126 |
+| 244 | 7 | 127 | 122 |
 
 ## Tech Stack
 
