@@ -269,6 +269,7 @@ export default function Navbar() {
         {isMobileMenuOpen && (
           <div
             className={`absolute top-full left-0 w-full px-4 py-4
+              max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain
               border-b border-border/50 bg-background/95 text-foreground backdrop-blur-xl
               shadow-xl lg:hidden animate-in slide-in-from-top-2 duration-200
               ${language === "ar" ? "text-right" : "text-left"}`}
