@@ -5,6 +5,7 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import manifest from "@/app/manifest";
 import { SITE_URL, createMetadata, localizedUrl } from "@/lib/seo";
+import { DEFAULT_EDITION_ID } from "@/lib/services/listenQuran/mp3quran";
 
 describe("createMetadata", () => {
   it("creates English canonical, social, and hreflang metadata", () => {
@@ -57,7 +58,7 @@ describe("createMetadata", () => {
     const child = createMetadata({ locale: "en", title: "Read Quran" });
 
     expect(root.title).toEqual({
-      default: "Muslim - Quran, Hadith, Azkar & Prayer Times",
+      default: "Muslim - for all muslims",
       template: "%s | Muslim",
     });
     expect(root.metadataBase?.toString()).toBe(`${SITE_URL}/`);
@@ -98,7 +99,9 @@ describe("sitemap", () => {
       expect(urls).toContain(localizedUrl(locale, "/read-quran/juz/1"));
       expect(urls).toContain(localizedUrl(locale, "/read-quran/juz/30"));
       expect(urls).toContain(localizedUrl(locale, "/read-hadith/book/sahih-bukhari"));
-      expect(urls).toContain(localizedUrl(locale, "/listen-quran/reciter/ar.alafasy"));
+      expect(urls).toContain(
+        localizedUrl(locale, `/listen-quran/reciter/${DEFAULT_EDITION_ID}`),
+      );
       expect(urls).toContain(localizedUrl(locale, "/azkar/category/morning_azkar"));
     }
   });
