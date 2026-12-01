@@ -89,9 +89,6 @@ test("proxy and search inputs are validated", async ({ request }) => {
   );
   expect(badSurah.status()).toBe(400);
 
-  const radio = await request.get("/api/radio-proxy?url=http://evil.example/stream");
-  expect(radio.status()).toBe(400);
-
   const tafseer = await request.get("/api/tafseer?tafseerId=bad");
   expect(tafseer.status()).toBe(400);
 

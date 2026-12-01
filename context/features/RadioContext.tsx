@@ -19,11 +19,6 @@ const RETRY_DELAYS = [1000, 2000, 4000, 8000, 15000];
 const STALL_TIMEOUT = 20000;
 const STARTUP_TIMEOUT = 15000;
 
-function getRadioStreamUrl(rawUrl: string): string {
-  if (rawUrl.startsWith("https://")) return rawUrl;
-  return `/api/radio-proxy?url=${encodeURIComponent(rawUrl)}`;
-}
-
 export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentStation, setCurrentStation] = useState<RadioStation | null>(null);
@@ -100,7 +95,6 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => clearTimers();
   }, [clearTimers]);
 
-
   const beginStreamRef = useRef<(station: RadioStation) => void>(() => {});
   const scheduleReconnectRef = useRef<() => void>(() => {});
 
@@ -146,12 +140,9 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setError(null);
 
       const audio = getAudio();
-      audio.src =
-        getRadioStreamUrl(station.url) +
-        (station.url.includes("?") ? "&" : "?") +
-        "_t=" +
-        Date.now();
+      audio.src = station.url;
       audio.volume = 0.8;
+      audio.load();
 
       const playPromise = audio.play();
       if (playPromise) {
