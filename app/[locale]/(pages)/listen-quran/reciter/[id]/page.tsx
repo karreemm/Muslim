@@ -13,7 +13,7 @@ import { surahNames } from "@/constants/quranData";
 import { localizePath } from "@/lib/i18n";
 import {
   availableSurahs,
-  editionName,
+  editionReciterName,
   findEdition,
 } from "@/lib/services/listenQuran/mp3quran";
 import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalog";
@@ -39,9 +39,7 @@ export default function ListenReciterPage() {
 
   const siblings = useMemo(() => {
     if (!catalog || !edition) return [];
-    return catalog.editions.filter(
-      (item) => item.reciterId === edition.reciterId,
-    );
+    return catalog.editions.filter((item) => item.reciterId === edition.reciterId);
   }, [catalog, edition]);
 
   const rewayat = useMemo(
@@ -59,15 +57,11 @@ export default function ListenReciterPage() {
 
   const pickEdition = (rewayaId: number, styleKey: string) => {
     const candidate =
-      siblings.find(
-        (item) => item.rewayaId === rewayaId && item.styleKey === styleKey,
-      ) ??
+      siblings.find((item) => item.rewayaId === rewayaId && item.styleKey === styleKey) ??
       siblings.find((item) => item.rewayaId === rewayaId) ??
       siblings.find((item) => item.styleKey === styleKey);
     if (candidate) {
-      router.replace(
-        localizePath(language, `/listen-quran/reciter/${candidate.id}`),
-      );
+      router.replace(localizePath(language, `/listen-quran/reciter/${candidate.id}`));
     }
   };
 
@@ -125,8 +119,7 @@ export default function ListenReciterPage() {
               value: String(item.rewayaId),
               label: isArabic ? item.rewayaAr : item.rewayaEn,
             })),
-            onSelect: (value: string) =>
-              pickEdition(Number(value), edition.styleKey),
+            onSelect: (value: string) => pickEdition(Number(value), edition.styleKey),
           },
         ]
       : []),
@@ -162,7 +155,7 @@ export default function ListenReciterPage() {
         <div className="page-stack">
           <PageHeader
             title={t("listenQuran.catalog.sheikh", {
-              name: editionName(edition, language),
+              name: editionReciterName(edition, language),
             })}
             subtitle={
               <>
@@ -205,9 +198,7 @@ export default function ListenReciterPage() {
 
                       <div
                         className={
-                          language === "en"
-                            ? "flex flex-col items-start text-left"
-                            : ""
+                          language === "en" ? "flex flex-col items-start text-left" : ""
                         }
                       >
                         <h3 className="type-subsection text-2xl leading-tight transition-colors group-hover:text-primary sm:text-3xl">

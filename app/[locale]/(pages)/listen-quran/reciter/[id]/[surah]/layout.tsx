@@ -5,6 +5,7 @@ import { SurahAudioJsonLd } from "@/components/seo/JsonLd";
 import { createMetadata, localizedUrl } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
 import { LEGACY_RECITER_MAP } from "@/lib/services/listenQuran/mp3quran";
+import { getReciterByMp3QuranId, getReciterName } from "@/lib/reciters/registry";
 
 function resolveEdition(id: string) {
   const editionId = LEGACY_RECITER_MAP[id] ?? id;
@@ -25,7 +26,9 @@ export async function generateMetadata({
   const surahNumber = Number.parseInt(surah, 10);
   const surahMeta = surahNames[surahNumber - 1];
   const { editionId, edition } = resolveEdition(id);
+  const reciter = getReciterByMp3QuranId(Number(editionId.split(".")[1]));
   const reciterName =
+    getReciterName(reciter, locale) ??
     (locale === "ar" ? edition?.nameAr : edition?.nameEn) ??
     (locale === "ar" ? "قارئ القرآن" : "Quran Reciter");
   const surahName =
@@ -56,7 +59,10 @@ export default async function Layout({
     return children;
   }
 
-  const reciterName = locale === "ar" ? edition.nameAr : edition.nameEn;
+  const reciter = getReciterByMp3QuranId(Number(editionId.split(".")[1]));
+  const reciterName =
+    getReciterName(reciter, locale) ??
+    (locale === "ar" ? edition.nameAr : edition.nameEn);
   const surahName = locale === "ar" ? surahMeta.ar : surahMeta.en;
   const path = `/listen-quran/reciter/${editionId}/${surah}`;
   const base = edition.server.endsWith("/") ? edition.server : `${edition.server}/`;

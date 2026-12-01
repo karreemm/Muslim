@@ -11,8 +11,13 @@ import { useRadioPlayer } from "@/hooks/radio";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { reciters } from "@/constants/recitersData";
 import { surahNames } from "@/constants/quranData";
+import {
+  editionReciterName,
+  editionSearchText,
+} from "@/lib/services/listenQuran/mp3quran";
+import { matchesSearchTokens } from "@/utils/helpers";
+import { compareReciterNames } from "@/lib/reciters/registry";
 
 import SkipIcon from "@/components/general/audio-player/SkipIcon";
 import PlayerProgress from "@/components/player/PlayerProgress";
@@ -116,24 +121,21 @@ function ListenModePlayer() {
 
   const reciterEditions = (() => {
     if (!catalog) return [];
-    const needle = reciterQuery.trim().toLowerCase();
     const starred = new Map(starredIds.map((id, index) => [id, index]));
     return catalog.editions
-      .filter(
-        (edition) =>
-          !needle ||
-          edition.nameEn.toLowerCase().includes(needle) ||
-          edition.nameAr.includes(reciterQuery.trim()),
-      )
+      .filter((edition) => matchesSearchTokens(editionSearchText(edition), reciterQuery))
       .sort((a, b) => {
         const aStar = starred.get(a.id);
         const bStar = starred.get(b.id);
-        if (aStar !== undefined || bStar !== undefined) {
-          if (aStar === undefined) return 1;
-          if (bStar === undefined) return -1;
-          return aStar - bStar;
-        }
-        return a.nameEn.localeCompare(b.nameEn);
+        if (aStar !== undefined && bStar === undefined) return -1;
+        if (aStar === undefined && bStar !== undefined) return 1;
+        return (
+          compareReciterNames(
+            editionReciterName(a, language),
+            editionReciterName(b, language),
+            language,
+          ) || a.id.localeCompare(b.id)
+        );
       })
       .slice(0, 60);
   })();
@@ -146,8 +148,8 @@ function ListenModePlayer() {
         editionId: edition.id,
         surah: track.surah,
         url: `${edition.server.endsWith("/") ? edition.server : `${edition.server}/`}${String(track.surah).padStart(3, "0")}.mp3`,
-        reciterNameAr: edition.nameAr,
-        reciterNameEn: edition.nameEn,
+        reciterNameAr: editionReciterName(edition, "ar"),
+        reciterNameEn: editionReciterName(edition, "en"),
         rewayaAr: edition.rewayaAr,
         rewayaEn: edition.rewayaEn,
         styleAr: edition.styleAr,
@@ -222,7 +224,7 @@ function ListenModePlayer() {
                     className="min-w-0 flex-1 text-start"
                   >
                     <span className="block truncate text-sm text-foreground">
-                      {isArabic ? edition.nameAr : edition.nameEn}
+                      {editionReciterName(edition, language)}
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">
                       {isArabic ? edition.rewayaAr : edition.rewayaEn}{" "}

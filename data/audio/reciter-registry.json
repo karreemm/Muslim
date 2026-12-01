@@ -1,0 +1,3444 @@
+{
+  "version": 1,
+  "reciters": [
+    {
+      "id": "abdelmoujib-benkirane",
+      "nameAr": "عبدالمجيب بنكيران",
+      "nameEn": "Abdelmoujib Benkirane",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21199
+        ]
+      }
+    },
+    {
+      "id": "abdul-badi-ghailan",
+      "nameAr": "عبدالبديع غيلان",
+      "nameEn": "Abdul Badi Ghailan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21148
+        ]
+      }
+    },
+    {
+      "id": "abdul-bari-al-thubaiti",
+      "nameAr": "عبدالبارئ الثبيتي",
+      "nameEn": "Abdul Bari Al-Thubaiti",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Bari Al-Thubaiti"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          49
+        ]
+      }
+    },
+    {
+      "id": "abdul-bari-mohammed",
+      "nameAr": "عبدالبارئ محمد",
+      "nameEn": "Abdul Bari Mohammed",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Bari Mohammad"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          50
+        ]
+      }
+    },
+    {
+      "id": "abdul-basit-abdus-samad",
+      "nameAr": "عبدالباسط عبدالصمد",
+      "nameEn": "Abdul Basit Abdus-Samad",
+      "aliasesAr": [
+        "عبدالباسط عبدالصمد (المجود)",
+        "عبدالباسط عبدالصمد (المرتل)",
+        "عبدالباسط عبدالصمد - مجوّد",
+        "عبدالباسط عبدالصمد - مرتل",
+        "عبدالباسط عبدالصمد - منوّع"
+      ],
+      "aliasesEn": [
+        "Abdul Basit Abdus-Samad (Mujawwad)",
+        "Abdul Basit Abdus-Samad (Murattal)",
+        "Abdul-Basit (Mixed)",
+        "Abdul-Basit (Mujawwad)",
+        "Abdul-Basit (Murattal)"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.abdul-basit-mujawwad",
+          "everyayah.abdul-basit-murattal"
+        ],
+        "mp3quran": [
+          51
+        ]
+      }
+    },
+    {
+      "id": "abdul-ghani-abdullah",
+      "nameAr": "عبدالغني عبدالله",
+      "nameEn": "Abdul Ghani Abdullah",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          188
+        ]
+      }
+    },
+    {
+      "id": "abdul-hadi-kanakeri",
+      "nameAr": "عبدالهادي أحمد كناكري",
+      "nameEn": "Abdul Hadi Kanakeri",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Hadi Kanakeri"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          70
+        ]
+      }
+    },
+    {
+      "id": "abdul-majeed-al-arkani",
+      "nameAr": "عبدالمجيد الأركاني",
+      "nameEn": "Abdul Majeed Al-Arkani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          228
+        ]
+      }
+    },
+    {
+      "id": "abdul-malik-al-askar",
+      "nameAr": "عبدالملك العسكر",
+      "nameEn": "Abdul Malik Al-Askar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          303
+        ]
+      }
+    },
+    {
+      "id": "abdul-muhsin-al-askar",
+      "nameAr": "عبدالمحسن العسكر",
+      "nameEn": "Abdul Muhsin Al-Askar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          68
+        ]
+      }
+    },
+    {
+      "id": "abdul-muhsin-al-harthi",
+      "nameAr": "عبدالمحسن الحارثي",
+      "nameEn": "Abdul Muhsin Al-Harthi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Muhsin Al-Harthi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          66
+        ]
+      }
+    },
+    {
+      "id": "abdul-muhsin-al-obaikan",
+      "nameAr": "عبدالمحسن العبيكان",
+      "nameEn": "Abdul Muhsin Al-Obaikan",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Muhsin Al-Obaikan"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          69
+        ]
+      }
+    },
+    {
+      "id": "abdul-muhsin-al-qasim",
+      "nameAr": "عبدالمحسن القاسم",
+      "nameEn": "Abdul Muhsin Al-Qasim",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Muhsin Al-Qasim"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.muhsin-al-qasim"
+        ],
+        "mp3quran": [
+          67
+        ]
+      }
+    },
+    {
+      "id": "abdul-rahman-al-badr",
+      "nameAr": "عبدالرحمن بن عبدالرزاق البدر",
+      "nameEn": "Abdul Rahman Al-Badr",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21193
+        ]
+      }
+    },
+    {
+      "id": "abdul-rahman-al-majed",
+      "nameAr": "عبدالرحمن الماجد",
+      "nameEn": "Abdul Rahman Al-Majed",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          236
+        ]
+      }
+    },
+    {
+      "id": "abdul-rahman-al-ousi",
+      "nameAr": "عبدالرحمن العوسي",
+      "nameEn": "Abdul Rahman Al-Ousi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          225
+        ]
+      }
+    },
+    {
+      "id": "abdul-rahman-al-shahhat",
+      "nameAr": "عبدالرحمن الشحات",
+      "nameEn": "Abdul Rahman Al-Shahhat",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          287
+        ]
+      }
+    },
+    {
+      "id": "abdul-rahman-al-sudais",
+      "nameAr": "عبدالرحمن السديس",
+      "nameEn": "Abdul Rahman Al-Sudais",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Rahman Al-Sudais"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.abdurrahmaansudais"
+        ],
+        "mp3quran": [
+          54
+        ]
+      }
+    },
+    {
+      "id": "abdul-rahman-al-suwayyid",
+      "nameAr": "عبدالرحمن السويّد",
+      "nameEn": "Abdul Rahman Al-Suwayyid",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          135
+        ]
+      }
+    },
+    {
+      "id": "abdul-rasheed-sufi",
+      "nameAr": "عبدالرشيد صوفي",
+      "nameEn": "Abdul Rasheed Sufi",
+      "aliasesAr": [
+        "عبدالرشيد صوفي - رواية ١",
+        "عبدالرشيد صوفي - رواية ٢"
+      ],
+      "aliasesEn": [
+        "Abdul-Rashid Sufi (Riwayah 1)",
+        "Abdul-Rashid Sufi (Riwayah 2)"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          64
+        ]
+      }
+    },
+    {
+      "id": "abdul-wadood-haneef",
+      "nameAr": "عبدالودود حنيف",
+      "nameEn": "Abdul Wadood Haneef",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Wadood Haneef"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          71
+        ]
+      }
+    },
+    {
+      "id": "abdul-wali-al-arkani",
+      "nameAr": "عبدالولي الأركاني",
+      "nameEn": "Abdul Wali Al-Arkani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          72
+        ]
+      }
+    },
+    {
+      "id": "abdulaziz-al-ahmad",
+      "nameAr": "عبدالعزيز الأحمد",
+      "nameEn": "Abdulaziz Al-Ahmad",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdul-Aziz Al-Ahmad"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          55
+        ]
+      }
+    },
+    {
+      "id": "abdulaziz-al-asiri",
+      "nameAr": "عبدالعزيز العسيري",
+      "nameEn": "Abdulaziz Al-Asiri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          263
+        ]
+      }
+    },
+    {
+      "id": "abdulaziz-al-turki",
+      "nameAr": "عبدالعزيز التركي",
+      "nameEn": "Abdulaziz Al-Turki",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          79
+        ]
+      }
+    },
+    {
+      "id": "abdulaziz-al-zahrani",
+      "nameAr": "عبدالعزيز الزهراني",
+      "nameEn": "Abdulaziz Al-Zahrani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          56
+        ]
+      }
+    },
+    {
+      "id": "abdulaziz-sahim",
+      "nameAr": "عبدالعزيز سحيم",
+      "nameEn": "Abdulaziz Sahim",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          307
+        ]
+      }
+    },
+    {
+      "id": "abdulelah-bin-aoun",
+      "nameAr": "عبدالإله بن عون",
+      "nameEn": "Abdulelah bin Aoun",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          136
+        ]
+      }
+    },
+    {
+      "id": "abdulkareem-al-hazmi",
+      "nameAr": "عبدالكريم الحازمي",
+      "nameEn": "Abdulkareem Al-Hazmi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          304
+        ]
+      }
+    },
+    {
+      "id": "abdullah-abdal",
+      "nameAr": "عبدالله عبدل",
+      "nameEn": "Abdullah Abdal",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          98
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-buayjan",
+      "nameAr": "عبدالله البعيجان",
+      "nameEn": "Abdullah Al-Buayjan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          58
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-buraimi",
+      "nameAr": "عبدالله البريمي",
+      "nameEn": "Abdullah Al-Buraimi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          57
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-kandari",
+      "nameAr": "عبدالله الكندري",
+      "nameEn": "Abdullah Al-Kandari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          202
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-khalaf",
+      "nameAr": "عبدالله الخلف",
+      "nameEn": "Abdullah Al-Khalaf",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          244
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-matroud",
+      "nameAr": "عبدالله المطرود",
+      "nameEn": "Abdullah Al-Matroud",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdullah Al-Matrod"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.abdullah-matroud"
+        ],
+        "mp3quran": [
+          59
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-mishal",
+      "nameAr": "عبدالله المشعل",
+      "nameEn": "Abdullah Al-Mishal",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          306
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-mousa",
+      "nameAr": "عبدالله الموسى",
+      "nameEn": "Abdullah Al-Mousa",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          243
+        ]
+      }
+    },
+    {
+      "id": "abdullah-al-qarafi",
+      "nameAr": "عبدالله القرافي",
+      "nameEn": "Abdullah Al-Qarafi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21136
+        ]
+      }
+    },
+    {
+      "id": "abdullah-awad-al-juhani",
+      "nameAr": "عبدالله عواد الجهني",
+      "nameEn": "Abdullah Awad Al-Juhani",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Abdullah Al-Juhany"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.abdullaah-3awwaad-al-juhaynee"
+        ],
+        "mp3quran": [
+          62
+        ]
+      }
+    },
+    {
+      "id": "abdullah-basfar",
+      "nameAr": "عبدالله بصفر",
+      "nameEn": "Abdullah Basfar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "ar.abdullahbasfar"
+        ],
+        "mp3quran": [
+          60
+        ]
+      }
+    },
+    {
+      "id": "abdullah-bukhari",
+      "nameAr": "عبدالله بخاري",
+      "nameEn": "Abdullah Bukhari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          29
+        ]
+      }
+    },
+    {
+      "id": "abdullah-fahmi",
+      "nameAr": "عبدالله فهمي",
+      "nameEn": "Abdullah Fahmi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          189
+        ]
+      }
+    },
+    {
+      "id": "abdullah-ghailan",
+      "nameAr": "عبدالله غيلان",
+      "nameEn": "Abdullah Ghailan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          63
+        ]
+      }
+    },
+    {
+      "id": "abdullah-kamel",
+      "nameAr": "عبدالله كامل",
+      "nameEn": "Abdullah Kamel",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          267
+        ]
+      }
+    },
+    {
+      "id": "abdullah-khayyat",
+      "nameAr": "عبدالله خياط",
+      "nameEn": "Abdullah Khayyat",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          61
+        ]
+      }
+    },
+    {
+      "id": "abu-bakr-al-shatri",
+      "nameAr": "أبو بكر الشاطري",
+      "nameEn": "Abu Bakr Al-Shatri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "ar.shaatree"
+        ],
+        "mp3quran": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "adel-al-kalbani",
+      "nameAr": "عادل الكلباني",
+      "nameEn": "Adel Al-Kalbani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          160
+        ]
+      }
+    },
+    {
+      "id": "adel-rayyan",
+      "nameAr": "عادل ريان",
+      "nameEn": "Adel Rayyan",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Adel Rayan"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          48
+        ]
+      }
+    },
+    {
+      "id": "ahmed-al-ajmi",
+      "nameAr": "أحمد العجمي",
+      "nameEn": "Ahmed Al-Ajmi",
+      "aliasesAr": [
+        "أحمد بن علي العجمي"
+      ],
+      "aliasesEn": [
+        "Ahmad Al-Ajamy"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.ahmedajamy"
+        ],
+        "mp3quran": [
+          5
+        ]
+      }
+    },
+    {
+      "id": "ahmed-al-hawashi",
+      "nameAr": "أحمد الحواشي",
+      "nameEn": "Ahmed Al-Hawashi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Ahmad Al-Hawashi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          6
+        ]
+      }
+    },
+    {
+      "id": "ahmed-al-hudhaifi",
+      "nameAr": "أحمد الحذيفي",
+      "nameEn": "Ahmed Al-Hudhaifi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          205
+        ]
+      }
+    },
+    {
+      "id": "ahmed-al-nufais",
+      "nameAr": "أحمد النفيس",
+      "nameEn": "Ahmed Al-Nufais",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          259
+        ]
+      }
+    },
+    {
+      "id": "ahmed-al-suwailem",
+      "nameAr": "أحمد السويلم",
+      "nameEn": "Ahmed Al-Suwailem",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          252
+        ]
+      }
+    },
+    {
+      "id": "ahmed-al-tarabulsi",
+      "nameAr": "أحمد الطرابلسي",
+      "nameEn": "Ahmed Al-Tarabulsi",
+      "aliasesAr": [
+        "أحمد خضر الطرابلسي"
+      ],
+      "aliasesEn": [
+        "Ahmad Al-Tarabulsi",
+        "Ahmad Khader Al-Tarabulsi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          201
+        ]
+      }
+    },
+    {
+      "id": "ahmed-amer",
+      "nameAr": "أحمد عامر",
+      "nameEn": "Ahmed Amer",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          203
+        ]
+      }
+    },
+    {
+      "id": "ahmed-deeban",
+      "nameAr": "أحمد ديبان",
+      "nameEn": "Ahmed Deeban",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          265
+        ]
+      }
+    },
+    {
+      "id": "ahmed-issa-al-maasarawi",
+      "nameAr": "أحمد عيسى المعصراوي",
+      "nameEn": "Ahmed Issa Al-Maasarawi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          278
+        ]
+      }
+    },
+    {
+      "id": "ahmed-khalil-shaheen",
+      "nameAr": "أحمد خليل شاهين",
+      "nameEn": "Ahmed Khalil Shaheen",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          256
+        ]
+      }
+    },
+    {
+      "id": "ahmed-nuaina",
+      "nameAr": "أحمد نعينع",
+      "nameEn": "Ahmed Nuaina",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Ahmad Nauina"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.ahmed-neana"
+        ],
+        "mp3quran": [
+          9
+        ]
+      }
+    },
+    {
+      "id": "ahmed-saber",
+      "nameAr": "أحمد صابر",
+      "nameEn": "Ahmed Saber",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Ahmad Saber"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "ahmed-saud",
+      "nameAr": "أحمد سعود",
+      "nameEn": "Ahmed Saud",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "ahmed-talib-bin-humaid",
+      "nameAr": "أحمد طالب بن حميد",
+      "nameEn": "Ahmed Talib bin Humaid",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          137
+        ]
+      }
+    },
+    {
+      "id": "akhil-abdulhayy-rawa",
+      "nameAr": "أخيل عبدالحي روا",
+      "nameEn": "Akhil Abdulhayy Rawa",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          153
+        ]
+      }
+    },
+    {
+      "id": "akram-al-alaqimi",
+      "nameAr": "أكرم العلاقمي",
+      "nameEn": "Akram Al-Alaqimi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Akram Al-Alaqmi"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.akram-al-alaqimy"
+        ],
+        "mp3quran": [
+          10
+        ]
+      }
+    },
+    {
+      "id": "al-ashri-omran",
+      "nameAr": "العشري عمران",
+      "nameEn": "Al-Ashri Omran",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          15
+        ]
+      }
+    },
+    {
+      "id": "al-ayoun-al-koushi",
+      "nameAr": "العيون الكوشي",
+      "nameEn": "Al-Ayoun Al-Koushi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Al-Oyoon Al-Kushi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          16
+        ]
+      }
+    },
+    {
+      "id": "al-dokali-mohammed-al-alim",
+      "nameAr": "الدوكالي محمد العالم",
+      "nameEn": "Al-Dokali Mohammed Al-Alim",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Al-Dukali Mohammad Al-Aalim"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          208
+        ]
+      }
+    },
+    {
+      "id": "al-fateh-al-zubair",
+      "nameAr": "الفاتح محمد الزبير",
+      "nameEn": "Al-Fateh Al-Zubair",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          211
+        ]
+      }
+    },
+    {
+      "id": "al-husayni-al-azazi",
+      "nameAr": "الحسيني العزازي",
+      "nameEn": "Al-Husayni Al-Azazi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          11
+        ]
+      }
+    },
+    {
+      "id": "al-waleed-al-shamsan",
+      "nameAr": "الوليد الشمسان",
+      "nameEn": "Al-Waleed Al-Shamsan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21188
+        ]
+      }
+    },
+    {
+      "id": "al-zain-mohammed-ahmed",
+      "nameAr": "الزين محمد أحمد",
+      "nameEn": "Al-Zain Mohammed Ahmed",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Al-Zain Mohammad Ahmad"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          13
+        ]
+      }
+    },
+    {
+      "id": "ali-abu-hashim",
+      "nameAr": "علي أبو هاشم",
+      "nameEn": "Ali Abu Hashim",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          73
+        ]
+      }
+    },
+    {
+      "id": "ali-al-hudhaifi",
+      "nameAr": "علي الحذيفي",
+      "nameEn": "Ali Al-Hudhaifi",
+      "aliasesAr": [
+        "علي الحذيفي - رواية ١",
+        "علي الحذيفي - رواية ٢"
+      ],
+      "aliasesEn": [
+        "Ali Al-Hudhaifi (Riwayah 1)",
+        "Ali Al-Hudhaifi (Riwayah 2)"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.hudhaify"
+        ],
+        "mp3quran": [
+          74
+        ]
+      }
+    },
+    {
+      "id": "ali-hajjaj-al-suwaisi",
+      "nameAr": "علي حجاج السويسي",
+      "nameEn": "Ali Hajjaj Al-Suwaisi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Ali Hajjaj Al-Souasi"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.ali-hajjaj-alsuesy"
+        ],
+        "mp3quran": [
+          77
+        ]
+      }
+    },
+    {
+      "id": "ali-jaber",
+      "nameAr": "علي جابر",
+      "nameEn": "Ali Jaber",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.ali-jaber"
+        ],
+        "mp3quran": [
+          76
+        ]
+      }
+    },
+    {
+      "id": "alijon-qori-hamdan",
+      "nameAr": "عليجان قوري حمدان",
+      "nameEn": "Alijon Qori Hamdan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21196
+        ]
+      }
+    },
+    {
+      "id": "anas-al-emadi",
+      "nameAr": "أنس العمادي",
+      "nameEn": "Anas Al-Emadi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          302
+        ]
+      }
+    },
+    {
+      "id": "asim-al-luhaidan",
+      "nameAr": "عاصم اللحيدان",
+      "nameEn": "Asim Al-Luhaidan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21201
+        ]
+      }
+    },
+    {
+      "id": "ayman-suwaid",
+      "nameAr": "أيمن سويد",
+      "nameEn": "Ayman Suwaid",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.ayman-sowaid"
+        ],
+        "mp3quran": [
+          21203
+        ]
+      }
+    },
+    {
+      "id": "aziz-alili",
+      "nameAr": "عزيز عليلي",
+      "nameEn": "Aziz Alili",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.aziz-alili"
+        ],
+        "mp3quran": []
+      }
+    },
+    {
+      "id": "bader-al-turki",
+      "nameAr": "بدر التركي",
+      "nameEn": "Bader Al-Turki",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          254
+        ]
+      }
+    },
+    {
+      "id": "bandar-baleela",
+      "nameAr": "بندر بليلة",
+      "nameEn": "Bandar Baleela",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          217
+        ]
+      }
+    },
+    {
+      "id": "dawood-hamza",
+      "nameAr": "داود حمزة",
+      "nameEn": "Dawood Hamza",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          25
+        ]
+      }
+    },
+    {
+      "id": "emad-hafez",
+      "nameAr": "عماد زهير حافظ",
+      "nameEn": "Emad Hafez",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Emad Zahir Hafez"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          78
+        ]
+      }
+    },
+    {
+      "id": "fahad-al-kandari",
+      "nameAr": "فهد الكندري",
+      "nameEn": "Fahad Al-Kandari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          83
+        ]
+      }
+    },
+    {
+      "id": "fahad-al-otaibi",
+      "nameAr": "فهد العتيبي",
+      "nameEn": "Fahad Al-Otaibi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          82
+        ]
+      }
+    },
+    {
+      "id": "faisal-al-hajri",
+      "nameAr": "فيصل الهاجري",
+      "nameEn": "Faisal Al-Hajri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          301
+        ]
+      }
+    },
+    {
+      "id": "fares-abbad",
+      "nameAr": "فارس عباد",
+      "nameEn": "Fares Abbad",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.fares-abbad"
+        ],
+        "mp3quran": [
+          81
+        ]
+      }
+    },
+    {
+      "id": "fawaz-al-kaabi",
+      "nameAr": "فواز الكعبي",
+      "nameEn": "Fawaz Al-Kaabi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          84
+        ]
+      }
+    },
+    {
+      "id": "fouad-al-khamiri",
+      "nameAr": "فؤاد الخامري",
+      "nameEn": "Fouad Al-Khamiri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          281
+        ]
+      }
+    },
+    {
+      "id": "haitham-al-dukhain",
+      "nameAr": "هيثم الدخين",
+      "nameEn": "Haitham Al-Dukhain",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          273
+        ]
+      }
+    },
+    {
+      "id": "haitham-al-jadani",
+      "nameAr": "هيثم الجدعاني",
+      "nameEn": "Haitham Al-Jadani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          255
+        ]
+      }
+    },
+    {
+      "id": "hamad-al-daghriri",
+      "nameAr": "حمد الدغريري",
+      "nameEn": "Hamad Al-Daghriri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          19
+        ]
+      }
+    },
+    {
+      "id": "hani-al-rifai",
+      "nameAr": "هاني الرفاعي",
+      "nameEn": "Hani Al-Rifai",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "ar.hanirifai"
+        ],
+        "mp3quran": [
+          89
+        ]
+      }
+    },
+    {
+      "id": "haroon-baqai",
+      "nameAr": "هارون بقائي",
+      "nameEn": "Haroon Baqai",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          289
+        ]
+      }
+    },
+    {
+      "id": "hashim-abu-dalal",
+      "nameAr": "هاشم أبو دلال",
+      "nameEn": "Hashim Abu Dalal",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          280
+        ]
+      }
+    },
+    {
+      "id": "hassan-al-daghriri",
+      "nameAr": "حسن الدغريري",
+      "nameEn": "Hassan Al-Daghriri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21183
+        ]
+      }
+    },
+    {
+      "id": "hassan-saleh",
+      "nameAr": "حسن صالح",
+      "nameEn": "Hassan Saleh",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          286
+        ]
+      }
+    },
+    {
+      "id": "hatem-fareed-al-waer",
+      "nameAr": "حاتم فريد الواعر",
+      "nameEn": "Hatem Fareed Al-Waer",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          163
+        ]
+      }
+    },
+    {
+      "id": "hazza-al-balushi",
+      "nameAr": "هزاع البلوشي",
+      "nameEn": "Hazza Al-Balushi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          231
+        ]
+      }
+    },
+    {
+      "id": "hicham-lharraz",
+      "nameAr": "هشام الهراز",
+      "nameEn": "Hicham Lharraz",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          305
+        ]
+      }
+    },
+    {
+      "id": "hussain-al-sheikh",
+      "nameAr": "حسين آل الشيخ",
+      "nameEn": "Hussain Al-Sheikh",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          162
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-akhdar",
+      "nameAr": "إبراهيم الأخضر",
+      "nameEn": "Ibrahim Al-Akhdar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "ar.ibrahimakhbar"
+        ],
+        "mp3quran": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-asiri",
+      "nameAr": "إبراهيم العسيري",
+      "nameEn": "Ibrahim Al-Asiri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-dosari",
+      "nameAr": "إبراهيم الدوسري",
+      "nameEn": "Ibrahim Al-Dosari",
+      "aliasesAr": [
+        "ابراهيم الدوسري"
+      ],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.warsh-ibrahim-al-dosary"
+        ],
+        "mp3quran": [
+          178
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-jarmi",
+      "nameAr": "إبراهيم الجرمي",
+      "nameEn": "Ibrahim Al-Jarmi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          164
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-jibreen",
+      "nameAr": "إبراهيم الجبرين",
+      "nameEn": "Ibrahim Al-Jibreen",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-saadan",
+      "nameAr": "إبراهيم السعدان",
+      "nameEn": "Ibrahim Al-Saadan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          204
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-al-shahri",
+      "nameAr": "إبراهيم الشهري",
+      "nameEn": "Ibrahim Al-Shahri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21191
+        ]
+      }
+    },
+    {
+      "id": "ibrahim-kshidan",
+      "nameAr": "إبراهيم كشيدان",
+      "nameEn": "Ibrahim Kshidan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          279
+        ]
+      }
+    },
+    {
+      "id": "idrees-abkar",
+      "nameAr": "إدريس أبكر",
+      "nameEn": "Idrees Abkar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          12
+        ]
+      }
+    },
+    {
+      "id": "islam-sobhi",
+      "nameAr": "إسلام صبحي",
+      "nameEn": "Islam Sobhi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          253
+        ]
+      }
+    },
+    {
+      "id": "issa-omar-sanankoua",
+      "nameAr": "عيسى عمر سناكو",
+      "nameEn": "Issa Omar Sanankoua",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          288
+        ]
+      }
+    },
+    {
+      "id": "jamaan-al-osaimi",
+      "nameAr": "جمعان العصيمي",
+      "nameEn": "Jamaan Al-Osaimi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          181
+        ]
+      }
+    },
+    {
+      "id": "jamal-al-din-al-zailaie",
+      "nameAr": "جمال الدين الزيلعي",
+      "nameEn": "Jamal Al-Din Al-Zailaie",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          194
+        ]
+      }
+    },
+    {
+      "id": "jamal-shaker-abdullah",
+      "nameAr": "جمال شاكر عبدالله",
+      "nameEn": "Jamal Shaker Abdullah",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          18
+        ]
+      }
+    },
+    {
+      "id": "junaid-adam-abdullah",
+      "nameAr": "جنيد آدم عبدالله",
+      "nameEn": "Junaid Adam Abdullah",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21186
+        ]
+      }
+    },
+    {
+      "id": "karim-mansouri",
+      "nameAr": "كريم منصوري",
+      "nameEn": "Karim Mansouri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.karim-mansoori-iran"
+        ],
+        "mp3quran": []
+      }
+    },
+    {
+      "id": "khalid-abdulkafi",
+      "nameAr": "خالد عبدالكافي",
+      "nameEn": "Khalid Abdulkafi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Khalid Abdul-Kafi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          22
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-ghamdi",
+      "nameAr": "خالد الغامدي",
+      "nameEn": "Khalid Al-Ghamdi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          226
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-jalil",
+      "nameAr": "خالد الجليل",
+      "nameEn": "Khalid Al-Jalil",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          20
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-mohanna",
+      "nameAr": "خالد المهنا",
+      "nameEn": "Khalid Al-Mohanna",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Khalid Al-Mohana"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          159
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-qahtani",
+      "nameAr": "خالد القحطاني",
+      "nameEn": "Khalid Al-Qahtani",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Khaled Al-Qahtani"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.khalid-abdullah-al-qahtanee"
+        ],
+        "mp3quran": [
+          21
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-sharekh",
+      "nameAr": "خالد الشارخ",
+      "nameEn": "Khalid Al-Sharekh",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          247
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-shuraimi",
+      "nameAr": "خالد الشريمي",
+      "nameEn": "Khalid Al-Shuraimi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          218
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-wahaibi",
+      "nameAr": "خالد الوهيبي",
+      "nameEn": "Khalid Al-Wahaibi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          23
+        ]
+      }
+    },
+    {
+      "id": "khalid-al-ziyadi",
+      "nameAr": "خالد الزيادي",
+      "nameEn": "Khalid Al-Ziyadi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21187
+        ]
+      }
+    },
+    {
+      "id": "khalid-karim-mohammadi",
+      "nameAr": "خالد كريم محمدي",
+      "nameEn": "Khalid Karim Mohammadi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          283
+        ]
+      }
+    },
+    {
+      "id": "khalifa-al-tunaiji",
+      "nameAr": "خليفة الطنيجي",
+      "nameEn": "Khalifa Al-Tunaiji",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.khalefa-al-tunaiji"
+        ],
+        "mp3quran": [
+          24
+        ]
+      }
+    },
+    {
+      "id": "lafi-al-awni",
+      "nameAr": "لافي العوني",
+      "nameEn": "Lafi Al-Awni",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          85
+        ]
+      }
+    },
+    {
+      "id": "maher-al-muaiqly",
+      "nameAr": "ماهر المعيقلي",
+      "nameEn": "Maher Al-Muaiqly",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "ar.mahermuaiqly"
+        ],
+        "mp3quran": [
+          102
+        ]
+      }
+    },
+    {
+      "id": "maher-shakhashiro",
+      "nameAr": "ماهر شخاشيرو",
+      "nameEn": "Maher Shakhashiro",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Maher Shakhashiru"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          149
+        ]
+      }
+    },
+    {
+      "id": "mahmoud-abdul-hakam",
+      "nameAr": "محمود عبدالحكم",
+      "nameEn": "Mahmoud Abdul Hakam",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          277
+        ]
+      }
+    },
+    {
+      "id": "mahmoud-al-rifai",
+      "nameAr": "محمود الرفاعي",
+      "nameEn": "Mahmoud Al-Rifai",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          165
+        ]
+      }
+    },
+    {
+      "id": "mahmoud-al-sheimy",
+      "nameAr": "محمود الشيمي",
+      "nameEn": "Mahmoud Al-Sheimy",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mahmoud Al-Sheemy"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          151
+        ]
+      }
+    },
+    {
+      "id": "mahmoud-ali-al-banna",
+      "nameAr": "محمود علي البنا",
+      "nameEn": "Mahmoud Ali Al-Banna",
+      "aliasesAr": [
+        "محمود علي البنا - رواية ١",
+        "محمود علي البنا - رواية ٢"
+      ],
+      "aliasesEn": [
+        "Mahmoud Ali Al-Banna (Riwayah 1)",
+        "Mahmoud Ali Al-Banna (Riwayah 2)"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.mahmoud-ali-al-banna"
+        ],
+        "mp3quran": [
+          121
+        ]
+      }
+    },
+    {
+      "id": "mahmoud-harfoush",
+      "nameAr": "محمود حرفوش",
+      "nameEn": "Mahmoud Harfoush",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21202
+        ]
+      }
+    },
+    {
+      "id": "mahmoud-khalil-al-husary",
+      "nameAr": "محمود خليل الحصري",
+      "nameEn": "Mahmoud Khalil Al-Husary",
+      "aliasesAr": [
+        "محمود خليل الحصري (المجود)",
+        "محمود خليل الحصري (المعلم)",
+        "محمود خليل الحصري - مجوّد",
+        "محمود خليل الحصري - مرتل",
+        "محمود خليل الحصري - معلّم"
+      ],
+      "aliasesEn": [
+        "Al-Husary (Muallim)",
+        "Al-Husary (Mujawwad)",
+        "Al-Husary (Murattal)",
+        "Mahmoud Khalil Al-Husary (Mujawwad)",
+        "Mahmoud Khalil Al-Husary (Teaching)"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.husarymujawwad",
+          "everyayah.husary",
+          "everyayah.husary-muallim"
+        ],
+        "mp3quran": [
+          118
+        ]
+      }
+    },
+    {
+      "id": "majed-al-anazi",
+      "nameAr": "ماجد العنزي",
+      "nameEn": "Majed Al-Anazi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          100
+        ]
+      }
+    },
+    {
+      "id": "majed-al-zamil",
+      "nameAr": "ماجد الزامل",
+      "nameEn": "Majed Al-Zamil",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          139
+        ]
+      }
+    },
+    {
+      "id": "mal-allah-abdul-rahman-al-jaber",
+      "nameAr": "مال الله عبدالرحمن الجابر",
+      "nameEn": "Mal-Allah Abdul Rahman Al-Jaber",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          284
+        ]
+      }
+    },
+    {
+      "id": "mansour-al-salimi",
+      "nameAr": "منصور السالمي",
+      "nameEn": "Mansour Al-Salimi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          245
+        ]
+      }
+    },
+    {
+      "id": "marwan-al-akri",
+      "nameAr": "مروان العكري",
+      "nameEn": "Marwan Al-Akri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          237
+        ]
+      }
+    },
+    {
+      "id": "mishary-rashid-alafasy",
+      "nameAr": "مشاري راشد العفاسي",
+      "nameEn": "Mishary Rashid Alafasy",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mishary Rashid Al-Afasy"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.alafasy"
+        ],
+        "mp3quran": [
+          123
+        ]
+      }
+    },
+    {
+      "id": "moeedh-al-harthi",
+      "nameAr": "معيض الحارثي",
+      "nameEn": "Moeedh Al-Harthi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mueedh Al-Harthi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          197
+        ]
+      }
+    },
+    {
+      "id": "mousa-bilal",
+      "nameAr": "موسى بلال",
+      "nameEn": "Mousa Bilal",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          161
+        ]
+      }
+    },
+    {
+      "id": "muammar",
+      "nameAr": "معمر الإندونيسي",
+      "nameEn": "Muammar",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Muammar (Indonesia)"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          128
+        ]
+      }
+    },
+    {
+      "id": "muftah-al-saltani",
+      "nameAr": "مفتاح السلطني",
+      "nameEn": "Muftah Al-Saltani",
+      "aliasesAr": [
+        "مفتاح السلطني - رواية ١",
+        "مفتاح السلطني - رواية ٢",
+        "مفتاح السلطني - رواية ٣",
+        "مفتاح السلطني - رواية ٤"
+      ],
+      "aliasesEn": [
+        "Muftah Al-Sultani (Riwayah 1)",
+        "Muftah Al-Sultani (Riwayah 2)",
+        "Muftah Al-Sultani (Riwayah 3)",
+        "Muftah Al-Sultani (Riwayah 4)"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          129
+        ]
+      }
+    },
+    {
+      "id": "muhammad-abdul-hakeem-al-abdullah",
+      "nameAr": "محمد عبدالحكيم سعيد العبدالله",
+      "nameEn": "Muhammad Abdul Hakeem Al-Abdullah",
+      "aliasesAr": [
+        "محمد عبدالحكيم سعيد العبدالله - رواية ١",
+        "محمد عبدالحكيم سعيد العبدالله - رواية ٢"
+      ],
+      "aliasesEn": [
+        "Mohammad Al-Abdullah (Riwayah 1)",
+        "Mohammad Al-Abdullah (Riwayah 2)"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          116
+        ]
+      }
+    },
+    {
+      "id": "muhammad-abdul-kareem",
+      "nameAr": "محمد عبدالكريم",
+      "nameEn": "Muhammad Abdul Kareem",
+      "aliasesAr": [
+        "محمد عبدالكريم - رواية ١",
+        "محمد عبدالكريم - رواية ٢"
+      ],
+      "aliasesEn": [
+        "Mohammad Abdul-Karim (Riwayah 1)",
+        "Mohammad Abdul-Karim (Riwayah 2)"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.muhammad-abdulkareem"
+        ],
+        "mp3quran": [
+          115
+        ]
+      }
+    },
+    {
+      "id": "muhammad-abu-sneina",
+      "nameAr": "محمد أبو سنينة",
+      "nameEn": "Muhammad Abu Sneina",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          274
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-amin-qeniwa",
+      "nameAr": "محمد الأمين قنيوة",
+      "nameEn": "Muhammad Al-Amin Qeniwa",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          275
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-barrak",
+      "nameAr": "محمد البراك",
+      "nameEn": "Muhammad Al-Barrak",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          105
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-bukhait",
+      "nameAr": "محمد البخيت",
+      "nameEn": "Muhammad Al-Bukhait",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          250
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-faqih",
+      "nameAr": "محمد الفقيه",
+      "nameEn": "Muhammad Al-Faqih",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21184
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-hafiz",
+      "nameAr": "محمد الحافظ",
+      "nameEn": "Muhammad Al-Hafiz",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          190
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-iraoui",
+      "nameAr": "محمد الأيراوي",
+      "nameEn": "Muhammad Al-Iraoui",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          104
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-luhaidan",
+      "nameAr": "محمد اللحيدان",
+      "nameEn": "Muhammad Al-Luhaidan",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammed Al-Luhaidan"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          107
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-monshed",
+      "nameAr": "محمد المنشد",
+      "nameEn": "Muhammad Al-Monshed",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          150
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-muhaisni",
+      "nameAr": "محمد المحيسني",
+      "nameEn": "Muhammad Al-Muhaisni",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          108
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-tablawi",
+      "nameAr": "محمد الطبلاوي",
+      "nameEn": "Muhammad Al-Tablawi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammad Al-Tablawi"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.mohammad-al-tablaway"
+        ],
+        "mp3quran": [
+          106
+        ]
+      }
+    },
+    {
+      "id": "muhammad-al-zubaidi",
+      "nameAr": "محمد الزبيدي",
+      "nameEn": "Muhammad Al-Zubaidi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21197
+        ]
+      }
+    },
+    {
+      "id": "muhammad-ayyub",
+      "nameAr": "محمد أيوب",
+      "nameEn": "Muhammad Ayyub",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammed Ayyub"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.muhammadayyoub"
+        ],
+        "mp3quran": [
+          109
+        ]
+      }
+    },
+    {
+      "id": "muhammad-burhaji",
+      "nameAr": "محمد برهجي",
+      "nameEn": "Muhammad Burhaji",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21181
+        ]
+      }
+    },
+    {
+      "id": "muhammad-dibirov",
+      "nameAr": "محمد ديبيروف",
+      "nameEn": "Muhammad Dibirov",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21200
+        ]
+      }
+    },
+    {
+      "id": "muhammad-hafas-ali",
+      "nameAr": "محمد حفص علي",
+      "nameEn": "Muhammad Hafas Ali",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          191
+        ]
+      }
+    },
+    {
+      "id": "muhammad-jibreel",
+      "nameAr": "محمد جبريل",
+      "nameEn": "Muhammad Jibreel",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammed Jibril"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.muhammadjibreel"
+        ],
+        "mp3quran": [
+          111
+        ]
+      }
+    },
+    {
+      "id": "muhammad-khairul-anuar",
+      "nameAr": "محمد خير النور",
+      "nameEn": "Muhammad Khairul Anuar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          192
+        ]
+      }
+    },
+    {
+      "id": "muhammad-khalil-al-qari",
+      "nameAr": "محمد خليل القارئ",
+      "nameEn": "Muhammad Khalil Al-Qari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          229
+        ]
+      }
+    },
+    {
+      "id": "muhammad-osman-khan",
+      "nameAr": "محمد عثمان خان",
+      "nameEn": "Muhammad Osman Khan",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammed Osman Khan"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          206
+        ]
+      }
+    },
+    {
+      "id": "muhammad-rashad-al-sharif",
+      "nameAr": "محمد رشاد الشريف",
+      "nameEn": "Muhammad Rashad Al-Sharif",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammad Rashad Al-Shareef"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          198
+        ]
+      }
+    },
+    {
+      "id": "muhammad-rifaat",
+      "nameAr": "محمد رفعت",
+      "nameEn": "Muhammad Rifaat",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          241
+        ]
+      }
+    },
+    {
+      "id": "muhammad-saleh-alim-shah",
+      "nameAr": "محمد صالح عالم شاه",
+      "nameEn": "Muhammad Saleh Alim Shah",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mohammad Saleh Alim Shah"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          110
+        ]
+      }
+    },
+    {
+      "id": "muhammad-sayed",
+      "nameAr": "محمد سايد",
+      "nameEn": "Muhammad Sayed",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          134
+        ]
+      }
+    },
+    {
+      "id": "muhammad-siddiq-al-minshawi",
+      "nameAr": "محمد صديق المنشاوي",
+      "nameEn": "Muhammad Siddiq Al-Minshawi",
+      "aliasesAr": [
+        "محمد صديق المنشاوي (المجود)",
+        "محمد صديق المنشاوي (المرتل)",
+        "محمد صديق المنشاوي - مجوّد",
+        "محمد صديق المنشاوي - مرتل"
+      ],
+      "aliasesEn": [
+        "Al-Minshawi (Mujawwad)",
+        "Al-Minshawi (Murattal)",
+        "Muhammad Siddiq Al-Minshawi (Mujawwad)",
+        "Muhammad Siddiq Al-Minshawi (Murattal)"
+      ],
+      "sources": {
+        "everyAyah": [
+          "ar.minshawi",
+          "everyayah.minshawy-mujawwad"
+        ],
+        "mp3quran": [
+          112
+        ]
+      }
+    },
+    {
+      "id": "mukhtar-al-haj",
+      "nameAr": "مختار الحاج",
+      "nameEn": "Mukhtar Al-Haj",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          47
+        ]
+      }
+    },
+    {
+      "id": "mustafa-al-lahouni",
+      "nameAr": "مصطفى اللاهوني",
+      "nameEn": "Mustafa Al-Lahouni",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mustafa Al-Lahuni"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          126
+        ]
+      }
+    },
+    {
+      "id": "mustafa-ismail",
+      "nameAr": "مصطفى إسماعيل",
+      "nameEn": "Mustafa Ismail",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          125
+        ]
+      }
+    },
+    {
+      "id": "mustafa-raad-al-azzawi",
+      "nameAr": "مصطفى رعد العزاوي",
+      "nameEn": "Mustafa Raad Al-Azzawi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Mustafa Raad Al-Azawi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          127
+        ]
+      }
+    },
+    {
+      "id": "mustapha-gharbi",
+      "nameAr": "مصطفى غربي",
+      "nameEn": "Mustapha Gharbi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21204
+        ]
+      }
+    },
+    {
+      "id": "nabil-al-rifai",
+      "nameAr": "نبيل الرفاعي",
+      "nameEn": "Nabil Al-Rifai",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          87
+        ]
+      }
+    },
+    {
+      "id": "nadhir-al-maliki",
+      "nameAr": "نذير المالكي",
+      "nameEn": "Nadhir Al-Maliki",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          271
+        ]
+      }
+    },
+    {
+      "id": "nasser-al-asfour",
+      "nameAr": "ناصر العصفور",
+      "nameEn": "Nasser Al-Asfour",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          248
+        ]
+      }
+    },
+    {
+      "id": "nasser-al-majed",
+      "nameAr": "ناصر الماجد",
+      "nameEn": "Nasser Al-Majed",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          251
+        ]
+      }
+    },
+    {
+      "id": "nasser-al-obaid",
+      "nameAr": "ناصر العبيد",
+      "nameEn": "Nasser Al-Obaid",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          166
+        ]
+      }
+    },
+    {
+      "id": "nasser-al-qatami",
+      "nameAr": "ناصر القطامي",
+      "nameEn": "Nasser Al-Qatami",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.nasser-alqatami"
+        ],
+        "mp3quran": [
+          86
+        ]
+      }
+    },
+    {
+      "id": "neamah-al-hassan",
+      "nameAr": "نعمة الحسان",
+      "nameEn": "Neamah Al-Hassan",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Niama Al-Hassan"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          88
+        ]
+      }
+    },
+    {
+      "id": "noreen-mohammed-siddiq",
+      "nameAr": "نورين محمد صديق",
+      "nameEn": "Noreen Mohammed Siddiq",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          138
+        ]
+      }
+    },
+    {
+      "id": "okasha-kameny",
+      "nameAr": "عكاشة كميني",
+      "nameEn": "Okasha Kameny",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          272
+        ]
+      }
+    },
+    {
+      "id": "omar-al-duraiwiz",
+      "nameAr": "عمر الدريويز",
+      "nameEn": "Omar Al-Duraiwiz",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          260
+        ]
+      }
+    },
+    {
+      "id": "omar-al-qazabri",
+      "nameAr": "عمر القزابري",
+      "nameEn": "Omar Al-Qazabri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          80
+        ]
+      }
+    },
+    {
+      "id": "othman-al-ansari",
+      "nameAr": "عثمان الأنصاري",
+      "nameEn": "Othman Al-Ansari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          216
+        ]
+      }
+    },
+    {
+      "id": "peshawa-qadr-al-kurdi",
+      "nameAr": "بيشه وا قادر الكردي",
+      "nameEn": "Peshawa Qadr Al-Kurdi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          268
+        ]
+      }
+    },
+    {
+      "id": "raad-mohammed-al-kurdi",
+      "nameAr": "رعد محمد الكردي",
+      "nameEn": "Raad Mohammed Al-Kurdi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          221
+        ]
+      }
+    },
+    {
+      "id": "rachid-belalia",
+      "nameAr": "رشيد بلعالية",
+      "nameEn": "Rachid Belalia",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          27
+        ]
+      }
+    },
+    {
+      "id": "rachid-ifrad",
+      "nameAr": "رشيد إفراد",
+      "nameEn": "Rachid Ifrad",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          26
+        ]
+      }
+    },
+    {
+      "id": "ramadan-shakoor",
+      "nameAr": "رمضان شكور",
+      "nameEn": "Ramadan Shakoor",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          227
+        ]
+      }
+    },
+    {
+      "id": "rami-al-duais",
+      "nameAr": "رامي الدعيس",
+      "nameEn": "Rami Al-Duais",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          230
+        ]
+      }
+    },
+    {
+      "id": "saad-al-ghamdi",
+      "nameAr": "سعد الغامدي",
+      "nameEn": "Saad Al-Ghamdi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.ghamadi"
+        ],
+        "mp3quran": [
+          30
+        ]
+      }
+    },
+    {
+      "id": "saad-al-muqrin",
+      "nameAr": "سعد المقرن",
+      "nameEn": "Saad Al-Muqrin",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          257
+        ]
+      }
+    },
+    {
+      "id": "saber-abdul-hakam",
+      "nameAr": "صابر عبدالحكم",
+      "nameEn": "Saber Abdul Hakam",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Saber Abdul-Hakam"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          39
+        ]
+      }
+    },
+    {
+      "id": "sahl-yassin",
+      "nameAr": "سهل ياسين",
+      "nameEn": "Sahl Yassin",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Sahl Yaseen"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.sahl-yassin"
+        ],
+        "mp3quran": [
+          32
+        ]
+      }
+    },
+    {
+      "id": "saidin-abdulrahman",
+      "nameAr": "سيدين عبدالرحمن",
+      "nameEn": "Saidin Abdulrahman",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          187
+        ]
+      }
+    },
+    {
+      "id": "salah-al-budair",
+      "nameAr": "صلاح البدير",
+      "nameEn": "Salah Al-Budair",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.salah-al-budair"
+        ],
+        "mp3quran": [
+          43
+        ]
+      }
+    },
+    {
+      "id": "salah-al-hashim",
+      "nameAr": "صلاح الهاشم",
+      "nameEn": "Salah Al-Hashim",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          44
+        ]
+      }
+    },
+    {
+      "id": "salah-bukhatir",
+      "nameAr": "صلاح بو خاطر",
+      "nameEn": "Salah Bukhatir",
+      "aliasesAr": [
+        "صلاح بوخاطر"
+      ],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.salaah-abdulrahman-bukhatir"
+        ],
+        "mp3quran": [
+          46
+        ]
+      }
+    },
+    {
+      "id": "salah-musalli",
+      "nameAr": "صلاح مصلي",
+      "nameEn": "Salah Musalli",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          246
+        ]
+      }
+    },
+    {
+      "id": "saleh-al-habdan",
+      "nameAr": "صالح الهبدان",
+      "nameEn": "Saleh Al-Habdan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          42
+        ]
+      }
+    },
+    {
+      "id": "saleh-al-quraishi",
+      "nameAr": "صالح القريشي",
+      "nameEn": "Saleh Al-Quraishi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          290
+        ]
+      }
+    },
+    {
+      "id": "saleh-al-sahood",
+      "nameAr": "صالح الصاهود",
+      "nameEn": "Saleh Al-Sahood",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          40
+        ]
+      }
+    },
+    {
+      "id": "saleh-al-shamrani",
+      "nameAr": "صالح الشمراني",
+      "nameEn": "Saleh Al-Shamrani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          300
+        ]
+      }
+    },
+    {
+      "id": "saleh-al-talib",
+      "nameAr": "صالح آل طالب",
+      "nameEn": "Saleh Al-Talib",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          41
+        ]
+      }
+    },
+    {
+      "id": "salman-al-otaibi",
+      "nameAr": "سلمان العتيبي",
+      "nameEn": "Salman Al-Otaibi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          240
+        ]
+      }
+    },
+    {
+      "id": "salman-al-siddiq",
+      "nameAr": "سلمان الصديق",
+      "nameEn": "Salman Al-Siddiq",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          285
+        ]
+      }
+    },
+    {
+      "id": "sami-al-dosari",
+      "nameAr": "سامي الدوسري",
+      "nameEn": "Sami Al-Dosari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          35
+        ]
+      }
+    },
+    {
+      "id": "sami-al-hasan",
+      "nameAr": "سامي الحسن",
+      "nameEn": "Sami Al-Hasan",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          34
+        ]
+      }
+    },
+    {
+      "id": "saud-al-shuraim",
+      "nameAr": "سعود الشريم",
+      "nameEn": "Saud Al-Shuraim",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "ar.saoodshuraym"
+        ],
+        "mp3quran": [
+          31
+        ]
+      }
+    },
+    {
+      "id": "sayed-ahmad-hashemi",
+      "nameAr": "سيد أحمد هاشمي",
+      "nameEn": "Sayed Ahmad Hashemi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          282
+        ]
+      }
+    },
+    {
+      "id": "sayed-ramadan",
+      "nameAr": "سيد رمضان",
+      "nameEn": "Sayed Ramadan",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Sayyid Ramadan"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          36
+        ]
+      }
+    },
+    {
+      "id": "shaban-al-sayyad",
+      "nameAr": "شعبان الصياد",
+      "nameEn": "Shaban Al-Sayyad",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          37
+        ]
+      }
+    },
+    {
+      "id": "shahriar-parhizgar",
+      "nameAr": "شهريار برهيزكار",
+      "nameEn": "Shahriar Parhizgar",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.parhizgar"
+        ],
+        "mp3quran": []
+      }
+    },
+    {
+      "id": "shirzad-taher",
+      "nameAr": "شيرزاد عبدالرحمن طاهر",
+      "nameEn": "Shirzad Taher",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Shirazad Taher"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          38
+        ]
+      }
+    },
+    {
+      "id": "tareq-abdul-ghani-daoub",
+      "nameAr": "طارق عبدالغني دعوب",
+      "nameEn": "Tareq Abdul Ghani Daoub",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Tariq Abdul-Ghani Daawob"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          212
+        ]
+      }
+    },
+    {
+      "id": "tawfeeq-al-sayegh",
+      "nameAr": "توفيق الصايغ",
+      "nameEn": "Tawfeeq Al-Sayegh",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Tawfeeq As-Sayegh"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          17
+        ]
+      }
+    },
+    {
+      "id": "ustaz-zamri",
+      "nameAr": "زامري",
+      "nameEn": "Ustaz Zamri",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          154
+        ]
+      }
+    },
+    {
+      "id": "wadee-al-yamani",
+      "nameAr": "وديع اليمني",
+      "nameEn": "Wadee Al-Yamani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          219
+        ]
+      }
+    },
+    {
+      "id": "waleed-al-dulaimi",
+      "nameAr": "وليد الدليمي",
+      "nameEn": "Waleed Al-Dulaimi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          90
+        ]
+      }
+    },
+    {
+      "id": "waleed-al-naehi",
+      "nameAr": "وليد النائحي",
+      "nameEn": "Waleed Al-Naehi",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Walid Al-Naihi"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          91
+        ]
+      }
+    },
+    {
+      "id": "wasel-al-methen",
+      "nameAr": "واصل المذن",
+      "nameEn": "Wasel Al-Methen",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          167
+        ]
+      }
+    },
+    {
+      "id": "wishear-haider-arbili",
+      "nameAr": "وشيار حيدر أربيلي",
+      "nameEn": "Wishear Haider Arbili",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          209
+        ]
+      }
+    },
+    {
+      "id": "yahya-hawwa",
+      "nameAr": "يحيى حوا",
+      "nameEn": "Yahya Hawwa",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          96
+        ]
+      }
+    },
+    {
+      "id": "yasser-al-dosari",
+      "nameAr": "ياسر الدوسري",
+      "nameEn": "Yasser Al-Dosari",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.yasser-ad-dussary"
+        ],
+        "mp3quran": [
+          92
+        ]
+      }
+    },
+    {
+      "id": "yasser-al-failakawi",
+      "nameAr": "ياسر الفيلكاوي",
+      "nameEn": "Yasser Al-Failakawi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          94
+        ]
+      }
+    },
+    {
+      "id": "yasser-al-mazrouei",
+      "nameAr": "ياسر المزروعي",
+      "nameEn": "Yasser Al-Mazrouei",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          95
+        ]
+      }
+    },
+    {
+      "id": "yasser-al-qurashi",
+      "nameAr": "ياسر القرشي",
+      "nameEn": "Yasser Al-Qurashi",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          93
+        ]
+      }
+    },
+    {
+      "id": "yasser-salamah",
+      "nameAr": "ياسر سلامة",
+      "nameEn": "Yasser Salamah",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [
+          "everyayah.yaser-salamah"
+        ],
+        "mp3quran": [
+          152
+        ]
+      }
+    },
+    {
+      "id": "yassin-al-jazaery",
+      "nameAr": "ياسين الجزائري",
+      "nameEn": "Yassin Al-Jazaery",
+      "aliasesAr": [
+        "القارئ ياسين"
+      ],
+      "aliasesEn": [
+        "Al-Qari Yaseen"
+      ],
+      "sources": {
+        "everyAyah": [
+          "everyayah.warsh-yassin-al-jazaery"
+        ],
+        "mp3quran": [
+          14
+        ]
+      }
+    },
+    {
+      "id": "younes-souilass",
+      "nameAr": "يونس اسويلص",
+      "nameEn": "Younes Souilass",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          264
+        ]
+      }
+    },
+    {
+      "id": "yousef-al-shuwaiey",
+      "nameAr": "يوسف الشويعي",
+      "nameEn": "Yousef Al-Shuwaiey",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Yousef Al-Shuaey"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          97
+        ]
+      }
+    },
+    {
+      "id": "yousef-bin-noah-ahmed",
+      "nameAr": "يوسف بن نوح أحمد",
+      "nameEn": "Yousef bin Noah Ahmed",
+      "aliasesAr": [],
+      "aliasesEn": [
+        "Yousef bin Noah Ahmad"
+      ],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          193
+        ]
+      }
+    },
+    {
+      "id": "youssef-edghouch",
+      "nameAr": "يوسف الدغوش",
+      "nameEn": "Youssef Edghouch",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          207
+        ]
+      }
+    },
+    {
+      "id": "yusuf-al-aidaroos",
+      "nameAr": "يوسف العيدروس",
+      "nameEn": "Yusuf Al-Aidaroos",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          21182
+        ]
+      }
+    },
+    {
+      "id": "zakaria-hamama",
+      "nameAr": "زكريا حمامة",
+      "nameEn": "Zakaria Hamama",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          28
+        ]
+      }
+    },
+    {
+      "id": "zaki-daghistani",
+      "nameAr": "زكي داغستاني",
+      "nameEn": "Zaki Daghistani",
+      "aliasesAr": [],
+      "aliasesEn": [],
+      "sources": {
+        "everyAyah": [],
+        "mp3quran": [
+          33
+        ]
+      }
+    }
+  ]
+}

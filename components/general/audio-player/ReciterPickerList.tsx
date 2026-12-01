@@ -4,6 +4,12 @@ import { useMemo, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { reciters } from "@/constants/recitersData";
+import {
+  getReciterByEveryAyahId,
+  getReciterSearchText,
+  compareReciterNames,
+} from "@/lib/reciters/registry";
+import { matchesSearchTokens } from "@/utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
 
 interface ReciterPickerListProps {
@@ -13,16 +19,6 @@ interface ReciterPickerListProps {
   variant?: "popover" | "sheet";
   maxHeightClass?: string;
   autoFocus?: boolean;
-}
-
-function normalize(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[\u064b-\u0652]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
 }
 
 export default function ReciterPickerList({
@@ -38,14 +34,23 @@ export default function ReciterPickerList({
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
-    const needle = normalize(query);
-    if (!needle) return reciters;
-    return reciters.filter(
-      (reciter) =>
-        normalize(reciter.NameEn).includes(needle) ||
-        normalize(reciter.NameAr).includes(needle),
+    const matches = !query.trim()
+      ? reciters
+      : reciters.filter((reciter) => {
+          const canonical = getReciterByEveryAyahId(reciter.id);
+          return matchesSearchTokens(
+            `${getReciterSearchText(canonical)} ${reciter.NameEn} ${reciter.NameAr}`,
+            query,
+          );
+        });
+    return [...matches].sort((a, b) =>
+      compareReciterNames(
+        isArabic ? a.NameAr : a.NameEn,
+        isArabic ? b.NameAr : b.NameEn,
+        language,
+      ),
     );
-  }, [query]);
+  }, [query, isArabic, language]);
 
   const itemClass =
     variant === "sheet"

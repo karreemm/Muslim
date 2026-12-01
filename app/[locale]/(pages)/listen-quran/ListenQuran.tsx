@@ -16,22 +16,21 @@ import {
   DEFAULT_EDITION_ID,
   DEFAULT_REWAYA_ID,
   DEFAULT_STYLE_KEY,
-  editionName,
+  editionReciterName,
+  editionSearchText,
   type Mp3QuranEdition,
 } from "@/lib/services/listenQuran/mp3quran";
+import { matchesSearchTokens } from "@/utils/helpers";
+import { compareReciterNames } from "@/lib/reciters/registry";
 import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalog";
 import { useStarredEditions } from "@/hooks/listenQuran/useStarredEditions";
-import {
-  IconHeadphones,
-  IconMicrophone,
-  IconStarFilled,
-} from "@tabler/icons-react";
+import { IconHeadphones, IconMicrophone, IconStarFilled } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
 const PAGE_SIZE = 24;
 
 function localizedName(edition: Mp3QuranEdition, language: string) {
-  return editionName(edition, language);
+  return editionReciterName(edition, language);
 }
 
 export default function ListenQuranPage() {
@@ -68,18 +67,18 @@ export default function ListenQuranPage() {
     if (!catalog) return [];
     const needle = query.trim().toLowerCase();
     return catalog.editions
-      .filter(
-        (edition) => edition.rewayaId === rewayaId && edition.styleKey === styleKey,
-      )
+      .filter((edition) => edition.rewayaId === rewayaId && edition.styleKey === styleKey)
       .filter((edition) => {
         if (!needle) return true;
-        return (
-          edition.nameEn.toLowerCase().includes(needle) ||
-          edition.nameAr.includes(query.trim())
-        );
+        return matchesSearchTokens(editionSearchText(edition), query);
       })
-      .sort((a, b) =>
-        localizedName(a, language).localeCompare(localizedName(b, language), language),
+      .sort(
+        (a, b) =>
+          compareReciterNames(
+            localizedName(a, language),
+            localizedName(b, language),
+            language,
+          ) || a.id.localeCompare(b.id),
       );
   }, [catalog, language, query, rewayaId, styleKey]);
 
@@ -95,8 +94,16 @@ export default function ListenQuranPage() {
     const byId = new Map(catalog.editions.map((edition) => [edition.id, edition]));
     return starredIds
       .map((id) => byId.get(id))
-      .filter((edition): edition is Mp3QuranEdition => Boolean(edition));
-  }, [catalog, starredIds]);
+      .filter((edition): edition is Mp3QuranEdition => Boolean(edition))
+      .sort(
+        (a, b) =>
+          compareReciterNames(
+            editionReciterName(a, language),
+            editionReciterName(b, language),
+            language,
+          ) || a.id.localeCompare(b.id),
+      );
+  }, [catalog, starredIds, language]);
 
   const selectedRewaya = rewayaOptions.find((rewaya) => rewaya.id === rewayaId);
   const selectedStyle = styleOptions.find((style) => style.key === styleKey);
@@ -279,7 +286,9 @@ function EditionCard({
       <StarButton
         isStarred={isStarred}
         onToggle={onToggleStar}
-        label={isStarred ? t("listenQuran.catalog.unstar") : t("listenQuran.catalog.star")}
+        label={
+          isStarred ? t("listenQuran.catalog.unstar") : t("listenQuran.catalog.star")
+        }
       />
 
       <Link
@@ -292,7 +301,7 @@ function EditionCard({
 
         <div className="min-w-0 flex-1">
           <h2 className="type-subsection truncate transition-colors group-hover:text-primary">
-            {editionName(edition, language)}
+            {editionReciterName(edition, language)}
           </h2>
           <p className="mt-1 truncate text-sm text-muted-foreground">
             {rewaya} <span className="font-semibold">({style})</span>
@@ -343,7 +352,7 @@ function StarredCard({
 
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
-            {editionName(edition, language)}
+            {editionReciterName(edition, language)}
           </h3>
           <p className="mt-0.5 truncate text-xs text-muted-foreground">
             {rewaya} <span className="font-semibold">({style})</span>

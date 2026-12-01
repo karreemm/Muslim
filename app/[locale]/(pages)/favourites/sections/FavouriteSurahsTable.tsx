@@ -9,6 +9,7 @@ import DataTable from "@/components/general/DataTable";
 import ShareModal from "../../../../../components/modals/ShareModal";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { getReciterNameBySourceId } from "@/lib/reciters/registry";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
@@ -59,7 +60,8 @@ export default function FavouriteSurahsTable() {
       align: "center" as const,
       render: (item: any) => (
         <span className="text-muted-foreground">
-          {language === "ar" ? item.reciterNameAr : item.reciterNameEn}
+          {getReciterNameBySourceId(item.reciterId, language) ??
+            (language === "ar" ? item.reciterNameAr : item.reciterNameEn)}
         </span>
       ),
     },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import mp3quranIndex from "@/data/audio/mp3quran-index.json";
 import { LEGACY_RECITER_MAP } from "@/lib/services/listenQuran/mp3quran";
+import { getReciterByMp3QuranId, getReciterName } from "@/lib/reciters/registry";
 import { createMetadata } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
 
@@ -14,7 +15,9 @@ export async function generateMetadata({
 
   const editionId = LEGACY_RECITER_MAP[id] ?? id;
   const edition = mp3quranIndex.editions.find((item) => item.id === editionId);
+  const reciter = getReciterByMp3QuranId(Number(editionId.split(".")[1]));
   const name =
+    getReciterName(reciter, locale) ??
     (locale === "ar" ? edition?.nameAr : edition?.nameEn) ??
     (locale === "ar" ? "قارئ القرآن" : "Quran Reciter");
   const canonicalPath = `/listen-quran/reciter/${editionId}`;

@@ -1,3 +1,9 @@
+import {
+  getReciterByMp3QuranId,
+  getReciterName,
+  getReciterSearchText,
+} from "@/lib/reciters/registry";
+
 export interface Mp3QuranEdition {
   id: string;
   reciterId: number;
@@ -67,6 +73,28 @@ export const LEGACY_RECITER_MAP: Record<string, string> = {
 
 export function editionName(edition: Mp3QuranEdition, language: string) {
   return language === "ar" ? edition.nameAr : edition.nameEn;
+}
+
+/**
+ * Canonical reciter name for an edition, independent of the provider spelling.
+ * Falls back to the catalog name if an edition is not mapped.
+ */
+export function editionReciterName(edition: Mp3QuranEdition, language: string) {
+  const reciter = getReciterByMp3QuranId(edition.reciterId);
+  return getReciterName(reciter, language) ?? editionName(edition, language);
+}
+
+/** Search text including canonical names, aliases, rewaya, and style. */
+export function editionSearchText(edition: Mp3QuranEdition) {
+  return [
+    getReciterSearchText(getReciterByMp3QuranId(edition.reciterId)),
+    edition.nameAr,
+    edition.nameEn,
+    edition.rewayaAr,
+    edition.rewayaEn,
+    edition.styleAr,
+    edition.styleEn,
+  ].join(" ");
 }
 
 export function availableSurahs(edition: Mp3QuranEdition) {

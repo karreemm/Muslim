@@ -15,13 +15,31 @@ import {
   RadioStation,
   RadioCategory,
 } from "@/constants/radioStationsData";
+import {
+  formatReciterName,
+  getReciterById,
+  getReciterSearchText,
+  compareReciterNames,
+} from "@/lib/reciters/registry";
+import { matchesSearchTokens } from "@/utils/helpers";
 import { IconChevronDown, IconRadio, IconStarFilled } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+
+function resolveStationName(station: RadioStation, language: string) {
+  const isArabic = language === "ar";
+  if (station.reciterId) {
+    const variant = isArabic ? station.variantAr : station.variantEn;
+    return (
+      formatReciterName(station.reciterId, language, variant) ??
+      (isArabic ? station.nameAr : station.nameEn)
+    );
+  }
+  return isArabic ? station.nameAr : station.nameEn;
+}
 
 export default function Radios() {
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const isArabic = language === "ar";
   const {
     currentStation,
     isPlaying,
@@ -47,38 +65,67 @@ export default function Radios() {
 
   const filteredStations = useMemo(() => {
     if (!searchQuery.trim()) return radioStations;
-    const q = searchQuery.toLowerCase();
-    return radioStations.filter(
-      (station) =>
-        station.nameAr.toLowerCase().includes(q) ||
-        station.nameEn.toLowerCase().includes(q),
+    return radioStations.filter((station) =>
+      matchesSearchTokens(
+        [
+          station.nameAr,
+          station.nameEn,
+          station.variantAr,
+          station.variantEn,
+          getReciterSearchText(
+            station.reciterId ? getReciterById(station.reciterId) : undefined,
+          ),
+        ]
+          .filter(Boolean)
+          .join(" "),
+        searchQuery,
+      ),
     );
   }, [searchQuery]);
 
   const starredStations = useMemo(
-    () => radioStations.filter((station) => favoriteUrls.has(station.url)),
-    [favoriteUrls],
+    () =>
+      radioStations
+        .filter((station) => favoriteUrls.has(station.url))
+        .sort(
+          (a, b) =>
+            compareReciterNames(
+              resolveStationName(a, language),
+              resolveStationName(b, language),
+              language,
+            ) || a.nameEn.localeCompare(b.nameEn),
+        ),
+    [favoriteUrls, language],
   );
 
   const groupedStations = useMemo(() => {
     const groups: Record<string, RadioStation[]> = {};
     for (const cat of radioCategories) {
-      const catStations = filteredStations.filter((s) => s.category === cat);
+      const catStations = filteredStations
+        .filter((s) => s.category === cat)
+        .sort(
+          (a, b) =>
+            compareReciterNames(
+              resolveStationName(a, language),
+              resolveStationName(b, language),
+              language,
+            ) || a.nameEn.localeCompare(b.nameEn),
+        );
       if (catStations.length > 0) {
         groups[cat] = catStations;
       }
     }
     return groups;
-  }, [filteredStations]);
+  }, [filteredStations, language]);
 
-  const getStationName = (station: RadioStation) =>
-    isArabic ? station.nameAr : station.nameEn;
+  const getStationName = (station: RadioStation) => resolveStationName(station, language);
 
   const renderStation = (station: RadioStation) => {
-    const active = currentStation?.url === station.url;
+    const active =
+      currentStation?.url === station.url && currentStation?.nameEn === station.nameEn;
     return (
       <StationCard
-        key={station.url}
+        key={`${station.nameEn}::${station.url}`}
         station={station}
         name={getStationName(station)}
         active={active}

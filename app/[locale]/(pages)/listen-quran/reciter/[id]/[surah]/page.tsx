@@ -13,6 +13,7 @@ import { surahNames } from "@/constants/quranData";
 import { localizePath } from "@/lib/i18n";
 import {
   availableSurahs,
+  editionReciterName,
   findEdition,
   surahAudioUrl,
 } from "@/lib/services/listenQuran/mp3quran";
@@ -51,13 +52,16 @@ export default function ListenSurahPage() {
   const nextSurah =
     position >= 0 && position < surahs.length - 1 ? surahs[position + 1] : null;
 
+  const reciterNameAr = edition ? editionReciterName(edition, "ar") : "";
+  const reciterNameEn = edition ? editionReciterName(edition, "en") : "";
+
   const { isFavorite, toggleFavorite } = useFavoriteSurahActions(
     Number.isInteger(surahNumber) ? surahNumber : 0,
     edition?.id ?? "",
     meta?.en ?? null,
     meta?.ar ?? null,
-    edition?.nameEn ?? "",
-    edition?.nameAr ?? "",
+    reciterNameEn,
+    reciterNameAr,
   );
 
   useEffect(() => {
@@ -73,8 +77,8 @@ export default function ListenSurahPage() {
         editionId: edition.id,
         surah: surahNumber,
         url: surahAudioUrl(edition, surahNumber),
-        reciterNameAr: edition.nameAr,
-        reciterNameEn: edition.nameEn,
+        reciterNameAr,
+        reciterNameEn,
         rewayaAr: edition.rewayaAr,
         rewayaEn: edition.rewayaEn,
         styleAr: edition.styleAr,
@@ -84,7 +88,18 @@ export default function ListenSurahPage() {
       },
       true,
     );
-  }, [catalog, edition, isAvailable, language, meta, playTrack, router, surahNumber]);
+  }, [
+    catalog,
+    edition,
+    isAvailable,
+    language,
+    meta,
+    playTrack,
+    router,
+    surahNumber,
+    reciterNameAr,
+    reciterNameEn,
+  ]);
 
   const goToSurah = (target: number) => {
     if (!edition) return;
@@ -116,7 +131,7 @@ export default function ListenSurahPage() {
   const rewaya = isArabic ? edition.rewayaAr : edition.rewayaEn;
   const style = isArabic ? edition.styleAr : edition.styleEn;
   const surahName = isArabic ? meta.ar : meta.en;
-  const reciterName = isArabic ? edition.nameAr : edition.nameEn;
+  const reciterName = isArabic ? reciterNameAr : reciterNameEn;
 
   return (
     <PageShell className="pb-0" width="full" flush>

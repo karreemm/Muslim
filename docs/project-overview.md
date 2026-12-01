@@ -82,11 +82,15 @@ Browser persistence goes through `lib/storage.ts`. Keys are intentionally stable
 Internal API (details in [`api.md`](./api.md)):
 
 `/api/hadith` · `/api/search-quran` · `/api/tafseer` · `/api/proxy` ·
-`/api/radio-proxy` · `/api/download-audio` · `/api/sadaqa-garya` ·
+`/api/download-audio` · `/api/sadaqa-garya` ·
 `/api/sadaqa-garya/[slug]` · `/api/csp-report`
 
 External: Quran.com, AlQuran Cloud, EveryAyah, Quran Tafseer, Islamic Network CDN,
 Hadith API, Aladhan, Azkar API, MP3Quran, Qurango, Supabase.
+
+`data/audio/reciter-registry.json` is the canonical reciter name registry. Provider
+catalogs keep their own ids, styles, and aliases; UI names always resolve through the
+registry (`npm run check:reciters`).
 
 ## i18n and theme
 

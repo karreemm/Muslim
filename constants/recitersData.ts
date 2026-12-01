@@ -1,5 +1,10 @@
 import catalog from "@/data/audio/everyayah-catalog.json";
 import namesFile from "@/data/audio/everyayah-names.json";
+import {
+  formatReciterName,
+  getReciterByEveryAyahId,
+  STYLE_LABELS_AR,
+} from "@/lib/reciters/registry";
 
 export interface Reciter {
   id: string;
@@ -30,10 +35,21 @@ const namesById = new Map(
 export const reciters: Reciter[] = (catalog.reciters as CatalogReciter[])
   .map((reciter) => {
     const names = namesById.get(reciter.id);
+    const canonical = getReciterByEveryAyahId(reciter.id);
+    const sourceEn = names?.nameEn || reciter.nameEn;
+    const sourceAr = names?.nameAr || "";
+    const hadStyle = /\([^)]*\)/.test(sourceEn) || /\([^)]*\)/.test(sourceAr);
     return {
       id: reciter.id,
-      NameEn: names?.nameEn || reciter.nameEn,
-      NameAr: names?.nameAr || "",
+      NameEn:
+        formatReciterName(canonical, "en", hadStyle ? reciter.style : undefined) ??
+        sourceEn,
+      NameAr:
+        formatReciterName(
+          canonical,
+          "ar",
+          hadStyle ? (STYLE_LABELS_AR[reciter.style] ?? reciter.style) : undefined,
+        ) ?? sourceAr,
       audioBitrate: reciter.source.bitrate,
       folder: reciter.source.folder,
       style: reciter.style,
