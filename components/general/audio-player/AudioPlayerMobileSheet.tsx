@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
 import ReciterPickerList from "@/components/general/audio-player/ReciterPickerList";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -86,6 +87,15 @@ export default function AudioPlayerMobileSheet({
 }: AudioPlayerMobileSheetProps) {
   const { t } = useTranslation();
   const isArabic = language === "ar";
+
+  useEffect(() => {
+    if (!showMobileSheet) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [showMobileSheet]);
 
   if (!showMobileSheet) return null;
 
@@ -308,7 +318,7 @@ export default function AudioPlayerMobileSheet({
           </div>
         </div>
       ) : (
-        <div className="flex flex-col max-h-[60vh]">
+        <div className="flex min-h-0 flex-col max-h-[60vh]">
           <div className="sticky top-0 bg-popover/95 backdrop-blur-xl border-b border-border px-4 py-3 flex items-center justify-between z-10">
             <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
               {t("listenQuran.player.reciters")}
@@ -324,7 +334,7 @@ export default function AudioPlayerMobileSheet({
               {t("listenQuran.player.back")}
             </button>
           </div>
-          <div className="overflow-y-auto p-2">
+          <div className="min-h-0 p-2">
             <ReciterPickerList
               language={language}
               reciterId={reciterId}

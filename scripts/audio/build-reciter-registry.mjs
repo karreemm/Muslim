@@ -273,7 +273,8 @@ const serialized = `${JSON.stringify(nextRegistry, null, 2)}\n`;
 
 if (check) {
   const current = fs.existsSync(REGISTRY) ? fs.readFileSync(REGISTRY, "utf8") : "";
-  if (current !== serialized) {
+  const normalizeEol = (value) => value.replace(/\r\n/g, "\n");
+  if (normalizeEol(current) !== normalizeEol(serialized)) {
     console.error("reciter registry is stale; run npm run audio:reciters");
     process.exitCode = 1;
   }

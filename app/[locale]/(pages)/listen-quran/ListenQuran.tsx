@@ -300,7 +300,7 @@ function EditionCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <h2 className="type-subsection truncate transition-colors group-hover:text-primary">
+          <h2 className="type-subsection break-words leading-tight transition-colors group-hover:text-primary">
             {editionReciterName(edition, language)}
           </h2>
           <p className="mt-1 truncate text-sm text-muted-foreground">
@@ -351,7 +351,7 @@ function StarredCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-semibold text-foreground group-hover:text-primary">
+          <h3 className="break-words text-sm font-semibold leading-tight text-foreground group-hover:text-primary">
             {editionReciterName(edition, language)}
           </h3>
           <p className="mt-0.5 truncate text-xs text-muted-foreground">
