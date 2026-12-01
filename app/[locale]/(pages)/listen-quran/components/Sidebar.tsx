@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { surahNames } from "../../../../../constants/quranData";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
@@ -27,6 +27,22 @@ const Sidebar: React.FC<SidebarProps> = ({
   const { language } = useLanguage();
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const asideRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isExpanded) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (asideRef.current?.contains(target)) return;
+      onToggle(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+    };
+  }, [isExpanded, onToggle]);
 
   const toggleSidebar = () => {
     onToggle(!isExpanded);
@@ -48,11 +64,25 @@ const Sidebar: React.FC<SidebarProps> = ({
   const sidebarDirectionClass =
     language === "ar" ? "right-0 border-l" : "left-0 border-r";
 
+  if (!isExpanded) {
+    return (
+      <button
+        type="button"
+        onClick={toggleSidebar}
+        aria-label="Expand surah list"
+        className={`fixed top-[4.75rem] z-20 grid h-10 w-10 place-items-center rounded-xl border border-border/70 bg-card text-primary shadow-lg transition-colors hover:border-primary/50 hover:bg-primary/10 ${
+          language === "ar" ? "right-3" : "left-3"
+        }`}
+      >
+        <AppIcon icon={IconSearch} className="text-lg" />
+      </button>
+    );
+  }
+
   return (
     <aside
-      className={`z-20 fixed top-16 bottom-0 ${sidebarDirectionClass} border-border/80 bg-background/95 text-primary shadow-2xl backdrop-blur-md transition-[width,box-shadow] duration-300 ease-out ${
-        isExpanded ? "w-[84vw] sm:w-80 md:w-[21rem]" : "w-16"
-      }`}
+      ref={asideRef}
+      className={`z-20 fixed top-16 bottom-0 ${sidebarDirectionClass} w-[84vw] border-border/80 bg-background/95 text-primary shadow-2xl backdrop-blur-md sm:w-80 md:w-[21rem]`}
       aria-label={t("listenQuran.sidebar.title")}
     >
       <div className="flex h-full min-h-0 flex-col pb-24 md:pb-28">
