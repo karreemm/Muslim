@@ -104,8 +104,32 @@ function ListenModePlayer() {
   const [showReciterMenu, setShowReciterMenu] = useState(false);
   const [reciterQuery, setReciterQuery] = useState("");
   const [showMobileActions, setShowMobileActions] = useState(false);
+  const reciterMenuRef = useRef<HTMLDivElement>(null);
+  const reciterButtonRef = useRef<HTMLButtonElement>(null);
   const onOwnRoute = /\/listen-quran\/reciter\/[^/]+\/[^/]+/.test(pathname);
   const speeds = [0.75, 1, 1.25, 1.5];
+
+  useEffect(() => {
+    if (!showReciterMenu) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (reciterMenuRef.current?.contains(target)) return;
+      if (reciterButtonRef.current?.contains(target)) return;
+      setShowReciterMenu(false);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowReciterMenu(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showReciterMenu]);
 
   if (!track) return null;
 
@@ -136,8 +160,7 @@ function ListenModePlayer() {
             language,
           ) || a.id.localeCompare(b.id)
         );
-      })
-      .slice(0, 60);
+      });
   })();
 
   const selectEdition = (edition: (typeof reciterEditions)[number]) => {
@@ -193,7 +216,10 @@ function ListenModePlayer() {
 
   const reciterMenu =
     showReciterMenu && !onOwnRoute ? (
-      <div className="absolute inset-x-2 bottom-full z-[70] mb-2 overflow-hidden md:inset-x-auto md:end-4 md:w-80">
+      <div
+        ref={reciterMenuRef}
+        className="absolute inset-x-2 bottom-full z-[70] mb-2 overflow-hidden md:inset-x-auto md:end-4 md:w-80"
+      >
         <div className="surface-panel overflow-hidden shadow-2xl">
           <div className="border-b border-border/60 p-2">
             <label className="relative block">
@@ -336,6 +362,7 @@ function ListenModePlayer() {
           <div className="w-px h-5 bg-border mx-1" />
 
           <PlayerIconButton
+            buttonRef={reciterButtonRef}
             onClick={() => setShowReciterMenu((value) => !value)}
             disabled={onOwnRoute}
             tooltip={t("listenQuran.player.changeReciter")}
