@@ -5,35 +5,38 @@ import Link from "next/link";
 interface PlayerInfoProps {
   title: string;
   subtitle: React.ReactNode;
-  badge?: string;
   mobile?: boolean;
   href?: string;
   onClick?: () => void;
+  subtitleHref?: string;
+  subtitleOnClick?: () => void;
 }
 
 /**
- * Shared player title/subtitle. When a destination is provided, both the surah
- * and reciter labels become clickable while keeping the same truncation.
+ * Shared player title/subtitle. Titles use the primary colour; each line can
+ * have its own destination while keeping the same truncation.
  */
 export default function PlayerInfo({
   title,
   subtitle,
-  badge,
   mobile = false,
   href,
   onClick,
+  subtitleHref,
+  subtitleOnClick,
 }: PlayerInfoProps) {
-  const interactiveClass = "transition-colors hover:text-primary";
+  const titleInteractiveClass = "transition-opacity hover:opacity-80";
+  const subtitleInteractiveClass = "transition-colors hover:text-primary";
 
   const titleContent = href ? (
-    <Link href={href} className={`block truncate ${interactiveClass}`}>
+    <Link href={href} className={`block truncate ${titleInteractiveClass}`}>
       {title}
     </Link>
   ) : onClick ? (
     <button
       type="button"
       onClick={onClick}
-      className={`block w-full truncate text-start ${interactiveClass}`}
+      className={`block w-full truncate text-start ${titleInteractiveClass}`}
     >
       {title}
     </button>
@@ -41,15 +44,15 @@ export default function PlayerInfo({
     title
   );
 
-  const subtitleContent = href ? (
-    <Link href={href} className={`block truncate ${interactiveClass}`}>
+  const subtitleContent = subtitleHref ? (
+    <Link href={subtitleHref} className={`block truncate ${subtitleInteractiveClass}`}>
       {subtitle}
     </Link>
-  ) : onClick ? (
+  ) : subtitleOnClick ? (
     <button
       type="button"
-      onClick={onClick}
-      className={`block w-full truncate text-start ${interactiveClass}`}
+      onClick={subtitleOnClick}
+      className={`block w-full truncate text-start ${subtitleInteractiveClass}`}
     >
       {subtitle}
     </button>
@@ -58,28 +61,20 @@ export default function PlayerInfo({
   );
 
   return (
-    <div className="min-w-0 flex flex-col justify-center">
+    <div className="flex min-w-0 flex-col items-start justify-center">
       <h3
-        className={`truncate font-bold leading-tight text-foreground ${
+        className={`max-w-full truncate font-bold leading-tight text-primary ${
           mobile ? "text-sm" : "text-base"
         }`}
       >
         {titleContent}
       </h3>
       <div
-        className={`mt-0.5 flex items-center gap-2 text-muted-foreground ${
+        className={`mt-0.5 flex max-w-full items-center gap-2 text-muted-foreground ${
           mobile ? "text-[11px]" : "text-xs"
         }`}
       >
-        <span className="min-w-0 flex-1 truncate font-medium">{subtitleContent}</span>
-        {badge ? (
-          <>
-            <span className="text-border">|</span>
-            <span className="rounded-full bg-muted px-2 py-0.5 tabular-nums">
-              {badge}
-            </span>
-          </>
-        ) : null}
+        <span className="min-w-0 max-w-full truncate font-medium">{subtitleContent}</span>
       </div>
     </div>
   );

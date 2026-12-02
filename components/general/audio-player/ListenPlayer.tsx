@@ -299,6 +299,7 @@ function ListenModePlayer() {
           language,
           `/listen-quran/reciter/${track.editionId}/${track.surah}`,
         ),
+        subtitleHref: localizePath(language, `/listen-quran/reciter/${track.editionId}`),
       }}
       progress={
         <PlayerProgress currentTime={currentTime} duration={duration} onSeek={seek} />

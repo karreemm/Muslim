@@ -93,6 +93,7 @@ while ((radioMatch = radioStationRe.exec(radioSource))) {
 }
 
 const mp3Reciters = new Map();
+const editionsByReciter = new Map();
 for (const edition of catalog.editions) {
   if (!mp3Reciters.has(edition.reciterId)) {
     mp3Reciters.set(edition.reciterId, {
@@ -101,6 +102,25 @@ for (const edition of catalog.editions) {
       nameEn: edition.nameEn,
     });
   }
+  if (!editionsByReciter.has(edition.reciterId)) {
+    editionsByReciter.set(edition.reciterId, []);
+  }
+  editionsByReciter.get(edition.reciterId).push(edition);
+}
+
+/**
+ * Pick the best edition for a reciter page: Hafs first, murattal first,
+ * complete mushaf first, then the lowest moshaf id.
+ */
+const preferredListenEdition = new Map();
+for (const [reciterId, editions] of editionsByReciter) {
+  const rank = (edition) =>
+    (edition.rewayaId === 1 ? 0 : 1000) +
+    (edition.styleKey === "murattal" ? 0 : 100) +
+    (edition.surahTotal >= 114 ? 0 : 10) +
+    edition.moshafId / 1_000_000;
+  const [best] = [...editions].sort((a, b) => rank(a) - rank(b));
+  if (best) preferredListenEdition.set(reciterId, best.id);
 }
 
 const everyByBaseAr = new Map();
@@ -192,6 +212,7 @@ for (const mp3 of [...mp3Reciters.values()].sort((a, b) => a.id - b.id)) {
     sources: {
       everyAyah: everyEntries.map((entry) => entry.id).sort(),
       mp3quran: [mp3.id],
+      listenEditionId: preferredListenEdition.get(mp3.id),
     },
   });
 }

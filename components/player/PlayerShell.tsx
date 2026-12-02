@@ -8,10 +8,10 @@ import PlayerMobileControls, {
 export interface PlayerShellInfo {
   title: string;
   subtitle: React.ReactNode;
-  badge?: string;
-  mobileBadge?: string;
   href?: string;
   onClick?: () => void;
+  subtitleHref?: string;
+  subtitleOnClick?: () => void;
 }
 
 interface PlayerShellProps {
@@ -55,9 +55,10 @@ export default function PlayerShell({
               mobile
               title={info.title}
               subtitle={info.subtitle}
-              badge={info.mobileBadge}
               href={info.href}
               onClick={info.onClick}
+              subtitleHref={info.subtitleHref}
+              subtitleOnClick={info.subtitleOnClick}
             />
           </div>
           <PlayerMobileControls {...mobileControls} />
@@ -68,9 +69,10 @@ export default function PlayerShell({
             <PlayerInfo
               title={info.title}
               subtitle={info.subtitle}
-              badge={info.badge}
               href={info.href}
               onClick={info.onClick}
+              subtitleHref={info.subtitleHref}
+              subtitleOnClick={info.subtitleOnClick}
             />
           </div>
 

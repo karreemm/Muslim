@@ -12,6 +12,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { getListenEditionIdByEveryAyahId } from "@/lib/reciters/registry";
 import { reciters } from "@/constants/recitersData";
 import { surahNames } from "@/constants/quranData";
 
@@ -665,18 +666,16 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     if (targetIndex !== null) triggerScrollToAyah(targetIndex);
   };
 
-  const handleInfoClick = () => {
-    if (isReadQuranPage) {
-      triggerScrollToAyah();
-      return;
-    }
+  const handleSurahClick = () => {
     router.push(
-      localizePath(
-        language as "ar" | "en",
-        `/read-quran/surah/${surahNumber}?ayah=${currentAyahIndex + 1}`,
-      ),
+      localizePath(language as "ar" | "en", `/read-quran/surah/${surahNumber}`),
     );
   };
+
+  const listenEditionId = getListenEditionIdByEveryAyahId(reciterId);
+  const listenReciterHref = listenEditionId
+    ? localizePath(language as "ar" | "en", `/listen-quran/reciter/${listenEditionId}`)
+    : undefined;
 
   const handleClose = () => {
     setIsPlayerVisible(false);
@@ -788,8 +787,8 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         info={{
           title: t("listenQuran.player.surahWithName", { name: surahName }),
           subtitle: reciterName,
-          badge: `${currentAyahIndex + 1}/${totalAyahs}`,
-          onClick: handleInfoClick,
+          onClick: handleSurahClick,
+          subtitleHref: listenReciterHref,
         }}
         progress={
           <PlayerProgress
