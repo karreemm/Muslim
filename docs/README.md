@@ -50,6 +50,7 @@ page is [`../README.md`](../README.md).
 | 2026-11-26 | Qibla redesign, one compass, governorate fallback | `review` | [Qibla redesign](./changes/2026-11-26-qibla-redesign.md) |
 | 2026-11-30 | EveryAyah per-ayah audio, 45-reciter catalogue | `review` | [EveryAyah audio](./changes/2026-11-30-everyayah-audio.md) |
 | 2026-11-30 | mp3Quran Listen mode, filters, full-surah routes | `review` | [Listen mode](./changes/2026-11-30-listen-quran-mp3quran.md) |
+| 2026-12-03 | mobile bottom bar, More page, search deep links | `review` | [Navigation redesign](./changes/2026-12-03-navigation-redesign.md) |
 
 ## Workflow
 

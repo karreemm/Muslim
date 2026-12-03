@@ -33,6 +33,7 @@ All pages live under `/{ar|en}/...`; `/` redirects using the saved cookie, then
 | `/sadaqa-garya`, `/sadaqa-garya/[slug]` | Create / view a memorial |
 | `/sadaqat` | Memorials owned by this browser |
 | `/saved-ayahs`, `/favourites` | Saved content |
+| `/more` | Mobile navigation hub (only when the bottom bar is available) |
 
 Unknown routes return a localized 404. `/sadaqat`, `/saved-ayahs`, and
 `/favourites` are excluded from search engines.
@@ -69,13 +70,16 @@ data/, constants/      content data and lookup tables
 | `SavedAyahsContext`, `FavoriteSurahs/Hadiths/AzkarContext` | Favourites |
 | `TasbeehContext`, `ZekrCounterContext` | Counters |
 | `SadaqatContext` | Owned memorials (mounted on Sadaqa pages only) |
+| `BottomNavContext` | Mobile bar selection, ordering, and persistence |
 
 Browser persistence goes through `lib/storage.ts`. Keys are intentionally stable:
 `theme`, `palette`, `paletteHue`, `language`, `savedAyahs`, `favoriteSurahs`,
 `favoriteHadiths`, `favoriteAzkar`, `favoriteRadioStations`, `tasbeeh_count`,
 `tasbeeh_goal`, `azkar_daily_counts`, `preferredReciter`, `audioPlaybackRate`,
 `audioSkipMode`, `audioRepeatSettings`, `selectedGovernorate`,
-`sadaqaDeleteTokens`, `postSalahResetPrayer`.
+`sadaqaDeleteTokens`, `postSalahResetPrayer`, `bottomNav:v1`. The `bottom_nav` cookie
+records whether the current viewport can show the mobile bottom bar; it gates
+`/more`.
 
 ## Data
 

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
-import manifest from "@/app/manifest";
+import { buildManifest } from "@/lib/manifest";
 import { SITE_URL, createMetadata, localizedUrl } from "@/lib/seo";
 import { DEFAULT_EDITION_ID } from "@/lib/services/listenQuran/mp3quran";
 
@@ -140,7 +140,7 @@ describe("robots", () => {
 
 describe("manifest", () => {
   it("describes an installable app", () => {
-    const result = manifest();
+    const result = buildManifest();
 
     expect(result.name).toContain("Muslim");
     expect(result.short_name).toBe("Muslim");
@@ -153,5 +153,15 @@ describe("manifest", () => {
         expect.objectContaining({ sizes: "512x512", purpose: "maskable" }),
       ]),
     );
+  });
+
+  it("uses the theme background for the system bars", () => {
+    const light = buildManifest({ theme: "light", palette: "gold" });
+    const darkTeal = buildManifest({ theme: "dark", palette: "teal" });
+
+    expect(light.theme_color).toBe("hsl(38 35% 96%)");
+    expect(light.background_color).toBe(light.theme_color);
+    expect(darkTeal.theme_color).toBe("hsl(174 38% 9%)");
+    expect(darkTeal.theme_color).not.toBe(light.theme_color);
   });
 });

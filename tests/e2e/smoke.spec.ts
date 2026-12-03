@@ -21,6 +21,7 @@ const englishRoutes = [
   "/en/saved-ayahs",
   "/en/favourites",
   "/en/sadaqat",
+  "/en/more",
 ];
 
 const arabicRoutes = [
@@ -33,11 +34,24 @@ const arabicRoutes = [
   "/ar/prayer-times",
   "/ar/qibla",
   "/ar/sadaqa-garya",
+  "/ar/more",
 ];
+
+async function allowMoreRoute(page: import("@playwright/test").Page, route: string) {
+  if (!route.includes("/more")) return;
+  await page.context().addCookies([
+    {
+      name: "bottom_nav",
+      value: "1",
+      url: process.env.E2E_BASE_URL || "http://localhost:3000",
+    },
+  ]);
+}
 
 test.describe("route smoke", () => {
   for (const route of englishRoutes) {
     test(`${route} renders without an HTTP error`, async ({ page }) => {
+      await allowMoreRoute(page, route);
       const response = await page.goto(route, { waitUntil: "domcontentloaded" });
 
       expect(response?.status()).toBeLessThan(400);
@@ -47,6 +61,7 @@ test.describe("route smoke", () => {
 
   for (const route of arabicRoutes) {
     test(`${route} renders without an HTTP error`, async ({ page }) => {
+      await allowMoreRoute(page, route);
       const response = await page.goto(route, { waitUntil: "domcontentloaded" });
 
       expect(response?.status()).toBeLessThan(400);

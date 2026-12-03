@@ -35,12 +35,13 @@ Install browsers once: `npx playwright install chromium firefox webkit`.
 - **Component** — shared primitives, saved-ayah storage, and Qibla compass
   fallback/permission/sensor paths.
 - **E2E** — route smoke, locale routing and metadata, internal links, security
-  headers and CSP reports, i18n runtime scan, Sadaqa UX, 16-route axe matrix,
-  keyboard flows (language switch, mobile menu Escape, modal focus trap), six user
-  journeys, and Firefox/WebKit smoke checks.
+  headers and CSP reports, i18n runtime scan, Sadaqa UX, axe matrix, keyboard
+  flows (language switch, bottom-bar Escape, modal focus trap), mobile bottom-bar
+  editing and persistence, More search deep links, desktop `/more` blocking, six
+  user journeys, and Firefox/WebKit smoke checks.
 - **Performance** — LCP < 4s, CLS < 0.15, transfer < 4 MB on four routes.
 
-Current totals: **136 unit/integration/component tests** and **189 E2E tests**.
+Current totals: **196 unit/integration/component tests** and **220 E2E tests**.
 
 ## CI
 

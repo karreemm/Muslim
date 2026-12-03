@@ -23,6 +23,7 @@ import {
   writeNumber,
   writeString,
 } from "@/lib/storage";
+import { writePaletteCookies } from "@/utils/themeColor";
 
 interface PaletteContextType {
   palette: PaletteMode;
@@ -52,6 +53,7 @@ export default function PaletteContextProvider({ children }: { children: ReactNo
     setHue(resolvedHue);
     document.documentElement.dataset.palette = storedMode;
     applyPalette(resolvedHue, isDark);
+    writePaletteCookies(storedMode, resolvedHue);
     setMounted(true);
   }, []);
 
@@ -66,6 +68,7 @@ export default function PaletteContextProvider({ children }: { children: ReactNo
 
     document.documentElement.dataset.palette = mode;
     applyPalette(resolvedHue, isDark);
+    writePaletteCookies(mode, resolvedHue);
 
     startTransition(() => {
       setPaletteState(mode);

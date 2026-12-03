@@ -22,6 +22,7 @@ import { createMetadata } from "@/lib/seo";
 import { amiriQuran, kufam } from "@/lib/fonts";
 import { isLocale, localeDirection, locales, type Locale } from "@/lib/i18n";
 import ThemeLoadingOverlay from "@/components/layout/ThemeLoadingOverlay";
+import { ThemeColorSync } from "@/components/general/ThemeColorSync";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <ThemeLoadingOverlay />
           <ThemeContextProvider>
             <PaletteContextProvider>
+              <ThemeColorSync />
               <AudioSessionProvider>
                 <QuranAudioProvider>
                   <ListenAudioProvider>

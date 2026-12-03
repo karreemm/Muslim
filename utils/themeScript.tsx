@@ -123,6 +123,27 @@ export const ThemeScript = () => {
       for (var k in vars) root.style.setProperty(k, vars[k]);
     }
 
+    // Keep the PWA/browser chrome on the app background instead of the old
+    // static gold manifest color.
+    function applyThemeColor() {
+      var resolvedHue = storedPalette === 'custom'
+        ? (isFinite(storedHue) ? storedHue : ${DEFAULT_PALETTE_HUE})
+        : (presets[storedPalette] || ${DEFAULT_PALETTE_HUE});
+      var bg = isDark
+        ? resolvedHue + ' 38% 9%'
+        : resolvedHue + ' 35% 96%';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.setAttribute('name', 'theme-color');
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute('content', 'hsl(' + bg + ')');
+    }
+
+    applyThemeColor();
+    setTimeout(applyThemeColor, 0);
+
     // React handles the <html> attributes now, so a cookie/localStorage
     // mismatch during hydration could patch them back. Re-assert the stored
     // choice in the same microtask, before the next paint.
