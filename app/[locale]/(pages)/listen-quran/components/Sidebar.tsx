@@ -70,7 +70,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         type="button"
         onClick={toggleSidebar}
         aria-label="Expand surah list"
-        className={`fixed top-[4.75rem] z-20 grid h-10 w-10 place-items-center rounded-xl border border-border/70 bg-card text-primary shadow-lg transition-colors hover:border-primary/50 hover:bg-primary/10 ${
+        className={`fixed top-3 lg:top-[4.75rem] z-20 grid h-10 w-10 place-items-center rounded-xl border border-border/70 bg-card text-primary shadow-lg transition-colors hover:border-primary/50 hover:bg-primary/10 ${
           language === "ar" ? "right-3" : "left-3"
         }`}
       >
@@ -82,7 +82,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside
       ref={asideRef}
-      className={`z-20 fixed top-16 bottom-0 ${sidebarDirectionClass} w-[84vw] border-border/80 bg-background/95 text-primary shadow-2xl backdrop-blur-md sm:w-80 md:w-[21rem]`}
+      className={`z-20 fixed top-0 lg:top-16 bottom-[var(--bottom-nav-height)] ${sidebarDirectionClass} w-[84vw] border-border/80 bg-background/95 text-primary shadow-2xl backdrop-blur-md sm:w-80 md:w-[21rem]`}
       aria-label={t("listenQuran.sidebar.title")}
     >
       <div className="flex h-full min-h-0 flex-col pb-24 md:pb-28">
@@ -97,14 +97,19 @@ const Sidebar: React.FC<SidebarProps> = ({
             </button>
 
             {isExpanded && (
-              <input
-                type="search"
-                placeholder={t("listenQuran.sidebar.searchPlaceholder")}
-                value={searchQuery}
-                onChange={handleSearchChange}
-                className="w-full rounded-xl border border-input bg-card px-3 py-2 text-foreground outline-none transition-all placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
-                aria-label={t("listenQuran.sidebar.searchPlaceholder")}
-              />
+              <div className="relative w-full">
+                <span className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+                  <AppIcon icon={IconSearch} className="text-sm" />
+                </span>
+                <input
+                  type="search"
+                  placeholder={t("listenQuran.sidebar.searchPlaceholder")}
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  className="w-full rounded-xl border border-input bg-card py-2 ps-9 pe-3 text-foreground outline-none transition-all placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+                  aria-label={t("listenQuran.sidebar.searchPlaceholder")}
+                />
+              </div>
             )}
           </div>
         </div>

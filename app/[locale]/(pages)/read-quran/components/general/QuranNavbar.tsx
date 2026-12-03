@@ -31,7 +31,7 @@ export default function QuranNavbar({
       className="sticky z-40 w-full border-b border-border bg-background/80 backdrop-blur-xl transition-[top] duration-300 ease-out"
       style={{ top: `${mainNavbarOffset}px` }}
     >
-      <div className="w-[92%] max-w-7xl mx-auto py-4">
+      <div className="w-[92%] max-w-7xl mx-auto pt-10 pb-4 lg:py-4">
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-[400px]">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">

@@ -13,14 +13,9 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
-import {
-  IconArrowRight,
-  IconBook2,
-  IconListNumbers,
-  IconSearch,
-  IconX,
-} from "@tabler/icons-react";
+import { IconArrowRight, IconBook2, IconListNumbers } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import SearchNavbar from "@/components/search/SearchNavbar";
 
 export default function BookChaptersPage() {
   const params = useParams();
@@ -36,13 +31,23 @@ export default function BookChaptersPage() {
     searchQuery,
     handlePageChange,
     handleSearch,
-    clearSearch,
   } = useBookChapters(bookSlug, 20);
 
   const book = hadithBooks.find((b) => b.slug === bookSlug);
 
   return (
-    <PageShell
+    <>
+      <SearchNavbar
+        language={language}
+        search={{
+          value: searchQuery,
+          onChange: handleSearch,
+          placeholder: t("hadith.book.searchPlaceholder"),
+        }}
+        filters={[]}
+      />
+
+      <PageShell
       decorations={
         <div className="absolute left-1/2 top-0 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
       }
@@ -55,38 +60,11 @@ export default function BookChaptersPage() {
         quote={<PageQuote quote={ROUTE_QUOTES.hadithBook} />}
       />
 
-      <div className="max-w-2xl mx-auto mb-10">
-        <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-            <AppIcon icon={IconSearch} className="text-muted-foreground text-sm" />
-          </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => handleSearch(e.target.value)}
-            placeholder={t("hadith.book.searchPlaceholder")}
-            className="w-full rounded-2xl bg-card border border-border text-foreground py-4 pl-12 pr-12
-                placeholder:text-muted-foreground/60
-                focus:border-primary/50 focus:ring-2 focus:ring-primary/20
-                transition-all duration-300 hover:border-border/80 "
-            dir={language === "ar" ? "rtl" : "ltr"}
-          />
-          {searchQuery && (
-            <button
-              onClick={clearSearch}
-              className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <AppIcon icon={IconX} />
-            </button>
-          )}
-        </div>
-
-        {searchQuery && !loading && (
-          <p className="mt-3 text-sm text-muted-foreground text-center">
-            {t("hadith.book.chaptersFound", { count: chapters.length })}
-          </p>
-        )}
-      </div>
+      {searchQuery && !loading && (
+        <p className="mb-6 text-sm text-muted-foreground text-center">
+          {t("hadith.book.chaptersFound", { count: chapters.length })}
+        </p>
+      )}
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -163,6 +141,7 @@ export default function BookChaptersPage() {
           )}
         </>
       )}
-    </PageShell>
+      </PageShell>
+    </>
   );
 }

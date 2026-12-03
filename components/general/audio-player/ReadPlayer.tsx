@@ -549,17 +549,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     setShowSpeedDropdown,
   ]);
 
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (mobileSheetRef.current && !mobileSheetRef.current.contains(e.target as Node)) {
-        setShowMobileSheet(false);
-        setShowReciterSheet(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [mobileSheetRef]);
-
   const handleDownload = async () => {
     setDownloadStatus("downloading");
     const result = await downloadSurah();
@@ -692,16 +681,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
   return (
     <>
-      {showMobileSheet && (
-        <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[199] md:hidden animate-in fade-in duration-200"
-          onClick={() => {
-            setShowMobileSheet(false);
-            setShowReciterSheet(false);
-          }}
-        />
-      )}
-
       <PlayerShell
         banner={
           isRepeatModeActive && repeatConfig && repeatStatus ? (
@@ -1015,7 +994,12 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
           isBuffering,
           playTooltip: t("listenQuran.player.playPause"),
           optionsTooltip: t("listenQuran.player.options"),
-          onOptions: () => setShowMobileSheet(true),
+          onOptions: () => {
+          setShowReciterSheet(false);
+          setShowRepeatSheet(false);
+          setShowSpeedSheet(false);
+          setShowMobileSheet(true);
+        },
           close: !isListenPage
             ? { onClick: handleClose, tooltip: t("listenQuran.player.close") }
             : undefined,

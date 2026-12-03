@@ -80,7 +80,7 @@ export default function FilterDropdown({
           <div
             ref={dropdownRef}
             style={dropdownStyle}
-            className="surface-panel max-h-72 overflow-y-auto p-1 shadow-2xl backdrop-blur-xl"
+            className="surface-panel scroll-fade-bottom max-h-72 overflow-y-auto p-1 shadow-2xl backdrop-blur-xl"
           >
             {items.map((item) => (
               <button

@@ -25,7 +25,7 @@ import PlayerProgress from "@/components/player/PlayerProgress";
 import PlayerInfo from "@/components/player/PlayerInfo";
 import PlayerMobileControls from "@/components/player/PlayerMobileControls";
 import PlayerShell from "@/components/player/PlayerShell";
-import PlayerSheet from "@/components/player/PlayerSheet";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 
 import { useSurahData, useAudioPlayer, useSurahDownload } from "@/hooks/listenQuran";
 import PlayerIconButton from "@/components/general/PlayerIconButton";
@@ -104,7 +104,10 @@ function ListenModePlayer() {
   const { starredIds, toggleStar } = useStarredEditions();
   const [showReciterMenu, setShowReciterMenu] = useState(false);
   const [reciterQuery, setReciterQuery] = useState("");
-  const [showMobileActions, setShowMobileActions] = useState(false);
+  const [mobileView, setMobileView] = useState<
+    "home" | "reciter" | "speed" | null
+  >(null);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const reciterMenuRef = useRef<HTMLDivElement>(null);
   const reciterButtonRef = useRef<HTMLButtonElement>(null);
   const onOwnRoute = /\/listen-quran\/reciter\/[^/]+\/[^/]+/.test(pathname);
@@ -215,83 +218,95 @@ function ListenModePlayer() {
     setTimeout(() => iframe.remove(), 10_000);
   };
 
+  const reciterMenuContent = (
+    <div
+      className={
+        isDesktop
+          ? "surface-panel overflow-hidden shadow-2xl"
+          : "overflow-hidden"
+      }
+    >
+      <div className="border-b border-border/60 p-2">
+        <label className="relative block">
+          <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+            <AppIcon icon={IconSearch} className="text-sm" />
+          </span>
+          <input
+            type="search"
+            value={reciterQuery}
+            onChange={(event) => setReciterQuery(event.target.value)}
+            placeholder={t("listenQuran.player.searchReciter")}
+            aria-label={t("listenQuran.player.searchReciter")}
+            className="surface-card w-full py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <div className="scroll-fade-bottom max-h-72 overflow-y-auto p-1">
+        {reciterEditions.map((edition) => {
+          const starred = starredIds.includes(edition.id);
+          return (
+            <div
+              key={edition.id}
+              className="flex items-center gap-1 rounded-lg px-2 py-1.5 hover:bg-muted"
+            >
+              <button
+                type="button"
+                onClick={() => selectEdition(edition)}
+                className="min-w-0 flex-1 text-start"
+              >
+                <span className="block truncate text-sm text-foreground">
+                  {editionReciterName(edition, language)}
+                </span>
+                <span className="block truncate text-xs text-muted-foreground">
+                  {isArabic ? edition.rewayaAr : edition.rewayaEn}{" "}
+                  <span className="font-semibold">
+                    ({isArabic ? edition.styleAr : edition.styleEn})
+                  </span>
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => toggleStar(edition.id)}
+                aria-label={
+                  starred
+                    ? t("listenQuran.catalog.unstar")
+                    : t("listenQuran.catalog.star")
+                }
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
+                  starred
+                    ? "bg-yellow-500/10 text-yellow-500"
+                    : "text-muted-foreground/30 hover:bg-yellow-500/10 hover:text-yellow-500"
+                }`}
+              >
+                <AppIcon icon={IconStarFilled} className="text-sm" />
+              </button>
+            </div>
+          );
+        })}
+
+        {reciterEditions.length === 0 ? (
+          <p className="px-3 py-4 text-center text-sm text-muted-foreground">
+            {t("listenQuran.player.noReciters")}
+          </p>
+        ) : null}
+      </div>
+    </div>
+  );
+
   const reciterMenu =
-    showReciterMenu && !onOwnRoute ? (
+    isDesktop && showReciterMenu && !onOwnRoute ? (
       <div
         ref={reciterMenuRef}
         className="absolute inset-x-2 bottom-full z-[70] mb-2 overflow-hidden md:inset-x-auto md:end-4 md:w-80"
       >
-        <div className="surface-panel overflow-hidden shadow-2xl">
-          <div className="border-b border-border/60 p-2">
-            <label className="relative block">
-              <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
-                <AppIcon icon={IconSearch} className="text-sm" />
-              </span>
-              <input
-                type="search"
-                value={reciterQuery}
-                onChange={(event) => setReciterQuery(event.target.value)}
-                placeholder={t("listenQuran.player.searchReciter")}
-                className="surface-card w-full py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
-              />
-            </label>
-          </div>
-
-          <div className="max-h-72 overflow-y-auto p-1">
-            {reciterEditions.map((edition) => {
-              const starred = starredIds.includes(edition.id);
-              return (
-                <div
-                  key={edition.id}
-                  className="flex items-center gap-1 rounded-lg px-2 py-1.5 hover:bg-muted"
-                >
-                  <button
-                    type="button"
-                    onClick={() => selectEdition(edition)}
-                    className="min-w-0 flex-1 text-start"
-                  >
-                    <span className="block truncate text-sm text-foreground">
-                      {editionReciterName(edition, language)}
-                    </span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {isArabic ? edition.rewayaAr : edition.rewayaEn}{" "}
-                      <span className="font-semibold">
-                        ({isArabic ? edition.styleAr : edition.styleEn})
-                      </span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => toggleStar(edition.id)}
-                    aria-label={
-                      starred
-                        ? t("listenQuran.catalog.unstar")
-                        : t("listenQuran.catalog.star")
-                    }
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
-                      starred
-                        ? "bg-yellow-500/10 text-yellow-500"
-                        : "text-muted-foreground/30 hover:bg-yellow-500/10 hover:text-yellow-500"
-                    }`}
-                  >
-                    <AppIcon icon={IconStarFilled} className="text-sm" />
-                  </button>
-                </div>
-              );
-            })}
-
-            {reciterEditions.length === 0 ? (
-              <p className="px-3 py-4 text-center text-sm text-muted-foreground">
-                {t("listenQuran.player.noReciters")}
-              </p>
-            ) : null}
-          </div>
-        </div>
+        {reciterMenuContent}
       </div>
     ) : null;
 
   return (
-    <PlayerShell
+    <>
+      <PlayerShell
       info={{
         title: t("readQuran.surahWithName", { name: surahName }),
         subtitle: t("listenQuran.player.reciterTitle", { name: reciterName }),
@@ -398,7 +413,10 @@ function ListenModePlayer() {
           ? t("listenQuran.player.pause")
           : t("listenQuran.player.play"),
         optionsTooltip: t("listenQuran.player.options"),
-        onOptions: () => setShowMobileActions((value) => !value),
+        onOptions: () => {
+          setShowReciterMenu(false);
+          setMobileView("home");
+        },
         close: !onOwnRoute
           ? { onClick: stop, tooltip: t("listenQuran.player.close") }
           : undefined,
@@ -411,38 +429,101 @@ function ListenModePlayer() {
           tooltip: t("listenQuran.player.forward15", { seconds: 15 }),
         },
       }}
-      mobileMenuOpen={showMobileActions}
+      mobileMenuOpen={mobileView !== null}
       mobileMenu={
-        <PlayerSheet
-          open={showMobileActions}
-          title={t("readQuran.surahWithName", { name: surahName })}
-          subtitle={t("listenQuran.player.reciterTitle", { name: reciterName })}
-          onClose={() => setShowMobileActions(false)}
-          actions={[
-            {
-              key: "reciter",
-              label: t("listenQuran.player.changeReciter"),
-              icon: IconMicrophone,
-              disabled: onOwnRoute,
-              onClick: () => setShowReciterMenu(true),
-            },
-            {
-              key: "download",
-              label: t("listenQuran.catalog.download"),
-              icon: IconDownload,
-              onClick: handleDownload,
-            },
-            {
-              key: "speed",
-              label: t("listenQuran.player.playbackSpeed"),
-              text: speedLabel,
-              onClick: cycleSpeed,
-            },
-          ]}
-        />
+        <BottomSheet
+          open={mobileView !== null}
+          onClose={() => setMobileView(null)}
+          onBack={mobileView === "home" ? undefined : () => setMobileView("home")}
+          backLabel={t("common.back")}
+          title={
+            mobileView === "reciter"
+              ? t("listenQuran.player.selectReciter")
+              : mobileView === "speed"
+                ? t("listenQuran.player.playbackSpeed")
+                : t("readQuran.surahWithName", { name: surahName })
+          }
+          description={
+            mobileView === "home"
+              ? t("listenQuran.player.reciterTitle", { name: reciterName })
+              : undefined
+          }
+          closeLabel={t("common.close")}
+        >
+          {mobileView === "home" ? (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                disabled={onOwnRoute}
+                onClick={() => setMobileView("reciter")}
+                className="flex items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/30 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <AppIcon icon={IconMicrophone} className="text-base text-muted-foreground" />
+                <span className="truncate">
+                  {t("listenQuran.player.changeReciter")}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownload}
+                className="flex items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/30"
+              >
+                <AppIcon icon={IconDownload} className="text-base text-muted-foreground" />
+                <span className="truncate">{t("listenQuran.catalog.download")}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileView("speed")}
+                className="flex items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/30"
+              >
+                <span className="min-w-6 text-center text-xs font-bold tabular-nums text-muted-foreground">
+                  {speedLabel}
+                </span>
+                <span className="truncate">
+                  {t("listenQuran.player.playbackSpeed")}
+                </span>
+              </button>
+            </div>
+          ) : mobileView === "reciter" ? (
+            reciterMenuContent
+          ) : mobileView === "speed" ? (
+            <div className="scrollbar-none max-h-[65dvh] overflow-y-auto py-1">
+              {PLAYBACK_SPEED_OPTIONS.map((speed) => (
+                <button
+                  key={speed}
+                  type="button"
+                  onClick={() => {
+                    setPlaybackRate(speed);
+                    setMobileView("home");
+                  }}
+                  className="mb-1 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm text-foreground transition-all hover:bg-muted active:scale-[0.98]"
+                >
+                  <div
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                      playbackRate === speed
+                        ? "border-primary bg-primary"
+                        : "border-muted-foreground/30"
+                    }`}
+                  >
+                    <AppIcon
+                      icon={IconCheck}
+                      className={`text-[10px] text-primary-foreground ${
+                        playbackRate === speed ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </div>
+                  {speed}x
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </BottomSheet>
       }
-      floatingMenu={reciterMenu}
-    />
+        floatingMenu={reciterMenu}
+      />
+    </>
   );
 }
 

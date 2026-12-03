@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -12,11 +13,17 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { IconBook2, IconSearch, IconX } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { localizePath } from "@/lib/i18n";
 
 export default function SearchAyah() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const isArabic = language === "ar";
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const urlQuery = (searchParams.get("q") ?? "").trim();
+  const urlWholeWord = searchParams.get("wholeWord") === "true";
+  const autoSearchRef = useRef("");
 
   const {
     keyword,
@@ -34,20 +41,49 @@ export default function SearchAyah() {
     totalPages,
     wholeWord,
     setWholeWord,
-  } = useSearchAyah();
+  } = useSearchAyah(urlQuery, urlWholeWord);
+
+  useEffect(() => {
+    if (!urlQuery) {
+      autoSearchRef.current = "";
+      return;
+    }
+
+    const searchKey = `${urlQuery}|${urlWholeWord}`;
+    if (autoSearchRef.current === searchKey) return;
+    autoSearchRef.current = searchKey;
+
+    setKeyword(urlQuery);
+    setWholeWord(urlWholeWord);
+    performSearch(1, urlQuery, urlWholeWord);
+  }, [urlQuery, urlWholeWord, setKeyword, setWholeWord, performSearch]);
 
   const handleClearSearch = () => {
+    autoSearchRef.current = "";
     clearSearch();
-  };
 
-  const handleSearch = () => {
-    performSearch();
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      performSearch();
+    if (urlQuery) {
+      router.replace(localizePath(language, "/search-ayah"), { scroll: false });
     }
+  };
+
+  const handleSearch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const term = keyword.trim();
+    if (!term) return;
+
+    if (term === urlQuery && wholeWord === urlWholeWord) {
+      performSearch(1, term, wholeWord);
+      return;
+    }
+
+    router.replace(
+      localizePath(
+        language,
+        `/search-ayah?q=${encodeURIComponent(term)}&wholeWord=${wholeWord}`,
+      ),
+      { scroll: false },
+    );
   };
 
   const handlePageChange = (page: number) => {
@@ -59,7 +95,7 @@ export default function SearchAyah() {
     <PageShell width="content">
       <PageHeader title={t("searchAyah.title")} subtitle={t("searchAyah.subtitle")} />
 
-      <div className="mb-10">
+      <form onSubmit={handleSearch} className="mb-10">
         <div className="bg-card/80 backdrop-blur-xl rounded-2xl shadow-xl shadow-primary/5 border border-border/50 p-2 transition-all duration-300 hover:border-primary/30 hover:shadow-2xl">
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0">
@@ -68,10 +104,9 @@ export default function SearchAyah() {
 
             <div className="flex-1 w-full relative">
               <input
-                type="text"
+                type="search"
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
-                onKeyPress={handleKeyPress}
                 aria-label={t("common.search")}
                 placeholder={t("searchAyah.placeholder")}
                 className="w-full h-12 px-4 text-lg bg-transparent text-foreground placeholder:text-muted-foreground/60
@@ -80,6 +115,7 @@ export default function SearchAyah() {
               />
               {keyword && (
                 <button
+                  type="button"
                   onClick={handleClearSearch}
                   aria-label={t("common.close")}
                   className={`absolute inset-y-0 ${isArabic ? "left-0" : "right-0"} px-4 text-muted-foreground hover:text-foreground transition-colors`}
@@ -123,7 +159,7 @@ export default function SearchAyah() {
             </label>
 
             <button
-              onClick={handleSearch}
+              type="submit"
               disabled={!keyword.trim() || isLoading}
               className="w-full sm:w-auto px-8 py-3 rounded-xl bg-primary text-primary-foreground font-bold
                   shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30
@@ -157,7 +193,7 @@ export default function SearchAyah() {
             </button>
           </div>
         </div>
-      </div>
+      </form>
 
       <div className="min-h-[400px]">
         {isLoading ? (

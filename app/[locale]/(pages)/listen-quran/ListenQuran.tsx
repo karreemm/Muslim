@@ -9,7 +9,7 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import Pagination from "@/components/general/Pagination";
-import ListenNavbar from "@/components/listen/ListenNavbar";
+import SearchNavbar from "@/components/search/SearchNavbar";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { localizePath } from "@/lib/i18n";
 import {
@@ -110,7 +110,7 @@ export default function ListenQuranPage() {
 
   return (
     <>
-      <ListenNavbar
+      <SearchNavbar
         language={language}
         search={{
           value: query,

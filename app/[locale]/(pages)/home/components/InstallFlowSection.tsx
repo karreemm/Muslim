@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
 import type { TranslateFn } from "../types";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { IconDeviceMobile } from "@tabler/icons-react";
@@ -7,11 +11,52 @@ type InstallFlowSectionProps = {
   t: TranslateFn;
 };
 
+const INSTALLED_DISPLAY_MODES = [
+  "(display-mode: standalone)",
+  "(display-mode: fullscreen)",
+  "(display-mode: minimal-ui)",
+];
+
+function isRunningInstalled() {
+  if (typeof window === "undefined") return false;
+
+  const installedDisplayMode = INSTALLED_DISPLAY_MODES.some((query) =>
+    window.matchMedia(query).matches,
+  );
+
+  const iosStandalone =
+    "standalone" in window.navigator &&
+    (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+
+  return installedDisplayMode || iosStandalone;
+}
+
 export default function InstallFlowSection({ t }: InstallFlowSectionProps) {
   const { language } = useLanguage();
+  const [isInstalled, setIsInstalled] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const update = () => setIsInstalled(isRunningInstalled());
+    update();
+
+    const mediaQueries = INSTALLED_DISPLAY_MODES.map((query) =>
+      window.matchMedia(query),
+    );
+    mediaQueries.forEach((media) => media.addEventListener("change", update));
+    window.addEventListener("appinstalled", update);
+
+    return () => {
+      mediaQueries.forEach((media) => media.removeEventListener("change", update));
+      window.removeEventListener("appinstalled", update);
+    };
+  }, []);
+
+  // Wait for the browser check, and never show install steps inside the
+  // installed app.
+  if (isInstalled !== false) return null;
 
   return (
-    <section className="inline-block lg:hidden rounded-[2rem] border border-border bg-card/70 p-6 relative overflow-hidden backdrop-blur-md">
+    <section className="relative block w-full lg:hidden overflow-hidden rounded-[2rem] border border-border bg-card/70 p-6 sm:p-8 backdrop-blur-md">
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5" />
 
       <div className="relative flex flex-col gap-5">

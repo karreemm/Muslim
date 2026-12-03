@@ -88,6 +88,11 @@ describe("matchesSearchTokens", () => {
     expect(matchesSearchTokens(haystack, "18")).toBe(true);
   });
 
+  it("treats alef and hamza variants as the same letter", () => {
+    expect(matchesSearchTokens("أحمد إبراهيم", "احمد ابراهيم")).toBe(true);
+    expect(matchesSearchTokens("الصلاة", "الصلاه")).toBe(true);
+  });
+
   it("requires every query token to match", () => {
     expect(matchesSearchTokens(haystack, "al fatihah")).toBe(false);
   });

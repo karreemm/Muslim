@@ -74,7 +74,7 @@ export default function QuranReadingControls({
       className="sticky z-40 w-full border-b border-border bg-background/80 backdrop-blur-xl transition-[top] duration-300 ease-out"
       style={{ top: `${mainNavbarOffset}px` }}
     >
-      <div className="w-[92%] max-w-7xl mx-auto py-4">
+      <div className="w-[92%] max-w-7xl mx-auto pt-10 pb-4 lg:py-4">
         <div className="flex items-center justify-between">
           <div className="flex-1">
             {previous && (
@@ -101,7 +101,7 @@ export default function QuranReadingControls({
           </div>
 
           <div className="flex justify-center items-center gap-3">
-            <h1 className="text-center text-xl font-bold sm:text-2xl md:text-3xl">
+            <h1 className="type-page text-center">
               {title}
             </h1>
             <button

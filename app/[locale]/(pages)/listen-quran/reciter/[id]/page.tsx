@@ -7,7 +7,7 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import ListenNavbar from "@/components/listen/ListenNavbar";
+import SearchNavbar from "@/components/search/SearchNavbar";
 import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
 import { surahNames } from "@/constants/quranData";
 import { localizePath } from "@/lib/i18n";
@@ -140,7 +140,7 @@ export default function ListenReciterPage() {
 
   return (
     <>
-      <ListenNavbar
+      <SearchNavbar
         language={language}
         search={{
           value: query,

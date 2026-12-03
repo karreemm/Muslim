@@ -8,7 +8,7 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageQuote } from "@/components/ui/PageQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
-import ListenNavbar from "@/components/listen/ListenNavbar";
+import SearchNavbar from "@/components/search/SearchNavbar";
 import {
   radioStations,
   radioCategories,
@@ -142,7 +142,7 @@ export default function Radios() {
 
   return (
     <>
-      <ListenNavbar
+      <SearchNavbar
         language={language}
         search={{
           value: searchQuery,

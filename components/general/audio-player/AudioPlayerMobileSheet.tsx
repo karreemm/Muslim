@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
 import ReciterPickerList from "@/components/general/audio-player/ReciterPickerList";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -10,12 +9,11 @@ import {
   RepeatRangeMode,
   PLAYBACK_SPEED_OPTIONS,
 } from "@/components/general/audio-player/types";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import {
   IconAlertTriangle,
   IconArrowUp,
   IconCheck,
-  IconChevronLeft,
-  IconChevronRight,
   IconDownload,
   IconMicrophone,
   IconRepeat,
@@ -86,270 +84,257 @@ export default function AudioPlayerMobileSheet({
   repeatInitial,
 }: AudioPlayerMobileSheetProps) {
   const { t } = useTranslation();
-  const isArabic = language === "ar";
 
-  useEffect(() => {
-    if (!showMobileSheet) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [showMobileSheet]);
+  const closeSheet = () => {
+    setShowMobileSheet(false);
+    setShowReciterSheet(false);
+    setShowRepeatSheet(false);
+    setShowSpeedSheet(false);
+  };
 
-  if (!showMobileSheet) return null;
+  const isSubView = showRepeatSheet || showSpeedSheet || showReciterSheet;
+
+  const goBack = () => {
+    setShowReciterSheet(false);
+    setShowRepeatSheet(false);
+    setShowSpeedSheet(false);
+  };
+
+  const title = showRepeatSheet
+    ? t("listenQuran.player.repeatMode")
+    : showSpeedSheet
+      ? t("listenQuran.player.playbackSpeed")
+      : showReciterSheet
+        ? t("listenQuran.player.reciters")
+        : t("readQuran.surahWithName", { name: surahName });
+
+  const description =
+    !showRepeatSheet && !showSpeedSheet && !showReciterSheet
+      ? reciterName
+      : undefined;
 
   return (
-    <div
-      ref={mobileSheetRef}
-      className="fixed bottom-[80px] left-4 right-4 bg-popover/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-border overflow-hidden z-[500] md:hidden animate-in slide-in-from-bottom-4 fade-in duration-300"
+    <BottomSheet
+      open={showMobileSheet}
+      onClose={closeSheet}
+      title={title}
+      description={description}
+      closeLabel={t("common.close")}
+      onBack={isSubView ? goBack : undefined}
+      backLabel={t("common.back")}
     >
-      {showRepeatSheet ? (
-        <div className="flex flex-col max-h-[80vh]">
-          <div className="sticky top-0 bg-popover/95 backdrop-blur-xl border-b border-border px-4 py-3 flex items-center justify-between z-10">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              {t("listenQuran.player.repeatMode")}
-            </span>
-            <button
-              onClick={() => setShowRepeatSheet(false)}
-              className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-            >
-              <AppIcon
-                icon={isArabic ? IconChevronRight : IconChevronLeft}
-                className="text-xs"
-              />
-              {t("listenQuran.player.back")}
-            </button>
-          </div>
-          <div className="overflow-y-auto">
-            <RepeatModePanel
-              language={language}
-              totalAyahs={totalAyahs}
-              currentAyahIndex={currentAyahIndex}
-              initialStartAyah={repeatInitial.startAyah ?? currentAyahIndex + 1}
-              initialMode={repeatInitial.mode}
-              openEndPicker={repeatInitial.openEndPicker}
-              onStart={onStartRepeat}
-              onClose={() => setShowRepeatSheet(false)}
-              playbackRate={playbackRate}
-              onChangePlaybackRate={setPlaybackRate}
-            />
-          </div>
-        </div>
-      ) : showSpeedSheet ? (
-        <div className="flex flex-col max-h-[80vh]">
-          <div className="sticky top-0 bg-popover/95 backdrop-blur-xl border-b border-border px-4 py-3 flex items-center justify-between z-10">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              {t("listenQuran.player.playbackSpeed")}
-            </span>
-            <button
-              onClick={() => setShowSpeedSheet(false)}
-              className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-            >
-              <AppIcon
-                icon={isArabic ? IconChevronRight : IconChevronLeft}
-                className="text-xs"
-              />
-              {t("listenQuran.player.back")}
-            </button>
-          </div>
-          <div className="overflow-y-auto p-2">
-            {PLAYBACK_SPEED_OPTIONS.map((s) => (
+      <div ref={mobileSheetRef}>
+        {showRepeatSheet ? (
+          <RepeatModePanel
+            language={language}
+            totalAyahs={totalAyahs}
+            currentAyahIndex={currentAyahIndex}
+            initialStartAyah={repeatInitial.startAyah ?? currentAyahIndex + 1}
+            initialMode={repeatInitial.mode}
+            openEndPicker={repeatInitial.openEndPicker}
+            onStart={onStartRepeat}
+            onClose={() => setShowRepeatSheet(false)}
+            playbackRate={playbackRate}
+            onChangePlaybackRate={setPlaybackRate}
+          />
+        ) : showSpeedSheet ? (
+          <div className="scrollbar-none max-h-[65dvh] overflow-y-auto py-1">
+            {PLAYBACK_SPEED_OPTIONS.map((speed) => (
               <button
-                key={s}
+                key={speed}
+                type="button"
                 onClick={() => {
-                  setPlaybackRate(s);
+                  setPlaybackRate(speed);
                   setShowSpeedSheet(false);
                 }}
-                className="w-full text-left px-4 py-3 rounded-xl text-sm transition-all flex items-center gap-3 mb-1 text-foreground hover:bg-muted active:scale-[0.98]"
+                className="mb-1 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm text-foreground transition-all hover:bg-muted active:scale-[0.98]"
               >
                 <div
-                  className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${playbackRate === s ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                    playbackRate === speed
+                      ? "border-primary bg-primary"
+                      : "border-muted-foreground/30"
+                  }`}
                 >
                   <AppIcon
                     icon={IconCheck}
-                    className={`text-[10px] text-primary-foreground ${playbackRate === s ? "opacity-100" : "opacity-0"}`}
+                    className={`text-[10px] text-primary-foreground ${
+                      playbackRate === speed ? "opacity-100" : "opacity-0"
+                    }`}
                   />
                 </div>
-                {s}x
+                {speed}x
               </button>
             ))}
           </div>
-        </div>
-      ) : !showReciterSheet ? (
-        <div className="p-4">
-          <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border">
-            <div className="flex-1 min-w-0">
-              <h4 className="font-bold text-foreground truncate">
-                {t("listenQuran.player.surahWithName", { name: surahName })}
-              </h4>
-              <p className="text-sm text-muted-foreground truncate">{reciterName}</p>
-            </div>
-            <div className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full shrink-0">
-              {currentAyahIndex + 1}/{totalAyahs}
-            </div>
-          </div>
+        ) : showReciterSheet ? (
+          <ReciterPickerList
+            language={language}
+            reciterId={reciterId}
+            variant="sheet"
+            maxHeightClass="max-h-[55dvh]"
+            onSelect={(id) => {
+              setReciterId(id);
+              writeString(STORAGE_KEYS.preferredReciter, id);
+              closeSheet();
+            }}
+          />
+        ) : (
+          <div>
+            <div className="mb-6 grid grid-cols-2 gap-2">
+              {isReadQuranPage ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onJumpToAyah();
+                    closeSheet();
+                  }}
+                  className="flex items-center gap-3 rounded-xl bg-muted/50 p-3 text-start transition-colors hover:bg-muted active:scale-[0.98]"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-foreground shadow-sm">
+                    <AppIcon icon={IconArrowUp} className="text-xs" />
+                  </div>
+                  <span className="text-xs font-medium text-foreground">
+                    {t("listenQuran.player.jumpToAyah")}
+                  </span>
+                </button>
+              ) : null}
 
-          <div className="grid grid-cols-2 gap-2 mb-6">
-            {isReadQuranPage && (
               <button
-                onClick={() => {
-                  onJumpToAyah();
-                  setShowMobileSheet(false);
-                }}
-                className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left"
+                type="button"
+                onClick={() => setShowRepeatSheet(true)}
+                className="col-span-1 flex items-center gap-3 rounded-xl bg-muted/50 p-3 text-start transition-colors hover:bg-muted active:scale-[0.98]"
               >
-                <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                  <AppIcon icon={IconArrowUp} className="text-xs" />
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-foreground shadow-sm">
+                  <AppIcon icon={IconRepeat} className="text-xs" />
                 </div>
                 <span className="text-xs font-medium text-foreground">
-                  {t("listenQuran.player.jumpToAyah")}
+                  {t("listenQuran.player.repeatMode")}
                 </span>
               </button>
-            )}
 
-            <button
-              onClick={() => setShowRepeatSheet(true)}
-              className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left col-span-1"
-            >
-              <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                <AppIcon icon={IconRepeat} className="text-xs" />
-              </div>
-              <span className="text-xs font-medium text-foreground">
-                {t("listenQuran.player.repeatMode")}
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setShowSpeedSheet(true)}
+                className="col-span-1 flex items-center gap-3 rounded-xl bg-muted/50 p-3 text-start transition-colors hover:bg-muted active:scale-[0.98]"
+              >
+                <div className="flex h-8 min-w-8 items-center justify-center rounded-full bg-background px-2 text-xs font-bold tabular-nums text-foreground shadow-sm">
+                  {playbackRate}×
+                </div>
+                <span className="text-xs font-medium text-foreground">
+                  {t("listenQuran.player.playbackSpeed")}
+                </span>
+              </button>
 
-            <button
-              onClick={() => setShowSpeedSheet(true)}
-              className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left col-span-1"
-            >
-              <div className="min-w-8 h-8 px-2 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm text-xs font-bold tabular-nums">
-                {playbackRate}×
-              </div>
-              <span className="text-xs font-medium text-foreground">
-                {t("listenQuran.player.playbackSpeed")}
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onDownload();
+                  closeSheet();
+                }}
+                disabled={downloadStatus === "downloading"}
+                className="col-span-1 flex items-center gap-3 rounded-xl bg-muted/50 p-3 text-start transition-colors hover:bg-muted active:scale-[0.98] disabled:opacity-50"
+              >
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-foreground shadow-sm">
+                  <AppIcon
+                    icon={
+                      downloadStatus === "success"
+                        ? IconCheck
+                        : downloadStatus === "error"
+                          ? IconAlertTriangle
+                          : IconDownload
+                    }
+                    className={`text-xs ${
+                      downloadStatus === "downloading" ? "animate-bounce" : ""
+                    }`}
+                  />
+                </div>
+                <span className="text-xs font-medium text-foreground">
+                  {t("listenQuran.player.download")}
+                </span>
+              </button>
 
-            <button
-              onClick={() => {
-                onDownload();
-                setShowMobileSheet(false);
-              }}
-              disabled={downloadStatus === "downloading"}
-              className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left disabled:opacity-50 col-span-1"
-            >
-              <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                <AppIcon
-                  icon={
-                    downloadStatus === "success"
-                      ? IconCheck
-                      : downloadStatus === "error"
-                        ? IconAlertTriangle
-                        : IconDownload
-                  }
-                  className={`text-xs ${downloadStatus === "downloading" ? "animate-bounce" : ""}`}
-                />
-              </div>
-              <span className="text-xs font-medium text-foreground">
-                {t("listenQuran.player.download")}
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setShowReciterSheet(true)}
+                disabled={isListenPage}
+                className="col-span-1 flex items-center gap-3 rounded-xl bg-muted/50 p-3 text-start transition-colors hover:bg-muted active:scale-[0.98] disabled:opacity-50"
+              >
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-foreground shadow-sm">
+                  <AppIcon icon={IconMicrophone} className="text-xs" />
+                </div>
+                <span className="text-xs font-medium text-foreground">
+                  {t("listenQuran.player.changeReciter")}
+                </span>
+              </button>
+            </div>
 
-            <button
-              onClick={() => setShowReciterSheet(true)}
-              disabled={isListenPage}
-              className="flex items-center gap-3 p-3 rounded-xl bg-muted/50 hover:bg-muted transition-colors active:scale-[0.98] text-left disabled:opacity-50 col-span-1"
-            >
-              <div className="w-8 h-8 rounded-full bg-background flex items-center justify-center text-foreground shadow-sm">
-                <AppIcon icon={IconMicrophone} className="text-xs" />
-              </div>
-              <span className="text-xs font-medium text-foreground">
-                {t("listenQuran.player.changeReciter")}
-              </span>
-            </button>
-          </div>
-
-          <div className="border-t border-border pt-6 mt-3">
-            <div className="flex items-center justify-between">
-              <div className="flex-1">
-                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-1">
-                  {t("listenQuran.player.skipBy")}
-                </p>
-              </div>
-              <div className="flex-1 flex gap-2">
-                <button
-                  onClick={() => {
-                    setSkipMode("verse");
-                    setShowMobileSheet(false);
-                  }}
-                  className="w-full text-left px-4 py-3 rounded-xl text-sm transition-all flex items-center gap-3 text-foreground hover:bg-muted active:scale-[0.98]"
-                >
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${skipMode === "verse" ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
+            <div className="mt-3 border-t border-border pt-6">
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <p className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    {t("listenQuran.player.skipBy")}
+                  </p>
+                </div>
+                <div className="flex flex-1 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSkipMode("verse");
+                      closeSheet();
+                    }}
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm text-foreground transition-all hover:bg-muted active:scale-[0.98]"
                   >
-                    <AppIcon
-                      icon={IconCheck}
-                      className={`text-[10px] ${skipMode === "verse" ? "text-primary-foreground opacity-100" : "opacity-0"}`}
-                    />
-                  </div>
-                  {t("listenQuran.player.verse")}
-                </button>
-                <button
-                  onClick={() => {
-                    setSkipMode("15sec");
-                    setShowMobileSheet(false);
-                  }}
-                  className="w-full text-left px-4 py-3 rounded-xl text-sm transition-all flex items-center gap-3 text-foreground hover:bg-muted active:scale-[0.98]"
-                >
-                  <div
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${skipMode === "15sec" ? "border-primary bg-primary" : "border-muted-foreground/30"}`}
+                    <div
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                        skipMode === "verse"
+                          ? "border-primary bg-primary"
+                          : "border-muted-foreground/30"
+                      }`}
+                    >
+                      <AppIcon
+                        icon={IconCheck}
+                        className={`text-[10px] ${
+                          skipMode === "verse"
+                            ? "text-primary-foreground opacity-100"
+                            : "opacity-0"
+                        }`}
+                      />
+                    </div>
+                    {t("listenQuran.player.verse")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSkipMode("15sec");
+                      closeSheet();
+                    }}
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm text-foreground transition-all hover:bg-muted active:scale-[0.98]"
                   >
-                    <AppIcon
-                      icon={IconCheck}
-                      className={`text-[10px] ${skipMode === "15sec" ? "text-primary-foreground opacity-100" : "opacity-0"}`}
-                    />
-                  </div>
-                  {t("listenQuran.player.seconds")}
-                </button>
+                    <div
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
+                        skipMode === "15sec"
+                          ? "border-primary bg-primary"
+                          : "border-muted-foreground/30"
+                      }`}
+                    >
+                      <AppIcon
+                        icon={IconCheck}
+                        className={`text-[10px] ${
+                          skipMode === "15sec"
+                            ? "text-primary-foreground opacity-100"
+                            : "opacity-0"
+                        }`}
+                      />
+                    </div>
+                    {t("listenQuran.player.seconds")}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      ) : (
-        <div className="flex min-h-0 flex-col max-h-[60vh]">
-          <div className="sticky top-0 bg-popover/95 backdrop-blur-xl border-b border-border px-4 py-3 flex items-center justify-between z-10">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-              {t("listenQuran.player.reciters")}
-            </span>
-            <button
-              onClick={() => setShowReciterSheet(false)}
-              className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-            >
-              <AppIcon
-                icon={language === "ar" ? IconChevronRight : IconChevronLeft}
-                className="text-xs"
-              />
-              {t("listenQuran.player.back")}
-            </button>
-          </div>
-          <div className="min-h-0 p-2">
-            <ReciterPickerList
-              language={language}
-              reciterId={reciterId}
-              variant="sheet"
-              maxHeightClass="max-h-[55vh]"
-              onSelect={(id) => {
-                setReciterId(id);
-                writeString(STORAGE_KEYS.preferredReciter, id);
-                setShowReciterSheet(false);
-                setShowMobileSheet(false);
-              }}
-            />
-          </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </BottomSheet>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { reciters } from "@/constants/recitersData";
@@ -26,12 +26,14 @@ export default function ReciterPickerList({
   reciterId,
   onSelect,
   variant = "popover",
-  maxHeightClass = "max-h-72",
+  maxHeightClass = "max-h-64",
   autoFocus = false,
 }: ReciterPickerListProps) {
   const { t } = useTranslation();
   const isArabic = language === "ar";
   const [query, setQuery] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
 
   const filtered = useMemo(() => {
     const matches = !query.trim()
@@ -51,6 +53,28 @@ export default function ReciterPickerList({
       ),
     );
   }, [query, isArabic, language]);
+
+  useEffect(() => {
+    const element = listRef.current;
+    if (!element) return;
+
+    const update = () => {
+      const hasOverflow = element.scrollHeight > element.clientHeight + 1;
+      const atBottom =
+        element.scrollTop + element.clientHeight >= element.scrollHeight - 2;
+      setCanScroll(hasOverflow && !atBottom);
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    element.addEventListener("scroll", update, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      element.removeEventListener("scroll", update);
+    };
+  }, [filtered.length]);
 
   const itemClass =
     variant === "sheet"
@@ -75,7 +99,12 @@ export default function ReciterPickerList({
         </label>
       </div>
 
-      <div className={`${maxHeightClass} overflow-y-auto overscroll-contain py-1`}>
+      <div
+        ref={listRef}
+        className={`${
+          canScroll ? "scroll-fade-bottom" : ""
+        } ${maxHeightClass} overflow-y-auto overscroll-contain py-1`}
+      >
         {filtered.map((reciter) => {
           const isSelected = reciter.id === reciterId;
           return (
