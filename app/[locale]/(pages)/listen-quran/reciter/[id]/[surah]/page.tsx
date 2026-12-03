@@ -240,7 +240,7 @@ export default function ListenSurahPage() {
             </div>
           </div>
 
-          <div className="h-28 shrink-0" />
+          <div className="h-[calc(7rem+var(--bottom-nav-height))] shrink-0" />
         </div>
       </div>
     </PageShell>

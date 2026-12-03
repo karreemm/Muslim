@@ -1,5 +1,4 @@
 import {
-  IconBook2,
   IconBookmarkFilled,
   IconBooks,
   IconClock,
@@ -14,6 +13,7 @@ import {
   IconSeedling,
 } from "@tabler/icons-react";
 import type { Icon as TablerIcon } from "@tabler/icons-react";
+import IconQuranStand from "@/components/icons/IconQuranStand";
 
 export type HomeFeature = {
   href: string;
@@ -33,7 +33,7 @@ export type HomeTool = {
 export const featuredFeatures: HomeFeature[] = [
   {
     href: "/read-quran",
-    icon: IconBook2,
+    icon: IconQuranStand,
     title: "features.readQuran.title",
     desc: "features.readQuran.desc",
     gradient: "from-primary/20 to-primary/5",

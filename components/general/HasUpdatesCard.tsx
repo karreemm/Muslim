@@ -23,7 +23,7 @@ export default function HasUpdatesCard({
   onRetry,
 }: HasUpdatesCardProps) {
   return (
-    <div className="min-h-screen bg-background pb-16 pt-8 text-foreground lg:pt-12 flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen bg-background pb-[calc(4rem+var(--bottom-nav-height))] pt-8 text-foreground lg:pt-12 flex items-center justify-center relative overflow-hidden">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-1/2 -right-1/2 w-full h-full bg-primary/5 rounded-full blur-3xl animate-pulse" />
         <div

@@ -7,6 +7,12 @@ import {
   resolveLocale,
   type Locale,
 } from "@/lib/i18n";
+import {
+  BOTTOM_NAV_COOKIE,
+  BOTTOM_NAV_MOBILE,
+} from "@/lib/navigationCookie";
+
+const MORE_PATH = /^\/(ar|en)\/more\/?$/;
 
 function localeFromPath(pathname: string): Locale | null {
   const segment = pathname.split("/")[1];
@@ -18,6 +24,19 @@ export function proxy(request: NextRequest) {
   const pathLocale = localeFromPath(pathname);
 
   if (pathLocale) {
+    // `/more` only exists for devices that render the mobile bottom bar. The
+    // client sets this cookie from a media query; a missing/desktop value
+    // sends the request back home instead of rendering a dead-end page.
+    if (
+      MORE_PATH.test(pathname) &&
+      request.cookies.get(BOTTOM_NAV_COOKIE)?.value !== BOTTOM_NAV_MOBILE
+    ) {
+      const homeUrl = request.nextUrl.clone();
+      homeUrl.pathname = `/${pathLocale}`;
+      homeUrl.search = "";
+      return NextResponse.redirect(homeUrl, 307);
+    }
+
     // Expose the resolved locale to special pages such as `global-not-found`,
     // which render outside the localized root layout.
     const requestHeaders = new Headers(request.headers);

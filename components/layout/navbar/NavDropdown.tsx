@@ -1,39 +1,49 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "@/components/i18n/LocalizedLink";
+import { useEffect, useId, useRef, useState } from "react";
+import { IconChevronDown, type Icon as TablerIcon } from "@tabler/icons-react";
+import { usePathname } from "next/navigation";
 
-import { useLanguage } from "../../../context/general/LanguageContext";
-import { IconChevronDown } from "@tabler/icons-react";
-import type { Icon as TablerIcon } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import Link from "@/components/i18n/LocalizedLink";
+import { useLanguage } from "@/context/general/LanguageContext";
+import { useTranslation } from "@/hooks/general/useTranslation";
+import { stripLocaleFromPathname } from "@/lib/i18n";
+import {
+  isDestinationActive,
+  type NavDestination,
+} from "@/constants/navigation";
 
-type Route = {
-  href: string;
+type NavMenuProps = {
   label: string;
-  icon: TablerIcon;
+  routes: readonly NavDestination[];
+  icon?: TablerIcon;
+  columns?: 1 | 2;
 };
 
-type Props = {
-  label: string;
-  routes: Route[];
-  isActive: (path: string, exact?: boolean) => boolean;
-  isGroupActive: boolean;
-  icon: TablerIcon;
-};
-
-export default function NavDropdown({
+/** Original desktop dropdown, with an optional two-column Tools layout. */
+export default function NavMenu({
   label,
   routes,
-  isActive,
-  isGroupActive,
   icon,
-}: Props) {
+  columns = 1,
+}: NavMenuProps) {
+  const { t } = useTranslation();
+  const { language } = useLanguage();
+  const pathname = usePathname();
+  const activePath = stripLocaleFromPathname(pathname);
+  const isArabic = language === "ar";
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
-  const { language } = useLanguage();
-  const isArabic = language === "ar";
+  const focusFirstRef = useRef(false);
+  const panelId = useId();
+
+  const isGroupActive = routes.some((route) =>
+    isDestinationActive(route, activePath),
+  );
 
   const clearCloseTimer = () => {
     if (closeTimerRef.current !== null) {
@@ -42,108 +52,162 @@ export default function NavDropdown({
     }
   };
 
-  const scheduleClose = () => {
+  const open = (focusFirst = false) => {
     clearCloseTimer();
-    closeTimerRef.current = window.setTimeout(() => {
-      setIsOpen(false);
-    }, 120);
+    focusFirstRef.current = focusFirst;
+    setIsOpen(true);
   };
 
-  useEffect(() => {
+  const close = (restoreFocus = false) => {
+    clearCloseTimer();
     setIsOpen(false);
-  }, [routes]);
+    if (restoreFocus) buttonRef.current?.focus();
+  };
+
+  const scheduleClose = () => {
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => setIsOpen(false), 120);
+  };
 
   useEffect(() => {
     return () => clearCloseTimer();
   }, []);
 
   useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (event: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
         setIsOpen(false);
       }
     };
 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || !focusFirstRef.current) return;
+    focusFirstRef.current = false;
+
+    const frame = window.requestAnimationFrame(() => {
+      panelRef.current
+        ?.querySelector<HTMLElement>("[data-nav-menu-item]")
+        ?.focus();
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [isOpen]);
 
   return (
     <div
       ref={containerRef}
       className="relative"
-      onMouseEnter={clearCloseTimer}
+      onMouseEnter={() => open()}
       onMouseLeave={scheduleClose}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          event.stopPropagation();
+          close(true);
+        }
+      }}
     >
       <button
-        onClick={() => setIsOpen((v) => !v)}
-        onMouseEnter={() => window.innerWidth >= 1024 && setIsOpen(true)}
+        ref={buttonRef}
+        type="button"
+        onClick={() => (isOpen ? close() : open())}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            open(true);
+          }
+        }}
         className={`group inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-all duration-200 ${
           isGroupActive
             ? "border-primary/30 bg-primary/10 text-primary"
             : "border-transparent text-foreground/80 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
         }`}
         aria-expanded={isOpen}
+        aria-controls={panelId}
         aria-haspopup="menu"
       >
-        <span className="">{label}</span>
+        {icon ? <AppIcon icon={icon} className="text-base" /> : null}
+        <span>{label}</span>
         <AppIcon
           icon={IconChevronDown}
           className={`text-xs transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
 
-      {isOpen && (
+      {isOpen ? (
         <div
-          className={`absolute z-[60] mt-2 w-56 overflow-hidden rounded-2xl border border-border/50 bg-popover/95 text-popover-foreground shadow-2xl shadow-primary/10 backdrop-blur-xl animate-in fade-in slide-in-from-top-1 duration-200 ${
-            isArabic ? "left-0 text-right" : "right-0 text-left"
-          }`}
+          ref={panelRef}
+          id={panelId}
+          className={`absolute z-[60] mt-2 overflow-hidden rounded-2xl border border-border/50 bg-popover/95 text-popover-foreground shadow-2xl shadow-primary/10 backdrop-blur-xl animate-in fade-in slide-in-from-top-1 duration-200 ${
+            columns === 2
+              ? "w-[min(30rem,calc(100vw-2rem))]"
+              : "w-56 max-w-[calc(100vw-2rem)]"
+          } ${isArabic ? "left-0 text-right" : "right-0 text-left"}`}
           role="menu"
         >
-          <div className="flex items-center gap-2 border-b border-border/50 px-4 py-2.5 bg-muted/30">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground ">
+          <div className="flex items-center gap-2 border-b border-border/50 bg-muted/30 px-4 py-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {label}
             </span>
           </div>
 
-          <div className="py-1">
-            {routes.map(({ href, label: routeLabel, icon: routeIcon }) => (
-              <Link
-                key={href}
-                href={href}
-                className={`group flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-200 ${
-                  isActive(href)
-                    ? "bg-primary/10 font-semibold text-primary"
-                    : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
-                }
-                ${isArabic ? "hover:pr-5" : "hover:pl-5"}
-                `}
-                role="menuitem"
-              >
-                <div
-                  className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${
-                    isActive(href)
-                      ? "bg-primary/20"
-                      : "bg-secondary/50 group-hover:bg-primary/10"
-                  }`}
+          <div className={columns === 2 ? "grid grid-cols-2 gap-1 p-1" : "py-1"}>
+            {routes.map((route) => {
+              const active = isDestinationActive(route, activePath);
+
+              return (
+                <Link
+                  key={route.id}
+                  href={route.href}
+                  data-nav-menu-item=""
+                  onClick={() => close()}
+                  aria-current={active ? "page" : undefined}
+                  className={`group flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-200 ${
+                    active
+                      ? "bg-primary/10 font-semibold text-primary"
+                      : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
+                  } ${isArabic ? "hover:pr-5" : "hover:pl-5"}`}
+                  role="menuitem"
                 >
-                  <AppIcon
-                    icon={routeIcon}
-                    className={`${href === "/read-hadith" ? "text-sm" : "text-xs"}`}
-                  />
-                </div>
-                <span className="">{routeLabel}</span>
-                {isActive(href) && (
-                  <AppIcon
-                    icon={IconChevronDown}
-                    className={`text-xs text-primary ml-auto rotate-${isArabic ? "90" : "-90"}`}
-                  />
-                )}
-              </Link>
-            ))}
+                  <div
+                    className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${
+                      active
+                        ? "bg-primary/20"
+                        : "bg-secondary/50 group-hover:bg-primary/10"
+                    }`}
+                  >
+                    <AppIcon
+                      icon={route.icon}
+                      className={route.id === "hadith" ? "text-sm" : "text-xs"}
+                    />
+                  </div>
+                  <span>{t(route.labelKey)}</span>
+                  {active && (
+                    <AppIcon
+                      icon={IconChevronDown}
+                      className={`text-xs text-primary ml-auto ${
+                        isArabic ? "rotate-90" : "-rotate-90"
+                      }`}
+                    />
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
