@@ -40,6 +40,38 @@ async function expectTopAligned(page: Page, ayahId = AYAH_ID) {
     .toBeLessThanOrEqual(2);
 }
 
+async function expectInReadingViewport(page: Page, ayahId: string) {
+  await expect
+    .poll(
+      async () => {
+        const state = await page.evaluate((id) => {
+          const ayah = document.getElementById(id);
+          const controls = document.querySelector<HTMLElement>(
+            "[data-quran-reading-controls]",
+          );
+          const player = document.querySelector<HTMLElement>(
+            "[data-audio-player]",
+          );
+          if (!ayah || !controls) return null;
+          return {
+            ayahTop: ayah.getBoundingClientRect().top,
+            expectedTop: controls.getBoundingClientRect().bottom + 16,
+            playerTop: player
+              ? player.getBoundingClientRect().top
+              : window.innerHeight,
+          };
+        }, ayahId);
+        if (!state) return false;
+        return (
+          state.ayahTop >= state.expectedTop - 2 &&
+          state.ayahTop < state.playerTop - 16
+        );
+      },
+      { timeout: 10_000 },
+    )
+    .toBe(true);
+}
+
 test.describe("deep-linked ayah seek", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -232,10 +264,14 @@ test.describe("deep-linked ayah seek", () => {
       .last();
     await expect(nextButton).toBeEnabled({ timeout: 60_000 });
     await nextButton.click();
-    await expectTopAligned(page, "ayah-2-2");
+    // Player next/previous scrolls smoothly and does not force the ayah to
+    // the top; it only has to stay inside the reading viewport.
+    await expectInReadingViewport(page, "ayah-2-2");
 
     // Scrolling away and using "jump to current ayah" must bring it back.
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
     await page.waitForTimeout(300);
     const jumpButton = page
       .locator('[title="انتقال للآية"], [aria-label="انتقال للآية"]')

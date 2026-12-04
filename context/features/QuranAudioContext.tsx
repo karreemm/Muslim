@@ -55,7 +55,13 @@ interface QuranAudioContextType {
   stopAfterAyahIndex: number | null;
   scrollToAyahTrigger: number;
   scrollToAyahIndex: number | null;
-  triggerScrollToAyah: (ayahIndex?: number) => void;
+  scrollToAyahSmooth: boolean;
+  scrollToAyahAlignToTop: boolean;
+  triggerScrollToAyah: (
+    ayahIndex?: number,
+    smooth?: boolean,
+    alignToTop?: boolean,
+  ) => void;
   clearStopAfterAyah: () => void;
   repeatConfig: RepeatConfig | null;
   isRepeatModeActive: boolean;
@@ -89,6 +95,9 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
   const [stopAfterAyahIndex, setStopAfterAyahIndex] = useState<number | null>(null);
   const [scrollToAyahTrigger, setScrollToAyahTrigger] = useState<number>(0);
   const [scrollToAyahIndex, setScrollToAyahIndex] = useState<number | null>(null);
+  const [scrollToAyahSmooth, setScrollToAyahSmooth] = useState<boolean>(false);
+  const [scrollToAyahAlignToTop, setScrollToAyahAlignToTop] =
+    useState<boolean>(false);
 
   const [repeatConfig, setRepeatConfig] = useState<RepeatConfig | null>(null);
   const [isRepeatModeActive, setIsRepeatModeActive] = useState<boolean>(false);
@@ -110,10 +119,15 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     writeNumber(STORAGE_KEYS.audioPlaybackRate, playbackRate);
   }, [playbackRate]);
 
-  const triggerScrollToAyah = useCallback((ayahIndex?: number) => {
-    setScrollToAyahIndex(ayahIndex ?? null);
-    setScrollToAyahTrigger((t) => t + 1);
-  }, []);
+  const triggerScrollToAyah = useCallback(
+    (ayahIndex?: number, smooth = false, alignToTop = false) => {
+      setScrollToAyahIndex(ayahIndex ?? null);
+      setScrollToAyahSmooth(smooth);
+      setScrollToAyahAlignToTop(alignToTop);
+      setScrollToAyahTrigger((t) => t + 1);
+    },
+    [],
+  );
 
   const clearStopAfterAyah = useCallback(() => {
     setStopAfterAyahIndex(null);
@@ -243,6 +257,8 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
         stopAfterAyahIndex,
         scrollToAyahTrigger,
         scrollToAyahIndex,
+        scrollToAyahSmooth,
+        scrollToAyahAlignToTop,
         triggerScrollToAyah,
         clearStopAfterAyah,
         repeatConfig,

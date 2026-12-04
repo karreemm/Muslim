@@ -265,7 +265,11 @@ interface InnerProps {
   playAyahTrigger: number;
   requestedAyahIndex: number | null;
   stopAfterAyahIndex: number | null;
-  triggerScrollToAyah: (ayahIndex?: number) => void;
+  triggerScrollToAyah: (
+    ayahIndex?: number,
+    smooth?: boolean,
+    alignToTop?: boolean,
+  ) => void;
   clearStopAfterAyah: () => void;
   repeatConfig: RepeatConfig | null;
   isRepeatModeActive: boolean;
@@ -641,18 +645,18 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   const handleNextAyah = () => {
     const target = Math.min(currentAyahIndex + 1, totalAyahs - 1);
     next();
-    triggerScrollToAyah(target);
+    triggerScrollToAyah(target, true);
   };
 
   const handlePreviousAyah = () => {
     const target = Math.max(currentAyahIndex - 1, 0);
     previous();
-    triggerScrollToAyah(target);
+    triggerScrollToAyah(target, true);
   };
 
   const handleSliderSeekEnd = () => {
     const targetIndex = handleSliderMouseUp();
-    if (targetIndex !== null) triggerScrollToAyah(targetIndex);
+    if (targetIndex !== null) triggerScrollToAyah(targetIndex, true);
   };
 
   const handleSurahClick = () => {
@@ -924,7 +928,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
             {isReadQuranPage && (
               <PlayerIconButton
-                onClick={() => triggerScrollToAyah()}
+                onClick={() => triggerScrollToAyah(undefined, true, true)}
                 tooltip={t("listenQuran.player.jumpToAyah")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-200 hover:scale-110"
               >
@@ -1062,7 +1066,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         currentAyahIndex={currentAyahIndex}
         totalAyahs={totalAyahs}
         downloadStatus={downloadStatus}
-        onJumpToAyah={triggerScrollToAyah}
+        onJumpToAyah={() => triggerScrollToAyah(undefined, true, true)}
         onDownload={handleDownload}
         skipMode={skipMode}
         setSkipMode={setSkipMode}
