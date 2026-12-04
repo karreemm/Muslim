@@ -2,14 +2,7 @@
 
 import { useRef } from "react";
 import AudioPlayerProgressBar from "@/components/general/audio-player/AudioPlayerProgressBar";
-
-function formatClock(value: number) {
-  if (!Number.isFinite(value) || value < 0) return "0:00";
-  const total = Math.floor(value);
-  const minutes = Math.floor(total / 60);
-  const seconds = total % 60;
-  return `${minutes}:${String(seconds).padStart(2, "0")}`;
-}
+import { formatDuration } from "@/lib/formatDuration";
 
 interface PlayerProgressProps {
   currentTime: number;
@@ -38,7 +31,7 @@ export default function PlayerProgress({
   duration,
   onSeek,
   progressRef,
-  formatTime = formatClock,
+  formatTime = formatDuration,
   progressPercentage,
   onPointerDown = () => {},
   onPointerUp = () => {},
