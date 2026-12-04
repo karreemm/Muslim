@@ -279,6 +279,12 @@ test.describe("page spacing", () => {
       await expect(page.locator("[data-page-shell]")).toHaveCount(1, {
         timeout: 20_000,
       });
+      // Streaming can deliver the footer after the page heading, so wait for
+      // the full shell before measuring the gap.
+      await expect(page.locator("[data-page-shell-container]")).toHaveCount(1, {
+        timeout: 20_000,
+      });
+      await expect(page.locator("footer")).toHaveCount(1, { timeout: 20_000 });
 
       const spacing = await page.evaluate(footerGap);
       expect(spacing, `${route} must use PageShell`).not.toBeNull();
@@ -298,6 +304,10 @@ test.describe("page spacing", () => {
       await expect(page.locator("[data-page-shell]")).toHaveCount(1, {
         timeout: 20_000,
       });
+      await expect(page.locator("[data-page-shell-container]")).toHaveCount(1, {
+        timeout: 20_000,
+      });
+      await expect(page.locator("footer")).toHaveCount(1, { timeout: 20_000 });
 
       const spacing = await page.evaluate(footerGap);
       expect(spacing, `${route || "/"} must use PageShell`).not.toBeNull();
