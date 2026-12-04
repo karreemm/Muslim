@@ -108,6 +108,11 @@ export default function ListenQuranPage() {
   const selectedRewaya = rewayaOptions.find((rewaya) => rewaya.id === rewayaId);
   const selectedStyle = styleOptions.find((style) => style.key === styleKey);
 
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <>
       <SearchNavbar
@@ -223,7 +228,7 @@ export default function ListenQuranPage() {
               <Pagination
                 totalPages={totalPages}
                 currentPage={safePage}
-                onPageChange={setPage}
+                onPageChange={handlePageChange}
               />
             ) : null}
           </section>
