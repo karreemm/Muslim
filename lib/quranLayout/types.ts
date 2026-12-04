@@ -19,6 +19,8 @@ export interface QuranLayoutLine {
   is_centered: boolean;
   surah_number: number | null;
   words: QuranLayoutWord[];
+  /** Set when a page filter removed some words from the original full line. */
+  is_partial?: boolean;
 }
 
 export interface QuranPageLayout {

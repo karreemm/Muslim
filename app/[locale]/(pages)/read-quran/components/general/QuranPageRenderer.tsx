@@ -382,9 +382,10 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           (line) =>
             line.line_type === "ayah" &&
             !line.is_centered &&
+            !(imageMode && line.is_partial) &&
             line.words.length > 0,
         ),
-      [filtered],
+      [filtered, imageMode],
     );
 
     if (status === "error") {
@@ -840,12 +841,17 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       if (line.words.length === 0) return null;
 
       const groups = groupWordsForJustification(line.words);
+      // Image exports only contain part of a mushaf line. Justifying those
+      // partial lines stretches a few words across the full width, so center
+      // them instead while keeping complete lines flush.
+      const isCenteredLine =
+        line.is_centered || (imageMode && !!line.is_partial);
 
       return (
         <div
           key={line.line_number}
           data-quran-line={line.line_number}
-          data-line-centered={line.is_centered ? "true" : "false"}
+          data-line-centered={isCenteredLine ? "true" : "false"}
           className={
             imageMode
               ? `${imageLinePaddingClass} mb-1 leading-relaxed`
@@ -856,11 +862,11 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             display: "flex",
             direction: "rtl",
             alignItems: "baseline",
-            justifyContent: line.is_centered ? "center" : "space-between",
+            justifyContent: isCenteredLine ? "center" : "space-between",
             whiteSpace: "nowrap",
             lineHeight,
             gap: pageFontActive ? 0 : "0.25em",
-            ...(line.is_centered && hasFlushLines
+            ...(isCenteredLine && hasFlushLines
               ? { contain: "inline-size" as const }
               : {}),
           }}

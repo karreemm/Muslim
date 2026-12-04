@@ -76,7 +76,6 @@ export default function GenerateAyahImage() {
     paletteHue,
     imageTheme,
     isLoadingAyah,
-    showPageNumber,
     showWebsiteAttribution,
     ayahData,
     appliedAyahData,
@@ -96,7 +95,6 @@ export default function GenerateAyahImage() {
     setShowAyahDropdown,
     setImageTheme,
     selectPalettePreset,
-    setShowPageNumber,
     setShowWebsiteAttribution,
     setFontReadyForExport,
     incrementBefore,
@@ -239,13 +237,10 @@ export default function GenerateAyahImage() {
             title={t("generateAyahImage.paletteTitle")}
             presetsTitle={t("generateAyahImage.palettePredefined")}
             detailsTitle={t("generateAyahImage.imageDetailsTitle")}
-            pageNumberTitle={t("generateAyahImage.pageNumberTitle")}
             websiteAttributionTitle={t("generateAyahImage.websiteAttributionTitle")}
             websiteAttributionHelper={t("generateAyahImage.websiteAttributionHelper")}
             selectedMode={paletteMode}
-            showPageNumber={showPageNumber}
             showWebsiteAttribution={showWebsiteAttribution}
-            onShowPageNumberChange={setShowPageNumber}
             onShowWebsiteAttributionChange={setShowWebsiteAttribution}
             onSelectPreset={selectPalettePreset}
           />
@@ -287,7 +282,6 @@ export default function GenerateAyahImage() {
             paletteMode={paletteMode}
             paletteHue={paletteHue}
             imageTheme={imageTheme}
-            showPageNumber={showPageNumber}
             showWebsiteAttribution={showWebsiteAttribution}
             isLoading={isLoadingAyah}
             previewRef={previewRef}
@@ -312,7 +306,6 @@ export default function GenerateAyahImage() {
           paletteMode={paletteMode}
           paletteHue={paletteHue}
           imageTheme={imageTheme}
-          showPageNumber={showPageNumber}
           showWebsiteAttribution={showWebsiteAttribution}
           isLoading={isLoadingAyah}
           previewRef={exportPreviewRef}

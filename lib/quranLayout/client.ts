@@ -282,7 +282,7 @@ export function filterQuranPage(
 
     const words = line.words.filter((word) => wordMatchesFilter(word, filter));
     if (words.length === 0) continue;
-    lines.push({ ...line, words });
+    lines.push({ ...line, words, is_partial: words.length < line.words.length });
   }
 
   const words = lines.flatMap((line) => line.words);
