@@ -98,15 +98,21 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
 
       claim("listen");
 
-      if (audio.src !== next.url) {
+      const sourceChanged = audio.src !== next.url;
+      if (sourceChanged) {
         audio.src = next.url;
         audio.load();
+        setCurrentTime(0);
+        setDuration(0);
+      } else {
+        // Re-opening the same surah must not wipe the loaded metadata. The
+        // element has not reloaded, so no new loadedmetadata event will fire.
+        setCurrentTime(audio.currentTime || 0);
+        setDuration(audio.duration || 0);
       }
       audio.playbackRate = playbackRate;
 
       setTrack(next);
-      setCurrentTime(0);
-      setDuration(0);
 
       if (autoplay) {
         void audio.play().catch(() => setIsPlaying(false));

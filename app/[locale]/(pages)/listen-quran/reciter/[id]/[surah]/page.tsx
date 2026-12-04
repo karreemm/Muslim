@@ -23,7 +23,6 @@ import {
   IconChevronRight,
   IconHeart,
   IconHeartFilled,
-  IconMicrophone,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
@@ -146,13 +145,7 @@ export default function ListenSurahPage() {
 
         <div
           className={`flex min-h-screen flex-1 flex-col transition-all duration-300 ${
-            isSidebarExpanded
-              ? isArabic
-                ? "pr-16 lg:pr-80"
-                : "pl-16 lg:pl-80"
-              : isArabic
-                ? "pr-16"
-                : "pl-16"
+            isSidebarExpanded ? (isArabic ? "pr-16 lg:pr-80" : "pl-16 lg:pl-80") : ""
           }`}
         >
           <div className="flex flex-1 flex-col items-center justify-center px-3 py-6 sm:px-6 sm:py-10">
@@ -184,7 +177,6 @@ export default function ListenSurahPage() {
                     </h1>
 
                     <div className="mt-2 flex items-center justify-center gap-2 text-muted-foreground sm:mt-4">
-                      <AppIcon icon={IconMicrophone} className="text-xs sm:text-sm" />
                       <p className="text-sm sm:text-base md:text-lg">
                         {t("listenQuran.player.reciterTitle", { name: reciterName })}
                       </p>

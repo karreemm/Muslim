@@ -75,7 +75,7 @@ export default function ReciterPickerList({
         </label>
       </div>
 
-      <div className={`${maxHeightClass} overflow-y-auto py-1`}>
+      <div className={`${maxHeightClass} overflow-y-auto overscroll-contain py-1`}>
         {filtered.map((reciter) => {
           const isSelected = reciter.id === reciterId;
           return (

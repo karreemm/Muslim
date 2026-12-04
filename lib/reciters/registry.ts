@@ -10,6 +10,7 @@ export interface ReciterRecord {
   sources: {
     everyAyah: string[];
     mp3quran: number[];
+    listenEditionId?: string;
   };
 }
 
@@ -96,6 +97,20 @@ export function getReciterAliases(
   const record = typeof reciter === "string" ? getReciterById(reciter) : reciter;
   if (!record) return [];
   return locale === "ar" ? record.aliasesAr : record.aliasesEn;
+}
+
+/** Preferred mp3Quran edition for opening a canonical reciter's listen page. */
+export function getListenEditionId(
+  reciter: ReciterRecord | string | null | undefined,
+): string | undefined {
+  const record = typeof reciter === "string" ? getReciterById(reciter) : reciter;
+  return record?.sources.listenEditionId;
+}
+
+export function getListenEditionIdByEveryAyahId(
+  everyAyahId: string | null | undefined,
+): string | undefined {
+  return getListenEditionId(getReciterByEveryAyahId(everyAyahId));
 }
 
 /**

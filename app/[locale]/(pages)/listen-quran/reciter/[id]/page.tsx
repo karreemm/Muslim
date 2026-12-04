@@ -11,6 +11,7 @@ import ListenNavbar from "@/components/listen/ListenNavbar";
 import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
 import { surahNames } from "@/constants/quranData";
 import { localizePath } from "@/lib/i18n";
+import { matchesSearchTokens } from "@/utils/helpers";
 import {
   availableSurahs,
   editionReciterName,
@@ -93,14 +94,12 @@ export default function ListenReciterPage() {
   }
 
   const surahs = availableSurahs(edition);
-  const needle = query.trim().toLowerCase();
-  const visibleSurahs = needle
+  const visibleSurahs = query.trim()
     ? surahs.filter((surahNumber) => {
         const meta = surahNames[surahNumber - 1];
-        return (
-          String(surahNumber).includes(needle) ||
-          meta?.en.toLowerCase().includes(needle) ||
-          meta?.ar.includes(query.trim())
+        return matchesSearchTokens(
+          `${surahNumber} ${meta?.ar ?? ""} ${meta?.en ?? ""}`,
+          query,
         );
       })
     : surahs;

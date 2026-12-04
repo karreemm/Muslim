@@ -8,8 +8,10 @@ import PlayerMobileControls, {
 export interface PlayerShellInfo {
   title: string;
   subtitle: React.ReactNode;
-  badge?: string;
-  mobileBadge?: string;
+  href?: string;
+  onClick?: () => void;
+  subtitleHref?: string;
+  subtitleOnClick?: () => void;
 }
 
 interface PlayerShellProps {
@@ -53,7 +55,10 @@ export default function PlayerShell({
               mobile
               title={info.title}
               subtitle={info.subtitle}
-              badge={info.mobileBadge}
+              href={info.href}
+              onClick={info.onClick}
+              subtitleHref={info.subtitleHref}
+              subtitleOnClick={info.subtitleOnClick}
             />
           </div>
           <PlayerMobileControls {...mobileControls} />
@@ -61,7 +66,14 @@ export default function PlayerShell({
 
         <div className="relative hidden items-center justify-between gap-4 md:flex">
           <div className="min-w-0 flex-1 pe-4">
-            <PlayerInfo title={info.title} subtitle={info.subtitle} badge={info.badge} />
+            <PlayerInfo
+              title={info.title}
+              subtitle={info.subtitle}
+              href={info.href}
+              onClick={info.onClick}
+              subtitleHref={info.subtitleHref}
+              subtitleOnClick={info.subtitleOnClick}
+            />
           </div>
 
           <div
