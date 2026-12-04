@@ -1,23 +1,25 @@
 import {
   IconBookmarkFilled,
-  IconBooks,
   IconClock,
   IconCompass,
-  IconGift,
   IconHeadphones,
   IconHeartFilled,
   IconHome,
   IconLayoutGrid,
-  IconListNumbers,
   IconPhoto,
-  IconPray,
   IconRadio,
   IconSearch,
-  IconSeedling,
   type Icon as TablerIcon,
 } from "@tabler/icons-react";
 
 import IconQuranStand from "@/components/icons/IconQuranStand";
+import { DuaNavIcon } from "@/components/icons/DuaIcon";
+import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
+import {
+  CreateSadaqahIcon,
+  MySadaqatIcon,
+} from "@/components/icons/SadaqahIcons";
+import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 
 export type NavDestinationId =
   | "home"
@@ -121,7 +123,7 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
   {
     id: "adhkar",
     href: "/azkar",
-    icon: IconPray,
+    icon: DuaNavIcon,
     labelKey: "navbar.azkar",
     descriptionKey: "navbar.descriptions.azkar",
     group: "worship",
@@ -130,7 +132,7 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
   {
     id: "hadith",
     href: "/read-hadith",
-    icon: IconBooks,
+    icon: SalawatNavIcon,
     labelKey: "navbar.hadith",
     descriptionKey: "navbar.descriptions.hadith",
     group: "worship",
@@ -166,7 +168,7 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
   {
     id: "tasbih",
     href: "/tasbeeh",
-    icon: IconListNumbers,
+    icon: SebhaNavIcon,
     labelKey: "navbar.tasbeeh",
     descriptionKey: "navbar.descriptions.tasbeeh",
     group: "tools",
@@ -175,7 +177,7 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
   {
     id: "sadaqa",
     href: "/sadaqa-garya",
-    icon: IconSeedling,
+    icon: CreateSadaqahIcon,
     labelKey: "navbar.sadaqaGarya",
     descriptionKey: "navbar.descriptions.sadaqaGarya",
     group: "tools",
@@ -202,7 +204,7 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
   {
     id: "my-sadaqat",
     href: "/sadaqat",
-    icon: IconGift,
+    icon: MySadaqatIcon,
     labelKey: "navbar.yourSadaqat",
     descriptionKey: "navbar.descriptions.yourSadaqat",
     group: "saved",
