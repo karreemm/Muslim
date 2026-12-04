@@ -84,6 +84,7 @@ export default function ListenSurahPage() {
         styleEn: edition.styleEn,
         surahNameAr: meta.ar,
         surahNameEn: meta.en,
+        durationSeconds: edition.durationOverrides?.[String(surahNumber)],
       },
       true,
     );

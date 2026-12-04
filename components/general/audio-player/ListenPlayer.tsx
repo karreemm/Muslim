@@ -183,6 +183,7 @@ function ListenModePlayer() {
         styleEn: edition.styleEn,
         surahNameAr: meta.ar,
         surahNameEn: meta.en,
+        durationSeconds: edition.durationOverrides?.[String(track.surah)],
       },
       isPlaying,
     );

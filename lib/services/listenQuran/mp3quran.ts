@@ -18,6 +18,7 @@ export interface Mp3QuranEdition {
   styleEn: string;
   server: string;
   surahTotal: number;
+  durationOverrides?: Record<string, number>;
   surahList: number[];
   status: string;
   notes: string;

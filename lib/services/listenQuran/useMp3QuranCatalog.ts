@@ -10,7 +10,7 @@ let catalogPromise: Promise<Mp3QuranCatalog> | null = null;
 
 export function loadMp3QuranCatalog(): Promise<Mp3QuranCatalog> {
   if (!catalogPromise) {
-    catalogPromise = fetch(MP3QURAN_CATALOG_PATH, { cache: "force-cache" })
+    catalogPromise = fetch(MP3QURAN_CATALOG_PATH, { cache: "no-cache" })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Catalogue request failed: ${response.status}`);
