@@ -106,7 +106,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   placeholder={t("listenQuran.sidebar.searchPlaceholder")}
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full rounded-xl border border-input bg-card py-2 ps-9 pe-3 text-foreground outline-none transition-all placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+                  className="w-full rounded-xl border border-input bg-card py-2 ps-9 pe-3 text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary"
                   aria-label={t("listenQuran.sidebar.searchPlaceholder")}
                 />
               </div>

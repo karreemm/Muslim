@@ -38,9 +38,9 @@ export default function QuranNavbar({
               <AppIcon icon={IconSearch} className="text-muted-foreground text-sm" />
             </div>
             <input
-              className="w-full rounded-2xl bg-card border border-border text-foreground py-3 pl-11 pr-4 
+              className="w-full rounded-2xl bg-card border border-border text-foreground py-3 pl-11 pr-4 outline-none
                 placeholder:text-muted-foreground/60 
-                focus:border-primary/50 focus:ring-2 focus:ring-primary/20 
+                focus:border-primary 
                 transition-all duration-300 hover:border-border/80"
               placeholder={t("readQuran.sidebar.title")}
               type="search"

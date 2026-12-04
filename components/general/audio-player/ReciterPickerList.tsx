@@ -94,7 +94,7 @@ export default function ReciterPickerList({
             autoFocus={autoFocus}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("listenQuran.player.searchReciter")}
-            className="w-full rounded-xl border border-border/60 bg-background/70 py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-xl border border-border/60 bg-background/70 py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
           />
         </label>
       </div>

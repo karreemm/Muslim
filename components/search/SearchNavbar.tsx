@@ -62,9 +62,9 @@ export default function SearchNavbar({
                 value={search.value}
                 onChange={(event) => search.onChange(event.target.value)}
                 placeholder={search.placeholder}
-                className={`surface-card w-full py-3 ps-11 ${
+                className={`surface-card w-full py-3 ps-11 outline-none ${
                   onSubmit ? "pe-12" : "pe-4"
-                } text-foreground placeholder:text-muted-foreground/60 transition-all duration-300 hover:border-border/80 focus:border-primary/50 focus:ring-2 focus:ring-primary/20`}
+                } text-foreground placeholder:text-muted-foreground/60 transition-all duration-300 hover:border-border/80 focus:border-primary`}
               />
               {onSubmit ? (
                 <button
