@@ -5,8 +5,15 @@ import Link from "@/components/i18n/LocalizedLink";
 
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
 import { hidePopover, showPopover } from "@/utils/helpers";
-import { IconArrowLeft, IconArrowRight, IconPlayerPlay } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconPlayerPlay,
+} from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import IconPageDouble from "@/components/icons/IconPageDouble";
+import IconPageSingle from "@/components/icons/IconPageSingle";
+import type { QuranPagesPerView } from "@/hooks/readQuran/useQuranPagesPerView";
 
 type NeighborNav = {
   href: string;
@@ -25,6 +32,10 @@ interface QuranReadingControlsProps {
   previous?: NeighborNav;
   next?: NeighborNav;
   playVariant?: "primary" | "accent";
+  pagesPerView?: QuranPagesPerView;
+  onPagesPerViewChange?: (value: QuranPagesPerView) => void;
+  onePageLabel?: string;
+  twoPagesLabel?: string;
 }
 
 export default function QuranReadingControls({
@@ -38,6 +49,10 @@ export default function QuranReadingControls({
   previous,
   next,
   playVariant = "primary",
+  pagesPerView,
+  onPagesPerViewChange,
+  onePageLabel = "",
+  twoPagesLabel = "",
 }: QuranReadingControlsProps) {
   const mainNavbarOffset = useMainNavbarOffset();
   const controlsRef = useRef<HTMLDivElement>(null);
@@ -74,7 +89,7 @@ export default function QuranReadingControls({
       className="sticky z-40 w-full border-b border-border bg-background/80 backdrop-blur-xl transition-[top] duration-300 ease-out"
       style={{ top: `${mainNavbarOffset}px` }}
     >
-      <div className="w-[92%] max-w-7xl mx-auto pt-10 pb-4 lg:py-4">
+      <div className="mx-auto w-[calc(100%_-_2rem)] max-w-7xl pt-10 pb-4 lg:py-4">
         <div className="flex items-center justify-between">
           <div className="flex-1">
             {previous && (
@@ -112,6 +127,43 @@ export default function QuranReadingControls({
               <AppIcon icon={IconPlayerPlay} className="text-base sm:text-lg" />
               <span className="hidden lg:inline-block">{playLabel}</span>
             </button>
+
+            {pagesPerView !== undefined && onPagesPerViewChange ? (
+              <div
+                role="group"
+                aria-label={`${onePageLabel} / ${twoPagesLabel}`}
+                className="hidden items-center gap-0.5 rounded-xl border border-border/60 bg-card p-1 lg:flex"
+              >
+                <button
+                  type="button"
+                  onClick={() => onPagesPerViewChange(1)}
+                  aria-pressed={pagesPerView === 1}
+                  aria-label={onePageLabel}
+                  title={onePageLabel}
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+                    pagesPerView === 1
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                  }`}
+                >
+                  <IconPageSingle size="1em" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onPagesPerViewChange(2)}
+                  aria-pressed={pagesPerView === 2}
+                  aria-label={twoPagesLabel}
+                  title={twoPagesLabel}
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${
+                    pagesPerView === 2
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                  }`}
+                >
+                  <IconPageDouble size="1em" />
+                </button>
+              </div>
+            ) : null}
           </div>
 
           <div className="flex flex-1 justify-end">

@@ -30,6 +30,11 @@ export const ThemeScript = () => {
     // Keep the UA canvas (and form controls) in sync before the first paint.
     root.style.colorScheme = isDark ? 'dark' : 'light';
 
+    // Reader layout preference. Set before paint so a saved single-page view
+    // does not flash as a two-page spread while React hydrates.
+    root.dataset.quranPages =
+      localStorage.getItem('${STORAGE_KEYS.quranPagesPerView}') === '1' ? '1' : '2';
+
     // ── Palette ───────────────────────────────────
     // Defaults come from paletteEngine; keep this aligned with PaletteContext.
     var storedPalette = localStorage.getItem('${STORAGE_KEYS.palette}') || '${DEFAULT_PALETTE}';

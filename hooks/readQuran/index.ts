@@ -7,6 +7,11 @@ export { useAyahAudio } from "./useAyahAudio";
 export { useAyahPopover } from "./useAyahPopover";
 export { useQuranPages } from "./useQuranPages";
 export { useContainerFontSize } from "./useContainerFontSize";
+export {
+  useQuranPagesPerView,
+  type QuranPagesPerView,
+} from "./useQuranPagesPerView";
+export { useQuranReaderLayout } from "./useQuranReaderLayout";
 export type {
   QuranWord,
   QuranVerse,

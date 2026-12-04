@@ -906,7 +906,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
         className={`w-full flex flex-col items-center relative ${
           imageMode
             ? "h-full max-w-none justify-start py-0 px-0 bg-transparent border-0 shadow-none mb-0 backdrop-blur-none"
-            : "max-w-[800px] justify-center py-6 bg-card/40 rounded-2xl border border-border/50 shadow-lg shadow-primary/5 mb-6 backdrop-blur-sm"
+            : "max-w-[800px] justify-start py-6 bg-card/40 rounded-2xl border border-border/50 shadow-lg shadow-primary/5 mb-6 backdrop-blur-sm"
         }`}
         style={{
           direction: "rtl",
@@ -919,7 +919,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
         <div
           ref={contentRef}
           className={`relative z-10 w-full ${
-            imageMode ? "h-full max-w-none" : "max-w-[800px]"
+            imageMode ? "h-full max-w-none" : "flex max-w-[800px] flex-1 flex-col"
           }`}
           style={{
             fontFamily: pageFontActive
@@ -967,10 +967,11 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
 
           {pageNumber && showPageNumber && (
             <div
+              data-quran-page-number=""
               className={`font-medium w-full text-center ${
                 imageMode
                   ? "mt-2 pt-2 border-t border-border/20"
-                  : "mt-6 pt-4 border-t border-border/30"
+                  : "mt-auto pt-4 border-t border-border/30"
               } ${forcePrimaryText ? "" : "text-muted-foreground"}`}
               style={{
                 fontSize: "clamp(8px, 0.34em, 24px)",

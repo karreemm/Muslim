@@ -12,10 +12,13 @@ import { useQuranSeek } from "@/hooks/readQuran/useQuranSeek";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
+import { cn } from "@/components/ui/cn";
+import type { QuranPagesPerView } from "@/hooks/readQuran/useQuranPagesPerView";
 
 interface QuranMultiPageRendererProps {
   pageNumbers: number[];
   surahNumber: number;
+  pagesPerView: QuranPagesPerView;
   fontSize: number;
   lineHeight: number;
   highlightedAyahNumber?: number;
@@ -31,6 +34,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
   ({
     pageNumbers,
     surahNumber,
+    pagesPerView,
     fontSize,
     lineHeight,
     highlightedAyahNumber = 0,
@@ -59,6 +63,8 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       target: effectiveSeekTarget,
       pending: highlightedAyahNumber > 0 && indexLoading && !isAudioSeek,
       hold: isQuerySeek,
+      smooth: effectiveSeekTarget?.smooth === true,
+      alignToTop: effectiveSeekTarget?.alignToTop === true,
     });
     const {
       surahNumber: audioSurahNumber,
@@ -127,9 +133,23 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       if (!effectiveSeekTarget) return new Set<number>();
       const targetIndex = sortedPageNumbers.indexOf(effectiveSeekTarget.page);
       if (targetIndex === -1) return new Set<number>();
-      // A far audio seek only needs the target page to render; mounting its
-      // neighbours up front makes the jump block the player for much longer.
-      if (isAudioSeek) return new Set([effectiveSeekTarget.page]);
+      // Smooth player seeks need the target row and the row above mounted so
+      // their real heights are known; otherwise those pages mount after the
+      // glide and shift the ayah under the header.
+      if (isAudioSeek) {
+        if (effectiveSeekTarget.smooth) {
+          return new Set(
+            [
+              sortedPageNumbers[targetIndex - 2],
+              sortedPageNumbers[targetIndex - 1],
+              sortedPageNumbers[targetIndex],
+              sortedPageNumbers[targetIndex + 1],
+              sortedPageNumbers[targetIndex + 2],
+            ].filter((page): page is number => page !== undefined),
+          );
+        }
+        return new Set([effectiveSeekTarget.page]);
+      }
       return new Set(
         [
           sortedPageNumbers[targetIndex - 1],
@@ -138,6 +158,8 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
         ].filter((page): page is number => page !== undefined),
       );
     }, [effectiveSeekTarget, sortedPageNumbers, isAudioSeek]);
+
+    const useTwoColumns = pagesPerView === 2 && sortedPageNumbers.length > 1;
 
     const pageFilter = useMemo(
       () => ({ kind: "surah" as const, surahNumber }),
@@ -166,7 +188,11 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
     return (
       <div
         ref={containerRef}
-        className="flex flex-col gap-8 w-full items-center"
+        dir="rtl"
+        className={cn(
+          "quran-pages-grid grid w-full gap-8",
+          useTwoColumns ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1",
+        )}
         style={{ overflowAnchor: "none" }}
       >
         {sortedPageNumbers.map((pageNumber) => (

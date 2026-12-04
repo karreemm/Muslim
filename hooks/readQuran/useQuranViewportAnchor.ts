@@ -62,7 +62,6 @@ export function useQuranViewportAnchor(
     if (restoringRef.current || typeof window === "undefined") return;
 
     const headerBottom = getHeaderBottom();
-    const x = window.innerWidth / 2;
     let element: HTMLElement | null = null;
 
     if (preferredAnchorId) {
@@ -73,15 +72,21 @@ export function useQuranViewportAnchor(
     }
 
     // A couple of hit tests is far cheaper than scanning every ayah node on
-    // every scroll frame.
+    // every scroll frame. Sample both columns because the center of a
+    // two-page spread is the gutter.
     let pageFallback: HTMLElement | null = null;
     for (const y of [headerBottom + 12, headerBottom + 64, window.innerHeight / 2]) {
       if (element) break;
-      const hit = anchorFromPoint(x, Math.min(y, window.innerHeight - 1));
-      if (!hit) continue;
-      if (hit.id.startsWith("ayah-")) {
-        element = hit;
-      } else {
+      for (const ratio of [0.75, 0.5, 0.25]) {
+        const hit = anchorFromPoint(
+          window.innerWidth * ratio,
+          Math.min(y, window.innerHeight - 1),
+        );
+        if (!hit) continue;
+        if (hit.id.startsWith("ayah-")) {
+          element = hit;
+          break;
+        }
         pageFallback ??= hit;
       }
     }
@@ -98,7 +103,12 @@ export function useQuranViewportAnchor(
 
   const restoreAnchor = useCallback(() => {
     const anchor = lastAnchorRef.current;
-    if (!anchor || typeof window === "undefined") return;
+    if (!anchor || typeof window === "undefined") {
+      // Do not leave the capture flag stuck when an early resize/observer
+      // fires before the first anchor has been measured.
+      restoringRef.current = false;
+      return;
+    }
 
     restoringRef.current = true;
     for (const timer of timersRef.current) window.clearTimeout(timer);
@@ -195,6 +205,9 @@ export function useQuranViewportAnchor(
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
       for (const timer of timersRef.current) window.clearTimeout(timer);
       timersRef.current = [];
+      // Re-subscribing (for example when a deep-link anchor becomes known)
+      // must not leave the capture loop permanently paused.
+      restoringRef.current = false;
     };
   }, [containerRef, restoreAnchor, updateVisibleAnchor]);
 

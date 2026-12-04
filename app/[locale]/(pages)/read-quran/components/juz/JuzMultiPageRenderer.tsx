@@ -13,11 +13,14 @@ import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
 import type { JuzVerseRange } from "@/lib/quranLayout/types";
+import { cn } from "@/components/ui/cn";
+import type { QuranPagesPerView } from "@/hooks/readQuran/useQuranPagesPerView";
 
 interface JuzMultiPageRendererProps {
   pageNumbers: number[];
   juzNumber: number;
   verseRanges: JuzVerseRange[];
+  pagesPerView: QuranPagesPerView;
   fontSize: number;
   lineHeight: number;
   prependSurahHeaders?: { surahNumber: number }[];
@@ -33,6 +36,7 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
     pageNumbers,
     juzNumber,
     verseRanges,
+    pagesPerView,
     fontSize,
     lineHeight,
     prependSurahHeaders,
@@ -44,7 +48,12 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
       pageNumbers,
     });
     // Juz pages have no ?ayah deep links, so audio seeks never cover the page.
-    const seekSettled = useQuranSeek({ target: seekTarget, hold: false });
+    const seekSettled = useQuranSeek({
+      target: seekTarget,
+      hold: false,
+      smooth: seekTarget?.smooth === true,
+      alignToTop: seekTarget?.alignToTop === true,
+    });
     const {
       surahNumber: audioSurahNumber,
       activeAyahIndex: audioAyahIndex,
@@ -112,8 +121,23 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
       if (!seekTarget) return new Set<number>();
       const targetIndex = sortedPageNumbers.indexOf(seekTarget.page);
       if (targetIndex === -1) return new Set<number>();
+
+      if (seekTarget.smooth) {
+        return new Set(
+          [
+            sortedPageNumbers[targetIndex - 2],
+            sortedPageNumbers[targetIndex - 1],
+            sortedPageNumbers[targetIndex],
+            sortedPageNumbers[targetIndex + 1],
+            sortedPageNumbers[targetIndex + 2],
+          ].filter((page): page is number => page !== undefined),
+        );
+      }
+
       return new Set([seekTarget.page]);
     }, [seekTarget, sortedPageNumbers]);
+
+    const useTwoColumns = pagesPerView === 2 && sortedPageNumbers.length > 1;
 
     const pageFilter = useMemo(
       () => ({ kind: "juz" as const, verseRanges }),
@@ -140,8 +164,12 @@ const JuzMultiPageRenderer: React.FC<JuzMultiPageRendererProps> = memo(
     return (
       <div
         ref={containerRef}
-        className="flex flex-col gap-8 w-full items-center"
-        style={{ direction: "rtl", overflowAnchor: "none" }}
+        dir="rtl"
+        className={cn(
+          "quran-pages-grid grid w-full gap-8",
+          useTwoColumns ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1",
+        )}
+        style={{ overflowAnchor: "none" }}
       >
         {sortedPageNumbers.map((pageNumber) => (
           <QuranPageSlot
