@@ -1,5 +1,16 @@
-import Loading from "../../../../components/general/Loading";
+import { PageShell } from "@/components/ui/PageShell";
+import {
+  NextPrayerCardSkeleton,
+  PrayerTimesGridSkeleton,
+} from "./components/PrayerTimesSkeletons";
 
 export default function LoadingPage() {
-  return <Loading />;
+  return (
+    <PageShell width="medium">
+      <div className="section-stack">
+        <NextPrayerCardSkeleton />
+        <PrayerTimesGridSkeleton />
+      </div>
+    </PageShell>
+  );
 }

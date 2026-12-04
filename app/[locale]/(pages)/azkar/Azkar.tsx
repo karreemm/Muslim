@@ -12,7 +12,7 @@ import { toArabicNumber } from "@/utils/helpers";
 import { CategoryCardSkeleton } from "./components/CategoryCardSkeleton";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import {
   IconAlarm,
@@ -87,7 +87,7 @@ export default function AzkarCategoriesPage() {
       <PageHeader
         title={t("azkar.title")}
         subtitle={t("azkar.subtitle")}
-        quote={<PageQuote quote={ROUTE_QUOTES.azkar} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.azkar} />}
       />
 
       {countsLoading ? (

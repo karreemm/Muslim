@@ -8,7 +8,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { BookCardSkeleton } from "./components/BookCardSkeleton";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { IconArrowRight, IconBook2, IconStack2 } from "@tabler/icons-react";
@@ -33,7 +33,7 @@ export default function ReadHadithPage() {
       <PageHeader
         title={t("hadith.title")}
         subtitle={t("hadith.subtitle")}
-        quote={<PageQuote quote={ROUTE_QUOTES.hadith} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.hadith} />}
       />
 
       {loading ? (

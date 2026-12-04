@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { SHOW_ROUTE_QUOTES } from "../../constants/routeQuotes";
+
 const routes = [
   "",
   "/read-quran",
@@ -135,7 +137,7 @@ for (const locale of ["en", "ar"]) {
           expect(subtitle.length, "page title must have a subtitle").toBeGreaterThan(0);
         }
 
-        if (quoteRoutes.includes(route) && !sadaqaUnavailable) {
+        if (SHOW_ROUTE_QUOTES && quoteRoutes.includes(route) && !sadaqaUnavailable) {
           const quoteFont = await page
             .locator("figure blockquote")
             .first()
@@ -197,6 +199,7 @@ for (const locale of ["en", "ar"]) {
     });
 
     test("page quotes use the mushaf page font", async ({ page }) => {
+      test.skip(!SHOW_ROUTE_QUOTES, "route quotes are disabled in code");
       await page.goto(`/${locale}/read-quran`, { waitUntil: "domcontentloaded" });
       const ayah = page.locator("figure blockquote span.inline-block").first();
       await expect(ayah).toBeVisible({ timeout: 20_000 });
@@ -299,7 +302,11 @@ test.describe("page spacing", () => {
       const spacing = await page.evaluate(footerGap);
       expect(spacing, `${route || "/"} must use PageShell`).not.toBeNull();
       expect(spacing?.gap, `${route || "/"} footer gap`).toBeGreaterThanOrEqual(48);
-      expect(spacing?.gap, `${route || "/"} footer gap`).toBeLessThanOrEqual(160);
+      // Prayer times loses the route-verse block when quotes are hidden, so it
+      // has a slightly larger natural gap above the footer.
+      const maxGap =
+        route === "/prayer-times" && !SHOW_ROUTE_QUOTES ? 220 : 160;
+      expect(spacing?.gap, `${route || "/"} footer gap`).toBeLessThanOrEqual(maxGap);
     }
   });
 });

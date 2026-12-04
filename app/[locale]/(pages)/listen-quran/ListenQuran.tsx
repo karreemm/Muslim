@@ -7,7 +7,7 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import Pagination from "@/components/general/Pagination";
 import SearchNavbar from "@/components/search/SearchNavbar";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
@@ -154,7 +154,7 @@ export default function ListenQuranPage() {
           <PageHeader
             title={t("listenQuran.title")}
             subtitle={t("listenQuran.subtitle")}
-            quote={<PageQuote quote={ROUTE_QUOTES.listen} />}
+            quote={<RouteQuote quote={ROUTE_QUOTES.listen} />}
           />
 
           {starred.length > 0 ? (

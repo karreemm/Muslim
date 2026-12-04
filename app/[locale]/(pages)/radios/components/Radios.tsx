@@ -6,7 +6,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { useRadioPlayer } from "@/hooks/radio";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import SearchNavbar from "@/components/search/SearchNavbar";
 import {
@@ -156,7 +156,7 @@ export default function Radios() {
         <PageHeader
           title={t("radio.title")}
           subtitle={t("radio.subtitle")}
-          quote={<PageQuote quote={ROUTE_QUOTES.radios} />}
+          quote={<RouteQuote quote={ROUTE_QUOTES.radios} />}
         />
 
         {starredStations.length > 0 ? (

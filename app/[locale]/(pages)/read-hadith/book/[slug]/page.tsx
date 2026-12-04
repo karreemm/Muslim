@@ -11,7 +11,7 @@ import { ChapterCardSkeleton } from "../../components/ChapterCardSkeleton";
 
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { IconArrowRight, IconBook2, IconListNumbers } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -57,7 +57,7 @@ export default function BookChaptersPage() {
         subtitle={t("hadith.book.chaptersOf", {
           book: (language === "en" ? book?.name_en : book?.name_ar) ?? "",
         })}
-        quote={<PageQuote quote={ROUTE_QUOTES.hadithBook} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.hadithBook} />}
       />
 
       {searchQuery && !loading && (

@@ -2,6 +2,13 @@
 // data/searchQuran/quran-index.json (6,236 ayahs) and the Quran.com v4 API
 // (code_v2 + page); do not edit by hand.
 
+/**
+ * Code-only switch for the Quran verse shown at the top of routes.
+ * Change this value and rebuild to show or hide verses everywhere.
+ * Deliberately not exposed to users.
+ */
+export const SHOW_ROUTE_QUOTES = false;
+
 export type RouteQuote = {
   /** Uthmani text, used until the page font is ready. */
   text: string;

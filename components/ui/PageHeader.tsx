@@ -6,7 +6,6 @@ export type PageHeaderProps = {
   icon?: React.ReactNode;
   align?: "left" | "center";
   className?: string;
-  /** Optional Quran quote rendered under the subtitle. */
   quote?: React.ReactNode;
 };
 
@@ -26,6 +25,7 @@ export function PageHeader({
         className,
       )}
     >
+      {quote}
       {icon ? (
         <div
           className={cn(
@@ -40,7 +40,6 @@ export function PageHeader({
       {subtitle ? (
         <p className="mt-3 text-sm text-muted-foreground md:text-base">{subtitle}</p>
       ) : null}
-      {quote}
     </header>
   );
 }

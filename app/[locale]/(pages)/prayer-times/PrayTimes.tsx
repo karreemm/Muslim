@@ -12,11 +12,14 @@ import { useUserLocation } from "@/hooks/general/useUserLocation";
 import PrayerTimesHeader from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader";
 import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
 import PrayerTimesGrid from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesGrid";
-import Loading from "@/components/general/Loading";
+import {
+  NextPrayerCardSkeleton,
+  PrayerTimesGridSkeleton,
+} from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesSkeletons";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { findNearestGovernorate } from "@/lib/location";
 import { PageShell } from "@/components/ui/PageShell";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 
 const prayerNames = {
@@ -41,6 +44,7 @@ const PrayerTimes: React.FC = () => {
     }),
   );
   const manualSelectionRef = useRef(false);
+  const [locationCheckDone, setLocationCheckDone] = useState(false);
 
   useEffect(() => {
     writeJSON(STORAGE_KEYS.selectedGovernorate, selectedGovernorate);
@@ -51,6 +55,7 @@ const PrayerTimes: React.FC = () => {
       typeof navigator === "undefined" ||
       typeof navigator.permissions?.query !== "function"
     ) {
+      setLocationCheckDone(true);
       return;
     }
 
@@ -58,17 +63,21 @@ const PrayerTimes: React.FC = () => {
     navigator.permissions
       .query({ name: "geolocation" })
       .then((status) => {
+        if (cancelled) return;
+
         if (
-          !cancelled &&
           status.state === "granted" &&
           !manualSelectionRef.current &&
           !location
         ) {
           requestLocation();
         }
+
+        setLocationCheckDone(true);
       })
       .catch(() => {
         // Permission state is unavailable; the explicit action still works.
+        if (!cancelled) setLocationCheckDone(true);
       });
 
     return () => {
@@ -115,13 +124,6 @@ const PrayerTimes: React.FC = () => {
   const { nextPrayer, currentPrayer, isCurrentWindow, timeRemaining, elapsedTime } =
     useNextPrayer(rawPrayerTimes);
 
-  if (prayerTimesLoading)
-    return (
-      <div className="w-full min-h-screen flex flex-col items-center justify-center bg-background">
-        <Loading />
-      </div>
-    );
-
   if (prayerTimesError)
     return (
       <div className="w-full min-h-screen flex items-center justify-center bg-background">
@@ -151,6 +153,12 @@ const PrayerTimes: React.FC = () => {
   const locationName = usingGpsLocation
     ? (nearestGovernorate?.[language] ?? t("prayerTimes.currentLocation"))
     : selectedGovernorate[language];
+  // Keep skeletons until the permission check and any resulting location
+  // request are resolved, then until the matching prayer times are fetched.
+  const locationPending =
+    !locationCheckDone || locationStatus === "requesting";
+  const showSkeletons =
+    locationPending || prayerTimesLoading || !prayerTimes;
 
   return (
     <PageShell
@@ -164,33 +172,38 @@ const PrayerTimes: React.FC = () => {
         </>
       }
     >
-      {prayerTimes && (
+      <RouteQuote quote={ROUTE_QUOTES.prayer} className="mb-6 mt-0" />
+
+      <PrayerTimesHeader
+        title={t("prayerTimes.title")}
+        language={language}
+        selectedGovernorate={selectedGovernorate}
+        onGovernorateChange={(governorate) => {
+          manualSelectionRef.current = true;
+          setSelectedGovernorate(governorate);
+        }}
+        hijriDate={
+          language === "en" ? formattedDates.hijri.en : formattedDates.hijri.ar
+        }
+        gregorianDate={
+          language === "en"
+            ? formattedDates.gregorian.en
+            : formattedDates.gregorian.ar
+        }
+        locationName={locationName}
+        usingGpsLocation={usingGpsLocation}
+        locationStatus={locationStatus}
+        locationError={locationError}
+        onRequestLocation={requestLocation}
+      />
+
+      {showSkeletons || !prayerTimes ? (
         <>
-          <PrayerTimesHeader
-            title={t("prayerTimes.title")}
-            language={language}
-            selectedGovernorate={selectedGovernorate}
-            onGovernorateChange={(governorate) => {
-              manualSelectionRef.current = true;
-              setSelectedGovernorate(governorate);
-            }}
-            hijriDate={
-              language === "en" ? formattedDates.hijri.en : formattedDates.hijri.ar
-            }
-            gregorianDate={
-              language === "en"
-                ? formattedDates.gregorian.en
-                : formattedDates.gregorian.ar
-            }
-            locationName={locationName}
-            usingGpsLocation={usingGpsLocation}
-            locationStatus={locationStatus}
-            locationError={locationError}
-            onRequestLocation={requestLocation}
-          />
-
-          <PageQuote quote={ROUTE_QUOTES.prayer} />
-
+          <NextPrayerCardSkeleton />
+          <PrayerTimesGridSkeleton />
+        </>
+      ) : (
+        <>
           <NextPrayerCard
             mode={showCurrentPrayer ? "current" : "next"}
             prayerLabel={showCurrentPrayer ? currentPrayerLabel : nextPrayerLabel}

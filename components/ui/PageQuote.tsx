@@ -23,7 +23,7 @@ export function PageQuote({ quote, className }: PageQuoteProps) {
   const middleWords = lastWord ? restWords.slice(0, -1) : [];
 
   return (
-    <figure className={cn("mx-auto mt-6 w-full", className)} dir="rtl">
+    <figure className={cn("mx-auto mb-8 w-full", className)} dir="rtl">
       {/* Start the page font download with the HTML, not after hydration. */}
       <link
         rel="preload"

@@ -9,7 +9,7 @@ import GoalCelebration from "./GoalCelebration";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { IconChevronDown, IconChevronUp, IconRotateClockwise } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -101,7 +101,7 @@ const Counter = () => {
       <PageHeader
         title={t("tasbeeh.title")}
         subtitle={t("tasbeeh.subtitle")}
-        quote={<PageQuote quote={ROUTE_QUOTES.tasbeeh} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.tasbeeh} />}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">

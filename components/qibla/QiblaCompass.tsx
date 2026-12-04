@@ -6,7 +6,7 @@ import GovernorateSelector from "@/app/[locale]/(pages)/prayer-times/components/
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { PageShell } from "@/components/ui/PageShell";
 import { cn } from "@/components/ui/cn";
 import { egyptianGovernorates } from "@/constants/egyptianGovernorates";
@@ -304,7 +304,7 @@ export function QiblaCompass() {
       <PageHeader
         title={t("qibla.title")}
         subtitle={t("qibla.subtitle")}
-        quote={<PageQuote quote={ROUTE_QUOTES.qibla} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.qibla} />}
       />
 
       <div className="mx-auto w-full max-w-2xl">
