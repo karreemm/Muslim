@@ -68,6 +68,8 @@ related_docs:
 - Secondary sticky bars (Quran index/reader, listen, radio, reading progress) sit at the top on mobile because the main navbar no longer reserves 64px there. Reader detail titles now use the shared `type-page` size.
 - Mobile-only secondary bars use a 40px first-content offset so home/prayer cards, More search, listen/Quran search bars, and reader controls start at the same height without a navbar. From `lg` up the bars return to their original compact `py-4` spacing under the fixed main navbar.
 - Installed PWA system bars now use the active theme background instead of the old static gold. Theme/palette choices are mirrored to cookies, a runtime `theme-color` meta updates immediately, and `/manifest.webmanifest` is a dynamic route that returns the current background as both `theme_color` and `background_color`.
+- Prayer times keeps its header and quote visible while loading, replacing only the next-prayer card and prayer grid with skeletons.
+- The existing mp3quran catalog now carries a verified duration override for archive Minshawi surah 1, corrected from its bad 1777s header to its real ~51.3s. The listen player uses the corrected duration for the slider and seek/skip bounds.
 
 ## Context / Problem
 
@@ -112,6 +114,8 @@ The previous navigation exposed a desktop-style hamburger menu on mobile, mixed 
 | Secondary bars | `hooks/general/useMainNavbarOffset.ts`, `app/globals.css`, reader controls | Sticky bars use a 0px offset on mobile and 64px on desktop. |
 | Reader title | `QuranReadingControls.tsx` | Uses `type-page` to match the shared page-title scale. |
 | PWA chrome | `app/manifest.webmanifest/route.ts`, `lib/manifest.ts`, `lib/themeCookies.ts`, `utils/themeColor.ts`, `ThemeColorSync.tsx` | System bars follow the active theme/palette instead of static gold. |
+| Prayer loading | `PrayTimes.tsx`, `prayer-times/loading.tsx`, `PrayerTimesSkeletons.tsx` | Header/quote stay; next prayer and grid use skeletons until loading finishes. |
+| Audio duration | `public/data/listenQuran/mp3quran-catalog.json`, `ListenAudioContext.tsx` | Corrects broken MP3 duration headers without extra network requests. |
 | Proxy | `proxy.ts`, `lib/navigationCookie.ts` | Redirect `/more` unless the mobile bottom-bar cookie is present. |
 
 ## Architecture & Patterns
