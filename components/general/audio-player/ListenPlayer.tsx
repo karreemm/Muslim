@@ -229,7 +229,7 @@ function ListenModePlayer() {
     >
       <div className="border-b border-border/60 p-2">
         <label className="relative block">
-          <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+          <span className="absolute inset-y-0 left-3 flex items-center text-foreground/60">
             <AppIcon icon={IconSearch} className="text-sm" />
           </span>
           <input
@@ -238,7 +238,7 @@ function ListenModePlayer() {
             onChange={(event) => setReciterQuery(event.target.value)}
             placeholder={t("listenQuran.player.searchReciter")}
             aria-label={t("listenQuran.player.searchReciter")}
-            className="surface-card w-full py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none"
+            className="w-full rounded-2xl bg-card border border-border py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none focus:border-primary"
           />
         </label>
       </div>

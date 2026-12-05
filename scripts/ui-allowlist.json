@@ -47,7 +47,8 @@
     "app/manifest.ts",
     "app/global-error.tsx",
     "app/[locale]/(pages)/generate-ayah-image/GenerateAyahImage.tsx",
-    "app/[locale]/(pages)/generate-ayah-image/palettePresets.ts"
+    "app/[locale]/(pages)/generate-ayah-image/palettePresets.ts",
+    "app/[locale]/(pages)/tasbeeh/TasbeehSebha.tsx"
   ],
   "space": ["app/[locale]/(pages)/sadaqa-garya/SadaqaGarya.tsx"]
 }

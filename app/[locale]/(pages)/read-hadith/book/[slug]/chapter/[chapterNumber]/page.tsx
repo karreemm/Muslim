@@ -46,7 +46,6 @@ export default function ChapterHadithsPage() {
     hadithNumber,
     setSearchQuery,
     handlePageChange,
-    handleSearch,
     clearHadithFilter,
     isFavorite,
     toggleFavorite,
@@ -73,8 +72,6 @@ export default function ChapterHadithsPage() {
           onChange: setSearchQuery,
           placeholder: t("hadith.chapter.searchPlaceholder"),
         }}
-        onSubmit={handleSearch}
-        submitLabel={t("common.search")}
         filters={[]}
       />
 

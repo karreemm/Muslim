@@ -164,9 +164,6 @@ export default function Radios() {
             <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
               <AppIcon icon={IconStarFilled} className="text-yellow-500" />
               {t("radio.favorites")}
-              <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">
-                {starredStations.length}
-              </span>
             </h2>
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">

@@ -37,6 +37,17 @@ html:has([data-quran-reader])::-webkit-scrollbar {
   display: none;
 }
 
+/*
+ * The theme script sets this before paint from localStorage. It prevents a
+ * saved single-page reader preference from flashing as two columns while the
+ * client preference hydrates.
+ */
+@media (min-width: 1024px) {
+  [data-quran-pages="1"] .quran-pages-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @custom-variant dark (&:is([data-theme="dark"] *));
 
 @theme {

@@ -35,7 +35,7 @@ export default function QuranNavbar({
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="relative w-full md:w-[400px]">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <AppIcon icon={IconSearch} className="text-muted-foreground text-sm" />
+              <AppIcon icon={IconSearch} className="text-foreground/60 text-sm" />
             </div>
             <input
               className="w-full rounded-2xl bg-card border border-border text-foreground py-3 pl-11 pr-4 outline-none

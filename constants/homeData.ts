@@ -1,19 +1,19 @@
 import {
   IconBookmarkFilled,
-  IconBooks,
   IconClock,
   IconCompass,
   IconHeadphones,
-  IconListNumbers,
   IconPhoto,
-  IconPray,
   IconRadio,
   IconRepeat,
   IconSearch,
-  IconSeedling,
 } from "@tabler/icons-react";
 import type { Icon as TablerIcon } from "@tabler/icons-react";
 import IconQuranStand from "@/components/icons/IconQuranStand";
+import { DuaNavIcon } from "@/components/icons/DuaIcon";
+import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
+import { CreateSadaqahIcon } from "@/components/icons/SadaqahIcons";
+import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 
 export type HomeFeature = {
   href: string;
@@ -82,14 +82,14 @@ export const featuredFeatures: HomeFeature[] = [
   },
   {
     href: "/azkar",
-    icon: IconPray,
+    icon: DuaNavIcon,
     title: "features.azkar.title",
     desc: "features.azkar.desc",
     gradient: "from-primary/50 to-primary/10",
   },
   {
     href: "/read-hadith",
-    icon: IconBooks,
+    icon: SalawatNavIcon,
     title: "features.hadith.title",
     desc: "features.hadith.desc",
     gradient: "from-primary/20 to-primary/5",
@@ -105,13 +105,13 @@ export const secondaryTools: HomeTool[] = [
   },
   {
     href: "/tasbeeh",
-    icon: IconListNumbers,
+    icon: SebhaNavIcon,
     title: "tools.tasbeeh.title",
     desc: "tools.tasbeeh.desc",
   },
   {
     href: "/sadaqa-garya",
-    icon: IconSeedling,
+    icon: CreateSadaqahIcon,
     title: "tools.sadaqaGarya.title",
     desc: "tools.sadaqaGarya.desc",
   },

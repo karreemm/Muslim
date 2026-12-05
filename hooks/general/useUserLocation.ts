@@ -2,8 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { isValidCoordinates, type Coordinates } from "@/lib/qibla";
+import {
+  reverseGeocode,
+  type LocalizedPlaceName,
+} from "@/lib/services/location/reverseGeocode";
 
-export type LocationSource = "gps" | "manual";
+export type LocationSource = "gps" | "ip" | "manual";
 
 export type LocationStatus =
   "idle" | "requesting" | "available" | "denied" | "unavailable" | "timeout" | "error";
@@ -20,6 +24,10 @@ export type LocationErrorCode =
 export type UserLocation = Coordinates & {
   accuracy: number | null;
   source: LocationSource;
+  /** Locality and city joined for display (no governorate or country). */
+  name?: LocalizedPlaceName;
+  city?: LocalizedPlaceName;
+  country?: LocalizedPlaceName;
 };
 
 /**
@@ -58,14 +66,16 @@ export interface UseUserLocationReturn {
   location: UserLocation | null;
   locationStatus: LocationStatus;
   locationError: LocationErrorCode | null;
+
+  isResolvingLocationName: boolean;
   requestLocation: () => void;
   setManualLocation: (latitude: number, longitude: number) => boolean;
 }
 
 const GEOLOCATION_OPTIONS: PositionOptions = {
   enableHighAccuracy: true,
-  timeout: 15000,
-  maximumAge: 30000,
+  timeout: 10000,
+  maximumAge: 0,
 };
 
 function mapGeolocationError(code: number): {
@@ -92,6 +102,7 @@ export function useUserLocation(): UseUserLocationReturn {
   );
   const [locationStatus, setLocationStatus] = useState<LocationStatus>("idle");
   const [locationError, setLocationError] = useState<LocationErrorCode | null>(null);
+  const [isResolvingLocationName, setIsResolvingLocationName] = useState(false);
 
   const mountedRef = useRef(true);
   const locationRequestIdRef = useRef(0);
@@ -108,30 +119,63 @@ export function useUserLocation(): UseUserLocationReturn {
       return;
     }
 
+    const requestId = locationRequestIdRef.current + 1;
+    locationRequestIdRef.current = requestId;
+    setLocationStatus("requesting");
+    setLocationError(null);
+    setIsResolvingLocationName(false);
+
+    const isCurrentRequest = () =>
+      mountedRef.current && requestId === locationRequestIdRef.current;
+
+    const runIpFallback = (
+      fallbackStatus: LocationStatus,
+      fallbackError: LocationErrorCode,
+    ) => {
+      void reverseGeocode()
+        .then((place) => {
+          if (!isCurrentRequest()) return;
+
+          if (place?.coordinates && isValidCoordinates(place.coordinates)) {
+            setCachedLocation({
+              latitude: place.coordinates.latitude,
+              longitude: place.coordinates.longitude,
+              accuracy: null,
+              source: "ip",
+              name: place.name,
+              city: place.city,
+              country: place.country,
+            });
+            setLocationStatus("available");
+            setLocationError(null);
+            return;
+          }
+
+          setLocationStatus(fallbackStatus);
+          setLocationError(fallbackError);
+        })
+        .catch(() => {
+          if (!isCurrentRequest()) return;
+          setLocationStatus(fallbackStatus);
+          setLocationError(fallbackError);
+        });
+    };
+
     if (window.isSecureContext === false) {
-      setLocationStatus("error");
-      setLocationError("insecure-context");
+      runIpFallback("error", "insecure-context");
       return;
     }
 
     const geolocation = navigator.geolocation;
     if (!geolocation) {
-      setLocationStatus("unavailable");
-      setLocationError("unsupported");
+      runIpFallback("unavailable", "unsupported");
       return;
     }
-
-    const requestId = locationRequestIdRef.current + 1;
-    locationRequestIdRef.current = requestId;
-    setLocationStatus("requesting");
-    setLocationError(null);
 
     try {
       geolocation.getCurrentPosition(
         (position) => {
-          if (!mountedRef.current || requestId !== locationRequestIdRef.current) {
-            return;
-          }
+          if (!isCurrentRequest()) return;
 
           const nextLocation: UserLocation = {
             latitude: position.coords.latitude,
@@ -144,29 +188,44 @@ export function useUserLocation(): UseUserLocationReturn {
           };
 
           if (!isValidCoordinates(nextLocation)) {
-            setLocationStatus("error");
-            setLocationError("invalid-coordinates");
+            runIpFallback("error", "invalid-coordinates");
             return;
           }
 
           setCachedLocation(nextLocation);
           setLocationStatus("available");
           setLocationError(null);
+
+          setIsResolvingLocationName(true);
+          void reverseGeocode({
+            latitude: nextLocation.latitude,
+            longitude: nextLocation.longitude,
+          })
+            .then((place) => {
+              if (!isCurrentRequest()) return;
+              if (place) {
+                setCachedLocation({
+                  ...nextLocation,
+                  name: place.name,
+                  city: place.city,
+                  country: place.country,
+                });
+              }
+              setIsResolvingLocationName(false);
+            })
+            .catch(() => {
+              if (isCurrentRequest()) setIsResolvingLocationName(false);
+            });
         },
         (error) => {
-          if (!mountedRef.current || requestId !== locationRequestIdRef.current) {
-            return;
-          }
-
+          if (!isCurrentRequest()) return;
           const mapped = mapGeolocationError(error.code);
-          setLocationStatus(mapped.status);
-          setLocationError(mapped.error);
+          runIpFallback(mapped.status, mapped.error);
         },
         GEOLOCATION_OPTIONS,
       );
     } catch {
-      setLocationStatus("error");
-      setLocationError("unknown");
+      runIpFallback("error", "unknown");
     }
   }, []);
 
@@ -187,6 +246,7 @@ export function useUserLocation(): UseUserLocationReturn {
       });
       setLocationStatus("available");
       setLocationError(null);
+      setIsResolvingLocationName(false);
       return true;
     },
     [],
@@ -196,6 +256,7 @@ export function useUserLocation(): UseUserLocationReturn {
     location,
     locationStatus,
     locationError,
+    isResolvingLocationName,
     requestLocation,
     setManualLocation,
   };

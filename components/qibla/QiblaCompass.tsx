@@ -93,6 +93,7 @@ export function QiblaCompass() {
     location,
     locationStatus,
     locationError,
+    isResolvingLocationName,
     requestLocation,
     setManualLocation,
     qiblaBearing,
@@ -150,13 +151,18 @@ export function QiblaCompass() {
   const currentLocationLabel = t("qibla.currentLocation");
   const chooseGovernorateLabel = t("qibla.chooseGovernorate");
 
+  const usingDetectedLocation = !!location && location.source !== "manual";
   const nearestGovernorate = useMemo(() => {
     if (!location) return null;
     return findNearestGovernorate(location);
   }, [location]);
 
-  const currentLocationName = nearestGovernorate
-    ? nearestGovernorate[language]
+  const detectedLocationName =
+    location?.name?.[language] ?? location?.city?.[language] ?? null;
+  const currentLocationName = usingDetectedLocation
+    ? (detectedLocationName ??
+      nearestGovernorate?.[language] ??
+      currentLocationLabel)
     : currentLocationLabel;
 
   const selectedGovernorate = manualGovernorate ??
@@ -245,7 +251,9 @@ export function QiblaCompass() {
     };
   }, [distanceToKaabaKm, language]);
 
-  const locationRequesting = locationStatus === "requesting";
+  const locationRequesting =
+    locationStatus === "requesting" ||
+    (isResolvingLocationName && !location?.name);
   const locationActionVisible =
     !hasLocation &&
     locationError !== "insecure-context" &&
@@ -330,7 +338,7 @@ export function QiblaCompass() {
                       className="h-4 w-4 shrink-0 text-muted-foreground"
                       aria-hidden="true"
                     />
-                    {location?.source === "gps" ? (
+                    {usingDetectedLocation ? (
                       <span className="truncate text-sm font-semibold text-foreground">
                         {currentLocationName}
                       </span>
