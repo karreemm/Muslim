@@ -66,6 +66,7 @@ export interface UseQiblaReturn {
   location: QiblaLocation | null;
   locationStatus: LocationStatus;
   locationError: LocationErrorCode | null;
+  isResolvingLocationName: boolean;
   requestLocation: () => void;
   setManualLocation: (latitude: number, longitude: number) => boolean;
 
@@ -187,8 +188,14 @@ function readMagneticHeading(
 }
 
 export function useQibla(): UseQiblaReturn {
-  const { location, locationStatus, locationError, requestLocation, setManualLocation } =
-    useUserLocation();
+  const {
+    location,
+    locationStatus,
+    locationError,
+    isResolvingLocationName,
+    requestLocation,
+    setManualLocation,
+  } = useUserLocation();
   const [compassStatus, setCompassStatus] = useState<CompassStatus>("idle");
   const [compassError, setCompassError] = useState<CompassErrorCode | null>(null);
   const [compassSource, setCompassSource] = useState<CompassSource>("none");
@@ -524,6 +531,7 @@ export function useQibla(): UseQiblaReturn {
     location,
     locationStatus,
     locationError,
+    isResolvingLocationName,
     requestLocation,
     setManualLocation,
     qiblaBearing,

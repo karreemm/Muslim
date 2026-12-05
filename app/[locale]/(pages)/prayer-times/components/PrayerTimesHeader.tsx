@@ -19,7 +19,8 @@ interface PrayerTimesHeaderProps {
   hijriDate: string;
   gregorianDate: string;
   locationName?: string;
-  usingGpsLocation: boolean;
+  usingDetectedLocation: boolean;
+  resolvingLocationName: boolean;
   locationStatus: LocationStatus;
   locationError: LocationErrorCode | null;
   onRequestLocation: () => void;
@@ -43,13 +44,14 @@ export default function PrayerTimesHeader({
   hijriDate,
   gregorianDate,
   locationName,
-  usingGpsLocation,
+  usingDetectedLocation,
+  resolvingLocationName,
   locationStatus,
   locationError,
   onRequestLocation,
 }: PrayerTimesHeaderProps) {
   const { t } = useTranslation();
-  const locationRequesting = locationStatus === "requesting";
+  const locationRequesting = locationStatus === "requesting" || resolvingLocationName;
   const locationActionVisible =
     locationError !== "insecure-context" && locationError !== "unsupported";
 
@@ -69,8 +71,8 @@ export default function PrayerTimesHeader({
                     aria-hidden="true"
                   />
                 </div>
-              ) : usingGpsLocation ? (
-                <span className="max-w-[180px] truncate text-sm font-semibold text-foreground">
+              ) : usingDetectedLocation ? (
+                <span className="max-w-[280px] truncate text-sm font-semibold text-foreground sm:max-w-[360px]">
                   {locationName}
                 </span>
               ) : (
@@ -92,7 +94,7 @@ export default function PrayerTimesHeader({
                 </div>
               )}
             </div>
-            {locationError && !usingGpsLocation ? (
+            {locationError && !usingDetectedLocation ? (
               <p role="alert" className="mt-2 max-w-md text-xs text-destructive">
                 {t(LOCATION_ERROR_KEYS[locationError])}
               </p>
