@@ -54,6 +54,8 @@ export default function PlayerMobileControls({
   const showPrevNext = Boolean(previous && next);
   const showSkip = Boolean(back15 && forward15);
   const showOptions = Boolean(optionsTooltip && onOptions);
+  const closeSeparatorSpacing =
+    showPrevNext || showSkip ? "mx-1.5" : "ms-0.5 me-3";
 
   return (
     <div dir="ltr" className="flex shrink-0 items-center gap-0.5">
@@ -66,7 +68,7 @@ export default function PlayerMobileControls({
           >
             <AppIcon icon={IconX} className="text-xs" />
           </PlayerIconButton>
-          <div className="mx-1.5 h-5 w-px bg-border" />
+          <div className={`h-5 w-px bg-border ${closeSeparatorSpacing}`} />
         </>
       ) : null}
 
