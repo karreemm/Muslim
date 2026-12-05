@@ -108,14 +108,14 @@ export default function SearchableDropdown({
         <div className="relative">
           <AppIcon
             icon={IconSearch}
-            className="absolute top-1/2 -translate-y-1/2 start-3 text-xs text-muted-foreground"
+            className="absolute top-1/2 left-3 -translate-y-1/2 text-xs text-foreground/60"
           />
           <input
             ref={searchRef}
             value={searchValue}
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full h-10 rounded-lg border border-border/50 bg-background/60 px-9 text-sm text-foreground outline-none focus:border-primary"
+            className="w-full h-10 rounded-2xl border border-border/50 bg-background/60 pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-primary"
             dir={isArabic ? "rtl" : "ltr"}
           />
         </div>

@@ -98,7 +98,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
             {isExpanded && (
               <div className="relative w-full">
-                <span className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+                <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-foreground/60">
                   <AppIcon icon={IconSearch} className="text-sm" />
                 </span>
                 <input
@@ -106,7 +106,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   placeholder={t("listenQuran.sidebar.searchPlaceholder")}
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full rounded-xl border border-input bg-card py-2 ps-9 pe-3 text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-primary"
+                  className="w-full rounded-2xl bg-card border border-border py-2 pl-9 pr-3 text-foreground outline-none transition-all placeholder:text-muted-foreground/60 focus:border-primary"
                   aria-label={t("listenQuran.sidebar.searchPlaceholder")}
                 />
               </div>

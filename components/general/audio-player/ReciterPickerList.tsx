@@ -85,7 +85,7 @@ export default function ReciterPickerList({
     <div className="flex flex-col">
       <div className="p-2 border-b border-border/60">
         <label className="relative block">
-          <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+          <span className="absolute inset-y-0 left-3 flex items-center text-foreground/60">
             <AppIcon icon={IconSearch} className="text-sm" />
           </span>
           <input
@@ -94,7 +94,7 @@ export default function ReciterPickerList({
             autoFocus={autoFocus}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("listenQuran.player.searchReciter")}
-            className="w-full rounded-xl border border-border/60 bg-background/70 py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+            className="w-full rounded-2xl bg-background/70 border border-border/60 py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
           />
         </label>
       </div>

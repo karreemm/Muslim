@@ -25,17 +25,10 @@ interface SearchNavbarProps {
     placeholder: string;
   } | null;
   filters: SearchFilter[];
-  onSubmit?: () => void;
-  submitLabel?: string;
 }
 
 /** Shared sticky search/filter bar used by Quran, listen, radio, and hadith. */
-export default function SearchNavbar({
-  search,
-  filters,
-  onSubmit,
-  submitLabel,
-}: SearchNavbarProps) {
+export default function SearchNavbar({ search, filters }: SearchNavbarProps) {
   const mainNavbarOffset = useMainNavbarOffset();
   const [openFilter, setOpenFilter] = useState<string | null>(null);
 
@@ -49,32 +42,18 @@ export default function SearchNavbar({
           {search ? (
             <form
               className="relative w-full lg:w-[400px]"
-              onSubmit={(event) => {
-                event.preventDefault();
-                onSubmit?.();
-              }}
+              onSubmit={(event) => event.preventDefault()}
             >
-              <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-4">
-                <AppIcon icon={IconSearch} className="text-sm text-muted-foreground" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                <AppIcon icon={IconSearch} className="text-sm text-foreground/60" />
               </div>
               <input
                 type="search"
                 value={search.value}
                 onChange={(event) => search.onChange(event.target.value)}
                 placeholder={search.placeholder}
-                className={`surface-card w-full py-3 ps-11 outline-none ${
-                  onSubmit ? "pe-12" : "pe-4"
-                } text-foreground placeholder:text-muted-foreground/60 transition-all duration-300 hover:border-border/80 focus:border-primary`}
+                className="w-full rounded-2xl bg-card border border-border py-3 pl-11 pr-4 text-foreground outline-none transition-all duration-300 placeholder:text-muted-foreground/60 hover:border-border/80 focus:border-primary"
               />
-              {onSubmit ? (
-                <button
-                  type="submit"
-                  aria-label={submitLabel}
-                  className="absolute inset-y-0 end-0 flex w-12 items-center justify-center rounded-e-xl text-muted-foreground transition-colors hover:text-primary"
-                >
-                  <AppIcon icon={IconSearch} className="text-sm" />
-                </button>
-              ) : null}
             </form>
           ) : (
             <span />
