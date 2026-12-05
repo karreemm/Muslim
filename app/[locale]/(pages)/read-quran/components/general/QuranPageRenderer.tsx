@@ -759,7 +759,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       return (
         <div
           key={key}
-          className="w-full mb-5"
+          className={`w-full ${imageMode ? "mb-12" : "mb-5"}`}
           style={{
             fontFamily: "var(--font-amiri-quran), 'Amiri', serif",
             ...(inGrid
