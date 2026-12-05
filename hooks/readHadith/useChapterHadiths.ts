@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { Hadith } from "@/types/hadith";
 import {
@@ -80,7 +80,7 @@ export function useChapterHadiths(
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleSearch = async () => {
+  const handleSearch = useCallback(async () => {
     const rawQuery = searchQuery.trim();
     if (!rawQuery) {
       setIsSearching(false);
@@ -89,6 +89,7 @@ export function useChapterHadiths(
     }
 
     try {
+      setCurrentPage(1);
       setLoading(true);
       setIsSearching(true);
 
@@ -106,13 +107,7 @@ export function useChapterHadiths(
         const hasArabic = /[\u0600-\u06FF]/.test(term);
         const language = hasArabic ? "ar" : "en";
 
-        data = await searchHadiths(
-          term,
-          language,
-          bookSlug,
-          currentPage,
-          itemsPerPage,
-        );
+        data = await searchHadiths(term, language, bookSlug, 1, itemsPerPage);
       }
 
       if (data.hadiths) {
@@ -128,7 +123,18 @@ export function useChapterHadiths(
     } finally {
       setLoading(false);
     }
-  };
+  }, [searchQuery, bookSlug, itemsPerPage]);
+
+  // Match the live-search behavior of the other shared search bars instead of
+  // requiring the old submit button. `handleSearch` changes identity whenever
+  // the query changes, so this effect restarts the debounce on each keystroke.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void handleSearch();
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [handleSearch]);
 
   const clearSearch = () => {
     setSearchQuery("");
