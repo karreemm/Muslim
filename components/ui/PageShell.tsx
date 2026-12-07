@@ -47,7 +47,7 @@ export function PageShell({
         className={cn(
           "relative z-10 mx-auto",
           widthClasses[width],
-          !flush && "pt-10",
+          !flush && "pt-[var(--page-top)] lg:pt-10",
           containerClassName,
         )}
       >

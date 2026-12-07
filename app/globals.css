@@ -9,6 +9,7 @@
 :root {
   --bottom-nav-height: 0px;
   --main-navbar-height: 0px;
+  --page-top: calc(env(safe-area-inset-top, 0px) + 1rem);
 }
 
 @media (max-width: 1023.98px) {

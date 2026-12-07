@@ -3,9 +3,7 @@
 import { useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
 
-import FilterDropdown, {
-  type FilterOption,
-} from "@/components/listen/FilterDropdown";
+import FilterDropdown, { type FilterOption } from "@/components/listen/FilterDropdown";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
 
@@ -37,7 +35,7 @@ export default function SearchNavbar({ search, filters }: SearchNavbarProps) {
       className="sticky z-40 w-full border-b border-border bg-background/80 backdrop-blur-xl transition-[top] duration-300 ease-out"
       style={{ top: `${mainNavbarOffset}px` }}
     >
-      <div className="mx-auto w-[92%] max-w-7xl pt-10 pb-4 lg:py-4">
+      <div className="mx-auto w-[92%] max-w-7xl pt-[var(--page-top)] pb-4 lg:py-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           {search ? (
             <form
