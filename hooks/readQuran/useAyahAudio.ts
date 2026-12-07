@@ -7,6 +7,7 @@ export const useAyahAudio = (
   surahNumber: number,
   ayahNumber: number,
   onAfterListen?: () => void,
+  queue?: number[],
 ) => {
   const {
     playSurahAyah,
@@ -33,9 +34,9 @@ export const useAyahAudio = (
   );
 
   const handleListenClick = useCallback(() => {
-    playSurahAyah(surahNumber, ayahNumber - 1);
+    playSurahAyah(surahNumber, ayahNumber - 1, undefined, queue);
     onAfterListen?.();
-  }, [playSurahAyah, surahNumber, ayahNumber, onAfterListen]);
+  }, [playSurahAyah, surahNumber, ayahNumber, onAfterListen, queue]);
 
   return {
     isPlaying: isTargetAyahPlaying,

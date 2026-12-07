@@ -174,7 +174,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
 
                   <div
                     dir={language === "ar" ? "rtl" : "ltr"}
-                    className="px-6 py-6 min-h-[200px] max-h-[50vh] overflow-y-auto scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent"
+                    className="px-6 py-6 min-h-[200px] max-h-[50vh] overflow-y-auto"
                   >
                     {isLoading ? (
                       <div className="flex flex-col items-center justify-center h-48 gap-4">
@@ -204,7 +204,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                           </div>
 
                           <p
-                            className="text-lg sm:text-xl leading-[1.8] text-foreground text-justify font-medium"
+                            className="text-sm leading-[1.9] text-foreground text-justify font-medium sm:text-base"
                             style={{
                               textAlign: language === "ar" ? "justify" : "left",
                               wordSpacing: language === "ar" ? "0.05em" : "normal",

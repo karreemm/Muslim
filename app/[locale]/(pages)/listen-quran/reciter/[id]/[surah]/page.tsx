@@ -84,6 +84,7 @@ export default function ListenSurahPage() {
         styleEn: edition.styleEn,
         surahNameAr: meta.ar,
         surahNameEn: meta.en,
+        durationSeconds: edition.durationOverrides?.[String(surahNumber)],
       },
       true,
     );
@@ -240,7 +241,7 @@ export default function ListenSurahPage() {
             </div>
           </div>
 
-          <div className="h-28 shrink-0" />
+          <div className="h-[calc(7rem+var(--bottom-nav-height))] shrink-0" />
         </div>
       </div>
     </PageShell>

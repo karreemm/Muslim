@@ -1,136 +1,50 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MuslimLogo } from "@/components/icons/MuslimLogo";
-import {
-  IconBookmarkFilled,
-  IconHeartFilled,
-  IconMenu2,
-  IconX,
-  IconBook2,
-  IconHeadphones,
-  IconHome,
-  IconClock,
-  IconSeedling,
-  IconListNumbers,
-  IconSearch,
-  IconPhoto,
-  IconChevronDown,
-  IconRadio,
-  IconSettings,
-  IconPray,
-  IconCompass,
-  IconBooks,
-} from "@tabler/icons-react";
-import { useLanguage } from "../../../context/general/LanguageContext";
 import Link from "@/components/i18n/LocalizedLink";
-import { stripLocaleFromPathname } from "@/lib/i18n";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import LanguageDropdown from "./LanguageDropdown";
-import ThemeDropdown from "./ThemeDropdown";
-import PaletteDropdown from "./PaletteDropdown";
-import NavDropdown from "./NavDropdown";
+import { stripLocaleFromPathname } from "@/lib/i18n";
+import { NAV_DESTINATION_MAP } from "@/constants/navigation";
+import { IconSettings } from "@tabler/icons-react";
+import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
+import KhatmaMenu from "./KhatmaMenu";
+import NavMenu from "./NavDropdown";
 
-const readLinks = (t: (key: string) => string) => [
-  { href: "/read-quran", label: t("navbar.readQuran"), icon: IconBook2 },
-  { href: "/read-hadith", label: t("navbar.hadith"), icon: IconBooks },
-  { href: "/azkar", label: t("navbar.azkar"), icon: IconPray },
-];
+const readRoutes = [
+  NAV_DESTINATION_MAP.read,
+  NAV_DESTINATION_MAP.hadith,
+  NAV_DESTINATION_MAP.adhkar,
+] as const;
 
-const listenLinks = (t: (key: string) => string) => [
-  { href: "/listen-quran", label: t("navbar.listenQuran"), icon: IconBook2 },
-  { href: "/radios", label: t("navbar.radios"), icon: IconRadio },
-];
+const listenRoutes = [NAV_DESTINATION_MAP.listen, NAV_DESTINATION_MAP.radio] as const;
 
-const toolsLinks = (t: (key: string) => string) => [
-  { href: "/prayer-times", label: t("navbar.prayerTimes"), icon: IconClock },
-  { href: "/qibla", label: t("navbar.qibla"), icon: IconCompass },
-  { href: "/search-ayah", label: t("navbar.searchAyah"), icon: IconSearch },
-  { href: "/generate-ayah-image", label: t("navbar.generateAyahImage"), icon: IconPhoto },
-  { href: "/tasbeeh", label: t("navbar.tasbeeh"), icon: IconListNumbers },
-  { href: "/sadaqa-garya", label: t("navbar.sadaqaGarya"), icon: IconSeedling },
-];
+const toolsRoutes = [
+  NAV_DESTINATION_MAP.prayer,
+  NAV_DESTINATION_MAP.qibla,
+  NAV_DESTINATION_MAP.search,
+  NAV_DESTINATION_MAP["ayah-image"],
+  NAV_DESTINATION_MAP.tasbih,
+  NAV_DESTINATION_MAP.sadaqa,
+] as const;
 
-const utilityLinks = (t: (key: string) => string) => [
-  { href: "/saved-ayahs", label: t("navbar.savedAyahs"), icon: IconBookmarkFilled },
-  { href: "/favourites", label: t("navbar.favourites"), icon: IconHeartFilled },
-  { href: "/sadaqat", label: t("navbar.yourSadaqat"), icon: IconSeedling },
-];
+const savedRoutes = [
+  NAV_DESTINATION_MAP.khatmat,
+  NAV_DESTINATION_MAP.bookmarks,
+  NAV_DESTINATION_MAP.favorites,
+  NAV_DESTINATION_MAP["my-sadaqat"],
+] as const;
 
 export default function Navbar() {
   const { t } = useTranslation();
-  const { language } = useLanguage();
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
-  const navbarContainerRef = useRef<HTMLDivElement>(null);
-
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isNavVisible, setIsNavVisible] = useState(true);
-  const [expandedMobileSections, setExpandedMobileSections] = useState<
-    Record<string, boolean>
-  >({
-    read: false,
-    listen: false,
-    tools: false,
-  });
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const lastScrollY = useRef(0);
-
-  const isActive = (path: string, exact = false) => {
-    if (path === "/") {
-      return activePath === "/";
-    }
-    return exact ? activePath === path : activePath.startsWith(path);
-  };
-
-  const isReadActive = () =>
-    readLinks(t).some((route) => activePath.startsWith(route.href));
-
-  const isListenActive = () =>
-    listenLinks(t).some((route) => activePath.startsWith(route.href));
-
-  const isToolsActive = () =>
-    toolsLinks(t).some((route) => activePath.startsWith(route.href));
-
-  useEffect(() => {
-    setExpandedMobileSections({
-      read: isReadActive(),
-      listen: isListenActive(),
-      tools: isToolsActive(),
-    });
-  }, [pathname]);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!isMobileMenuOpen) return;
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        navbarContainerRef.current &&
-        !navbarContainerRef.current.contains(event.target as Node)
-      ) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isMobileMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -147,40 +61,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleSection = (section: string) => {
-    setExpandedMobileSections((prev) => ({
-      ...prev,
-      [section]: !prev[section],
-    }));
-  };
-
-  const readRoutes = readLinks(t);
-  const listenRoutes = listenLinks(t);
-  const toolsRoutes = toolsLinks(t);
-  const utilityRoutes = utilityLinks(t);
-
-  const mobileLinkClass = (active: boolean) =>
-    `flex items-center gap-3 rounded-xl px-4 py-2.5 text-base font-medium transition-all duration-200 ${
-      active
-        ? "bg-primary/10 text-primary border border-primary/20"
-        : "text-foreground/80 hover:bg-secondary/50 hover:text-primary border border-transparent"
-    }`;
-
-  const nestedLinkClass = (active: boolean) =>
-    `flex items-center gap-3 rounded-xl px-4 py-2 text-base font-medium transition-colors duration-200 ${
-      active ? "text-primary" : "text-foreground/70 hover:text-primary"
-    }`;
-
-  const iconBoxClass = (active: boolean) =>
-    `flex items-center justify-center w-8 h-8 rounded-lg ${
-      active ? "bg-primary/20" : "bg-secondary/50"
-    }`;
-
-  const nestedIconBoxClass =
-    "flex items-center justify-center w-8 h-8 rounded-lg bg-secondary/50";
-
   return (
-    <div className="w-full flex justify-center" ref={navbarContainerRef}>
+    <div className="hidden w-full justify-center lg:flex">
       <nav
         className={`w-full z-50 fixed top-0 left-0 right-0 px-4 py-3
           bg-background sm:bg-background/80 text-foreground sm:backdrop-blur-xl
@@ -192,6 +74,7 @@ export default function Navbar() {
         <div className="relative z-10 flex w-full max-w-7xl mx-auto items-center justify-between">
           <Link
             href="/"
+            aria-label={t("navbar.home")}
             className="group flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
           >
             <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
@@ -202,247 +85,32 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            <NavDropdown
-              label={t("navbar.read")}
-              routes={readRoutes}
-              isActive={isActive}
-              isGroupActive={isReadActive()}
-              icon={IconBook2}
-            />
-
-            <NavDropdown
-              label={t("navbar.listen")}
-              routes={listenRoutes}
-              isActive={isActive}
-              isGroupActive={isListenActive()}
-              icon={IconHeadphones}
-            />
-
-            <NavDropdown
-              label={t("navbar.tools")}
-              routes={toolsRoutes}
-              isActive={isActive}
-              isGroupActive={isToolsActive()}
-              icon={IconSettings}
-            />
+            <NavMenu label={t("navbar.read")} routes={readRoutes} />
+            <NavMenu label={t("navbar.listen")} routes={listenRoutes} />
+            <NavMenu label={t("navbar.tools")} routes={toolsRoutes} columns={2} />
           </div>
 
           <div className="flex items-center gap-2">
-            <ThemeDropdown />
-            <PaletteDropdown />
-            <LanguageDropdown />
-
-            <div className="hidden lg:block h-5 w-px bg-border/60 mx-1" />
-
-            {utilityRoutes.map(({ href, icon, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={`hidden lg:flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-200 ${
-                  isActive(href)
-                    ? "border-primary/30 bg-primary/10 text-primary"
-                    : "border-transparent text-foreground/70 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
-                }`}
-                aria-label={label}
-              >
-                <AppIcon icon={icon} className="text-base" />
-              </Link>
-            ))}
-
             <button
-              onClick={() => setIsMobileMenuOpen((v) => !v)}
-              className={`flex lg:hidden items-center justify-center w-10 h-10 rounded-xl border border-border/50 bg-card/80 text-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary hover:bg-primary/5 ${
-                isMobileMenuOpen
-                  ? "rotate-90 bg-primary/10 text-primary border-primary/30"
-                  : ""
-              }`}
-              aria-label="Toggle Mobile Menu"
-              aria-expanded={isMobileMenuOpen}
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-label={t("common.settings")}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-foreground/70 transition-all duration-200 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
             >
-              <AppIcon icon={isMobileMenuOpen ? IconX : IconMenu2} className="text-lg" />
+              <AppIcon icon={IconSettings} className="text-xl" />
             </button>
+
+            <div className="h-5 w-px bg-border/60" aria-hidden="true" />
+
+            <KhatmaMenu routes={savedRoutes} />
           </div>
         </div>
-
-        {isMobileMenuOpen && (
-          <div
-            className={`absolute top-full left-0 w-full px-4 py-4
-              max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain
-              border-b border-border/50 bg-background/95 text-foreground backdrop-blur-xl
-              shadow-xl lg:hidden animate-in slide-in-from-top-2 duration-200
-              ${language === "ar" ? "text-right" : "text-left"}`}
-          >
-            <div className="max-w-7xl mx-auto space-y-1">
-              {/* Home */}
-              <Link href="/" className={mobileLinkClass(isActive("/", true))}>
-                <div className={iconBoxClass(isActive("/", true))}>
-                  <AppIcon icon={IconHome} className="text-sm" />
-                </div>
-                <span>{t("navbar.home")}</span>
-              </Link>
-
-              {/* Read Section */}
-              <div className="pt-1">
-                <button
-                  onClick={() => toggleSection("read")}
-                  className={`w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-base font-semibold transition-all duration-200 ${
-                    isReadActive()
-                      ? "bg-primary/10 text-primary border border-primary/20"
-                      : "text-foreground/90 hover:bg-secondary/50 hover:text-primary border border-transparent"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={iconBoxClass(isReadActive())}>
-                      <AppIcon icon={IconBook2} className="text-sm" />
-                    </div>
-                    <span>{t("navbar.read")}</span>
-                  </div>
-                  <AppIcon
-                    icon={IconChevronDown}
-                    className={`text-xs transition-transform duration-200 ${
-                      expandedMobileSections.read ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    expandedMobileSections.read
-                      ? "max-h-96 opacity-100 mt-1"
-                      : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="space-y-1 pl-4 border-l-2 border-primary/10 ml-6">
-                    {readRoutes.map(({ href, label, icon }) => (
-                      <Link
-                        key={href}
-                        href={href}
-                        className={nestedLinkClass(isActive(href))}
-                      >
-                        <div className={nestedIconBoxClass}>
-                          <AppIcon icon={icon} className="text-sm" />
-                        </div>
-                        <span>{label}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Listen Section */}
-              <div className="pt-1">
-                <button
-                  onClick={() => toggleSection("listen")}
-                  className={`w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-base font-semibold transition-all duration-200 ${
-                    isListenActive()
-                      ? "bg-primary/10 text-primary border border-primary/20"
-                      : "text-foreground/90 hover:bg-secondary/50 hover:text-primary border border-transparent"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={iconBoxClass(isListenActive())}>
-                      <AppIcon icon={IconHeadphones} className="text-sm" />
-                    </div>
-                    <span>{t("navbar.listen")}</span>
-                  </div>
-                  <AppIcon
-                    icon={IconChevronDown}
-                    className={`text-xs transition-transform duration-200 ${
-                      expandedMobileSections.listen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    expandedMobileSections.listen
-                      ? "max-h-96 opacity-100 mt-1"
-                      : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="space-y-1 pl-4 border-l-2 border-primary/10 ml-6">
-                    {listenRoutes.map(({ href, label, icon }) => (
-                      <Link
-                        key={href}
-                        href={href}
-                        className={nestedLinkClass(isActive(href))}
-                      >
-                        <div className={nestedIconBoxClass}>
-                          <AppIcon icon={icon} className="text-sm" />
-                        </div>
-                        <span>{label}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Tools Section */}
-              <div className="pt-1">
-                <button
-                  onClick={() => toggleSection("tools")}
-                  className={`w-full flex items-center justify-between rounded-xl px-4 py-2.5 text-base font-semibold transition-all duration-200 ${
-                    isToolsActive()
-                      ? "bg-primary/10 text-primary border border-primary/20"
-                      : "text-foreground/90 hover:bg-secondary/50 hover:text-primary border border-transparent"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={iconBoxClass(isToolsActive())}>
-                      <AppIcon icon={IconSettings} className="text-sm" />
-                    </div>
-                    <span>{t("navbar.tools")}</span>
-                  </div>
-                  <AppIcon
-                    icon={IconChevronDown}
-                    className={`text-xs transition-transform duration-200 ${
-                      expandedMobileSections.tools ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                <div
-                  className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                    expandedMobileSections.tools
-                      ? "max-h-96 opacity-100 mt-1"
-                      : "max-h-0 opacity-0"
-                  }`}
-                >
-                  <div className="space-y-1 pl-4 border-l-2 border-primary/10 ml-6">
-                    {toolsRoutes.map(({ href, label, icon }) => (
-                      <Link
-                        key={href}
-                        href={href}
-                        className={nestedLinkClass(isActive(href))}
-                      >
-                        <div className={nestedIconBoxClass}>
-                          <AppIcon icon={icon} className="text-sm" />
-                        </div>
-                        <span>{label}</span>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="h-px bg-border/50 my-2" />
-
-              {utilityRoutes.map(({ href, label, icon }) => (
-                <Link key={href} href={href} className={mobileLinkClass(isActive(href))}>
-                  <div className={iconBoxClass(isActive(href))}>
-                    <AppIcon icon={icon} className="text-sm" />
-                  </div>
-                  <span>{label}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
       </nav>
 
-      <div className="h-[64px] w-full" aria-hidden="true" />
+      <div className="hidden h-[64px] w-full lg:block" aria-hidden="true" />
+
+      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }

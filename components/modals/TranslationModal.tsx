@@ -11,13 +11,13 @@ import {
   type AyahTranslation,
 } from "@/lib/services/readQuran/GetTranslation";
 import {
-  IconBook2,
   IconLanguage,
   IconLoader2,
   IconWorld,
   IconX,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import IconQuranStand from "@/components/icons/IconQuranStand";
 
 interface TranslationModalProps {
   isOpen: boolean;
@@ -124,7 +124,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                         {t("readQuran.translation.title")}
                       </Dialog.Title>
                       <div className="flex items-center gap-2 text-primary-foreground/90 text-sm sm:text-base bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
-                        <AppIcon icon={IconBook2} className="text-xs" />
+                        <AppIcon icon={IconQuranStand} className="text-xs" />
                         <span>
                           {t("readQuran.modalAyahTitle", {
                             surah: (language === "ar" ? surahNameAr : surahNameEn) ?? "",
@@ -163,7 +163,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
 
                   <div
                     dir={language === "ar" ? "rtl" : "ltr"}
-                    className="px-6 py-6 min-h-[200px] max-h-[50vh] overflow-y-auto scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent"
+                    className="px-6 py-6 min-h-[200px] max-h-[50vh] overflow-y-auto"
                   >
                     {isLoading ? (
                       <div className="flex flex-col items-center justify-center h-48 gap-4">
@@ -192,7 +192,7 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                               {currentTranslation.edition.name}
                             </div>
                           )}
-                          <p className="text-lg sm:text-xl leading-relaxed text-foreground font-medium">
+                          <p className="text-sm leading-relaxed text-foreground font-medium sm:text-base">
                             {currentTranslation.text}
                           </p>
                         </div>

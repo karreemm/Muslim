@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { useMediaQuery } from "./useMediaQuery";
+
 export const MAIN_NAVBAR_HEIGHT = 64;
 
 export function useMainNavbarVisibility() {
@@ -30,5 +32,9 @@ export function useMainNavbarVisibility() {
 
 export function useMainNavbarOffset() {
   const isMainNavbarVisible = useMainNavbarVisibility();
-  return isMainNavbarVisible ? MAIN_NAVBAR_HEIGHT : 0;
+  // The top navbar is desktop-only now. Secondary sticky bars must sit flush
+  // against the viewport on mobile instead of reserving the old 64px header.
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+
+  return isDesktop && isMainNavbarVisible ? MAIN_NAVBAR_HEIGHT : 0;
 }

@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useLanguage } from "@/context/general/LanguageContext";
-import { useQuranNavigation } from "@/hooks/readQuran";
+import {
+  useQuranNavigation,
+  useQuranPagesPerView,
+  useQuranReaderLayout,
+} from "@/hooks/readQuran";
 import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import JuzMultiPageRenderer from "../../components/juz/JuzMultiPageRenderer";
 import QuranReadingControls from "../../components/general/QuranReadingControls";
@@ -30,6 +34,7 @@ export default function JuzPage() {
   const { index } = useQuranLayoutIndex();
   const quranContentRef = useRef<HTMLDivElement>(null);
   const { fontSize, lineHeight } = useContainerFontSize(quranContentRef);
+  const { pagesPerView, setPagesPerView } = useQuranPagesPerView();
 
   const [currentPage, setCurrentPage] = useState<number | null>(null);
   const [lineProgress, setLineProgress] = useState<number | null>(0);
@@ -50,6 +55,15 @@ export default function JuzPage() {
     }
     return pages;
   }, [juzIndex]);
+
+  const { pageFontSize, handlePagesPerViewChange } = useQuranReaderLayout({
+    pagesPerView,
+    setPagesPerView,
+    fontSize,
+    currentPage,
+    firstPage: pageNumbers[0],
+    pageCount: pageNumbers.length,
+  });
 
   const prependSurahHeaders = useMemo(() => {
     if (!index || !juzIndex) return undefined;
@@ -96,6 +110,12 @@ export default function JuzPage() {
           }}
           previousLabel={t("common.previous")}
           nextLabel={t("common.next")}
+          pagesPerView={pageNumbers.length > 1 ? pagesPerView : undefined}
+          onPagesPerViewChange={
+            pageNumbers.length > 1 ? handlePagesPerViewChange : undefined
+          }
+          onePageLabel={t("readQuran.onePage")}
+          twoPagesLabel={t("readQuran.twoPages")}
           previous={
             navigation.hasPrev && prevJuz
               ? {
@@ -115,12 +135,20 @@ export default function JuzPage() {
           playVariant="primary"
         />
 
-        <div ref={quranContentRef} className="w-[92%] lg:w-full max-w-4xl mx-auto mt-8">
+        <div
+          ref={quranContentRef}
+          className={`mx-auto mt-8 ${
+            pagesPerView === 2 && pageNumbers.length > 1
+              ? "w-[calc(100%_-_2rem)] max-w-7xl"
+              : "w-[92%] max-w-4xl"
+          }`}
+        >
           <JuzMultiPageRenderer
             pageNumbers={pageNumbers}
             juzNumber={navigation.currentNumber}
             verseRanges={verseRanges}
-            fontSize={fontSize}
+            pagesPerView={pagesPerView}
+            fontSize={pageFontSize}
             lineHeight={lineHeight}
             prependSurahHeaders={prependSurahHeaders}
             onActivePageChange={setCurrentPage}

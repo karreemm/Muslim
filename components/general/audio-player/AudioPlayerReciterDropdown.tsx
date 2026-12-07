@@ -2,8 +2,10 @@
 
 import PlayerIconButton from "@/components/general/PlayerIconButton";
 import ReciterPickerList from "@/components/general/audio-player/ReciterPickerList";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { STORAGE_KEYS, writeString } from "@/lib/storage";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { useMediaQuery } from "@/hooks/general/useMediaQuery";
 import { IconChevronDown, IconMicrophone } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
@@ -36,6 +38,7 @@ export default function AudioPlayerReciterDropdown({
 }: AudioPlayerReciterDropdownProps) {
   const isArabic = language === "ar";
   const { t } = useTranslation();
+  const isDesktop = useMediaQuery("(min-width: 768px)");
   const menuAlignClass =
     align === "start"
       ? "left-0"
@@ -73,7 +76,7 @@ export default function AudioPlayerReciterDropdown({
         </PlayerIconButton>
       )}
 
-      {showReciterDropdown && (
+      {showReciterDropdown && isDesktop && (
         <div
           ref={dropdownRef}
           className={`absolute bottom-[calc(100%+12px)] ${menuAlignClass} w-72 bg-popover/95 backdrop-blur-2xl rounded-2xl shadow-2xl border border-border overflow-hidden z-[500] animate-in slide-in-from-bottom-2 fade-in duration-200`}
@@ -95,6 +98,25 @@ export default function AudioPlayerReciterDropdown({
           />
         </div>
       )}
+
+      <BottomSheet
+        open={showReciterDropdown && !isDesktop}
+        onClose={() => setShowReciterDropdown(false)}
+        title={t("listenQuran.player.selectReciter")}
+        closeLabel={t("common.close")}
+      >
+        <ReciterPickerList
+          language={language}
+          reciterId={reciterId}
+          variant="sheet"
+          autoFocus
+          onSelect={(id) => {
+            onReciterChange(id);
+            writeString(STORAGE_KEYS.preferredReciter, id);
+            setShowReciterDropdown(false);
+          }}
+        />
+      </BottomSheet>
     </div>
   );
 }

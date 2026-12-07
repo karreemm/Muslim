@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { Hadith } from "@/types/hadith";
 import {
@@ -7,6 +7,7 @@ import {
   searchHadithByNumber,
 } from "@/lib/services/readHadith/HadithApiService";
 import { useFavoriteHadiths } from "@/context/favourites/FavoriteHadithsContext";
+import { removeDiacritics, toEnglishNumber } from "@/utils/helpers";
 
 export function useChapterHadiths(
   bookSlug: string,
@@ -22,7 +23,6 @@ export function useChapterHadiths(
   const [totalPages, setTotalPages] = useState(1);
   const [totalHadiths, setTotalHadiths] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchType, setSearchType] = useState<"number" | "content">("content");
   const [isSearching, setIsSearching] = useState(false);
 
   const hadithNumber = searchParams.get("hadith");
@@ -80,31 +80,34 @@ export function useChapterHadiths(
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleSearch = async () => {
-    if (!searchQuery.trim()) {
+  const handleSearch = useCallback(async () => {
+    const rawQuery = searchQuery.trim();
+    if (!rawQuery) {
       setIsSearching(false);
       setCurrentPage(1);
       return;
     }
 
     try {
+      setCurrentPage(1);
       setLoading(true);
       setIsSearching(true);
 
+      const numericQuery = toEnglishNumber(rawQuery);
+      const isNumberSearch = /^\d+$/.test(numericQuery);
+
       let data;
-      if (searchType === "number") {
-        data = await searchHadithByNumber(searchQuery, bookSlug);
+      if (isNumberSearch) {
+        data = await searchHadithByNumber(numericQuery, bookSlug);
       } else {
-        const hasArabic = /[\u0600-\u06FF]/.test(searchQuery);
+        // The upstream hadith API does the actual matching, so only remove
+        // diacritics and unify alef/hamza forms here; more aggressive
+        // normalization (ta marbuta, alef maqsura) could break its search.
+        const term = removeDiacritics(rawQuery);
+        const hasArabic = /[\u0600-\u06FF]/.test(term);
         const language = hasArabic ? "ar" : "en";
 
-        data = await searchHadiths(
-          searchQuery,
-          language,
-          bookSlug,
-          currentPage,
-          itemsPerPage,
-        );
+        data = await searchHadiths(term, language, bookSlug, 1, itemsPerPage);
       }
 
       if (data.hadiths) {
@@ -120,7 +123,18 @@ export function useChapterHadiths(
     } finally {
       setLoading(false);
     }
-  };
+  }, [searchQuery, bookSlug, itemsPerPage]);
+
+  // Match the live-search behavior of the other shared search bars instead of
+  // requiring the old submit button. `handleSearch` changes identity whenever
+  // the query changes, so this effect restarts the debounce on each keystroke.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void handleSearch();
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [handleSearch]);
 
   const clearSearch = () => {
     setSearchQuery("");
@@ -168,12 +182,10 @@ export function useChapterHadiths(
     totalPages,
     totalHadiths,
     searchQuery,
-    searchType,
     isSearching,
     showingSingleHadith,
     hadithNumber,
     setSearchQuery,
-    setSearchType,
     handlePageChange,
     handleSearch,
     clearSearch,

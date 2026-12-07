@@ -29,6 +29,9 @@ export const STORAGE_KEYS = {
   selectedGovernorate: "selectedGovernorate",
   sadaqaDeleteTokens: "sadaqaDeleteTokens",
   postSalahResetMarker: "postSalahResetPrayer",
+  bottomNav: "bottomNav:v1",
+  quranPagesPerView: "quranPagesPerView",
+  khatmat: "khatmat:v1",
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

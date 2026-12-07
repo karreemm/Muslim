@@ -22,10 +22,9 @@ import {
   IconHeart,
   IconHeartFilled,
   IconHelpCircle,
-  IconSearch,
-  IconX,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import SearchNavbar from "@/components/search/SearchNavbar";
 
 export default function ChapterHadithsPage() {
   const params = useParams();
@@ -43,15 +42,10 @@ export default function ChapterHadithsPage() {
     totalPages,
     totalHadiths,
     searchQuery,
-    searchType,
-    isSearching,
     showingSingleHadith,
     hadithNumber,
     setSearchQuery,
-    setSearchType,
     handlePageChange,
-    handleSearch,
-    clearSearch,
     clearHadithFilter,
     isFavorite,
     toggleFavorite,
@@ -70,8 +64,19 @@ export default function ChapterHadithsPage() {
   };
 
   return (
-    <PageShell
-      width="content"
+    <>
+      <SearchNavbar
+        language={language}
+        search={{
+          value: searchQuery,
+          onChange: setSearchQuery,
+          placeholder: t("hadith.chapter.searchPlaceholder"),
+        }}
+        filters={[]}
+      />
+
+      <PageShell
+        width="content"
       decorations={
         <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-primary/5 blur-3xl" />
       }
@@ -96,70 +101,7 @@ export default function ChapterHadithsPage() {
         }
       />
 
-      {!hadithNumber && (
-        <div className="mb-10">
-          <div className="bg-card/70 backdrop-blur-sm border border-border/50 rounded-2xl p-5 shadow-lg">
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex gap-2 p-1 rounded-xl bg-muted/50 w-fit">
-                <button
-                  onClick={() => setSearchType("content")}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                    searchType === "content"
-                      ? "bg-primary text-primary-foreground shadow-md"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                  }`}
-                >
-                  {t("hadith.chapter.byContent")}
-                </button>
-                <button
-                  onClick={() => setSearchType("number")}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                    searchType === "number"
-                      ? "bg-primary text-primary-foreground shadow-md"
-                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                  }`}
-                >
-                  {t("hadith.chapter.byNumber")}
-                </button>
-              </div>
 
-              <div className="flex-1 flex gap-2">
-                <div className="relative flex-1">
-                  <input
-                    type={searchType === "number" ? "number" : "text"}
-                    placeholder={t("hadith.chapter.searchPlaceholder")}
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    onKeyPress={(e) => e.key === "Enter" && handleSearch()}
-                    className="w-full rounded-xl bg-background border border-border text-foreground py-2.5 px-4
-                        placeholder:text-muted-foreground/60
-                        focus:border-primary/50 focus:ring-2 focus:ring-primary/20
-                        transition-all duration-300 "
-                  />
-                </div>
-                <button
-                  onClick={handleSearch}
-                  className="px-5 py-2.5 bg-primary text-primary-foreground rounded-xl font-semibold
-                      shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30
-                      hover:-translate-y-0.5 transition-all duration-300 active:translate-y-0"
-                >
-                  <AppIcon icon={IconSearch} />
-                </button>
-                {isSearching && (
-                  <button
-                    onClick={clearSearch}
-                    className="px-4 py-2.5 bg-destructive/10 text-destructive border border-destructive/20
-                        rounded-xl hover:bg-destructive/20 transition-all duration-300"
-                    title={t("hadith.chapter.clearSearch")}
-                  >
-                    <AppIcon icon={IconX} />
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {showingSingleHadith && (
         <div className="mb-8">
@@ -306,6 +248,7 @@ export default function ChapterHadithsPage() {
           )}
         </>
       )}
-    </PageShell>
+      </PageShell>
+    </>
   );
 }

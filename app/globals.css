@@ -1,11 +1,34 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/*
+ * Height reserved by the mobile bottom navigation. Components that sit on the
+ * bottom edge (page shell, footer, audio player, sheets, sidebar) offset
+ * themselves by this value so nothing is hidden behind the bar.
+ */
+:root {
+  --bottom-nav-height: 0px;
+  --main-navbar-height: 0px;
+  --page-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+}
+
+@media (max-width: 1023.98px) {
+  :root {
+    --bottom-nav-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --main-navbar-height: 64px;
+  }
+}
+
 html:has([data-quran-reader]) {
   scrollbar-width: none;
   -ms-overflow-style: none;
   scroll-padding-top: calc(
-    64px + var(--quran-reading-controls-height, 0px) + 1rem
+    var(--main-navbar-height) + var(--quran-reading-controls-height, 0px) + 1rem
   );
 }
 
@@ -13,6 +36,17 @@ html:has([data-quran-reader])::-webkit-scrollbar {
   width: 0;
   height: 0;
   display: none;
+}
+
+/*
+ * The theme script sets this before paint from localStorage. It prevents a
+ * saved single-page reader preference from flashing as two columns while the
+ * client preference hydrates.
+ */
+@media (min-width: 1024px) {
+  [data-quran-pages="1"] .quran-pages-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @custom-variant dark (&:is([data-theme="dark"] *));
@@ -656,6 +690,53 @@ html:has([data-quran-reader])::-webkit-scrollbar {
 ::-webkit-scrollbar:horizontal {
   height: 0;
   background: transparent;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Cut/fade the bottom edge so a scrollable list visibly continues. */
+@media (max-width: 1023.98px) {
+  .scroll-fade-bottom {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      black calc(100% - 1.5rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      black calc(100% - 1.5rem),
+      transparent 100%
+    );
+  }
+}
+
+/*
+ * On phones the content inside a sheet/list should read as a touch surface,
+ * not as a desktop panel with a scrollbar. The fixed max-heights still leave
+ * the last row partially visible so the cut edge hints that more is below.
+ */
+@media (max-width: 1023.98px) {
+  .overflow-y-auto,
+  .overflow-y-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .overflow-y-auto::-webkit-scrollbar,
+  .overflow-y-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
 }
 
 .scrollbar-hover-hidden {

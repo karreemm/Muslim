@@ -9,6 +9,8 @@ export interface QuranSeekTarget {
   surahNumber: number;
   ayahNumber: number;
   key: string;
+  smooth?: boolean;
+  alignToTop?: boolean;
 }
 
 interface UseQuranPagesOptions {
@@ -29,6 +31,8 @@ export const useQuranPages = ({
     isPlayerVisible,
     scrollToAyahTrigger,
     scrollToAyahIndex,
+    scrollToAyahSmooth,
+    scrollToAyahAlignToTop,
   } = useQuranAudio();
   const [seekTarget, setSeekTarget] = useState<QuranSeekTarget | null>(null);
   const lastTriggerRef = useRef(scrollToAyahTrigger);
@@ -90,10 +94,14 @@ export const useQuranPages = ({
       surahNumber: audioSurahNumber,
       ayahNumber,
       key: `audio:${audioSurahNumber}:${ayahNumber}:${page}:${scrollToAyahTrigger}`,
+      smooth: scrollToAyahSmooth,
+      alignToTop: scrollToAyahAlignToTop,
     });
   }, [
     scrollToAyahTrigger,
     scrollToAyahIndex,
+    scrollToAyahSmooth,
+    scrollToAyahAlignToTop,
     activeAyahIndex,
     audioSurahNumber,
     index,

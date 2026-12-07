@@ -12,32 +12,33 @@ import { toArabicNumber } from "@/utils/helpers";
 import { CategoryCardSkeleton } from "./components/CategoryCardSkeleton";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import {
   IconAlarm,
   IconArrowLeft,
   IconArrowRight,
   IconBed,
-  IconBook,
   IconBook2,
   IconCircleCheckFilled,
   IconMoon,
-  IconPray,
   IconScript,
   IconSun,
 } from "@tabler/icons-react";
 import type { Icon as TablerIcon } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import IconPray from "@/components/icons/IconPray";
+import IconQuranStand from "@/components/icons/IconQuranStand";
+import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 
 const categoryIcons: Record<string, TablerIcon> = {
   morning_azkar: IconSun,
   evening_azkar: IconMoon,
-  post_salah_azkar: IconPray,
-  tasbeeh: IconMoon,
+  post_salah_azkar: IconPray as unknown as TablerIcon,
+  tasbeeh: SebhaNavIcon,
   sleep_azkar: IconBed,
   wake_up_azkar: IconAlarm,
-  quranic_duas: IconBook,
+  quranic_duas: IconQuranStand,
   prophets_duas: IconScript,
   default: IconBook2,
 };
@@ -87,7 +88,7 @@ export default function AzkarCategoriesPage() {
       <PageHeader
         title={t("azkar.title")}
         subtitle={t("azkar.subtitle")}
-        quote={<PageQuote quote={ROUTE_QUOTES.azkar} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.azkar} />}
       />
 
       {countsLoading ? (

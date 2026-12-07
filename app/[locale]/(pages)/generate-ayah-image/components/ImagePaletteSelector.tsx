@@ -16,13 +16,10 @@ interface ImagePaletteSelectorProps {
   title: string;
   presetsTitle: string;
   detailsTitle: string;
-  pageNumberTitle: string;
   websiteAttributionTitle: string;
   websiteAttributionHelper: string;
   selectedMode: AyahImagePaletteMode;
-  showPageNumber: boolean;
   showWebsiteAttribution: boolean;
-  onShowPageNumberChange: (show: boolean) => void;
   onShowWebsiteAttributionChange: (show: boolean) => void;
   onSelectPreset: (mode: FixedAyahPaletteId) => void;
 }
@@ -38,13 +35,10 @@ export default function ImagePaletteSelector({
   title,
   presetsTitle,
   detailsTitle,
-  pageNumberTitle,
   websiteAttributionTitle,
   websiteAttributionHelper,
   selectedMode,
-  showPageNumber,
   showWebsiteAttribution,
-  onShowPageNumberChange,
   onShowWebsiteAttributionChange,
   onSelectPreset,
 }: ImagePaletteSelectorProps) {
@@ -128,16 +122,6 @@ export default function ImagePaletteSelector({
 
         {!isDetailsCollapsed && (
           <div className="space-y-3 mt-4">
-            <label className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/40 px-3 py-2">
-              <span className="text-sm text-foreground">{pageNumberTitle}</span>
-              <input
-                type="checkbox"
-                checked={showPageNumber}
-                onChange={(event) => onShowPageNumberChange(event.target.checked)}
-                className="h-4 w-4 accent-primary"
-              />
-            </label>
-
             <label className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/40 px-3 py-2">
               <span className="inline-flex items-center gap-2 text-sm text-foreground">
                 {websiteAttributionTitle}

@@ -9,6 +9,11 @@ import {
   calculateQiblaBearing,
   normalizeDegrees,
 } from "@/lib/qibla";
+import { reverseGeocode } from "@/lib/services/location/reverseGeocode";
+
+vi.mock("@/lib/services/location/reverseGeocode", () => ({
+  reverseGeocode: vi.fn(),
+}));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/en/qibla",
@@ -45,6 +50,18 @@ function alignedCompassAlpha() {
 
 beforeEach(() => {
   clearQiblaSessionLocation();
+  vi.mocked(reverseGeocode).mockImplementation(async (coordinates) => {
+    // No coordinates means this is the approximate-IP fallback: simulate it
+    // failing so GPS-failure tests can reach the governorate picker.
+    if (!coordinates) return null;
+
+    return {
+      name: { en: "El Khalifa, Cairo", ar: "الخليفة، القاهرة" },
+      city: { en: "Cairo", ar: "القاهرة" },
+      country: { en: "Egypt", ar: "مصر" },
+      coordinates,
+    };
+  });
   Object.defineProperty(navigator, "permissions", {
     configurable: true,
     value: {
@@ -222,7 +239,7 @@ describe("QiblaCompass", () => {
     renderCompass();
 
     expect(await screen.findByText("136.1°")).toBeInTheDocument();
-    expect(screen.getByText("Cairo")).toBeInTheDocument();
+    expect(await screen.findByText("El Khalifa, Cairo")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Choose a governorate" }),
     ).not.toBeInTheDocument();
@@ -259,13 +276,13 @@ describe("QiblaCompass", () => {
     });
 
     expect(await screen.findByText("136.1°")).toBeInTheDocument();
-    expect(screen.getByText("Cairo")).toBeInTheDocument();
+    expect(await screen.findByText("El Khalifa, Cairo")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Choose a governorate" }),
     ).not.toBeInTheDocument();
   });
 
-  it("shows the governorate picker again when GPS fails", async () => {
+  it("shows the governorate picker again when GPS and IP lookup fail", async () => {
     let onError: PositionErrorCallback | null = null;
     Object.defineProperty(navigator, "geolocation", {
       configurable: true,

@@ -22,6 +22,7 @@ export interface ListenTrack {
   styleEn: string;
   surahNameAr: string;
   surahNameEn: string;
+  durationSeconds?: number;
 }
 
 interface ListenAudioContextValue {
@@ -42,8 +43,21 @@ interface ListenAudioContextValue {
 
 const ListenAudioContext = createContext<ListenAudioContextValue | null>(null);
 
+function resolveDuration(
+  track: ListenTrack | null,
+  reportedDuration: number,
+): number {
+  if (track && Number.isFinite(track.durationSeconds)) {
+    return track.durationSeconds as number;
+  }
+
+  return Number.isFinite(reportedDuration) ? reportedDuration : 0;
+}
+
 export function ListenAudioProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const trackRef = useRef<ListenTrack | null>(null);
+  const durationRef = useRef(0);
   const [track, setTrack] = useState<ListenTrack | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -58,6 +72,8 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
     audio.pause();
     audio.removeAttribute("src");
     audio.load();
+    trackRef.current = null;
+    durationRef.current = 0;
     setTrack(null);
     setIsPlaying(false);
     setCurrentTime(0);
@@ -71,7 +87,11 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
     if (!audio) return;
 
     const onTime = () => setCurrentTime(audio.currentTime);
-    const onMeta = () => setDuration(audio.duration || 0);
+    const onMeta = () => {
+      const nextDuration = resolveDuration(trackRef.current, audio.duration || 0);
+      durationRef.current = nextDuration;
+      setDuration(nextDuration);
+    };
     const onPlay = () => setIsPlaying(true);
     const onPause = () => setIsPlaying(false);
     const onEnded = () => setIsPlaying(false);
@@ -97,18 +117,22 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
       if (!audio) return;
 
       claim("listen");
+      trackRef.current = next;
 
       const sourceChanged = audio.src !== next.url;
       if (sourceChanged) {
         audio.src = next.url;
         audio.load();
+        durationRef.current = 0;
         setCurrentTime(0);
         setDuration(0);
       } else {
         // Re-opening the same surah must not wipe the loaded metadata. The
         // element has not reloaded, so no new loadedmetadata event will fire.
+        const nextDuration = resolveDuration(next, audio.duration || 0);
+        durationRef.current = nextDuration;
         setCurrentTime(audio.currentTime || 0);
-        setDuration(audio.duration || 0);
+        setDuration(nextDuration);
       }
       audio.playbackRate = playbackRate;
 
@@ -134,7 +158,8 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
   const seek = useCallback((time: number) => {
     const audio = audioRef.current;
     if (!audio) return;
-    const next = Math.max(0, Math.min(audio.duration || 0, time));
+    const maxDuration = durationRef.current || audio.duration || 0;
+    const next = Math.max(0, Math.min(maxDuration, time));
     audio.currentTime = next;
     setCurrentTime(next);
   }, []);
@@ -142,9 +167,10 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
   const skip = useCallback((seconds: number) => {
     const audio = audioRef.current;
     if (!audio) return;
+    const maxDuration = durationRef.current || audio.duration || 0;
     const next = Math.max(
       0,
-      Math.min(audio.duration || Number.MAX_SAFE_INTEGER, audio.currentTime + seconds),
+      Math.min(maxDuration || Number.MAX_SAFE_INTEGER, audio.currentTime + seconds),
     );
     audio.currentTime = next;
     setCurrentTime(next);

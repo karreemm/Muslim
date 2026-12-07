@@ -265,7 +265,11 @@ interface InnerProps {
   playAyahTrigger: number;
   requestedAyahIndex: number | null;
   stopAfterAyahIndex: number | null;
-  triggerScrollToAyah: (ayahIndex?: number) => void;
+  triggerScrollToAyah: (
+    ayahIndex?: number,
+    smooth?: boolean,
+    alignToTop?: boolean,
+  ) => void;
   clearStopAfterAyah: () => void;
   repeatConfig: RepeatConfig | null;
   isRepeatModeActive: boolean;
@@ -549,17 +553,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     setShowSpeedDropdown,
   ]);
 
-  useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (mobileSheetRef.current && !mobileSheetRef.current.contains(e.target as Node)) {
-        setShowMobileSheet(false);
-        setShowReciterSheet(false);
-      }
-    };
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
-  }, [mobileSheetRef]);
-
   const handleDownload = async () => {
     setDownloadStatus("downloading");
     const result = await downloadSurah();
@@ -652,18 +645,18 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   const handleNextAyah = () => {
     const target = Math.min(currentAyahIndex + 1, totalAyahs - 1);
     next();
-    triggerScrollToAyah(target);
+    triggerScrollToAyah(target, true);
   };
 
   const handlePreviousAyah = () => {
     const target = Math.max(currentAyahIndex - 1, 0);
     previous();
-    triggerScrollToAyah(target);
+    triggerScrollToAyah(target, true);
   };
 
   const handleSliderSeekEnd = () => {
     const targetIndex = handleSliderMouseUp();
-    if (targetIndex !== null) triggerScrollToAyah(targetIndex);
+    if (targetIndex !== null) triggerScrollToAyah(targetIndex, true);
   };
 
   const handleSurahClick = () => {
@@ -692,16 +685,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
   return (
     <>
-      {showMobileSheet && (
-        <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[199] md:hidden animate-in fade-in duration-200"
-          onClick={() => {
-            setShowMobileSheet(false);
-            setShowReciterSheet(false);
-          }}
-        />
-      )}
-
       <PlayerShell
         banner={
           isRepeatModeActive && repeatConfig && repeatStatus ? (
@@ -945,7 +928,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
             {isReadQuranPage && (
               <PlayerIconButton
-                onClick={() => triggerScrollToAyah()}
+                onClick={() => triggerScrollToAyah(undefined, true, true)}
                 tooltip={t("listenQuran.player.jumpToAyah")}
                 className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-200 hover:scale-110"
               >
@@ -1015,7 +998,12 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
           isBuffering,
           playTooltip: t("listenQuran.player.playPause"),
           optionsTooltip: t("listenQuran.player.options"),
-          onOptions: () => setShowMobileSheet(true),
+          onOptions: () => {
+          setShowReciterSheet(false);
+          setShowRepeatSheet(false);
+          setShowSpeedSheet(false);
+          setShowMobileSheet(true);
+        },
           close: !isListenPage
             ? { onClick: handleClose, tooltip: t("listenQuran.player.close") }
             : undefined,
@@ -1078,7 +1066,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         currentAyahIndex={currentAyahIndex}
         totalAyahs={totalAyahs}
         downloadStatus={downloadStatus}
-        onJumpToAyah={triggerScrollToAyah}
+        onJumpToAyah={() => triggerScrollToAyah(undefined, true, true)}
         onDownload={handleDownload}
         skipMode={skipMode}
         setSkipMode={setSkipMode}

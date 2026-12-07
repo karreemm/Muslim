@@ -1,4 +1,6 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+import { SHOW_ROUTE_QUOTES } from "../../constants/routeQuotes";
 
 const routes = [
   "",
@@ -121,10 +123,20 @@ for (const locale of ["en", "ar"]) {
         expect(headingText.length, "h1 must stay short").toBeLessThanOrEqual(60);
 
         if (pageTitleRoutes.includes(route) && !sadaqaUnavailable) {
-          const align = await heading
-            .first()
-            .evaluate((element) => getComputedStyle(element).textAlign);
-          expect(align, "index title must be centered").toBe("center");
+          await expect
+            .poll(
+              async () => {
+                try {
+                  return await heading
+                    .first()
+                    .evaluate((element) => getComputedStyle(element).textAlign);
+                } catch {
+                  return "";
+                }
+              },
+              { timeout: 5_000 },
+            )
+            .toBe("center");
         }
 
         if (subtitleRoutes.includes(route) && !sadaqaUnavailable) {
@@ -135,7 +147,7 @@ for (const locale of ["en", "ar"]) {
           expect(subtitle.length, "page title must have a subtitle").toBeGreaterThan(0);
         }
 
-        if (quoteRoutes.includes(route) && !sadaqaUnavailable) {
+        if (SHOW_ROUTE_QUOTES && quoteRoutes.includes(route) && !sadaqaUnavailable) {
           const quoteFont = await page
             .locator("figure blockquote")
             .first()
@@ -197,6 +209,7 @@ for (const locale of ["en", "ar"]) {
     });
 
     test("page quotes use the mushaf page font", async ({ page }) => {
+      test.skip(!SHOW_ROUTE_QUOTES, "route quotes are disabled in code");
       await page.goto(`/${locale}/read-quran`, { waitUntil: "domcontentloaded" });
       const ayah = page.locator("figure blockquote span.inline-block").first();
       await expect(ayah).toBeVisible({ timeout: 20_000 });
@@ -245,6 +258,26 @@ const spacingRoutes = [
   "/generate-ayah-image",
 ];
 
+type FooterGap = {
+  gap: number;
+  paddingBottom: number;
+};
+
+async function waitForFooterGap(page: Page): Promise<FooterGap> {
+  let spacing: FooterGap | null = null;
+  await expect
+    .poll(
+      async () => {
+        spacing = await page.evaluate(footerGap);
+        return spacing !== null;
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(true);
+  if (!spacing) throw new Error("Footer spacing was not measurable");
+  return spacing;
+}
+
 function footerGap() {
   const shell = document.querySelector<HTMLElement>("[data-page-shell]");
   const container = document.querySelector<HTMLElement>("[data-page-shell-container]");
@@ -276,11 +309,16 @@ test.describe("page spacing", () => {
       await expect(page.locator("[data-page-shell]")).toHaveCount(1, {
         timeout: 20_000,
       });
+      // Streaming can deliver the footer after the page heading, so wait for
+      // the full shell before measuring the gap.
+      await expect(page.locator("[data-page-shell-container]")).toHaveCount(1, {
+        timeout: 20_000,
+      });
+      await expect(page.locator("footer")).toHaveCount(1, { timeout: 20_000 });
 
-      const spacing = await page.evaluate(footerGap);
-      expect(spacing, `${route} must use PageShell`).not.toBeNull();
+      const spacing = await waitForFooterGap(page);
       expect(
-        spacing?.paddingBottom,
+        spacing.paddingBottom,
         `${route} must keep PageShell's bottom padding`,
       ).toBeGreaterThanOrEqual(64);
     }
@@ -295,11 +333,18 @@ test.describe("page spacing", () => {
       await expect(page.locator("[data-page-shell]")).toHaveCount(1, {
         timeout: 20_000,
       });
+      await expect(page.locator("[data-page-shell-container]")).toHaveCount(1, {
+        timeout: 20_000,
+      });
+      await expect(page.locator("footer")).toHaveCount(1, { timeout: 20_000 });
 
-      const spacing = await page.evaluate(footerGap);
-      expect(spacing, `${route || "/"} must use PageShell`).not.toBeNull();
-      expect(spacing?.gap, `${route || "/"} footer gap`).toBeGreaterThanOrEqual(48);
-      expect(spacing?.gap, `${route || "/"} footer gap`).toBeLessThanOrEqual(160);
+      const spacing = await waitForFooterGap(page);
+      expect(spacing.gap, `${route || "/"} footer gap`).toBeGreaterThanOrEqual(48);
+      // Prayer times loses the route-verse block when quotes are hidden, so it
+      // has a slightly larger natural gap above the footer.
+      const maxGap =
+        route === "/prayer-times" && !SHOW_ROUTE_QUOTES ? 220 : 160;
+      expect(spacing.gap, `${route || "/"} footer gap`).toBeLessThanOrEqual(maxGap);
     }
   });
 });

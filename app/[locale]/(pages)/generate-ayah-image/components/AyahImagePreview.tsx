@@ -20,7 +20,6 @@ interface AyahImagePreviewProps {
   paletteMode: AyahImagePaletteMode;
   paletteHue: number;
   imageTheme: "light" | "dark";
-  showPageNumber: boolean;
   showWebsiteAttribution: boolean;
   isLoading: boolean;
   previewRef: React.RefObject<HTMLDivElement | null>;
@@ -56,7 +55,6 @@ export default function AyahImagePreview({
   paletteMode,
   paletteHue,
   imageTheme,
-  showPageNumber,
   showWebsiteAttribution,
   isLoading,
   previewRef,
@@ -251,7 +249,7 @@ export default function AyahImagePreview({
                 headerColorScopeElement={previewRef.current}
                 paletteHueToken={paletteHue}
                 imageMode
-                showPageNumber={showPageNumber}
+                showPageNumber={false}
                 onHeaderReadyChange={onHeaderReadyChange}
                 onLayoutReadyChange={setLayoutReady}
                 requireColoredHeaderForReady={isExportMode}

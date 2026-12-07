@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { HadithChapter } from "@/types/hadith";
 import { getChapters } from "@/lib/services/readHadith/HadithApiService";
+import { matchesSearchTokens } from "@/utils/helpers";
 
 export function useBookChapters(bookSlug: string, itemsPerPage: number = 20) {
   const [allChapters, setAllChapters] = useState<HadithChapter[]>([]);
@@ -47,12 +48,13 @@ export function useBookChapters(bookSlug: string, itemsPerPage: number = 20) {
       return;
     }
 
-    const query = searchQuery.toLowerCase();
-    const filtered = allChapters.filter(
-      (chapter) =>
-        chapter.chapterArabic?.toLowerCase().includes(query) ||
-        chapter.chapterEnglish?.toLowerCase().includes(query) ||
-        chapter.chapterNumber?.toString().includes(query),
+    const filtered = allChapters.filter((chapter) =>
+      matchesSearchTokens(
+        `${chapter.chapterArabic ?? ""} ${chapter.chapterEnglish ?? ""} ${
+          chapter.chapterNumber ?? ""
+        }`,
+        searchQuery,
+      ),
     );
 
     setChapters(filtered);

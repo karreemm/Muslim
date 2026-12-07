@@ -8,6 +8,7 @@
     "app/[locale]/error.tsx",
     "app/[locale]/not-found.tsx",
     "app/[locale]/(pages)/home/components/HeroSection.tsx",
+    "app/[locale]/(pages)/more/MorePage.tsx",
     "app/[locale]/(pages)/listen-quran/reciter/[id]/[surah]/page.tsx",
     "app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader.tsx",
     "app/[locale]/(pages)/read-quran/components/general/QuranReadingControls.tsx",
@@ -37,6 +38,7 @@
     "app/[locale]/(pages)/sadaqa-garya/[slug]/components/SurahSection.tsx",
     "components/general/DataTable.tsx",
     "components/general/HasUpdatesCard.tsx",
+    "components/layout/navbar/KhatmaMenu.tsx",
     "components/layout/navbar/LanguageDropdown.tsx",
     "components/layout/navbar/NavDropdown.tsx",
     "components/layout/navbar/PaletteDropdown.tsx",
@@ -46,7 +48,8 @@
     "app/manifest.ts",
     "app/global-error.tsx",
     "app/[locale]/(pages)/generate-ayah-image/GenerateAyahImage.tsx",
-    "app/[locale]/(pages)/generate-ayah-image/palettePresets.ts"
+    "app/[locale]/(pages)/generate-ayah-image/palettePresets.ts",
+    "app/[locale]/(pages)/tasbeeh/TasbeehSebha.tsx"
   ],
   "space": ["app/[locale]/(pages)/sadaqa-garya/SadaqaGarya.tsx"]
 }

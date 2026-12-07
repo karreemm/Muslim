@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { surahNames } from "@/constants/quranData";
+import { matchesSearchTokens, toEnglishNumber } from "@/utils/helpers";
 import type { DropdownItem } from "@/types/ayahImage";
 
 export function useAyahDropdowns(
@@ -20,13 +21,10 @@ export function useAyahDropdowns(
   );
 
   const filteredSurahs = useMemo(() => {
-    const query = surahQuery.trim().toLowerCase();
+    const query = surahQuery.trim();
     if (!query) return surahNames;
-    return surahNames.filter(
-      (s) =>
-        s.en.toLowerCase().includes(query) ||
-        s.ar.toLowerCase().includes(query) ||
-        String(s.number).includes(query),
+    return surahNames.filter((surah) =>
+      matchesSearchTokens(`${surah.en} ${surah.ar} ${surah.number}`, query),
     );
   }, [surahQuery]);
 
@@ -49,9 +47,9 @@ export function useAyahDropdowns(
   }, [selectedSurahMeta]);
 
   const filteredAyahs = useMemo(() => {
-    const query = ayahQuery.trim();
+    const query = toEnglishNumber(ayahQuery.trim());
     if (!query) return ayahNumbers;
-    return ayahNumbers.filter((a) => String(a).includes(query));
+    return ayahNumbers.filter((ayah) => String(ayah).includes(query));
   }, [ayahNumbers, ayahQuery]);
 
   const ayahDropdownItems = useMemo<DropdownItem[]>(

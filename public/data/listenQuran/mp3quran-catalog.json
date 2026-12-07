@@ -23741,6 +23741,9 @@
       "styleEn": "Archive recording",
       "server": "https://cdn.mp3quran.net/audio/muhammad-minshawi/r4/",
       "surahTotal": 110,
+      "durationOverrides": {
+        "1": 51.34
+      },
       "surahList": [
         1,
         2,

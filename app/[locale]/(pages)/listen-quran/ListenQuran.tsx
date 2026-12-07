@@ -7,9 +7,9 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import Pagination from "@/components/general/Pagination";
-import ListenNavbar from "@/components/listen/ListenNavbar";
+import SearchNavbar from "@/components/search/SearchNavbar";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { localizePath } from "@/lib/i18n";
 import {
@@ -108,9 +108,14 @@ export default function ListenQuranPage() {
   const selectedRewaya = rewayaOptions.find((rewaya) => rewaya.id === rewayaId);
   const selectedStyle = styleOptions.find((style) => style.key === styleKey);
 
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <>
-      <ListenNavbar
+      <SearchNavbar
         language={language}
         search={{
           value: query,
@@ -154,7 +159,7 @@ export default function ListenQuranPage() {
           <PageHeader
             title={t("listenQuran.title")}
             subtitle={t("listenQuran.subtitle")}
-            quote={<PageQuote quote={ROUTE_QUOTES.listen} />}
+            quote={<RouteQuote quote={ROUTE_QUOTES.listen} />}
           />
 
           {starred.length > 0 ? (
@@ -162,9 +167,6 @@ export default function ListenQuranPage() {
               <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
                 <AppIcon icon={IconStarFilled} className="text-yellow-500" />
                 {t("listenQuran.catalog.starred")}
-                <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-foreground">
-                  {starred.length}
-                </span>
               </h2>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -223,7 +225,7 @@ export default function ListenQuranPage() {
               <Pagination
                 totalPages={totalPages}
                 currentPage={safePage}
-                onPageChange={setPage}
+                onPageChange={handlePageChange}
               />
             ) : null}
           </section>

@@ -1,5 +1,5 @@
 import quranIndex from "../data/searchQuran/quran-index.json";
-import { removeDiacritics } from "./helpers";
+import { normalizeSearchText } from "./helpers";
 import type { SearchResponse, SearchAyah, MatchInterval } from "@/types/searchAyah";
 
 interface QuranIndexEntry {
@@ -22,14 +22,6 @@ interface QuranIndexEntry {
     revelationType: string;
     numberOfAyahs: number;
   };
-}
-
-function normalizeAlef(str: string): string {
-  return str.replace(/[\u0622\u0623\u0625\u0671]/g, "\u0627");
-}
-
-function toSearchForm(str: string): string {
-  return normalizeAlef(removeDiacritics(str)).trim();
 }
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -158,7 +150,10 @@ function extractHighlightKeyword(keyword: string): string {
   return keyword.trim();
 }
 
-const index = quranIndex as QuranIndexEntry[];
+const index = (quranIndex as QuranIndexEntry[]).map((entry) => ({
+  entry,
+  searchable: normalizeSearchText(entry.simple),
+}));
 
 export function searchLocalQuran(
   keyword: string,
@@ -171,7 +166,7 @@ export function searchLocalQuran(
     return { count: 0, totalPages: 0, matches: [] };
   }
 
-  const normalizedKeyword = toSearchForm(keyword.trim());
+  const normalizedKeyword = normalizeSearchText(keyword.trim());
   const searchWords = normalizedKeyword.split(/\s+/).filter(Boolean);
 
   if (searchWords.length === 0) {
@@ -184,13 +179,13 @@ export function searchLocalQuran(
 
   const matches: SearchAyah[] = [];
 
-  for (const entry of index) {
+  for (const { entry, searchable } of index) {
     if (targetSurah !== "all" && entry.surah !== targetSurah) continue;
 
     const phrase = searchWords.join(" ");
     const isMatch = wholeWord
-      ? matchesWholeWord(entry.simple, phrase)
-      : matchesContains(entry.simple, phrase);
+      ? matchesWholeWord(searchable, phrase)
+      : matchesContains(searchable, phrase);
 
     if (!isMatch) continue;
 

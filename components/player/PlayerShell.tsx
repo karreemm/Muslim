@@ -44,7 +44,10 @@ export default function PlayerShell({
   floatingMenu,
 }: PlayerShellProps) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[200] border-t border-border/50 bg-background/90 shadow-player backdrop-blur-2xl">
+    <div
+      data-audio-player=""
+      className="fixed inset-x-0 bottom-[var(--bottom-nav-height)] z-[200] border-t border-border/50 bg-background/90 shadow-player backdrop-blur-2xl"
+    >
       {banner}
       {progress}
 

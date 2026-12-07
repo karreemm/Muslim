@@ -84,6 +84,11 @@ Ayah image export keeps its fixed canvas typography.
 ## Layout
 
 - `PageShell` for the page frame (`width`, `flush`, `pb-20`).
+- The mobile bottom bar is the primary navigation below `lg`. It reserves
+  `--bottom-nav-height`; `PageShell`, the footer, audio player, sheets, and the
+  listener sidebar offset by it. Keep touch targets at least 48px and include
+  safe-area padding. The top navbar is desktop-only, and `/more` is not rendered
+  without the bottom-bar signal.
 - `PageHeader` for the single `<h1>`, subtitle, and icon.
 - `mb-10` after the header; use `page-stack` between sections.
 - `rounded-xl` controls, `rounded-2xl` surfaces, `rounded-full` badges.

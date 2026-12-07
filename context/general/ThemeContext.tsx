@@ -10,6 +10,7 @@ import {
   startTransition,
 } from "react";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
+import { writeThemeCookie } from "@/utils/themeColor";
 
 type Theme = "light" | "dark";
 
@@ -30,18 +31,18 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
     const root = document.documentElement;
     const stored = readString(STORAGE_KEYS.theme) as Theme | "";
 
+    let resolved: Theme = "light";
+
     if (stored === "dark" || stored === "light") {
-      setThemeState(stored);
-      root.dataset.theme = stored;
-      root.style.colorScheme = stored;
+      resolved = stored;
     } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      setThemeState("dark");
-      root.dataset.theme = "dark";
-      root.style.colorScheme = "dark";
-    } else {
-      root.dataset.theme = "light";
-      root.style.colorScheme = "light";
+      resolved = "dark";
     }
+
+    setThemeState(resolved);
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    writeThemeCookie(resolved);
 
     setMounted(true);
   }, []);
@@ -50,6 +51,7 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
     const root = document.documentElement;
 
     writeString(STORAGE_KEYS.theme, newTheme);
+    writeThemeCookie(newTheme);
     root.dataset.theme = newTheme;
     root.style.colorScheme = newTheme;
 

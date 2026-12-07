@@ -3,20 +3,33 @@ import { expect, test } from "@playwright/test";
 test.describe("mobile navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("mobile menu opens and closes with Escape", async ({ page }) => {
+  test("bottom bar opens More and the settings sheet closes with Escape", async ({
+    page,
+  }) => {
     await page.goto("/en", { waitUntil: "domcontentloaded" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(800);
 
-    const toggle = page.getByRole("button", { name: "Toggle Mobile Menu" });
-    await toggle.click();
+    const bar = page.getByRole("navigation", { name: "Bottom bar" });
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole("link", { name: "Home", exact: true })).toBeVisible();
 
-    await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("link", { name: "Home", exact: true })).toBeVisible();
+    await expect
+      .poll(async () => {
+        const cookies = await page.context().cookies();
+        return cookies.find((cookie) => cookie.name === "bottom_nav")?.value;
+      })
+      .toBe("1");
+
+    await bar.getByRole("link", { name: "More" }).click();
+    await expect(page).toHaveURL(/\/en\/more$/);
+
+    await page.getByRole("button", { name: "Settings" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
 
     await page.keyboard.press("Escape");
-
-    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(dialog).toBeHidden();
   });
 });
 

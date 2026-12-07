@@ -36,7 +36,7 @@ export default function Footer() {
         />
       </div>
 
-      <div className="relative z-10 w-[92%] max-w-7xl mx-auto pt-12 pb-6">
+      <div className="relative z-10 w-[92%] max-w-7xl mx-auto pt-12 pb-[calc(1.5rem+var(--bottom-nav-height))]">
         <div className="flex flex-col items-center text-center mb-10">
           <div className="relative mb-5">
             <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl scale-150" />

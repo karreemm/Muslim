@@ -8,7 +8,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { BookCardSkeleton } from "./components/BookCardSkeleton";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { IconArrowRight, IconBook2, IconStack2 } from "@tabler/icons-react";
@@ -33,7 +33,7 @@ export default function ReadHadithPage() {
       <PageHeader
         title={t("hadith.title")}
         subtitle={t("hadith.subtitle")}
-        quote={<PageQuote quote={ROUTE_QUOTES.hadith} />}
+        quote={<RouteQuote quote={ROUTE_QUOTES.hadith} />}
       />
 
       {loading ? (
@@ -60,19 +60,9 @@ export default function ReadHadithPage() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <div className="relative z-10 flex flex-col gap-5">
-                <div className="flex items-center gap-4">
-                  <div
-                    className="w-14 h-14 flex-shrink-0 rounded-xl bg-secondary/30 overflow-hidden border border-border/50
-                      group-hover:border-primary/30 transition-colors flex items-center justify-center"
-                  >
-                    <AppIcon icon={IconBook2} className="text-3xl text-primary m-auto" />
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="type-subsection group-hover:text-primary transition-colors ">
-                      {language === "en" ? book.name_en : book.name_ar}
-                    </h2>
-                  </div>
-                </div>
+                <h2 className="type-subsection group-hover:text-primary transition-colors">
+                  {language === "en" ? book.name_en : book.name_ar}
+                </h2>
 
                 <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
                   {language === "en" ? book.description_en : book.description_ar}
@@ -84,7 +74,7 @@ export default function ReadHadithPage() {
                       {book.chapters_count}
                     </span>
                     <span className="text-xs text-muted-foreground uppercase tracking-wider">
-                      {t("common.chapters")}
+                      {t("hadith.book.chapterCount")}
                     </span>
                   </div>
                   <div className="w-px h-10 bg-border/50" />
@@ -93,7 +83,7 @@ export default function ReadHadithPage() {
                       {book.hadiths_count}
                     </span>
                     <span className="text-xs text-muted-foreground uppercase tracking-wider">
-                      {t("common.hadiths")}
+                      {t("hadith.book.hadithCount")}
                     </span>
                   </div>
                 </div>

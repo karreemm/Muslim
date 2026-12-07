@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import LanguageContextProvider from "@/context/general/LanguageContext";
 import ThemeContextProvider from "@/context/general/ThemeContext";
 import PaletteContextProvider from "@/context/general/PaletteContext";
 import { SavedAyahsProvider } from "@/context/features/SavedAyahsContext";
+import { KhatmatProvider } from "@/context/features/KhatmatContext";
 import { FavoriteSurahsProvider } from "@/context/favourites/FavoriteSurahsContext";
 import { FavoriteHadithsProvider } from "@/context/favourites/FavoriteHadithsContext";
 import { FavoriteAzkarProvider } from "@/context/favourites/FavoriteAzkarContext";
@@ -22,6 +23,7 @@ import { createMetadata } from "@/lib/seo";
 import { amiriQuran, kufam } from "@/lib/fonts";
 import { isLocale, localeDirection, locales, type Locale } from "@/lib/i18n";
 import ThemeLoadingOverlay from "@/components/layout/ThemeLoadingOverlay";
+import { ThemeColorSync } from "@/components/general/ThemeColorSync";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -32,6 +34,12 @@ type LocaleLayoutProps = {
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export async function generateMetadata({
   params,
@@ -67,27 +75,30 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <ThemeLoadingOverlay />
           <ThemeContextProvider>
             <PaletteContextProvider>
+              <ThemeColorSync />
               <AudioSessionProvider>
                 <QuranAudioProvider>
                   <ListenAudioProvider>
                     <RadioProvider>
-                  <SavedAyahsProvider>
-                    <FavoriteSurahsProvider>
-                      <FavoriteHadithsProvider>
-                        <FavoriteAzkarProvider>
-                          <ZekrCounterProvider>
-                            <PrayerAzkarReset />
-                            <TasbeehContextProvider>
-                              <PageLayout>{children}</PageLayout>
-                            </TasbeehContextProvider>
-                          </ZekrCounterProvider>
-                        </FavoriteAzkarProvider>
-                      </FavoriteHadithsProvider>
-                    </FavoriteSurahsProvider>
-                  </SavedAyahsProvider>
-                </RadioProvider>
-                </ListenAudioProvider>
-              </QuranAudioProvider>
+                      <SavedAyahsProvider>
+                        <FavoriteSurahsProvider>
+                          <FavoriteHadithsProvider>
+                            <FavoriteAzkarProvider>
+                              <ZekrCounterProvider>
+                                <PrayerAzkarReset />
+                                <TasbeehContextProvider>
+                                  <KhatmatProvider>
+                                    <PageLayout>{children}</PageLayout>
+                                  </KhatmatProvider>
+                                </TasbeehContextProvider>
+                              </ZekrCounterProvider>
+                            </FavoriteAzkarProvider>
+                          </FavoriteHadithsProvider>
+                        </FavoriteSurahsProvider>
+                      </SavedAyahsProvider>
+                    </RadioProvider>
+                  </ListenAudioProvider>
+                </QuranAudioProvider>
               </AudioSessionProvider>
             </PaletteContextProvider>
           </ThemeContextProvider>

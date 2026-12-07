@@ -5,21 +5,28 @@ import type { SearchAyah, SearchResponse } from "@/types/searchAyah";
 
 const ITEMS_PER_PAGE = 20;
 
-export function useSearchAyah() {
+export function useSearchAyah(initialKeyword = "", initialWholeWord = false) {
   const { t } = useTranslation();
 
-  const [keyword, setKeyword] = useState("");
+  const [keyword, setKeyword] = useState(initialKeyword.trim());
   const [searchedKeyword, setSearchedKeyword] = useState("");
   const [results, setResults] = useState<SearchResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [wholeWord, setWholeWord] = useState(false);
+  const [wholeWord, setWholeWord] = useState(initialWholeWord);
 
   const performSearch = useCallback(
-    async (page: number = 1) => {
-      if (!keyword.trim()) {
+    async (
+      page: number = 1,
+      keywordOverride?: string,
+      wholeWordOverride?: boolean,
+    ) => {
+      const term = (keywordOverride ?? keyword).trim();
+      const useWholeWord = wholeWordOverride ?? wholeWord;
+
+      if (!term) {
         setResults(null);
         setHasSearched(false);
         return;
@@ -31,16 +38,16 @@ export function useSearchAyah() {
       if (page === 1) {
         setHasSearched(true);
         setCurrentPage(1);
-        setSearchedKeyword(keyword.trim());
+        setSearchedKeyword(term);
       }
 
       try {
         const params = new URLSearchParams({
-          q: keyword.trim(),
+          q: term,
           surah: "all",
           page: String(page),
           limit: String(ITEMS_PER_PAGE),
-          wholeWord: String(wholeWord),
+          wholeWord: String(useWholeWord),
         });
 
         const res = await fetch(`/api/search-quran?${params}`, {

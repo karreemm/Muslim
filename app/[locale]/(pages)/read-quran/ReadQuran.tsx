@@ -7,7 +7,7 @@ import QuranNavbar from "./components/general/QuranNavbar";
 import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { PageQuote } from "@/components/ui/PageQuote";
+import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -39,7 +39,7 @@ export default function ReadQuran() {
         <PageHeader
           title={t("readQuran.title")}
           subtitle={t("readQuran.subtitle")}
-          quote={<PageQuote quote={ROUTE_QUOTES.quran} />}
+          quote={<RouteQuote quote={ROUTE_QUOTES.quran} />}
         />
         <div className="mb-6 text-sm text-muted-foreground">
           {activeTab === "Surahs"

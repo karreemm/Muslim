@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IconSearch } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { reciters } from "@/constants/recitersData";
@@ -26,12 +26,14 @@ export default function ReciterPickerList({
   reciterId,
   onSelect,
   variant = "popover",
-  maxHeightClass = "max-h-72",
+  maxHeightClass = "max-h-64",
   autoFocus = false,
 }: ReciterPickerListProps) {
   const { t } = useTranslation();
   const isArabic = language === "ar";
   const [query, setQuery] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+  const [canScroll, setCanScroll] = useState(false);
 
   const filtered = useMemo(() => {
     const matches = !query.trim()
@@ -52,6 +54,28 @@ export default function ReciterPickerList({
     );
   }, [query, isArabic, language]);
 
+  useEffect(() => {
+    const element = listRef.current;
+    if (!element) return;
+
+    const update = () => {
+      const hasOverflow = element.scrollHeight > element.clientHeight + 1;
+      const atBottom =
+        element.scrollTop + element.clientHeight >= element.scrollHeight - 2;
+      setCanScroll(hasOverflow && !atBottom);
+    };
+
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    element.addEventListener("scroll", update, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      element.removeEventListener("scroll", update);
+    };
+  }, [filtered.length]);
+
   const itemClass =
     variant === "sheet"
       ? "w-full text-start px-4 py-3 rounded-xl text-sm transition-all flex items-center gap-3 mb-1 text-foreground hover:bg-muted active:scale-[0.98]"
@@ -61,7 +85,7 @@ export default function ReciterPickerList({
     <div className="flex flex-col">
       <div className="p-2 border-b border-border/60">
         <label className="relative block">
-          <span className="absolute inset-y-0 start-3 flex items-center text-muted-foreground">
+          <span className="absolute inset-y-0 left-3 flex items-center text-foreground/60">
             <AppIcon icon={IconSearch} className="text-sm" />
           </span>
           <input
@@ -70,12 +94,17 @@ export default function ReciterPickerList({
             autoFocus={autoFocus}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("listenQuran.player.searchReciter")}
-            className="w-full rounded-xl border border-border/60 bg-background/70 py-2 ps-9 pe-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/15"
+            className="w-full rounded-2xl bg-background/70 border border-border/60 py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none"
           />
         </label>
       </div>
 
-      <div className={`${maxHeightClass} overflow-y-auto overscroll-contain py-1`}>
+      <div
+        ref={listRef}
+        className={`${
+          canScroll ? "scroll-fade-bottom" : ""
+        } ${maxHeightClass} overflow-y-auto overscroll-contain py-1`}
+      >
         {filtered.map((reciter) => {
           const isSelected = reciter.id === reciterId;
           return (

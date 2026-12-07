@@ -29,12 +29,26 @@ const pagesWithLinks = [
   "/en/saved-ayahs",
   "/en/favourites",
   "/en/sadaqat",
+  "/en/more",
+  "/ar/more",
 ];
+
+async function allowMoreRoute(page: import("@playwright/test").Page, route: string) {
+  if (!route.includes("/more")) return;
+  await page.context().addCookies([
+    {
+      name: "bottom_nav",
+      value: "1",
+      url: process.env.E2E_BASE_URL || "http://localhost:3000",
+    },
+  ]);
+}
 
 test("internal links keep the active locale", async ({ page }) => {
   test.setTimeout(120_000);
 
   for (const route of pagesWithLinks) {
+    await allowMoreRoute(page, route);
     await page.goto(route, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(150);
 
@@ -59,6 +73,7 @@ test("primary internal links resolve", async ({ page, request }) => {
   const paths = new Set<string>();
 
   for (const route of pagesWithLinks) {
+    await allowMoreRoute(page, route);
     await page.goto(route, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(150);
 

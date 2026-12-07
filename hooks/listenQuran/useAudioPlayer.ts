@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Surah } from "@/lib/services/listenQuran/GetSurah";
 import { preferSmallerAyahAudio } from "@/lib/services/listenQuran/audioSource";
 import { RepeatConfig } from "@/components/general/audio-player/types";
+import { formatDuration } from "@/lib/formatDuration";
 
 interface AyahDurationEntry {
   ayahDurations: number[];
@@ -78,7 +79,11 @@ export function useAudioPlayer(
   const transitionTriggeredRef = useRef<boolean>(false);
   const isTransitioningRef = useRef<boolean>(false);
   const seekingRef = useRef<boolean>(false);
+  const startingPlaybackRef = useRef<boolean>(false);
   const sliderValueRef = useRef<number>(0);
+  // Tracks the user's play intent even while the element is still loading and
+  // `isPlaying` has not committed yet.
+  const playIntentRef = useRef<boolean>(false);
 
   const currentRepeatCountRef = useRef<number>(0);
   const repeatConfigRef = useRef<RepeatConfig | null>(repeatConfig);
@@ -90,6 +95,42 @@ export function useAudioPlayer(
   repeatActiveRef.current = isRepeatModeActive;
   stopRepeatRef.current = onStopRepeat;
   playbackRateRef.current = playbackRate;
+
+  /**
+   * Browsers reject a pending play() with AbortError when something pauses the
+   * element during a seek transition. Retry once if the user still wants
+   * playback; otherwise the seek silently ends with no audio.
+   */
+  const playSafely = (
+    player: HTMLAudioElement | null,
+    onSuccess: () => void,
+    onError?: (error: unknown) => void,
+  ) => {
+    if (!player) return;
+
+    const attempt = (mayRetry: boolean) => {
+      if (!playIntentRef.current) return;
+      player
+        .play()
+        .then(onSuccess)
+        .catch((error: unknown) => {
+          const name =
+            error instanceof DOMException
+              ? error.name
+              : typeof error === "object" && error !== null && "name" in error
+                ? String((error as { name?: unknown }).name)
+                : "";
+
+          if (mayRetry && name === "AbortError" && playIntentRef.current) {
+            window.setTimeout(() => attempt(false), 80);
+            return;
+          }
+          if (name !== "AbortError") onError?.(error);
+        });
+    };
+
+    attempt(true);
+  };
 
   useEffect(() => {
     const handleUserInteraction = () => {
@@ -294,18 +335,20 @@ export function useAudioPlayer(
         );
         activePlayer.playbackRate = playbackRateRef.current;
         if (shouldAutoPlay && !seekingRef.current) {
-          activePlayer
-            .play()
-            .then(() => {
+          playSafely(
+            activePlayer,
+            () => {
               console.log("Audio started playing successfully");
+              startingPlaybackRef.current = false;
+              setIsBuffering(false);
               setIsPlaying(true);
               setUserInteracted(true);
-            })
-            .catch((error) => {
-              console.warn("Auto-play blocked by browser:", error.message);
-              console.log("User needs to interact with the page to start audio");
+            },
+            (error) => {
+              console.warn("Auto-play blocked by browser:", error);
               setIsPlaying(false);
-            });
+            },
+          );
         }
       };
 
@@ -334,10 +377,13 @@ export function useAudioPlayer(
         const active = isUsingPrimary ? audioPlayer.current : nextAudioPlayer.current;
 
         if (inactivePlayer && inactivePlayer.readyState >= 2) {
-          inactivePlayer
-            .play()
-            .then(() => {
+          playIntentRef.current = true;
+          playSafely(
+            inactivePlayer,
+            () => {
               console.log("Next ayah started seamlessly");
+              startingPlaybackRef.current = false;
+              setIsBuffering(false);
               setCurrentAyahIndex(currentAyahIndex + 1);
               setIsUsingPrimary(!isUsingPrimary);
 
@@ -348,11 +394,12 @@ export function useAudioPlayer(
                 }
                 isTransitioningRef.current = false;
               }, 100);
-            })
-            .catch((error) => {
+            },
+            (error) => {
               console.error("Error starting next ayah:", error);
               isTransitioningRef.current = false;
-            });
+            },
+          );
         } else {
           isTransitioningRef.current = false;
           if (currentAyahIndex < surah.ayahs.length - 1) {
@@ -369,19 +416,25 @@ export function useAudioPlayer(
           return;
         }
         seekingRef.current = true;
+        playIntentRef.current = true;
         try {
           active.currentTime = 0;
         } catch {}
-        active
-          .play()
-          .then(() => {
+        playSafely(
+          active,
+          () => {
+            startingPlaybackRef.current = false;
+            setIsBuffering(false);
             seekingRef.current = false;
             transitionTriggeredRef.current = false;
-          })
-          .catch(() => {
+          },
+          () => {
+            startingPlaybackRef.current = false;
+            setIsBuffering(false);
             seekingRef.current = false;
             transitionTriggeredRef.current = false;
-          });
+          },
+        );
       };
 
       const handleAyahComplete = () => {
@@ -427,16 +480,22 @@ export function useAudioPlayer(
         const shouldStopAfter =
           stopAfterAyahIndex !== null && stopAfterAyahIndex === currentAyahIndex;
         if (shouldStopAfter) {
+          playIntentRef.current = false;
+          startingPlaybackRef.current = false;
           setShouldAutoPlay(false);
           setIsPlaying(false);
+          setIsBuffering(false);
           return;
         }
 
         if (currentAyahIndex < surah.ayahs.length - 1) {
           advanceToNextAyah();
         } else {
+          playIntentRef.current = false;
+          startingPlaybackRef.current = false;
           setShouldAutoPlay(false);
           setIsPlaying(false);
+          setIsBuffering(false);
         }
       };
 
@@ -506,7 +565,17 @@ export function useAudioPlayer(
         setIsBuffering(true);
       }
     };
-    const handleBufferingEnd = () => setIsBuffering(false);
+    const handleBufferingEnd = (event: Event) => {
+      const player = event.currentTarget as HTMLAudioElement | null;
+      const active = isUsingPrimary
+        ? audioPlayer.current
+        : nextAudioPlayer.current;
+      // Ignore the preloaded sibling and keep the spinner up until the
+      // seek/start actually reaches the playing state.
+      if (player && active && player !== active) return;
+      if (seekingRef.current || startingPlaybackRef.current) return;
+      setIsBuffering(false);
+    };
 
     if (audioPlayer.current) {
       audioPlayer.current.addEventListener("waiting", handleBufferingStart);
@@ -538,6 +607,7 @@ export function useAudioPlayer(
   }, [audioPlayer.current, nextAudioPlayer.current]);
 
   const stopAllPlayers = () => {
+    startingPlaybackRef.current = false;
     if (audioPlayer.current) {
       audioPlayer.current.pause();
       audioPlayer.current.currentTime = 0;
@@ -551,6 +621,7 @@ export function useAudioPlayer(
 
   const restart = () => {
     stopAllPlayers();
+    playIntentRef.current = true;
     setCurrentAyahIndex(0);
     setCurrentTime(0);
     setShouldAutoPlay(true);
@@ -572,6 +643,7 @@ export function useAudioPlayer(
         nextAudioPlayer.current.src = "";
       }
 
+      playIntentRef.current = true;
       setCurrentAyahIndex(ayahIndex);
       setCurrentTime(cumulativeDurations[ayahIndex] || 0);
       setCurrentAyahElapsedTime(0);
@@ -587,18 +659,22 @@ export function useAudioPlayer(
   playAyahRef.current = playAyah;
 
   const pause = () => {
+    playIntentRef.current = false;
+    startingPlaybackRef.current = false;
     const activePlayer = isUsingPrimary ? audioPlayer.current : nextAudioPlayer.current;
     if (activePlayer && !activePlayer.paused) {
       isTransitioningRef.current = false;
       activePlayer.pause();
     }
     setIsPlaying(false);
+    setIsBuffering(false);
   };
 
   const play = () => {
     const activePlayer = isUsingPrimary ? audioPlayer.current : nextAudioPlayer.current;
     if (activePlayer) {
       transitionTriggeredRef.current = false;
+      playIntentRef.current = true;
       setUserInteracted(true);
       console.log("Play function called, audio element state:", {
         paused: activePlayer.paused,
@@ -606,15 +682,19 @@ export function useAudioPlayer(
         src: activePlayer.src,
       });
 
-      activePlayer
-        .play()
-        .then(() => {
+      playSafely(
+        activePlayer,
+        () => {
+          setUserInteracted(true);
           setIsPlaying(true);
-        })
-        .catch((error) => {
+          setIsBuffering(false);
+        },
+        (error) => {
           console.error("Error playing audio:", error);
           setIsPlaying(false);
-        });
+          setIsBuffering(false);
+        },
+      );
     }
   };
 
@@ -642,6 +722,7 @@ export function useAudioPlayer(
     if (bounds && currentAyahIndex >= bounds.end) return;
     if (surah && currentAyahIndex < surah.ayahs.length - 1) {
       stopAllPlayers();
+      playIntentRef.current = true;
       if (repeatActiveRef.current) {
         currentRepeatCountRef.current = 0;
         setCurrentRepeatCount(0);
@@ -663,6 +744,7 @@ export function useAudioPlayer(
     if (bounds && currentAyahIndex <= bounds.start) return;
     if (currentAyahIndex > 0) {
       stopAllPlayers();
+      playIntentRef.current = true;
       if (repeatActiveRef.current) {
         currentRepeatCountRef.current = 0;
         setCurrentRepeatCount(0);
@@ -705,7 +787,9 @@ export function useAudioPlayer(
     }
 
     const timeWithinAyah = clamped - cumulativeDurations[targetAyahIndex];
-    const wasPlaying = isPlaying;
+    // A seek can be initiated while the element is still loading and
+    // `isPlaying` has not committed; keep the user's play intent.
+    const wasPlaying = playIntentRef.current || isPlaying;
 
     setCurrentTime(clamped);
     setCurrentAyahElapsedTime(timeWithinAyah);
@@ -718,7 +802,11 @@ export function useAudioPlayer(
       // Seeking inside the current ayah never reaches applySeek, so clear the
       // flag here or progress updates and end-of-ayah transitions stay frozen.
       seekingRef.current = false;
+      startingPlaybackRef.current = false;
       setIsBuffering(false);
+      if (playIntentRef.current) {
+        playSafely(activePlayer, () => setIsPlaying(true));
+      }
       return targetAyahIndex;
     }
 
@@ -728,6 +816,7 @@ export function useAudioPlayer(
 
     stopAllPlayers();
     setIsPlaying(false);
+    startingPlaybackRef.current = wasPlaying;
     if (wasPlaying) setIsBuffering(true);
 
     const targetPlayer = shouldUsePrimary ? audioPlayer.current : nextAudioPlayer.current;
@@ -744,16 +833,23 @@ export function useAudioPlayer(
         targetPlayer.duration || ayahDurations[targetAyahIndex] || 1,
       );
       if (wasPlaying) {
-        targetPlayer
-          .play()
-          .then(() => {
+        playIntentRef.current = true;
+        playSafely(
+          targetPlayer,
+          () => {
+            startingPlaybackRef.current = false;
             setIsPlaying(true);
+            setIsBuffering(false);
             seekingRef.current = false;
-          })
-          .catch(() => {
+          },
+          () => {
+            startingPlaybackRef.current = false;
+            setIsBuffering(false);
             seekingRef.current = false;
-          });
+          },
+        );
       } else {
+        startingPlaybackRef.current = false;
         seekingRef.current = false;
       }
     };
@@ -811,20 +907,7 @@ export function useAudioPlayer(
     return targetIndex;
   };
 
-  const formatTime = (time: number) => {
-    if (isNaN(time)) return "0:00";
-    if (time > 3600) {
-      const hours = Math.floor(time / 3600);
-      const minutes = Math.floor((time % 3600) / 60);
-      const seconds = Math.floor(time % 60);
-      return `${hours}:${minutes.toString().padStart(2, "0")}:${seconds
-        .toString()
-        .padStart(2, "0")}`;
-    }
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
-  };
+  const formatTime = formatDuration;
 
   return {
     audioPlayer,

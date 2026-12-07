@@ -18,6 +18,8 @@ const routes = [
   "/en/saved-ayahs",
   "/en/favourites",
   "/en/sadaqat",
+  "/en/more",
+  "/ar/more",
   "/en/this-page-does-not-exist",
 ];
 
@@ -33,6 +35,16 @@ for (const route of routes) {
           body: JSON.stringify({ deceased: [], ownedSlugs: [] }),
         }),
       );
+    }
+
+    if (route.includes("/more")) {
+      await page.context().addCookies([
+        {
+          name: "bottom_nav",
+          value: "1",
+          url: process.env.E2E_BASE_URL || "http://localhost:3000",
+        },
+      ]);
     }
 
     await page.goto(route, { waitUntil: "domcontentloaded" });
@@ -65,6 +77,8 @@ for (const route of routes) {
 
 test("language dropdown can be used with the keyboard", async ({ page }) => {
   await page.goto("/en", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(800);
 
   const trigger = page.getByRole("button", { name: /language/i });
   await expect(trigger).toBeEnabled();

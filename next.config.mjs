@@ -7,7 +7,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self' blob: https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://backup.qurango.net https://qurango.net",
-  "connect-src 'self' https://api.quran.com https://api.alquran.cloud https://api.aladhan.com https://raw.githubusercontent.com https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://backup.qurango.net https://qurango.net",
+  "connect-src 'self' https://api.quran.com https://api.alquran.cloud https://api.aladhan.com https://api.bigdatacloud.net https://raw.githubusercontent.com https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://backup.qurango.net https://qurango.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
