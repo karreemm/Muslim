@@ -22,6 +22,7 @@
   "more": "More",
   "moreSubtitle": "All destinations and settings in one place",
   "mySaved": "My saved",
+  "myKhatmat": "My Khatmat",
   "bottomBar": "Bottom bar",
   "editBottomBar": "Edit bottom bar",
   "editBarHint": "{{min}} to {{max}} items. Drag to reorder",
@@ -57,6 +58,7 @@
     "sadaqaGarya": "Create a Sadaqa Jariyah",
     "savedAyahs": "The ayahs you saved",
     "favourites": "Favourite surahs, hadiths, and azkar",
-    "yourSadaqat": "The memorial pages you created"
+    "yourSadaqat": "The memorial pages you created",
+    "myKhatmat": "Your khatmat and reading positions"
   }
 }

@@ -20,6 +20,7 @@ import {
   MySadaqatIcon,
 } from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
+import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
 
 export type NavDestinationId =
   | "home"
@@ -34,6 +35,7 @@ export type NavDestinationId =
   | "ayah-image"
   | "tasbih"
   | "sadaqa"
+  | "khatmat"
   | "bookmarks"
   | "favorites"
   | "my-sadaqat";
@@ -181,6 +183,15 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
     labelKey: "navbar.sadaqaGarya",
     descriptionKey: "navbar.descriptions.sadaqaGarya",
     group: "tools",
+    removable: true,
+  },
+  {
+    id: "khatmat",
+    href: "/khatmat",
+    icon: KhatmaIcon as unknown as TablerIcon,
+    labelKey: "navbar.myKhatmat",
+    descriptionKey: "navbar.descriptions.myKhatmat",
+    group: "saved",
     removable: true,
   },
   {
