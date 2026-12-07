@@ -14,6 +14,10 @@
   "features": {
     "heading": "What you’ll use every day",
     "subheading": "Everything you need to stay close to the Quran and your عبادات, all in one place.",
+    "khatma": {
+      "title": "Khatma",
+      "desc": "Start a Quran khatma and track your progress from where you stopped."
+    },
     "readQuran": {
       "title": "Read Quran",
       "desc": "Easily read the Quran with access to tafsir and accurate recitation of the verses."
@@ -60,7 +64,11 @@
     },
     "tasbeeh": {
       "title": "Tasbeeh Counter",
-      "desc": "Say azkar in a simple and quick way"
+      "desc": "Say azkar in a simple and quick way."
+    },
+    "ayahToImage": {
+      "title": "Ayah to Image",
+      "desc": "Turn any Ayah into a beautiful image."
     },
     "sadaqaGarya": {
       "title": "Ongoing Charity",
@@ -72,16 +80,25 @@
     },
     "sadaqat": {
       "title": "My Sadaqat",
-      "desc": "Keep a personal record of your charity and intentions."
+      "desc": "Track the ongoing charity pages you have created."
     }
   },
   "installFlow": {
-    "badge": "Add it as an app",
-    "heading": "Keep it one tap away",
+    "heading": "Keep Muslim close to you and install it as an app",
     "subheading": "Install it once, and it will always be there when you need a moment with Allah.",
-    "step1": "Open your browser menu.",
-    "step2": "Tap “Add to Home screen”.",
-    "step3": "Confirm and access it anytime with one tap.",
+    "chooseDevice": "Choose your phone",
+    "android": "Android",
+    "ios": "iPhone",
+    "androidStep1": "Open the site in Chrome or Samsung Internet.",
+    "androidStep2": "Tap the three-dot menu at the top.",
+    "androidStep3": "Choose “Install app” or “Add to Home screen”.",
+    "androidStep4": "Tap “Install” or “Add” to confirm.",
+    "androidStep5": "Done! The app icon appears on your home screen.",
+    "iosStep1": "Open the site in Safari.",
+    "iosStep2": "Tap the Share button at the bottom.",
+    "iosStep3": "Choose “Add to Home Screen”.",
+    "iosStep4": "Turn on “Open as Web App”, then tap “Add”.",
+    "iosStep5": "Ready! The app now runs on its own.",
     "imageAlt": "Install app on phone"
   },
   "cta": {

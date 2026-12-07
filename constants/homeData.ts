@@ -12,8 +12,9 @@ import type { Icon as TablerIcon } from "@tabler/icons-react";
 import IconQuranStand from "@/components/icons/IconQuranStand";
 import { DuaNavIcon } from "@/components/icons/DuaIcon";
 import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
-import { CreateSadaqahIcon } from "@/components/icons/SadaqahIcons";
+import { MySadaqatIcon } from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
+import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
 
 export type HomeFeature = {
   href: string;
@@ -32,6 +33,13 @@ export type HomeTool = {
 
 export const featuredFeatures: HomeFeature[] = [
   {
+    href: "/khatmat",
+    icon: KhatmaIcon as unknown as TablerIcon,
+    title: "features.khatma.title",
+    desc: "features.khatma.desc",
+    gradient: "from-primary/30 to-primary/5",
+  },
+  {
     href: "/read-quran",
     icon: IconQuranStand,
     title: "features.readQuran.title",
@@ -46,10 +54,10 @@ export const featuredFeatures: HomeFeature[] = [
     gradient: "from-primary/20 to-primary/5",
   },
   {
-    href: "/listen-quran",
-    icon: IconRepeat,
-    title: "features.repeatHifz.title",
-    desc: "features.repeatHifz.desc",
+    href: "/read-hadith",
+    icon: SalawatNavIcon,
+    title: "features.hadith.title",
+    desc: "features.hadith.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
@@ -60,25 +68,11 @@ export const featuredFeatures: HomeFeature[] = [
     gradient: "from-primary/20 to-primary/5",
   },
   {
-    href: "/generate-ayah-image",
-    icon: IconPhoto,
-    title: "features.ayahToImage.title",
-    desc: "features.ayahToImage.desc",
-    gradient: "from-primary/20 to-primary/5",
-  },
-  {
     href: "/radios",
     icon: IconRadio,
     title: "features.listenRadio.title",
     desc: "features.listenRadio.desc",
     gradient: "from-primary/20 to-primary/5",
-  },
-  {
-    href: "/search-ayah",
-    icon: IconSearch,
-    title: "features.searchAyah.title",
-    desc: "features.searchAyah.desc",
-    gradient: "from-primary/30 to-primary/5",
   },
   {
     href: "/azkar",
@@ -88,21 +82,22 @@ export const featuredFeatures: HomeFeature[] = [
     gradient: "from-primary/50 to-primary/10",
   },
   {
-    href: "/read-hadith",
-    icon: SalawatNavIcon,
-    title: "features.hadith.title",
-    desc: "features.hadith.desc",
+    href: "/listen-quran",
+    icon: IconRepeat,
+    title: "features.repeatHifz.title",
+    desc: "features.repeatHifz.desc",
     gradient: "from-primary/20 to-primary/5",
+  },
+  {
+    href: "/search-ayah",
+    icon: IconSearch,
+    title: "features.searchAyah.title",
+    desc: "features.searchAyah.desc",
+    gradient: "from-primary/30 to-primary/5",
   },
 ];
 
 export const secondaryTools: HomeTool[] = [
-  {
-    href: "/qibla",
-    icon: IconCompass,
-    title: "tools.qibla.title",
-    desc: "tools.qibla.desc",
-  },
   {
     href: "/tasbeeh",
     icon: SebhaNavIcon,
@@ -110,10 +105,22 @@ export const secondaryTools: HomeTool[] = [
     desc: "tools.tasbeeh.desc",
   },
   {
-    href: "/sadaqa-garya",
-    icon: CreateSadaqahIcon,
-    title: "tools.sadaqaGarya.title",
-    desc: "tools.sadaqaGarya.desc",
+    href: "/qibla",
+    icon: IconCompass,
+    title: "tools.qibla.title",
+    desc: "tools.qibla.desc",
+  },
+  {
+    href: "/generate-ayah-image",
+    icon: IconPhoto,
+    title: "tools.ayahToImage.title",
+    desc: "tools.ayahToImage.desc",
+  },
+  {
+    href: "/sadaqat",
+    icon: MySadaqatIcon,
+    title: "tools.sadaqat.title",
+    desc: "tools.sadaqat.desc",
   },
   {
     href: "/favourites",
