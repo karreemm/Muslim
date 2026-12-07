@@ -8,14 +8,10 @@ import { MuslimLogo } from "@/components/icons/MuslimLogo";
 import Link from "@/components/i18n/LocalizedLink";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { stripLocaleFromPathname } from "@/lib/i18n";
-import {
-  NAV_DESTINATION_MAP,
-  isDestinationActive,
-  type NavDestination,
-} from "@/constants/navigation";
-import LanguageDropdown from "./LanguageDropdown";
-import PaletteDropdown from "./PaletteDropdown";
-import ThemeDropdown from "./ThemeDropdown";
+import { NAV_DESTINATION_MAP } from "@/constants/navigation";
+import { IconSettings } from "@tabler/icons-react";
+import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
+import KhatmaMenu from "./KhatmaMenu";
 import NavMenu from "./NavDropdown";
 
 const readRoutes = [
@@ -24,10 +20,7 @@ const readRoutes = [
   NAV_DESTINATION_MAP.adhkar,
 ] as const;
 
-const listenRoutes = [
-  NAV_DESTINATION_MAP.listen,
-  NAV_DESTINATION_MAP.radio,
-] as const;
+const listenRoutes = [NAV_DESTINATION_MAP.listen, NAV_DESTINATION_MAP.radio] as const;
 
 const toolsRoutes = [
   NAV_DESTINATION_MAP.prayer,
@@ -38,17 +31,19 @@ const toolsRoutes = [
   NAV_DESTINATION_MAP.sadaqa,
 ] as const;
 
-const utilityRoutes: readonly NavDestination[] = [
+const savedRoutes = [
+  NAV_DESTINATION_MAP.khatmat,
   NAV_DESTINATION_MAP.bookmarks,
   NAV_DESTINATION_MAP.favorites,
   NAV_DESTINATION_MAP["my-sadaqat"],
-];
+] as const;
 
 export default function Navbar() {
   const { t } = useTranslation();
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
   const [isNavVisible, setIsNavVisible] = useState(true);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -93,43 +88,29 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-1">
             <NavMenu label={t("navbar.read")} routes={readRoutes} />
             <NavMenu label={t("navbar.listen")} routes={listenRoutes} />
-            <NavMenu
-              label={t("navbar.tools")}
-              routes={toolsRoutes}
-              columns={2}
-            />
+            <NavMenu label={t("navbar.tools")} routes={toolsRoutes} columns={2} />
           </div>
 
           <div className="flex items-center gap-2">
-            <ThemeDropdown />
-            <PaletteDropdown />
-            <LanguageDropdown />
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              aria-label={t("common.settings")}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-foreground/70 transition-all duration-200 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
+            >
+              <AppIcon icon={IconSettings} className="text-xl" />
+            </button>
 
-            <div className="hidden h-5 w-px bg-border/60 mx-1 lg:block" />
+            <div className="h-5 w-px bg-border/60" aria-hidden="true" />
 
-            {utilityRoutes.map((route) => {
-              const active = isDestinationActive(route, activePath);
-              return (
-                <Link
-                  key={route.id}
-                  href={route.href}
-                  aria-label={t(route.labelKey)}
-                  aria-current={active ? "page" : undefined}
-                  className={`hidden lg:flex items-center justify-center w-10 h-10 rounded-xl border transition-all duration-200 ${
-                    active
-                      ? "border-primary/30 bg-primary/10 text-primary"
-                      : "border-transparent text-foreground/70 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
-                  }`}
-                >
-                  <AppIcon icon={route.icon} className="text-base" />
-                </Link>
-              );
-            })}
+            <KhatmaMenu routes={savedRoutes} />
           </div>
         </div>
       </nav>
 
       <div className="hidden h-[64px] w-full lg:block" aria-hidden="true" />
+
+      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   );
 }

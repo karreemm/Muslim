@@ -38,6 +38,7 @@
     "app/[locale]/(pages)/sadaqa-garya/[slug]/components/SurahSection.tsx",
     "components/general/DataTable.tsx",
     "components/general/HasUpdatesCard.tsx",
+    "components/layout/navbar/KhatmaMenu.tsx",
     "components/layout/navbar/LanguageDropdown.tsx",
     "components/layout/navbar/NavDropdown.tsx",
     "components/layout/navbar/PaletteDropdown.tsx",

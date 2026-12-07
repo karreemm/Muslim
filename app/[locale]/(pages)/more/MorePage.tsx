@@ -159,22 +159,25 @@ export default function MorePage() {
       </div>
 
       {savedDestinations.length > 0 ? (
-        <div className="mt-3 grid grid-cols-3 gap-3">
-          {savedDestinations.map((destination) => (
-            <Link
-              key={destination.id}
-              href={destination.href}
-              className="surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
-            >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <AppIcon icon={destination.icon} className="text-lg" />
-              </span>
-              <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
-                {t(destination.labelKey)}
-              </span>
-            </Link>
-          ))}
-        </div>
+        <>
+          <div className="my-6 h-px w-full bg-border/60" role="separator" />
+          <div className="grid grid-cols-3 gap-3">
+            {savedDestinations.map((destination) => (
+              <Link
+                key={destination.id}
+                href={destination.href}
+                className="surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <AppIcon icon={destination.icon} className="text-lg" />
+                </span>
+                <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
+                  {t(destination.labelKey)}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </>
       ) : null}
 
       <div className="surface-card mt-10 divide-y divide-border/60 overflow-hidden">
