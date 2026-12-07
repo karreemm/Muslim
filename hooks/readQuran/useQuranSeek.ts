@@ -6,8 +6,9 @@ import { getReaderViewport } from "@/lib/quranLayout/readerViewport";
 
 export interface QuranSeekLocation {
   page: number;
-  surahNumber: number;
-  ayahNumber: number;
+  /** Omitted for a page-only seek (khatma resume without an ayah anchor). */
+  surahNumber?: number;
+  ayahNumber?: number;
   key: string;
 }
 
@@ -30,6 +31,11 @@ interface UseQuranSeekOptions {
   smooth?: boolean;
   /** Smooth seeks still align to the reading top instead of no-op. */
   alignToTop?: boolean;
+  /**
+   * Use the longer, stability-focused settle window without showing the cover.
+   * Used when a layout change reflows the pages but no loading cover is wanted.
+   */
+  strict?: boolean;
 }
 
 /** Matches the fixed navbar height used by the reader scroll offsets. */
@@ -92,6 +98,7 @@ export function useQuranSeek({
   hold = true,
   smooth = false,
   alignToTop = false,
+  strict = false,
 }: UseQuranSeekOptions) {
   const [settledKey, setSettledKey] = useState<string | null>(null);
 
@@ -111,16 +118,14 @@ export function useQuranSeek({
   const ayahNumber = target?.ayahNumber;
 
   useEffect(() => {
-    if (
-      targetKey === null ||
-      page === undefined ||
-      surahNumber === undefined ||
-      ayahNumber === undefined
-    ) {
+    if (targetKey === null || page === undefined) {
       return;
     }
 
-    const ayahId = `ayah-${ayahNumber}-${surahNumber}`;
+    const targetId =
+      surahNumber !== undefined && ayahNumber !== undefined
+        ? `ayah-${ayahNumber}-${surahNumber}`
+        : `page-${page}`;
 
     if (smooth) {
       // Next/previous and player seeks should not remount or jump the page.
@@ -157,7 +162,7 @@ export function useQuranSeek({
       const stabilize = () => {
         if (cancelled) return;
 
-        const element = document.getElementById(ayahId);
+        const element = document.getElementById(targetId);
         if (!element) {
           if (performance.now() >= stabilizeUntil) {
             finish();
@@ -219,7 +224,7 @@ export function useQuranSeek({
       const start = () => {
         if (cancelled) return;
 
-        const element = document.getElementById(ayahId);
+        const element = document.getElementById(targetId);
         if (!element) {
           if (performance.now() - startedAt >= SMOOTH_MAX_MS) {
             finish();
@@ -272,12 +277,13 @@ export function useQuranSeek({
     const timers = new Set<ReturnType<typeof setTimeout>>();
 
     // Audio seeks have no cover to hide behind, so settle quickly; deep links
-    // keep the stricter window that lets the page heights fully stabilise.
-    const minSettle = hold ? MIN_SETTLE_MS : 150;
-    const maxSettle = hold ? MAX_SETTLE_MS : 3000;
-    const stableGrace = hold ? STABLE_GRACE_MS : 200;
-    const stableTicksNeeded = hold ? STABLE_TICKS : 2;
-    const fontWait = hold ? FONT_WAIT_MS : 800;
+    // and reflowing layout switches keep the stricter window.
+    const strictSettle = hold || strict;
+    const minSettle = strictSettle ? MIN_SETTLE_MS : 150;
+    const maxSettle = strictSettle ? MAX_SETTLE_MS : 3000;
+    const stableGrace = strictSettle ? STABLE_GRACE_MS : 200;
+    const stableTicksNeeded = strictSettle ? STABLE_TICKS : 2;
+    const fontWait = strictSettle ? FONT_WAIT_MS : 800;
 
     const later = (callback: () => void, delay: number) => {
       const timer = setTimeout(() => {
@@ -292,7 +298,7 @@ export function useQuranSeek({
       finished = true;
 
       // A last correction covers a reflow that landed on the final tick.
-      const delta = ayahOffset(ayahId);
+      const delta = ayahOffset(targetId);
       if (delta !== null && Math.abs(delta) >= 1) {
         window.scrollBy({ top: delta, behavior: "auto" });
       }
@@ -302,7 +308,7 @@ export function useQuranSeek({
     const settle = () => {
       if (cancelled || finished) return;
 
-      const delta = ayahOffset(ayahId);
+      const delta = ayahOffset(targetId);
       if (delta === null) {
         // The page remounted between ticks; locate it again.
         if (Date.now() - locatedAt >= maxSettle) {
@@ -344,7 +350,7 @@ export function useQuranSeek({
 
     const locate = () => {
       if (cancelled || finished) return;
-      if (ayahOffset(ayahId) === null) {
+      if (ayahOffset(targetId) === null) {
         if (retries >= MAX_LOCATE_TRIES) {
           finish();
           return;
@@ -376,7 +382,16 @@ export function useQuranSeek({
       for (const timer of timers) clearTimeout(timer);
       timers.clear();
     };
-  }, [targetKey, page, surahNumber, ayahNumber, hold, smooth, alignToTop]);
+  }, [
+    targetKey,
+    page,
+    surahNumber,
+    ayahNumber,
+    hold,
+    smooth,
+    alignToTop,
+    strict,
+  ]);
 
   return settled;
 }

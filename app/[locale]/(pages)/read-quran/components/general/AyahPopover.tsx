@@ -1,6 +1,6 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useEffect, useRef } from "react";
 
 import { createPortal } from "react-dom";
 
@@ -22,6 +22,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
 
 interface AyahPopoverProps {
   isOpen: boolean;
@@ -36,6 +37,12 @@ interface AyahPopoverProps {
   onStartHifz?: () => void;
   surahNameAr?: string;
   surahNameEn?: string;
+  /** Khatma reader mode replaces the normal save-ayah action. */
+  khatmaMode?: boolean;
+  onSaveToKhatma?: () => void;
+  isSavedToKhatma?: boolean;
+  /** Continue per-ayah audio through the remaining surahs. */
+  listenQueue?: number[];
 }
 
 export const AyahPopover: React.FC<AyahPopoverProps> = memo(
@@ -50,6 +57,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
     onOpenTranslation,
     onConvertToImage,
     onStartHifz,
+    khatmaMode = false,
+    onSaveToKhatma,
+    isSavedToKhatma = false,
+    listenQueue,
   }) => {
     const { language } = useLanguage();
     const { t } = useTranslation();
@@ -72,12 +83,38 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
       surahNumber,
       ayahNumber,
       onClose,
+      listenQueue,
     );
 
     const { contentRef, left, top, isMobile, POPOVER_WIDTH } = useAyahPopoverPosition(
       position,
       isOpen,
     );
+
+    const khatmaCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+      null,
+    );
+
+    useEffect(
+      () => () => {
+        if (khatmaCloseTimerRef.current) {
+          clearTimeout(khatmaCloseTimerRef.current);
+        }
+      },
+      [],
+    );
+
+    const handleSaveToKhatmaClick = () => {
+      onSaveToKhatma?.();
+      if (khatmaCloseTimerRef.current) {
+        clearTimeout(khatmaCloseTimerRef.current);
+      }
+      // Match the normal save-ayah behavior: show the success state briefly,
+      // then close the popover.
+      khatmaCloseTimerRef.current = setTimeout(() => {
+        onClose();
+      }, 2000);
+    };
 
     if (!isOpen) return null;
 
@@ -115,29 +152,58 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
           <div
             className={`p-1.5 sm:p-2 grid gap-1 ${isMobile ? "grid-cols-2" : "grid-cols-1"}`}
           >
-            <button
-              onClick={handleSaveClick}
-              disabled={isSaved}
-              aria-live="polite"
-              className={`w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-300
-              ${
-                isSaved
-                  ? "bg-success/10 text-success cursor-not-allowed ring-1 ring-success/30"
-                  : "hover:bg-secondary text-foreground hover:text-primary"
-              }`}
-            >
-              <div
-                className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg transition-colors duration-300 ${isSaved ? "bg-success/20" : "bg-secondary/50"}`}
+            {khatmaMode ? (
+              <button
+                onClick={handleSaveToKhatmaClick}
+                disabled={isSavedToKhatma}
+                aria-live="polite"
+                className={`w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-300
+                ${
+                  isSavedToKhatma
+                    ? "bg-success/10 text-success cursor-not-allowed ring-1 ring-success/30"
+                    : "hover:bg-secondary text-foreground hover:text-primary"
+                }`}
               >
-                <AppIcon
-                  icon={isSaved ? IconCircleCheckFilled : IconBookmarkFilled}
-                  className="text-xs sm:text-sm"
-                />
-              </div>
-              <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
-                {isSaved ? t("common.saved") : t("readQuran.popover.saveAyah")}
-              </span>
-            </button>
+                <div
+                  className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg transition-colors duration-300 ${isSavedToKhatma ? "bg-success/20" : "bg-secondary/50"}`}
+                >
+                  {isSavedToKhatma ? (
+                    <AppIcon icon={IconCircleCheckFilled} className="text-xs sm:text-sm" />
+                  ) : (
+                    <KhatmaIcon className="text-sm" />
+                  )}
+                </div>
+                <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+                  {isSavedToKhatma
+                    ? t("khatmat.savedAyah")
+                    : t("khatmat.saveAyah")}
+                </span>
+              </button>
+            ) : (
+              <button
+                onClick={handleSaveClick}
+                disabled={isSaved}
+                aria-live="polite"
+                className={`w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-300
+                ${
+                  isSaved
+                    ? "bg-success/10 text-success cursor-not-allowed ring-1 ring-success/30"
+                    : "hover:bg-secondary text-foreground hover:text-primary"
+                }`}
+              >
+                <div
+                  className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg transition-colors duration-300 ${isSaved ? "bg-success/20" : "bg-secondary/50"}`}
+                >
+                  <AppIcon
+                    icon={isSaved ? IconCircleCheckFilled : IconBookmarkFilled}
+                    className="text-xs sm:text-sm"
+                  />
+                </div>
+                <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+                  {isSaved ? t("common.saved") : t("readQuran.popover.saveAyah")}
+                </span>
+              </button>
+            )}
 
             <button
               onClick={handleListenClick}

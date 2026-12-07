@@ -56,6 +56,10 @@ interface QuranPageRendererProps {
   requireColoredHeaderForReady?: boolean;
   fixedHeaderTypography?: boolean;
   loadingSkeletonVariant?: "default" | "ayah-image";
+  onSaveToKhatma?: (surahNumber: number, ayahNumber: number) => void;
+  khatmaSavedAyah?: { surahNumber: number; ayahNumber: number } | null;
+  khatmaListenQueue?: number[];
+  isResumeTarget?: boolean;
   wordRangeSelection?: {
     enabled: boolean;
     startWordIndex: number;
@@ -196,6 +200,10 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     requireColoredHeaderForReady = false,
     fixedHeaderTypography = false,
     loadingSkeletonVariant = "default",
+    onSaveToKhatma,
+    khatmaSavedAyah,
+    khatmaListenQueue,
+    isResumeTarget = false,
     wordRangeSelection,
   }) => {
     const {
@@ -912,7 +920,11 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
         className={`w-full flex flex-col items-center relative ${
           imageMode
             ? "h-full max-w-none justify-start py-0 px-0 bg-transparent border-0 shadow-none mb-0 backdrop-blur-none"
-            : "max-w-[800px] justify-start py-6 bg-card/40 rounded-2xl border border-border/50 shadow-lg shadow-primary/5 mb-6 backdrop-blur-sm"
+            : `max-w-[800px] justify-start py-6 bg-card/40 rounded-2xl border shadow-lg mb-6 backdrop-blur-sm transition-[border-color,box-shadow] duration-500 ${
+                isResumeTarget
+                  ? "border-primary/60 shadow-primary/20 ring-2 ring-primary/40"
+                  : "border-border/50 shadow-primary/5"
+              }`
         }`}
         style={{
           direction: "rtl",
@@ -1011,6 +1023,19 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
               handleClosePopover();
               onRequestHifz?.(selectedSurahNumber, selectedAyahNumber);
             }}
+            khatmaMode={!!onSaveToKhatma}
+            onSaveToKhatma={
+              onSaveToKhatma
+                ? () =>
+                    onSaveToKhatma(selectedSurahNumber, selectedAyahNumber)
+                : undefined
+            }
+            isSavedToKhatma={
+              !!khatmaSavedAyah &&
+              khatmaSavedAyah.surahNumber === selectedSurahNumber &&
+              khatmaSavedAyah.ayahNumber === selectedAyahNumber
+            }
+            listenQueue={khatmaListenQueue}
             surahNameAr={selectedSurahNameAr}
             surahNameEn={selectedSurahNameEn}
           />

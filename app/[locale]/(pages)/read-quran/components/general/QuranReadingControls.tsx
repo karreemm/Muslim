@@ -24,8 +24,8 @@ type NeighborNav = {
 interface QuranReadingControlsProps {
   language: string;
   title: string;
-  playLabel: string;
-  onPlay: () => void;
+  playLabel?: string;
+  onPlay?: () => void;
   playDisabled?: boolean;
   previousLabel: string;
   nextLabel: string;
@@ -119,14 +119,19 @@ export default function QuranReadingControls({
             <h1 className="type-page text-center">
               {title}
             </h1>
-            <button
-              onClick={onPlay}
-              disabled={playDisabled}
-              className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
-            >
-              <AppIcon icon={IconPlayerPlay} className="text-base sm:text-lg" />
-              <span className="hidden lg:inline-block">{playLabel}</span>
-            </button>
+            {onPlay ? (
+              <button
+                onClick={onPlay}
+                disabled={playDisabled}
+                className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
+              >
+                <AppIcon
+                  icon={IconPlayerPlay}
+                  className="text-base sm:text-lg"
+                />
+                <span className="hidden lg:inline-block">{playLabel}</span>
+              </button>
+            ) : null}
 
             {pagesPerView !== undefined && onPagesPerViewChange ? (
               <div
