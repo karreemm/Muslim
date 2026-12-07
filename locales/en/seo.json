@@ -12,6 +12,10 @@
     "title": "Read Quran",
     "description": "Read the Holy Quran by Surah or Juz in the Uthmani script with tafseer, translation, saved ayahs, and audio."
   },
+  "khatmat": {
+    "title": "My Khatmat",
+    "description": "Track your khatmat, reading positions, and Quran completion progress."
+  },
   "readHadith": {
     "title": "Read Hadith",
     "description": "Browse authentic Hadith collections, search by text or number, and save your favourite hadiths."

@@ -11,6 +11,7 @@ import enTasbeeh from "@/locales/en/tasbeeh.json";
 import enSadaqa from "@/locales/en/sadaqa.json";
 import enFavourites from "@/locales/en/favourites.json";
 import enSavedAyahs from "@/locales/en/savedAyahs.json";
+import enKhatmat from "@/locales/en/khatmat.json";
 import enCommon from "@/locales/en/common.json";
 import enFooter from "@/locales/en/footer.json";
 import enSearchAyah from "@/locales/en/searchAyah.json";
@@ -31,6 +32,7 @@ import arTasbeeh from "@/locales/ar/tasbeeh.json";
 import arSadaqa from "@/locales/ar/sadaqa.json";
 import arFavourites from "@/locales/ar/favourites.json";
 import arSavedAyahs from "@/locales/ar/savedAyahs.json";
+import arKhatmat from "@/locales/ar/khatmat.json";
 import arCommon from "@/locales/ar/common.json";
 import arFooter from "@/locales/ar/footer.json";
 import arSearchAyah from "@/locales/ar/searchAyah.json";
@@ -66,6 +68,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     sadaqa: enSadaqa,
     favourites: enFavourites,
     savedAyahs: enSavedAyahs,
+    khatmat: enKhatmat,
     common: enCommon,
     footer: enFooter,
     searchAyah: enSearchAyah,
@@ -87,6 +90,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     sadaqa: arSadaqa,
     favourites: arFavourites,
     savedAyahs: arSavedAyahs,
+    khatmat: arKhatmat,
     common: arCommon,
     footer: arFooter,
     searchAyah: arSearchAyah,
