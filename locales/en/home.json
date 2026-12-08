@@ -26,6 +26,10 @@
       "title": "Listen to Quran",
       "desc": "Choose your favorite reciter and listen with ease wherever you are."
     },
+    "namesOfAllah": {
+      "title": "Names of Allah",
+      "desc": "Explore the beautiful names with their meanings and where they appear in the Quran."
+    },
     "listenRadio": {
       "title": "Listen to Radio",
       "desc": "Listen to a variety of radio stations through live streaming."
@@ -65,10 +69,6 @@
     "tasbeeh": {
       "title": "Tasbeeh Counter",
       "desc": "Say azkar in a simple and quick way."
-    },
-    "ayahToImage": {
-      "title": "Ayah to Image",
-      "desc": "Turn any Ayah into a beautiful image."
     },
     "sadaqaGarya": {
       "title": "Ongoing Charity",

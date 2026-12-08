@@ -37,6 +37,7 @@ aggregate analytics.
 - **Quran** — all 114 surahs and 30 juz in the Uthmani script, with tafseer, saved
   ayahs, favourites, copy/share, and 45 per-ayah reciters with repeat (hifz) mode.
 - **Listen** — 241 full-surah reciters and 296 editions.
+- **Names of Allah** — the beautiful names with their meanings and the verses where they appear in the Quran.
 - **Ayah to image** — pick verses, choose one of 11 palettes, then download or
   share the result.
 - **Hadith** — 7 collections, browsable by book and chapter and searchable in both
