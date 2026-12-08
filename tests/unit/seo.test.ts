@@ -155,13 +155,18 @@ describe("manifest", () => {
     );
   });
 
-  it("uses the theme background for the system bars", () => {
-    const light = buildManifest({ theme: "light", palette: "gold" });
+  it("follows the theme, defaulting to dark for the installed app", () => {
+    const lightGold = buildManifest({ theme: "light", palette: "gold" });
+    const darkGold = buildManifest({ theme: "dark", palette: "gold" });
     const darkTeal = buildManifest({ theme: "dark", palette: "teal" });
+    const noTheme = buildManifest({ palette: "gold" });
 
-    expect(light.theme_color).toBe("hsl(38 35% 96%)");
-    expect(light.background_color).toBe(light.theme_color);
+    expect(lightGold.theme_color).toBe("hsl(38 35% 96%)");
+    expect(darkGold.theme_color).toBe("hsl(38 38% 9%)");
     expect(darkTeal.theme_color).toBe("hsl(174 38% 9%)");
-    expect(darkTeal.theme_color).not.toBe(light.theme_color);
+    expect(lightGold.background_color).toBe(lightGold.theme_color);
+    // Android bakes this at manifest refresh time; without a theme cookie a
+    // light strip would sit under a possibly dark app, so default to dark.
+    expect(noTheme.theme_color).toBe(darkGold.theme_color);
   });
 });

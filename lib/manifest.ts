@@ -9,7 +9,7 @@ import { SITE_NAME, siteDescription, siteTitle } from "@/lib/seo";
 
 export type ManifestTheme = "light" | "dark";
 
-export function manifestThemeColor(
+export function manifestSystemBarColor(
   theme: ManifestTheme,
   palette: PaletteMode,
   hue?: number,
@@ -20,7 +20,7 @@ export function manifestThemeColor(
 }
 
 export function buildManifest({
-  theme = "light",
+  theme = "dark",
   palette = DEFAULT_PALETTE,
   hue = DEFAULT_PALETTE_HUE,
 }: {
@@ -28,7 +28,7 @@ export function buildManifest({
   palette?: PaletteMode;
   hue?: number;
 } = {}) {
-  const themeColor = manifestThemeColor(theme, palette, hue);
+  const systemBarColor = manifestSystemBarColor(theme, palette, hue);
 
   return {
     name: siteTitle("en") || SITE_NAME,
@@ -36,8 +36,8 @@ export function buildManifest({
     description: siteDescription("en"),
     start_url: "/",
     display: "standalone",
-    background_color: themeColor,
-    theme_color: themeColor,
+    background_color: systemBarColor,
+    theme_color: systemBarColor,
     lang: "ar",
     dir: "rtl",
     icons: [
