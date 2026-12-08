@@ -181,11 +181,7 @@ export default function AyahPreview({
   }
 
   if (!verse || !pageNumber) {
-    return (
-      <p className="py-4 text-center text-sm text-muted-foreground">
-        {t("namesOfAllah.loadingAyah")}
-      </p>
-    );
+    return null;
   }
 
   return (

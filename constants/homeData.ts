@@ -15,6 +15,7 @@ import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
 import { MySadaqatIcon } from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
+import { AllahIcon } from "@/components/icons/AllahIcon";
 
 export type HomeFeature = {
   href: string;
@@ -51,6 +52,13 @@ export const featuredFeatures: HomeFeature[] = [
     icon: IconHeadphones,
     title: "features.listenQuran.title",
     desc: "features.listenQuran.desc",
+    gradient: "from-primary/20 to-primary/5",
+  },
+  {
+    href: "/names-of-allah",
+    icon: AllahIcon as unknown as TablerIcon,
+    title: "features.namesOfAllah.title",
+    desc: "features.namesOfAllah.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {
@@ -95,6 +103,13 @@ export const featuredFeatures: HomeFeature[] = [
     desc: "features.searchAyah.desc",
     gradient: "from-primary/30 to-primary/5",
   },
+  {
+    href: "/generate-ayah-image",
+    icon: IconPhoto,
+    title: "features.ayahToImage.title",
+    desc: "features.ayahToImage.desc",
+    gradient: "from-primary/20 to-primary/5",
+  },
 ];
 
 export const secondaryTools: HomeTool[] = [
@@ -109,12 +124,6 @@ export const secondaryTools: HomeTool[] = [
     icon: IconCompass,
     title: "tools.qibla.title",
     desc: "tools.qibla.desc",
-  },
-  {
-    href: "/generate-ayah-image",
-    icon: IconPhoto,
-    title: "tools.ayahToImage.title",
-    desc: "tools.ayahToImage.desc",
   },
   {
     href: "/sadaqat",
