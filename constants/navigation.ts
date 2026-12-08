@@ -12,19 +12,19 @@ import {
   type Icon as TablerIcon,
 } from "@tabler/icons-react";
 
+import { AllahIcon } from "@/components/icons/AllahIcon";
+
 import IconQuranStand from "@/components/icons/IconQuranStand";
 import { DuaNavIcon } from "@/components/icons/DuaIcon";
 import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
-import {
-  CreateSadaqahIcon,
-  MySadaqatIcon,
-} from "@/components/icons/SadaqahIcons";
+import { CreateSadaqahIcon, MySadaqatIcon } from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
 
 export type NavDestinationId =
   | "home"
   | "read"
+  | "names-of-allah"
   | "listen"
   | "radio"
   | "prayer"
@@ -90,6 +90,16 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
     labelKey: "navbar.readQuran",
     shortLabelKey: "navbar.read",
     descriptionKey: "navbar.descriptions.readQuran",
+    group: "quran",
+    removable: true,
+  },
+  {
+    id: "names-of-allah",
+    href: "/names-of-allah",
+    icon: AllahIcon as unknown as TablerIcon,
+    labelKey: "navbar.namesOfAllah",
+    shortLabelKey: "navbar.namesOfAllahShort",
+    descriptionKey: "navbar.descriptions.namesOfAllah",
     group: "quran",
     removable: true,
   },
@@ -228,9 +238,7 @@ export const NAV_DESTINATION_MAP: Record<NavDestinationId, NavDestination> =
     NAV_DESTINATIONS.map((destination) => [destination.id, destination]),
   ) as Record<NavDestinationId, NavDestination>;
 
-export const NAV_DESTINATION_IDS = NAV_DESTINATIONS.map(
-  (destination) => destination.id,
-);
+export const NAV_DESTINATION_IDS = NAV_DESTINATIONS.map((destination) => destination.id);
 
 export const MORE_DESTINATION = {
   id: "more",
@@ -263,7 +271,5 @@ export function isDestinationActive(
   if (!resolved) return false;
   if (resolved.exact || resolved.href === "/") return pathname === "/";
 
-  return (
-    pathname === resolved.href || pathname.startsWith(`${resolved.href}/`)
-  );
+  return pathname === resolved.href || pathname.startsWith(`${resolved.href}/`);
 }

@@ -16,6 +16,7 @@ import NavMenu from "./NavDropdown";
 
 const readRoutes = [
   NAV_DESTINATION_MAP.read,
+  NAV_DESTINATION_MAP["names-of-allah"],
   NAV_DESTINATION_MAP.hadith,
   NAV_DESTINATION_MAP.adhkar,
 ] as const;

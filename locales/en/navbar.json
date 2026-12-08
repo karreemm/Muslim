@@ -4,6 +4,8 @@
   "hadith": "Hadith",
   "azkar": "Azkar",
   "readQuran": "Quran Kareem",
+  "namesOfAllah": "Names of Allah",
+  "namesOfAllahShort": "Names",
   "listenQuran": "Quran Kareem",
   "searchAyah": "Search Ayah",
   "generateAyahImage": "Ayah Image Generator",
@@ -46,6 +48,7 @@
   "descriptions": {
     "home": "Home page",
     "readQuran": "Read the Quran in Uthmani script",
+    "namesOfAllah": "The beautiful names of Allah with their meanings and where they appear in the Quran",
     "listenQuran": "Listen to Quran recitations",
     "radios": "Live Quran radio stations",
     "prayerTimes": "Prayer times for your location",

@@ -17,6 +17,7 @@ import enFooter from "@/locales/en/footer.json";
 import enSearchAyah from "@/locales/en/searchAyah.json";
 import enGenerateAyahImage from "@/locales/en/generateAyahImage.json";
 import enRadio from "@/locales/en/radio.json";
+import enNamesOfAllah from "@/locales/en/namesOfAllah.json";
 import enSeo from "@/locales/en/seo.json";
 
 import arNavbar from "@/locales/ar/navbar.json";
@@ -38,6 +39,7 @@ import arFooter from "@/locales/ar/footer.json";
 import arSearchAyah from "@/locales/ar/searchAyah.json";
 import arGenerateAyahImage from "@/locales/ar/generateAyahImage.json";
 import arRadio from "@/locales/ar/radio.json";
+import arNamesOfAllah from "@/locales/ar/namesOfAllah.json";
 import arSeo from "@/locales/ar/seo.json";
 
 export const locales = ["ar", "en"] as const;
@@ -74,6 +76,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     searchAyah: enSearchAyah,
     generateAyahImage: enGenerateAyahImage,
     radio: enRadio,
+    namesOfAllah: enNamesOfAllah,
     seo: enSeo,
   },
   ar: {
@@ -96,6 +99,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     searchAyah: arSearchAyah,
     generateAyahImage: arGenerateAyahImage,
     radio: arRadio,
+    namesOfAllah: arNamesOfAllah,
     seo: arSeo,
   },
 };

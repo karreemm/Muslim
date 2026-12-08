@@ -1,0 +1,1899 @@
+{
+  "version": 1,
+  "source": "https://api.aladhan.com/v1/asmaAlHusna",
+  "count": 99,
+  "names": [
+    {
+      "number": 1,
+      "nameAr": "الرَّحْمَنُ",
+      "nameEn": "The Beneficent",
+      "transliteration": "Ar Rahmaan",
+      "descriptionEn": "He who wills goodness and mercy for all His creatures",
+      "quranRefs": [
+        {
+          "surah": 1,
+          "ayah": 3
+        },
+        {
+          "surah": 2,
+          "ayah": 163
+        },
+        {
+          "surah": 20,
+          "ayah": 5
+        },
+        {
+          "surah": 55,
+          "ayah": 1
+        },
+        {
+          "surah": 59,
+          "ayah": 22
+        }
+      ],
+      "descriptionAr": "ذو الرحمة الواسعة التي وسعت كلّ شيء"
+    },
+    {
+      "number": 2,
+      "nameAr": "الرَّحِيمُ",
+      "nameEn": "The Merciful",
+      "transliteration": "Ar Raheem",
+      "descriptionEn": "He who acts with extreme kindness",
+      "quranRefs": [
+        {
+          "surah": 1,
+          "ayah": 3
+        },
+        {
+          "surah": 2,
+          "ayah": 37
+        },
+        {
+          "surah": 15,
+          "ayah": 49
+        },
+        {
+          "surah": 39,
+          "ayah": 53
+        },
+        {
+          "surah": 59,
+          "ayah": 22
+        }
+      ],
+      "descriptionAr": "الموصِل رحمتَه إلى عباده المؤمنين"
+    },
+    {
+      "number": 3,
+      "nameAr": "الْمَلِكُ",
+      "nameEn": "The King / Eternal Lord",
+      "transliteration": "Al Malik",
+      "descriptionEn": "The Sovereign Lord, The One with the complete Dominion, the One Whose Dominion is clear from imperfection",
+      "quranRefs": [
+        {
+          "surah": 20,
+          "ayah": 114
+        },
+        {
+          "surah": 23,
+          "ayah": 116
+        },
+        {
+          "surah": 59,
+          "ayah": 23
+        },
+        {
+          "surah": 62,
+          "ayah": 1
+        },
+        {
+          "surah": 114,
+          "ayah": 2
+        }
+      ],
+      "descriptionAr": "المالك المتصرّف في ملكه كيف يشاء"
+    },
+    {
+      "number": 4,
+      "nameAr": "الْقُدُّوسُ",
+      "nameEn": "The Purest",
+      "transliteration": "Al Quddus",
+      "descriptionEn": "The One who is pure from any imperfection and clear from children and adversaries",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 23
+        },
+        {
+          "surah": 62,
+          "ayah": 1
+        }
+      ],
+      "descriptionAr": "المنزّه عن كلّ نقصٍ وعيب"
+    },
+    {
+      "number": 5,
+      "nameAr": "السَّلاَمُ",
+      "nameEn": "The Source of Peace",
+      "transliteration": "As Salaam",
+      "descriptionEn": "The one who provides peace, calm and serenity. By citing this name, we declare peace for ourselves and for those around us.",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 23
+        }
+      ],
+      "descriptionAr": "السالم من كلّ عيب، ومصدر السلام"
+    },
+    {
+      "number": 6,
+      "nameAr": "الْمُؤْمِنُ",
+      "nameEn": "The inspirer of faith",
+      "transliteration": "Al Mu'min",
+      "descriptionEn": "The One who grants faith and security: He affirms the truth of His messengers and gives safety to His servants.",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 23
+        }
+      ],
+      "descriptionAr": "المصدّق رسلَه، المؤمِّن عبادَه من الخوف"
+    },
+    {
+      "number": 7,
+      "nameAr": "الْمُهَيْمِنُ",
+      "nameEn": "The Guardian",
+      "transliteration": "Al Muhaymin",
+      "descriptionEn": "Whoever dominates His creation and by His omnipotence in all aspects, no state or aspect in this world or the other escapes His will.",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 23
+        }
+      ],
+      "descriptionAr": "الرقيب الحافظ على كلّ شيء"
+    },
+    {
+      "number": 8,
+      "nameAr": "الْعَزِيزُ",
+      "nameEn": "The Precious / The Most Mighty",
+      "transliteration": "Al Azeez",
+      "descriptionEn": "The Glorious by His supremacy and His greatness, El-Aziz means in a sense the one who is dear and precious in the eyes of His creatures. He is not the servant of any creature, and no creature dictates to him what to do.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 129
+        },
+        {
+          "surah": 3,
+          "ayah": 6
+        },
+        {
+          "surah": 26,
+          "ayah": 9
+        },
+        {
+          "surah": 38,
+          "ayah": 66
+        },
+        {
+          "surah": 59,
+          "ayah": 23
+        }
+      ],
+      "descriptionAr": "الغالب الذي لا يُغلَب"
+    },
+    {
+      "number": 9,
+      "nameAr": "الْجَبَّارُ",
+      "nameEn": "The Compeller",
+      "transliteration": "Al Jabbaar",
+      "descriptionEn": "The grandiose, the ultimate powerful by His greatness and His unlimited strength. When He destroys the oppressors (unjust and sinners) He applies His sentence with righteousness.",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 23
+        }
+      ],
+      "descriptionAr": "الذي قهر الخلقَ سلطانُه، وجبر الضعيف والمنكسر"
+    },
+    {
+      "number": 10,
+      "nameAr": "الْمُتَكَبِّرُ",
+      "nameEn": "The Greatest",
+      "transliteration": "Al Mutakabbir",
+      "descriptionEn": "He who is superior to His creatures, no creature has the right to claim greatness.",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 23
+        }
+      ],
+      "descriptionAr": "المتعالي عن صفات الخلق ونقائصهم"
+    },
+    {
+      "number": 11,
+      "nameAr": "الْخَالِقُ",
+      "nameEn": "The Creator",
+      "transliteration": "Al Khaaliq",
+      "descriptionEn": "The Creator of all existences, living or dead, mobile or frozen.",
+      "quranRefs": [
+        {
+          "surah": 6,
+          "ayah": 102
+        },
+        {
+          "surah": 23,
+          "ayah": 14
+        },
+        {
+          "surah": 36,
+          "ayah": 81
+        },
+        {
+          "surah": 39,
+          "ayah": 62
+        },
+        {
+          "surah": 59,
+          "ayah": 24
+        }
+      ],
+      "descriptionAr": "الموجِد للأشياء من العدم"
+    },
+    {
+      "number": 12,
+      "nameAr": "الْبَارِئُ",
+      "nameEn": "The Maker of Order",
+      "transliteration": "Al Baari",
+      "descriptionEn": "He who lifts His creation above all faults or imperfections.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 54
+        },
+        {
+          "surah": 59,
+          "ayah": 24
+        }
+      ],
+      "descriptionAr": "المنشئ للخلق بلا مثالٍ سابق"
+    },
+    {
+      "number": 13,
+      "nameAr": "الْمُصَوِّرُ",
+      "nameEn": "The Shaper of Beauty",
+      "transliteration": "Al Musawwir",
+      "descriptionEn": "The one who gives the look and the appearance to each creation from the inside as well as from the outside. In lost Arabic, literally, this word means sculptor and, in modern Arabic, literally means designer.",
+      "quranRefs": [
+        {
+          "surah": 59,
+          "ayah": 24
+        }
+      ],
+      "descriptionAr": "الذي صوّر المخلوقات كيف شاء"
+    },
+    {
+      "number": 14,
+      "nameAr": "الْغَفَّارُ",
+      "nameEn": "The Forgiving",
+      "transliteration": "Al Ghaffaar",
+      "descriptionEn": "Is the One who forgives what He wants to whom He wants.",
+      "quranRefs": [
+        {
+          "surah": 20,
+          "ayah": 82
+        },
+        {
+          "surah": 38,
+          "ayah": 66
+        },
+        {
+          "surah": 39,
+          "ayah": 5
+        },
+        {
+          "surah": 40,
+          "ayah": 42
+        },
+        {
+          "surah": 71,
+          "ayah": 10
+        }
+      ],
+      "descriptionAr": "الكثير المغفرة لذنوب عباده"
+    },
+    {
+      "number": 15,
+      "nameAr": "الْقَهَّارُ",
+      "nameEn": "The Subduer",
+      "transliteration": "Al Qahhaar",
+      "descriptionEn": "Is the One who is almighty to submit all creation to His will.",
+      "quranRefs": [
+        {
+          "surah": 12,
+          "ayah": 39
+        },
+        {
+          "surah": 13,
+          "ayah": 16
+        },
+        {
+          "surah": 14,
+          "ayah": 48
+        },
+        {
+          "surah": 38,
+          "ayah": 65
+        },
+        {
+          "surah": 40,
+          "ayah": 16
+        }
+      ],
+      "descriptionAr": "الغالب لكلّ شيء"
+    },
+    {
+      "number": 16,
+      "nameAr": "الْوَهَّابُ",
+      "nameEn": "The Giver of All",
+      "transliteration": "Al Wahhaab",
+      "descriptionEn": "Is the One who gives immensely without receiving anything in return",
+      "quranRefs": [
+        {
+          "surah": 3,
+          "ayah": 8
+        },
+        {
+          "surah": 38,
+          "ayah": 9
+        },
+        {
+          "surah": 38,
+          "ayah": 35
+        }
+      ],
+      "descriptionAr": "الكثير العطاء بلا عوض"
+    },
+    {
+      "number": 17,
+      "nameAr": "الرَّزَّاقُ",
+      "nameEn": "The Sustainer",
+      "transliteration": "Ar Razzaaq",
+      "descriptionEn": "Is the One who makes distribute to every creature what it needs.",
+      "quranRefs": [
+        {
+          "surah": 51,
+          "ayah": 58
+        }
+      ],
+      "descriptionAr": "الذي يرزق الخلائق جميعاً"
+    },
+    {
+      "number": 18,
+      "nameAr": "الْفَتَّاحُ",
+      "nameEn": "The Opener",
+      "transliteration": "Al Fattaah",
+      "descriptionEn": "Is He Who alone knows the keys to the future and the unknown, by His knowledge and by His wisdom. This name is often associated with the following name \"Al-‘Alīm\".",
+      "quranRefs": [
+        {
+          "surah": 34,
+          "ayah": 26
+        }
+      ],
+      "descriptionAr": "الحاكم بين عباده، وفاتح أبواب الرحمة"
+    },
+    {
+      "number": 19,
+      "nameAr": "اَلْعَلِيْمُ",
+      "nameEn": "The Knower of all",
+      "transliteration": "Al 'Aleem",
+      "descriptionEn": "The one from whom nothing can hide, for He knows everything and is aware of everything.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 32
+        },
+        {
+          "surah": 2,
+          "ayah": 127
+        },
+        {
+          "surah": 36,
+          "ayah": 38
+        },
+        {
+          "surah": 57,
+          "ayah": 3
+        },
+        {
+          "surah": 66,
+          "ayah": 3
+        }
+      ],
+      "descriptionAr": "المحيط علمُه بكلّ شيء"
+    },
+    {
+      "number": 20,
+      "nameAr": "الْقَابِضُ",
+      "nameEn": "The Constrictor",
+      "transliteration": "Al Qaabid",
+      "descriptionEn": "Is the One who restricts His good according to wisdom.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يقبض الرزق والأرواح بحكمته"
+    },
+    {
+      "number": 21,
+      "nameAr": "الْبَاسِطُ",
+      "nameEn": "The Reliever",
+      "transliteration": "Al Baasit",
+      "descriptionEn": "Is the One who frees, increases and multiplies his good according to wisdom.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يبسط الرزق لمن يشاء"
+    },
+    {
+      "number": 22,
+      "nameAr": "الْخَافِضُ",
+      "nameEn": "The Abaser",
+      "transliteration": "Al Khaafid",
+      "descriptionEn": "Is the One who destines the oppressors and the proud to demeanor and chastisement.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يخفض من يشاء بعدله"
+    },
+    {
+      "number": 23,
+      "nameAr": "الرَّافِعُ",
+      "nameEn": "The Exalter",
+      "transliteration": "Ar Raafi'",
+      "descriptionEn": "The Breeder in the sense of raising, the one who elevates the honor, the status and the prestige of a being in this lower world and in the hereafter.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يرفع من يشاء بفضله"
+    },
+    {
+      "number": 24,
+      "nameAr": "الْمُعِزُّ",
+      "nameEn": "The Bestower of Honour",
+      "transliteration": "Al Mu'iz",
+      "descriptionEn": "One who offers honor and precious value.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يهب العزّة لمن يشاء"
+    },
+    {
+      "number": 25,
+      "nameAr": "المُذِلُّ",
+      "nameEn": "The Humiliator",
+      "transliteration": "Al Mudhil",
+      "descriptionEn": "Is the One who can humiliate and devalue any valiant.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يُذلّ من يشاء بعدله"
+    },
+    {
+      "number": 26,
+      "nameAr": "السَّمِيعُ",
+      "nameEn": "The Hearer of all",
+      "transliteration": "As Samee'",
+      "descriptionEn": "One who hears any noise or sound in His kingdom emanating from any creature and also One who listens to the invocations of His creatures to respond to their invocations.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 127
+        },
+        {
+          "surah": 8,
+          "ayah": 61
+        },
+        {
+          "surah": 17,
+          "ayah": 1
+        },
+        {
+          "surah": 42,
+          "ayah": 11
+        },
+        {
+          "surah": 58,
+          "ayah": 1
+        }
+      ],
+      "descriptionAr": "الذي يسمع كلّ شيء"
+    },
+    {
+      "number": 27,
+      "nameAr": "الْبَصِيرُ",
+      "nameEn": "The Seer of all",
+      "transliteration": "Al Baseer",
+      "descriptionEn": "Is the One from whom nothing that exists or comes into existence can escape without the slightest use of an eye, instrument or organ.",
+      "quranRefs": [
+        {
+          "surah": 17,
+          "ayah": 1
+        },
+        {
+          "surah": 40,
+          "ayah": 20
+        },
+        {
+          "surah": 42,
+          "ayah": 11
+        },
+        {
+          "surah": 57,
+          "ayah": 4
+        },
+        {
+          "surah": 67,
+          "ayah": 19
+        }
+      ],
+      "descriptionAr": "الذي يرى كلّ شيء"
+    },
+    {
+      "number": 28,
+      "nameAr": "الْحَكَمُ",
+      "nameEn": "The Judge",
+      "transliteration": "Al Hakam",
+      "descriptionEn": "He is the One who judges and decides between creatures here below and in the hereafter and He who ensures equity between the creatures and no one else will and will not be able to decide between them and judge them; and the Judgment in the hereafter will be perfectly just and appropriate.",
+      "quranRefs": [
+        {
+          "surah": 6,
+          "ayah": 114
+        }
+      ],
+      "descriptionAr": "الذي يفصل بين الخلائق بحكمه"
+    },
+    {
+      "number": 29,
+      "nameAr": "الْعَدْلُ",
+      "nameEn": "The Just",
+      "transliteration": "Al 'Adl",
+      "descriptionEn": "Is the One who is free from all forms of injustice and / or oppression.",
+      "quranRefs": [],
+      "descriptionAr": "المنزّه عن الظلم"
+    },
+    {
+      "number": 30,
+      "nameAr": "اللَّطِيفُ",
+      "nameEn": "The Subtle One",
+      "transliteration": "Al Lateef",
+      "descriptionEn": "Is the One who grants his creatures His gentleness and His benevolence.",
+      "quranRefs": [
+        {
+          "surah": 6,
+          "ayah": 103
+        },
+        {
+          "surah": 12,
+          "ayah": 100
+        },
+        {
+          "surah": 22,
+          "ayah": 63
+        },
+        {
+          "surah": 42,
+          "ayah": 19
+        },
+        {
+          "surah": 67,
+          "ayah": 14
+        }
+      ],
+      "descriptionAr": "البَرّ بعباده، الخبير بدقائق الأمور"
+    },
+    {
+      "number": 31,
+      "nameAr": "الْخَبِيرُ",
+      "nameEn": "The All Aware",
+      "transliteration": "Al Khabeer",
+      "descriptionEn": "He is the One from whom cannot be hidden the reality of everything that exists, that is to say the truth of things; no detail escapes Him, neither the thing as a whole, nor each of its parts; and to claim to be able to hide things from the One who creates everything is a delusion and a disbelief.",
+      "quranRefs": [
+        {
+          "surah": 6,
+          "ayah": 18
+        },
+        {
+          "surah": 6,
+          "ayah": 103
+        },
+        {
+          "surah": 49,
+          "ayah": 13
+        },
+        {
+          "surah": 59,
+          "ayah": 18
+        },
+        {
+          "surah": 67,
+          "ayah": 14
+        }
+      ],
+      "descriptionAr": "العالم ببواطن الأمور"
+    },
+    {
+      "number": 32,
+      "nameAr": "الْحَلِيمُ",
+      "nameEn": "The Forebearing",
+      "transliteration": "Al Haleem",
+      "descriptionEn": "Is the One whose patience towards the disbeliefs of sinners exceeds all imagination (it is possible that forgiveness will be granted to them).",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 225
+        },
+        {
+          "surah": 2,
+          "ayah": 235
+        },
+        {
+          "surah": 17,
+          "ayah": 44
+        },
+        {
+          "surah": 33,
+          "ayah": 51
+        },
+        {
+          "surah": 64,
+          "ayah": 17
+        }
+      ],
+      "descriptionAr": "الذي لا يعجل بالعقوبة"
+    },
+    {
+      "number": 33,
+      "nameAr": "الْعَظِيمُ",
+      "nameEn": "The Maginificent",
+      "transliteration": "Al 'Azeem",
+      "descriptionEn": "The Magnificent: the One whose greatness and majesty are beyond measure, far above any bodily or material imperfection.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 255
+        },
+        {
+          "surah": 42,
+          "ayah": 4
+        },
+        {
+          "surah": 56,
+          "ayah": 74
+        },
+        {
+          "surah": 69,
+          "ayah": 33
+        },
+        {
+          "surah": 69,
+          "ayah": 52
+        }
+      ],
+      "descriptionAr": "ذو العظمة في كلّ شيء"
+    },
+    {
+      "number": 34,
+      "nameAr": "الْغَفُورُ",
+      "nameEn": "The Great Forgiver",
+      "transliteration": "Al Ghafoor",
+      "descriptionEn": "Is the One who forgives immensely over and over again.",
+      "quranRefs": [
+        {
+          "surah": 10,
+          "ayah": 107
+        },
+        {
+          "surah": 15,
+          "ayah": 49
+        },
+        {
+          "surah": 39,
+          "ayah": 53
+        },
+        {
+          "surah": 67,
+          "ayah": 2
+        },
+        {
+          "surah": 85,
+          "ayah": 14
+        }
+      ],
+      "descriptionAr": "الساتر لذنوب عباده"
+    },
+    {
+      "number": 35,
+      "nameAr": "الشَّكُورُ",
+      "nameEn": "The Rewarder of Thankfulness",
+      "transliteration": "Ash Shakoor",
+      "descriptionEn": "Is the One who shows His gratitude for worshipers, however incredibly easy to perform.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 158
+        },
+        {
+          "surah": 35,
+          "ayah": 30
+        },
+        {
+          "surah": 35,
+          "ayah": 34
+        },
+        {
+          "surah": 42,
+          "ayah": 23
+        },
+        {
+          "surah": 64,
+          "ayah": 17
+        }
+      ],
+      "descriptionAr": "الذي يجازي على العمل القليل بالعطاء الكثير"
+    },
+    {
+      "number": 36,
+      "nameAr": "الْعَلِيُّ",
+      "nameEn": "The Highest",
+      "transliteration": "Al 'Aliyy",
+      "descriptionEn": "Is the One who is above all that He created perfectly and unimaginably.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 255
+        },
+        {
+          "surah": 4,
+          "ayah": 34
+        },
+        {
+          "surah": 22,
+          "ayah": 62
+        },
+        {
+          "surah": 34,
+          "ayah": 23
+        },
+        {
+          "surah": 42,
+          "ayah": 4
+        }
+      ],
+      "descriptionAr": "الرفيع فوق خلقه"
+    },
+    {
+      "number": 37,
+      "nameAr": "الْكَبِيرُ",
+      "nameEn": "The Greatest",
+      "transliteration": "Al Kabeer",
+      "descriptionEn": "The Great: One who is greater than His creation, a greatness that only He knows.",
+      "quranRefs": [
+        {
+          "surah": 4,
+          "ayah": 34
+        },
+        {
+          "surah": 13,
+          "ayah": 9
+        },
+        {
+          "surah": 22,
+          "ayah": 62
+        },
+        {
+          "surah": 31,
+          "ayah": 30
+        },
+        {
+          "surah": 40,
+          "ayah": 12
+        }
+      ],
+      "descriptionAr": "الذي كلّ شيءٍ دونه"
+    },
+    {
+      "number": 38,
+      "nameAr": "الْحَفِيظُ",
+      "nameEn": "The Preserver",
+      "transliteration": "Al Hafeez",
+      "descriptionEn": "Is the One who protects and preserves His good.",
+      "quranRefs": [
+        {
+          "surah": 11,
+          "ayah": 57
+        },
+        {
+          "surah": 12,
+          "ayah": 64
+        },
+        {
+          "surah": 34,
+          "ayah": 21
+        },
+        {
+          "surah": 42,
+          "ayah": 6
+        }
+      ],
+      "descriptionAr": "الحافظ لكلّ شيء"
+    },
+    {
+      "number": 39,
+      "nameAr": "المُقيِت",
+      "nameEn": "The Sustainer",
+      "transliteration": "Al Muqeet",
+      "descriptionEn": "The One who sustains every creature and watches over all things, overlooking no detail, however small.",
+      "quranRefs": [
+        {
+          "surah": 4,
+          "ayah": 85
+        }
+      ],
+      "descriptionAr": "الذي يوصل الأقوات إلى الخلق"
+    },
+    {
+      "number": 40,
+      "nameAr": "الْحسِيبُ",
+      "nameEn": "The Reckoner, The Sufficient",
+      "transliteration": "Al Haseeb",
+      "descriptionEn": "He is the One who will count all the facts of His creatures without forgetting or error.",
+      "quranRefs": [
+        {
+          "surah": 4,
+          "ayah": 6
+        },
+        {
+          "surah": 4,
+          "ayah": 86
+        },
+        {
+          "surah": 33,
+          "ayah": 39
+        }
+      ],
+      "descriptionAr": "الكافي عبادَه، المحاسب لهم"
+    },
+    {
+      "number": 41,
+      "nameAr": "الْجَلِيلُ",
+      "nameEn": "The Majestic",
+      "transliteration": "Al Jaleel",
+      "descriptionEn": "Is the One who is perfectly exempt from being compared to His creatures or from being like Him.",
+      "quranRefs": [],
+      "descriptionAr": "الموصوف بصفات الجلال"
+    },
+    {
+      "number": 42,
+      "nameAr": "الْكَرِيمُ",
+      "nameEn": "The Most Generous, The Most Esteemed",
+      "transliteration": "Al Kareem",
+      "descriptionEn": "Is the One who flooded His creation with His generosity.",
+      "quranRefs": [
+        {
+          "surah": 27,
+          "ayah": 40
+        },
+        {
+          "surah": 82,
+          "ayah": 6
+        }
+      ],
+      "descriptionAr": "الكثير الخير والعطاء"
+    },
+    {
+      "number": 43,
+      "nameAr": "الرَّقِيبُ",
+      "nameEn": "The Watchful One",
+      "transliteration": "Ar Raqeeb",
+      "descriptionEn": "Is the One who observes and beholds all that He has created (and the actions of creatures are also creations).",
+      "quranRefs": [
+        {
+          "surah": 4,
+          "ayah": 1
+        },
+        {
+          "surah": 5,
+          "ayah": 117
+        },
+        {
+          "surah": 33,
+          "ayah": 52
+        }
+      ],
+      "descriptionAr": "المطّلع على كلّ شيء"
+    },
+    {
+      "number": 44,
+      "nameAr": "الْمُجِيبُ",
+      "nameEn": "The Responder to Prayer",
+      "transliteration": "Al Mujeeb",
+      "descriptionEn": "Is the One who answers the invocations of His creatures if He wills and to whom He wills.",
+      "quranRefs": [
+        {
+          "surah": 11,
+          "ayah": 61
+        },
+        {
+          "surah": 37,
+          "ayah": 75
+        }
+      ],
+      "descriptionAr": "الذي يجيب دعاء من دعاه"
+    },
+    {
+      "number": 45,
+      "nameAr": "الْوَاسِعُ",
+      "nameEn": "The All-Encompassing, the Boundless",
+      "transliteration": "Al Waasi'",
+      "descriptionEn": "This name in Arabic means: immensely wide, but to qualify God it is understood that He has filled every void and has contained all things in a way that only He knows.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 115
+        },
+        {
+          "surah": 2,
+          "ayah": 261
+        },
+        {
+          "surah": 3,
+          "ayah": 73
+        },
+        {
+          "surah": 24,
+          "ayah": 32
+        },
+        {
+          "surah": 53,
+          "ayah": 32
+        }
+      ],
+      "descriptionAr": "الذي وسع غناه ورحمته كلّ شيء"
+    },
+    {
+      "number": 46,
+      "nameAr": "الْحَكِيمُ",
+      "nameEn": "The Perfectly Wise",
+      "transliteration": "Al Hakeem",
+      "descriptionEn": "He whose Wisdom has dazzled, dazzled and will dazzle any conscious and intelligent mind.",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 32
+        },
+        {
+          "surah": 2,
+          "ayah": 129
+        },
+        {
+          "surah": 3,
+          "ayah": 18
+        },
+        {
+          "surah": 6,
+          "ayah": 18
+        },
+        {
+          "surah": 59,
+          "ayah": 24
+        }
+      ],
+      "descriptionAr": "الذي أتقن كلّ شيءٍ بحكمته"
+    },
+    {
+      "number": 47,
+      "nameAr": "الْوَدُودُ",
+      "nameEn": "The Most Loving",
+      "transliteration": "Al Wudood",
+      "descriptionEn": "The Most Loving: the One who loves His righteous servants and draws near to them with mercy and kindness.",
+      "quranRefs": [
+        {
+          "surah": 11,
+          "ayah": 90
+        },
+        {
+          "surah": 85,
+          "ayah": 14
+        }
+      ],
+      "descriptionAr": "المحبّ لعباده الصالحين"
+    },
+    {
+      "number": 48,
+      "nameAr": "الْمَجِيدُ",
+      "nameEn": "The Glorious One, The Most Honorable",
+      "transliteration": "Al Majeed",
+      "descriptionEn": "Is the One who is glorified in the infinitely past, present and eternal.",
+      "quranRefs": [
+        {
+          "surah": 11,
+          "ayah": 73
+        },
+        {
+          "surah": 85,
+          "ayah": 15
+        }
+      ],
+      "descriptionAr": "العظيم الكامل في مجده"
+    },
+    {
+      "number": 49,
+      "nameAr": "الْبَاعِثُ",
+      "nameEn": "The Resurrector",
+      "transliteration": "Al Baa'ith",
+      "descriptionEn": "Is the One who raises the dead and deploys life in whatever He wants, be they men, animals or simply earth.",
+      "quranRefs": [],
+      "descriptionAr": "الذي يبعث الخلق يوم القيامة"
+    },
+    {
+      "number": 50,
+      "nameAr": "الشَّهِيدُ",
+      "nameEn": "The Witness",
+      "transliteration": "Ash Shaheed",
+      "descriptionEn": "The Witness: Allah is the ultimate and perfect witness of everything that happens in His dominion. Nothing is hidden from Him.",
+      "quranRefs": [
+        {
+          "surah": 4,
+          "ayah": 79
+        },
+        {
+          "surah": 5,
+          "ayah": 117
+        },
+        {
+          "surah": 22,
+          "ayah": 17
+        },
+        {
+          "surah": 41,
+          "ayah": 53
+        },
+        {
+          "surah": 85,
+          "ayah": 9
+        }
+      ],
+      "descriptionAr": "المطّلع على كلّ شيء، الشاهد عليه"
+    },
+    {
+      "number": 51,
+      "nameAr": "الْحَقُّ",
+      "nameEn": "The Truth",
+      "transliteration": "Al Haqq",
+      "descriptionEn": "Is the One who holds the absolute Truth.",
+      "quranRefs": [
+        {
+          "surah": 20,
+          "ayah": 114
+        },
+        {
+          "surah": 22,
+          "ayah": 6
+        },
+        {
+          "surah": 22,
+          "ayah": 62
+        },
+        {
+          "surah": 23,
+          "ayah": 116
+        },
+        {
+          "surah": 24,
+          "ayah": 25
+        }
+      ],
+      "descriptionAr": "الثابت الذي لا يزول"
+    },
+    {
+      "number": 52,
+      "nameAr": "الْوَكِيلُ",
+      "nameEn": "The Trustee",
+      "transliteration": "Al Wakeel",
+      "descriptionEn": "Is the One who guarantees the sustenance of creatures and the One from whom nothing of their every state can be concealed",
+      "quranRefs": [
+        {
+          "surah": 3,
+          "ayah": 173
+        },
+        {
+          "surah": 4,
+          "ayah": 81
+        },
+        {
+          "surah": 33,
+          "ayah": 3
+        },
+        {
+          "surah": 39,
+          "ayah": 62
+        },
+        {
+          "surah": 73,
+          "ayah": 9
+        }
+      ],
+      "descriptionAr": "المتكفّل بأمور عباده"
+    },
+    {
+      "number": 53,
+      "nameAr": "الْقَوِيُّ",
+      "nameEn": "The Possessor of all strength",
+      "transliteration": "Al Qawiyy",
+      "descriptionEn": "The Mighty: Allah is the most powerful, the strongest, his strength has no limit and is not described with definitions of physical strength.",
+      "quranRefs": [
+        {
+          "surah": 11,
+          "ayah": 66
+        },
+        {
+          "surah": 22,
+          "ayah": 40
+        },
+        {
+          "surah": 33,
+          "ayah": 25
+        },
+        {
+          "surah": 42,
+          "ayah": 19
+        },
+        {
+          "surah": 57,
+          "ayah": 25
+        }
+      ],
+      "descriptionAr": "كامل القوّة"
+    },
+    {
+      "number": 54,
+      "nameAr": "الْمَتِينُ",
+      "nameEn": "The Forceful",
+      "transliteration": "Al Mateen",
+      "descriptionEn": "The Enduring: An endurance worthy of Him, unlimited, indefatigable, and which is not marred by any weakness, without pause, without interruption and which no factor can attenuate.",
+      "quranRefs": [
+        {
+          "surah": 51,
+          "ayah": 58
+        }
+      ],
+      "descriptionAr": "الشديد القوّة الذي لا يلحقه ضعف"
+    },
+    {
+      "number": 55,
+      "nameAr": "الْوَلِيُّ",
+      "nameEn": "The Protector",
+      "transliteration": "Al Waliyy",
+      "descriptionEn": "Is the One who preserves the believing servants, so the prophets and those who follow them are those who are the \"preserved people\" in the sense that they have been guided to the obligatory thanks to Him who makes them exist, that is, that is to say with regard to Allah",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 257
+        },
+        {
+          "surah": 3,
+          "ayah": 68
+        },
+        {
+          "surah": 42,
+          "ayah": 9
+        },
+        {
+          "surah": 42,
+          "ayah": 28
+        },
+        {
+          "surah": 45,
+          "ayah": 19
+        }
+      ],
+      "descriptionAr": "الناصر المتولّي أمور عباده"
+    },
+    {
+      "number": 56,
+      "nameAr": "الْحَمِيدُ",
+      "nameEn": "The Praised",
+      "transliteration": "Al Hameed",
+      "descriptionEn": "Is the One who deserves the thanksgiving, the glorification and the song of praise more than any other",
+      "quranRefs": [
+        {
+          "surah": 11,
+          "ayah": 73
+        },
+        {
+          "surah": 31,
+          "ayah": 26
+        },
+        {
+          "surah": 35,
+          "ayah": 15
+        },
+        {
+          "surah": 42,
+          "ayah": 28
+        },
+        {
+          "surah": 85,
+          "ayah": 8
+        }
+      ],
+      "descriptionAr": "المستحقّ للحمد كلّه"
+    },
+    {
+      "number": 57,
+      "nameAr": "الْمُحْصِي",
+      "nameEn": "The All-Enumerating, The Counter",
+      "transliteration": "Al Muhsi",
+      "descriptionEn": "Literally translated as the counter but means the One who counts every creature, every act, every speck of dust in his kingdom and of whom nothing escapes his knowledge",
+      "quranRefs": [],
+      "descriptionAr": "الذي أحصى كلّ شيءٍ عدداً"
+    },
+    {
+      "number": 58,
+      "nameAr": "الْمُبْدِئُ",
+      "nameEn": "The Originator",
+      "transliteration": "Al Mubdi",
+      "descriptionEn": "Is the One who gives a beginning to what does not exist without a beginning, without a model, that is to say, the One who creates creatures",
+      "quranRefs": [],
+      "descriptionAr": "الذي بدأ الخلق"
+    },
+    {
+      "number": 59,
+      "nameAr": "الْمُعِيدُ",
+      "nameEn": "The Restorer",
+      "transliteration": "Al Mu'eed",
+      "descriptionEn": "Is the One who brings the living back to death after life and the One who brings the dead back to life after death",
+      "quranRefs": [],
+      "descriptionAr": "الذي يعيد الخلق بعد فنائهم"
+    },
+    {
+      "number": 60,
+      "nameAr": "الْمُحْيِي",
+      "nameEn": "The Giver of life",
+      "transliteration": "Al Muhiy",
+      "descriptionEn": "Is the One who gives life to a mixture of maniyy, that is to say of seminal liquid, devoid of soul and makes him a living being and the One who gives life to the bodies of humans, jinns and angels by reuniting them with their souls during the resurrection",
+      "quranRefs": [
+        {
+          "surah": 30,
+          "ayah": 50
+        },
+        {
+          "surah": 41,
+          "ayah": 39
+        }
+      ],
+      "descriptionAr": "واهب الحياة"
+    },
+    {
+      "number": 61,
+      "nameAr": "اَلْمُمِيتُ",
+      "nameEn": "The Taker of life",
+      "transliteration": "Al Mumeet",
+      "descriptionEn": "He is the One who kills living beings and the One who cancels out the power of the powerful of this world by death",
+      "quranRefs": [],
+      "descriptionAr": "الذي كتب الموت على الخلائق"
+    },
+    {
+      "number": 62,
+      "nameAr": "الْحَيُّ",
+      "nameEn": "The Ever Living",
+      "transliteration": "Al Haiyy",
+      "descriptionEn": "The Living One: Is the One who does not come into existence and yet exists, and the One who possesses a hayah and this attribute is not a life as is the hayah of creatures made up of a combination of soul, flesh and of blood Imam At-Tahawiyy said in his treatise on belief that \"he who attributes to Allah an attribute in a sense which is among those which can be attributed to human beings is disbeliever\"",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 255
+        },
+        {
+          "surah": 3,
+          "ayah": 2
+        },
+        {
+          "surah": 20,
+          "ayah": 111
+        },
+        {
+          "surah": 25,
+          "ayah": 58
+        },
+        {
+          "surah": 40,
+          "ayah": 65
+        }
+      ],
+      "descriptionAr": "الدائم الحياة الذي لا يموت"
+    },
+    {
+      "number": 63,
+      "nameAr": "الْقَيُّومُ",
+      "nameEn": "The Self Existing",
+      "transliteration": "Al Qayyoom",
+      "descriptionEn": "Is the One who exists, is eternal and does not change and the One who is not affected by non-existence or annihilation and is in no way affected by controlling and creating the acts of human beings",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 255
+        },
+        {
+          "surah": 3,
+          "ayah": 2
+        },
+        {
+          "surah": 20,
+          "ayah": 111
+        }
+      ],
+      "descriptionAr": "القائم بنفسه، المقيم لكلّ شيءٍ سواه"
+    },
+    {
+      "number": 64,
+      "nameAr": "الْوَاجِدُ",
+      "nameEn": "The Perceiver",
+      "transliteration": "Al Waajid",
+      "descriptionEn": "Is the One who does not need anything and is not reached or concerned with want, lack or need",
+      "quranRefs": [],
+      "descriptionAr": "الذي لا يفوته شيءٌ ولا يعوزه"
+    },
+    {
+      "number": 65,
+      "nameAr": "الْمَاجِدُ",
+      "nameEn": "The Glorious",
+      "transliteration": "Al Maajid",
+      "descriptionEn": "Is the One who is better than any other and the One who bestows innumerable benefits very widely and without compensation",
+      "quranRefs": [],
+      "descriptionAr": "ذو المجد والشرف الكامل"
+    },
+    {
+      "number": 66,
+      "nameAr": "الْواحِدُ",
+      "nameEn": "The Only One",
+      "transliteration": "Al Waahid",
+      "descriptionEn": "The Unique: Is the One who has no alter ego, whether in His Being, in His Act, or in His Attributes. Nothing is like him",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 163
+        },
+        {
+          "surah": 12,
+          "ayah": 39
+        },
+        {
+          "surah": 13,
+          "ayah": 16
+        },
+        {
+          "surah": 38,
+          "ayah": 65
+        },
+        {
+          "surah": 40,
+          "ayah": 16
+        }
+      ],
+      "descriptionAr": "المتفرّد الذي لا شريك له"
+    },
+    {
+      "number": 67,
+      "nameAr": "اَلاَحَدُ",
+      "nameEn": "The One",
+      "transliteration": "Al Ahad",
+      "descriptionEn": "The One: Is He Who has uniqueness as an attribute",
+      "quranRefs": [
+        {
+          "surah": 112,
+          "ayah": 1
+        }
+      ],
+      "descriptionAr": "الذي لا نظير له في ذاته وصفاته"
+    },
+    {
+      "number": 68,
+      "nameAr": "الصَّمَدُ",
+      "nameEn": "The Supreme Provider",
+      "transliteration": "As Samad",
+      "descriptionEn": "Is the One to whom we can rely for any business and who can be called upon for all our needs; One who has no children or parents, neither like nor equivalent, according to Al-Hakim's explanation; The One who needs nothing and the One who everything needs, in order to exist, etc.",
+      "quranRefs": [
+        {
+          "surah": 112,
+          "ayah": 2
+        }
+      ],
+      "descriptionAr": "الذي تُقصَد إليه الحوائج"
+    },
+    {
+      "number": 69,
+      "nameAr": "الْقَادِرُ",
+      "nameEn": "The Powerful",
+      "transliteration": "Al Qaadir",
+      "descriptionEn": "Is the One who is unaffected by weakness, the One whose power is absolute and dominates all creatures and the One whom absolutely nothing can weaken",
+      "quranRefs": [
+        {
+          "surah": 6,
+          "ayah": 65
+        },
+        {
+          "surah": 36,
+          "ayah": 81
+        },
+        {
+          "surah": 75,
+          "ayah": 40
+        },
+        {
+          "surah": 86,
+          "ayah": 8
+        }
+      ],
+      "descriptionAr": "الذي يقدر على كلّ شيء"
+    },
+    {
+      "number": 70,
+      "nameAr": "الْمُقْتَدِرُ",
+      "nameEn": "The Creator of all power",
+      "transliteration": "Al Muqtadir",
+      "descriptionEn": "Is the One who is mighty over all things and the One whose capacities are absolutely limitless",
+      "quranRefs": [
+        {
+          "surah": 18,
+          "ayah": 45
+        },
+        {
+          "surah": 54,
+          "ayah": 42
+        },
+        {
+          "surah": 54,
+          "ayah": 55
+        }
+      ],
+      "descriptionAr": "التامّ القدرة، لا يمتنع عليه شيء"
+    },
+    {
+      "number": 71,
+      "nameAr": "الْمُقَدِّمُ",
+      "nameEn": "The Expediter",
+      "transliteration": "Al Muqaddim",
+      "descriptionEn": "Is He who is free from the characteristics of creatures and better than any creature; He who fixes the speed of events, accelerates certain things in the eyes of people according to a destiny and grants each thing a value, a rank, a time and characteristics which suit Him according to wisdom",
+      "quranRefs": [],
+      "descriptionAr": "الذي يقدّم ما شاء"
+    },
+    {
+      "number": 72,
+      "nameAr": "الْمُؤَخِّرُ",
+      "nameEn": "The Delayer",
+      "transliteration": "Al Mu’akhir",
+      "descriptionEn": "Is He who is free from the characteristics of creatures and better than any creature; The one who intends the slowness of events and slows down certain things in the eyes of people according to a destiny and grants each thing a value, a rank, a time and characteristics which suit it according to a wisdom (cf no 71)",
+      "quranRefs": [],
+      "descriptionAr": "الذي يؤخّر ما شاء بحكمته"
+    },
+    {
+      "number": 73,
+      "nameAr": "الأوَّلُ",
+      "nameEn": "The First",
+      "transliteration": "Al Awwal",
+      "descriptionEn": "The First: Is the One who exists without creatures, without beginning and without time; One who is exempt from being created, from the appearance of a new attribute and from change, One who exists without coming into existence",
+      "quranRefs": [
+        {
+          "surah": 57,
+          "ayah": 3
+        }
+      ],
+      "descriptionAr": "الذي ليس قبله شيء"
+    },
+    {
+      "number": 74,
+      "nameAr": "الآخِرُ",
+      "nameEn": "The Last",
+      "transliteration": "Al Aakhir",
+      "descriptionEn": "The Last: Is the One who exists without interruption while the creatures are annihilated at every moment; He who is eternal, He who annihilates and is exempt from being annihilated and the disappearance of one or more attributes; The one that exists without being concerned by the notion of end and annihilation",
+      "quranRefs": [
+        {
+          "surah": 57,
+          "ayah": 3
+        }
+      ],
+      "descriptionAr": "الذي ليس بعده شيء"
+    },
+    {
+      "number": 75,
+      "nameAr": "الظَّاهِرُ",
+      "nameEn": "The Manifest",
+      "transliteration": "Az Zaahir",
+      "descriptionEn": "Is the One whose existence is manifested in everything by proofs, from the point of view of power and domination and not what would be present in any body from the point of view of place, image and how",
+      "quranRefs": [
+        {
+          "surah": 57,
+          "ayah": 3
+        }
+      ],
+      "descriptionAr": "الذي ظهر فوق كلّ شيء"
+    },
+    {
+      "number": 76,
+      "nameAr": "الْبَاطِنُ",
+      "nameEn": "The Hidden",
+      "transliteration": "Al Baatin",
+      "descriptionEn": "Is the One who is preserved from the delusions of creatures attempting to attribute to the Creator human characteristics or characteristics of creatures and the One who creates the characteristics of creatures and their images",
+      "quranRefs": [
+        {
+          "surah": 57,
+          "ayah": 3
+        }
+      ],
+      "descriptionAr": "المحتجب عن الأبصار، العالم بالخفايا"
+    },
+    {
+      "number": 77,
+      "nameAr": "الْوَالِي",
+      "nameEn": "The Governor",
+      "transliteration": "Al Waali",
+      "descriptionEn": "Is the One who owns, manages and controls all things and the One who creates everything according to wisdom",
+      "quranRefs": [],
+      "descriptionAr": "المتولّي تدبير أمور الخلق"
+    },
+    {
+      "number": 78,
+      "nameAr": "الْمُتَعَالِي",
+      "nameEn": "The Supreme One",
+      "transliteration": "Al Muta’ali",
+      "descriptionEn": "Is the One who is free from the attributes of creatures and the One whose power over creatures is boundless",
+      "quranRefs": [
+        {
+          "surah": 13,
+          "ayah": 9
+        }
+      ],
+      "descriptionAr": "المتنزّه عن صفات المخلوقين"
+    },
+    {
+      "number": 79,
+      "nameAr": "الْبَرُّ",
+      "nameEn": "The Doer of Good",
+      "transliteration": "Al Barr",
+      "descriptionEn": "Is the One who has the ability to bestow faith and blessings on all creatures, and among them some are grateful and some are not: the former are called Muslims or believers and others are called non-Muslims or non-Muslims. -believers",
+      "quranRefs": [
+        {
+          "surah": 52,
+          "ayah": 28
+        }
+      ],
+      "descriptionAr": "الكثير الإحسان إلى عباده"
+    },
+    {
+      "number": 80,
+      "nameAr": "التَّوَابُ",
+      "nameEn": "The Guide to Repentence",
+      "transliteration": "At Tawwaab",
+      "descriptionEn": "Is the One who grants forgiveness to those who repent every time they repent",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 37
+        },
+        {
+          "surah": 2,
+          "ayah": 128
+        },
+        {
+          "surah": 9,
+          "ayah": 104
+        },
+        {
+          "surah": 49,
+          "ayah": 12
+        },
+        {
+          "surah": 110,
+          "ayah": 3
+        }
+      ],
+      "descriptionAr": "الذي يقبل التوبة عن عباده"
+    },
+    {
+      "number": 81,
+      "nameAr": "الْمُنْتَقِمُ",
+      "nameEn": "The Avenger",
+      "transliteration": "Al Muntaqim",
+      "descriptionEn": "The One who justly punishes those who persist in wrongdoing after the warning has reached them.",
+      "quranRefs": [
+        {
+          "surah": 32,
+          "ayah": 22
+        },
+        {
+          "surah": 43,
+          "ayah": 41
+        },
+        {
+          "surah": 44,
+          "ayah": 16
+        }
+      ],
+      "descriptionAr": "الذي ينتصر من الظالمين بعدله"
+    },
+    {
+      "number": 82,
+      "nameAr": "العَفُوُّ",
+      "nameEn": "The Forgiver",
+      "transliteration": "Al Afuww",
+      "descriptionEn": "Is the One who sets aside and forgives sin and the One who preserves in every seemingly hopeless situation a door to honor, maintenance and blessings or to immediate repentance",
+      "quranRefs": [
+        {
+          "surah": 4,
+          "ayah": 43
+        },
+        {
+          "surah": 4,
+          "ayah": 99
+        },
+        {
+          "surah": 4,
+          "ayah": 149
+        },
+        {
+          "surah": 22,
+          "ayah": 60
+        },
+        {
+          "surah": 58,
+          "ayah": 2
+        }
+      ],
+      "descriptionAr": "الكثير العفو عن الذنوب"
+    },
+    {
+      "number": 83,
+      "nameAr": "الرَّؤُوفُ",
+      "nameEn": "The Most Kind",
+      "transliteration": "Ar Ra’oof",
+      "descriptionEn": "Is the One who can offer an immensity of benefits without counterpart and without necessity",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 143
+        },
+        {
+          "surah": 2,
+          "ayah": 207
+        },
+        {
+          "surah": 3,
+          "ayah": 30
+        },
+        {
+          "surah": 24,
+          "ayah": 20
+        },
+        {
+          "surah": 59,
+          "ayah": 10
+        }
+      ],
+      "descriptionAr": "الشديد الرحمة بعباده"
+    },
+    {
+      "number": 84,
+      "nameAr": "مَالِكُ الْمُلْكِ",
+      "nameEn": "The Owner / Soverign of All",
+      "transliteration": "Maalik Ul Mulk",
+      "descriptionEn": "Is the One who creates and attributes according to a destiny all sovereignty, domination, property and all broad power which are granted to certain creatures in this lower world",
+      "quranRefs": [
+        {
+          "surah": 3,
+          "ayah": 26
+        }
+      ],
+      "descriptionAr": "المتصرّف في ملكه كيف يشاء"
+    },
+    {
+      "number": 85,
+      "nameAr": "ذُوالْجَلاَلِ وَالإكْرَامِ",
+      "nameEn": "Possessor of Majesty and Bounty",
+      "transliteration": "Dhu Al Jalaali Wa Al Ikraam",
+      "descriptionEn": "That is, Allah is the One who is better than any other in reality and all the evidence confirms this and denies the contrary so it is not valid to dispute this point, to deny it or to be hostile against this subject; is the One who fills with blessings those who will have understood this who will know the general holiness, will have success and will be well guided on the Day of Judgment",
+      "quranRefs": [
+        {
+          "surah": 55,
+          "ayah": 27
+        },
+        {
+          "surah": 55,
+          "ayah": 78
+        }
+      ],
+      "descriptionAr": "المستحقّ للتعظيم والإكرام"
+    },
+    {
+      "number": 86,
+      "nameAr": "الْمُقْسِطُ",
+      "nameEn": "The Equitable One",
+      "transliteration": "Al Muqsit",
+      "descriptionEn": "Is the One who judges according to the greatest justice, the One who is free from all forms of injustice and tyranny, and the One who has absolutely no accountability",
+      "quranRefs": [],
+      "descriptionAr": "العادل في حكمه"
+    },
+    {
+      "number": 87,
+      "nameAr": "الْجَامِعُ",
+      "nameEn": "The Gatherer",
+      "transliteration": "Al Jaami'",
+      "descriptionEn": "Is the One who gathers creatures together on a day of which there is no doubt, the Day of Judgment",
+      "quranRefs": [
+        {
+          "surah": 3,
+          "ayah": 9
+        },
+        {
+          "surah": 4,
+          "ayah": 140
+        }
+      ],
+      "descriptionAr": "الذي يجمع الخلائق ليوم الحساب"
+    },
+    {
+      "number": 88,
+      "nameAr": "الْغَنِيُّ",
+      "nameEn": "The Rich One",
+      "transliteration": "Al Ghaniyy",
+      "descriptionEn": "Is the One who has no need of creatures and whose creatures cannot do without al-Ghaniyy [who is the One who makes them exist and keeps them in existence and constantly changes them]",
+      "quranRefs": [
+        {
+          "surah": 6,
+          "ayah": 133
+        },
+        {
+          "surah": 22,
+          "ayah": 64
+        },
+        {
+          "surah": 31,
+          "ayah": 26
+        },
+        {
+          "surah": 35,
+          "ayah": 15
+        },
+        {
+          "surah": 47,
+          "ayah": 38
+        }
+      ],
+      "descriptionAr": "المستغني عن كلّ ما سواه"
+    },
+    {
+      "number": 89,
+      "nameAr": "الْمُغْنِي",
+      "nameEn": "The Enricher",
+      "transliteration": "Al Mughi",
+      "descriptionEn": "Is the One who satisfies the needs of creatures and the One who brings them their sustenance",
+      "quranRefs": [],
+      "descriptionAr": "الذي يُغني من يشاء من عباده"
+    },
+    {
+      "number": 90,
+      "nameAr": "اَلْمَانِعُ",
+      "nameEn": "The Preventer of harm",
+      "transliteration": "Al Maani'",
+      "descriptionEn": "Is the One who intends for each creature his victories, his protections and the One from whom they must always be preserved according to a destiny",
+      "quranRefs": [],
+      "descriptionAr": "الذي يمنع ما شاء بحكمته"
+    },
+    {
+      "number": 91,
+      "nameAr": "الضَّارَّ",
+      "nameEn": "The Creator of the harmful",
+      "transliteration": "Ad Daaarr",
+      "descriptionEn": "Is the One who is almighty to bring inevitably the nuisance which must reach a creature according to a destiny",
+      "quranRefs": [],
+      "descriptionAr": "الذي لا يكون الضرّ إلا بإذنه وحكمته"
+    },
+    {
+      "number": 92,
+      "nameAr": "النَّافِعُ",
+      "nameEn": "The Bestower of Benefits",
+      "transliteration": "An Naafi’",
+      "descriptionEn": "Is the One who is almighty to bring inevitably the profit that a creature must receive according to a destiny",
+      "quranRefs": [],
+      "descriptionAr": "الذي بيده النفع كلّه"
+    },
+    {
+      "number": 93,
+      "nameAr": "النُّورُ",
+      "nameEn": "The Light",
+      "transliteration": "An Noor",
+      "descriptionEn": "The Light: Is the One who guides to their goal those who are prey to temptation and puts them in the right direction according to a destiny; Allah is the One who guides believers to the light of faith, creates light and is not a light that is only a creature",
+      "quranRefs": [
+        {
+          "surah": 24,
+          "ayah": 35
+        }
+      ],
+      "descriptionAr": "الهادي، منوّر السماوات والأرض"
+    },
+    {
+      "number": 94,
+      "nameAr": "الْهَادِي",
+      "nameEn": "The Guider",
+      "transliteration": "Al Haadi",
+      "descriptionEn": "Is the One who intends for certain creatures the benefit of being well guided and of knowing righteousness",
+      "quranRefs": [
+        {
+          "surah": 22,
+          "ayah": 54
+        },
+        {
+          "surah": 25,
+          "ayah": 31
+        }
+      ],
+      "descriptionAr": "الذي يهدي من يشاء إلى الحقّ"
+    },
+    {
+      "number": 95,
+      "nameAr": "الْبَدِيعُ",
+      "nameEn": "The Incomparable Originator",
+      "transliteration": "Al Badi'",
+      "descriptionEn": "Is the One who brings creatures and this world into existence, not from pre-existing matter or in the image of an earlier model, but on the contrary without precursor, model and unprecedented",
+      "quranRefs": [
+        {
+          "surah": 2,
+          "ayah": 117
+        },
+        {
+          "surah": 6,
+          "ayah": 101
+        }
+      ],
+      "descriptionAr": "الذي خلق الخلق على غير مثالٍ سابق"
+    },
+    {
+      "number": 96,
+      "nameAr": "اَلْبَاقِي",
+      "nameEn": "The Everlasting One",
+      "transliteration": "Al Baaqi",
+      "descriptionEn": "Is the One whose existence free from annihilation and change is imposed on sound reason which cannot claim the contrary",
+      "quranRefs": [],
+      "descriptionAr": "الدائم الذي لا يفنى"
+    },
+    {
+      "number": 97,
+      "nameAr": "الْوَارِثُ",
+      "nameEn": "The Inhertior",
+      "transliteration": "Al Waarith",
+      "descriptionEn": "Is the One who exists and does not change as creatures are wiped out",
+      "quranRefs": [
+        {
+          "surah": 15,
+          "ayah": 23
+        },
+        {
+          "surah": 21,
+          "ayah": 89
+        },
+        {
+          "surah": 28,
+          "ayah": 58
+        }
+      ],
+      "descriptionAr": "الباقي بعد فناء الخلق"
+    },
+    {
+      "number": 98,
+      "nameAr": "الرَّشِيدُ",
+      "nameEn": "The Most Righteous Guide",
+      "transliteration": "Ar Rasheed",
+      "descriptionEn": "Is the One who guides creatures to what is in their best interests",
+      "quranRefs": [],
+      "descriptionAr": "الذي أرشد الخلق إلى مصالحهم"
+    },
+    {
+      "number": 99,
+      "nameAr": "الصَّبُورُ",
+      "nameEn": "The Patient One",
+      "transliteration": "As Saboor",
+      "descriptionEn": "Is the One who delays the punishment of sinners by adjusting the accounts of each until a definite day and gives them their ease and time until a time of which they all do not know the date.",
+      "quranRefs": [],
+      "descriptionAr": "الذي لا يعاجل العصاة بالعقوبة"
+    }
+  ]
+}

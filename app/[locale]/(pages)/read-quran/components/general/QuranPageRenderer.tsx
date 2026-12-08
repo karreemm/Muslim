@@ -20,7 +20,11 @@ import { useQuranPageLayout } from "@/hooks/readQuran/useQuranPageLayout";
 import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useAyahInteraction } from "@/hooks/readQuran/useAyahInteraction";
 import { useWordRangeSelection } from "@/hooks/generateAyahImage/Usewordrangeselection";
-import { buildWordKeysFilter, getVerseByKey } from "@/lib/quranLayout/client";
+import {
+  buildWordKeysFilter,
+  getVerseByKey,
+  loadQuranPage,
+} from "@/lib/quranLayout/client";
 import type {
   QuranLayoutLine,
   QuranLayoutWord,
@@ -60,6 +64,14 @@ interface QuranPageRendererProps {
   khatmaSavedAyah?: { surahNumber: number; ayahNumber: number } | null;
   khatmaListenQueue?: number[];
   isResumeTarget?: boolean;
+  /** Logical word keys that should be emphasised inside the page. */
+  highlightedWordKeys?: ReadonlySet<string>;
+  /** Centre lines that lost words to a page filter (single-ayah previews). */
+  centerPartialLines?: boolean;
+  /** Scale the text up until the widest line spans the full column. */
+  fitLinesToWidth?: boolean;
+  /** Use the larger image-mode gap under the surah header/basmala. */
+  wideHeaderSpacing?: boolean;
   wordRangeSelection?: {
     enabled: boolean;
     startWordIndex: number;
@@ -102,11 +114,7 @@ const QuranPageSkeleton = ({
         ? "py-1 px-0 bg-transparent border-0 shadow-none mb-0"
         : "max-w-[800px] py-6 bg-card/50 rounded-2xl border-2 border-border/50 shadow-inner mb-6"
     }`}
-    style={
-      variant === "ayah-image"
-        ? undefined
-        : { paddingInline: QURAN_PAGE_GUTTER }
-    }
+    style={variant === "ayah-image" ? undefined : { paddingInline: QURAN_PAGE_GUTTER }}
   >
     <div
       className={`w-full flex flex-col items-center ${
@@ -204,13 +212,14 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     khatmaSavedAyah,
     khatmaListenQueue,
     isResumeTarget = false,
+    highlightedWordKeys,
+    centerPartialLines = false,
+    fitLinesToWidth = false,
+    wideHeaderSpacing = false,
     wordRangeSelection,
   }) => {
-    const {
-      fontReadyForPage,
-      fontTriedForPage,
-      pageFontName,
-    } = useQuranPageFont(pageNumber);
+    const { fontReadyForPage, fontTriedForPage, pageFontName } =
+      useQuranPageFont(pageNumber);
     const { index } = useQuranLayoutIndex();
 
     const effectiveFilter = useMemo<QuranPageFilter>(() => {
@@ -308,6 +317,26 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     const measureContextRef = useRef<CanvasRenderingContext2D | null>(null);
     const [containerWidth, setContainerWidth] = useState(0);
     const [fittedFontSize, setFittedFontSize] = useState(fontSize);
+    const [referenceLines, setReferenceLines] = useState<QuranLayoutLine[] | null>(null);
+
+    // Fitting to the full page keeps single-ayah previews at the same size as
+    // the reader, where complete lines span the whole column.
+    useEffect(() => {
+      if (!fitLinesToWidth || !pageNumber) return;
+
+      let alive = true;
+      loadQuranPage(pageNumber)
+        .then((layout) => {
+          if (alive) setReferenceLines(layout.lines);
+        })
+        .catch(() => {
+          if (alive) setReferenceLines(null);
+        });
+
+      return () => {
+        alive = false;
+      };
+    }, [fitLinesToWidth, pageNumber]);
 
     useEffect(() => {
       const element = contentRef.current;
@@ -327,21 +356,20 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       if (!layoutReady || !contentRef.current || !filtered) return;
 
       const content = contentRef.current;
-      const available =
-        (containerWidth || content.clientWidth) - (imageMode ? 16 : 0);
+      const available = (containerWidth || content.clientWidth) - (imageMode ? 16 : 0);
       if (available <= 0) return;
 
       if (!measureContextRef.current) {
-        measureContextRef.current = document
-          .createElement("canvas")
-          .getContext("2d");
+        measureContextRef.current = document.createElement("canvas").getContext("2d");
       }
       const context = measureContextRef.current;
       if (!context) return;
 
       const referenceSize = 100;
       const fontKey = pageFontActive ? pageFontName : "fallback";
-      const cacheKey = buildWidestLineKey(pageNumber, fontKey, filtered.lines);
+      const measurementLines =
+        fitLinesToWidth && referenceLines ? referenceLines : filtered.lines;
+      const cacheKey = buildWidestLineKey(pageNumber, fontKey, measurementLines);
       let widestLine = widestLineCache.get(cacheKey);
 
       if (widestLine === undefined) {
@@ -350,7 +378,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           : "'Amiri Quran', 'Amiri', serif";
         context.font = `${referenceSize}px ${fontFamily}`;
         widestLine = 0;
-        for (const line of filtered.lines) {
+        for (const line of measurementLines) {
           if (line.line_type !== "ayah" || line.words.length === 0) continue;
           const text = pageFontActive
             ? line.words.map((word) => word.code_v2 || "").join("")
@@ -362,9 +390,10 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
 
       if (!widestLine || widestLine <= 0) return;
 
+      const sizeCap = fitLinesToWidth ? Number.POSITIVE_INFINITY : fontSize;
       const nextSize = Math.max(
         7,
-        Math.min(fontSize, referenceSize * (available / widestLine) * 0.99),
+        Math.min(sizeCap, referenceSize * (available / widestLine) * 0.99),
       );
       if (Math.abs(nextSize - fittedFontSize) > 0.25) {
         setFittedFontSize(nextSize);
@@ -378,6 +407,8 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       layoutReady,
       pageFontActive,
       pageFontName,
+      referenceLines,
+      fitLinesToWidth,
     ]);
 
     useEffect(() => {
@@ -450,8 +481,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
 
     const getWordStateClass = (verseKey: string) => {
       const isHighlighted = isVerseHighlighted(verseKey);
-      const isHovered =
-        hoveredVerseKey === verseKey || selectedVerseKey === verseKey;
+      const isHovered = hoveredVerseKey === verseKey || selectedVerseKey === verseKey;
       return [
         "rounded transition-all duration-200",
         isHighlighted ? "text-primary" : "",
@@ -468,6 +498,8 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
 
     const renderWord = (word: QuranLayoutWord, includeAyahId: boolean) => {
       const isAyahNumber = word.char_type_name === "end";
+      const isNameWord =
+        !isAyahNumber && !!highlightedWordKeys?.has(word.logical_word_key);
 
       if (!isAyahNumber) {
         globalSelectableWordIndex += 1;
@@ -480,9 +512,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
         wordRangeIndex >= normalizedSelectionStart &&
         wordRangeIndex <= normalizedSelectionEnd;
       const isUnselectedWord =
-        !isAyahNumber &&
-        isWordRangeSelectionEnabled &&
-        !isSelectedWord;
+        !isAyahNumber && isWordRangeSelectionEnabled && !isSelectedWord;
       const isSelectionStartWord =
         !isAyahNumber &&
         isWordRangeSelectionEnabled &&
@@ -491,8 +521,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
         !isAyahNumber &&
         isWordRangeSelectionEnabled &&
         wordRangeIndex === normalizedSelectionEnd;
-      const isCollapsedSelection =
-        normalizedSelectionStart === normalizedSelectionEnd;
+      const isCollapsedSelection = normalizedSelectionStart === normalizedSelectionEnd;
       const isSelectedAyahNumber =
         isAyahNumber &&
         isWordRangeSelectionEnabled &&
@@ -745,7 +774,9 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           data-verse-key={word.verse_key}
           data-logical-word-key={word.logical_word_key}
           data-quran-word=""
-          className={`relative inline-block align-baseline ${getWordStateClass(word.verse_key)}`}
+          className={`relative inline-block align-baseline ${getWordStateClass(word.verse_key)} ${
+            isNameWord ? "text-primary" : ""
+          }`}
           style={{ fontFamily: pageFontActive ? "inherit" : undefined }}
         >
           {wordContent}
@@ -762,12 +793,12 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       const info = surahNames.find((surah) => surah.number === headerSurahNumber);
       if (!info) return null;
       const surahHasBasmala =
-        index?.surahs.find((surah) => surah.number === headerSurahNumber)
-          ?.basmalaPage != null;
+        index?.surahs.find((surah) => surah.number === headerSurahNumber)?.basmalaPage !=
+        null;
       return (
         <div
           key={key}
-          className={`w-full ${imageMode ? "mb-12" : "mb-5"}`}
+          className={`w-full ${imageMode || wideHeaderSpacing ? "mb-12" : "mb-5"}`}
           style={{
             fontFamily: "var(--font-amiri-quran), 'Amiri', serif",
             ...(inGrid
@@ -820,12 +851,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     const renderLine = (line: QuranLayoutLine) => {
       if (line.line_type === "surah_name") {
         if (suppressLayoutHeaders || line.surah_number === null) return null;
-        return renderHeader(
-          line.surah_number,
-          `surah-${line.line_number}`,
-          false,
-          true,
-        );
+        return renderHeader(line.surah_number, `surah-${line.line_number}`, false, true);
       }
 
       if (line.line_type === "basmallah") {
@@ -853,7 +879,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       // partial lines stretches a few words across the full width, so center
       // them instead while keeping complete lines flush.
       const isCenteredLine =
-        line.is_centered || (imageMode && !!line.is_partial);
+        line.is_centered || ((imageMode || centerPartialLines) && !!line.is_partial);
 
       return (
         <div
@@ -890,18 +916,19 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             }
 
             const [wordSurah, wordAyah] = firstWord.verse_key.split(":");
+            const groupHasNameWord = group.some((word) =>
+              highlightedWordKeys?.has(word.logical_word_key),
+            );
             return (
               <span
                 key={`${firstWord.id}-joined`}
-                id={
-                  isFirstWordOfAyah
-                    ? `ayah-${wordAyah}-${wordSurah}`
-                    : undefined
-                }
+                id={isFirstWordOfAyah ? `ayah-${wordAyah}-${wordSurah}` : undefined}
                 data-verse-key={firstWord.verse_key}
                 data-logical-word-key={firstWord.logical_word_key}
                 data-quran-word=""
-                className={`relative inline-block align-baseline ${getWordStateClass(firstWord.verse_key)}`}
+                className={`relative inline-block align-baseline ${getWordStateClass(firstWord.verse_key)} ${
+                  groupHasNameWord ? "text-primary" : ""
+                }`}
                 style={{
                   fontFamily: pageFontActive ? "inherit" : undefined,
                   whiteSpace: "nowrap",
@@ -975,9 +1002,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             className="w-full"
             style={{
               display: "grid",
-              gridTemplateColumns: hasFlushLines
-                ? "1fr max-content 1fr"
-                : "1fr",
+              gridTemplateColumns: hasFlushLines ? "1fr max-content 1fr" : "1fr",
             }}
           >
             {filtered?.lines.map(renderLine)}
@@ -1026,8 +1051,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             khatmaMode={!!onSaveToKhatma}
             onSaveToKhatma={
               onSaveToKhatma
-                ? () =>
-                    onSaveToKhatma(selectedSurahNumber, selectedAyahNumber)
+                ? () => onSaveToKhatma(selectedSurahNumber, selectedAyahNumber)
                 : undefined
             }
             isSavedToKhatma={
