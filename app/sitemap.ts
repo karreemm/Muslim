@@ -19,6 +19,7 @@ const staticRoutes: RouteEntry[] = [
   { path: "/read-hadith", priority: 0.9, changeFrequency: "weekly" },
   { path: "/listen-quran", priority: 0.9, changeFrequency: "weekly" },
   { path: "/radios", priority: 0.8, changeFrequency: "weekly" },
+  { path: "/names-of-allah", priority: 0.8, changeFrequency: "monthly" },
   { path: "/azkar", priority: 0.9, changeFrequency: "weekly" },
   { path: "/prayer-times", priority: 0.9, changeFrequency: "weekly" },
   { path: "/qibla", priority: 0.8, changeFrequency: "monthly" },

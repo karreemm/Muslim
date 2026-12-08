@@ -4,6 +4,8 @@
   "hadith": "الحديث الشريف",
   "azkar": "أذكار",
   "readQuran": "القرآن الكريم",
+  "namesOfAllah": "أسماء الله الحسنى",
+  "namesOfAllahShort": "الأسماء",
   "listenQuran": "القرآن الكريم",
   "searchAyah": "البحث عن آية",
   "generateAyahImage": "آية الى صورة",
@@ -46,6 +48,7 @@
   "descriptions": {
     "home": "الصفحة الرئيسية",
     "readQuran": "اقرأ القرآن بالرسم العثماني",
+    "namesOfAllah": "أسماء الله الحسنى ومعانيها ومواضعها في القرآن الكريم",
     "listenQuran": "استمع للقرآن بأصوات القراء",
     "radios": "إذاعات القرآن المباشرة",
     "prayerTimes": "مواقيت الصلاة حسب موقعك",

@@ -6,6 +6,9 @@ import Footer from "./footer/Footer";
 import BottomNav from "./navigation/BottomNav";
 import { BottomNavProvider } from "@/context/navigation/BottomNavContext";
 import { usePathname } from "next/navigation";
+import { stripLocaleFromPathname } from "@/lib/i18n";
+
+const FOOTER_EXCLUDED_ROUTES = ["/more"];
 
 const AudioPlayer = dynamic(
   () =>
@@ -16,6 +19,8 @@ const AudioPlayer = dynamic(
 export default function PageLayout({ children }: { children: React.ReactNode }) {
   const currentPath = usePathname();
   const listenPlayPage = /\/listen-quran\/reciter\/[^/]+\/[^/]+/.test(currentPath);
+  const pathWithoutLocale = stripLocaleFromPathname(currentPath);
+  const hideFooter = listenPlayPage || FOOTER_EXCLUDED_ROUTES.includes(pathWithoutLocale);
 
   return (
     <BottomNavProvider>
@@ -26,7 +31,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
         <main className="flex-1 flex flex-col">{children}</main>
         <BottomNav />
         <AudioPlayer />
-        {!listenPlayPage && <Footer />}
+        {!hideFooter && <Footer />}
       </div>
     </BottomNavProvider>
   );

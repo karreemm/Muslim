@@ -13,8 +13,6 @@ import {
 } from "@/lib/themeCookies";
 import { buildManifest } from "@/lib/manifest";
 
-export const dynamic = "force-dynamic";
-
 function resolvePalette(value: string | undefined): PaletteMode {
   return VALID_PALETTE_MODES.includes(value as PaletteMode)
     ? (value as PaletteMode)
@@ -23,12 +21,11 @@ function resolvePalette(value: string | undefined): PaletteMode {
 
 export async function GET() {
   const store = await cookies();
-  const theme = store.get(UI_THEME_COOKIE)?.value === "dark" ? "dark" : "light";
+  // Only an explicit `light` choice yields a light system bar; a missing cookie
+  // means the WebAPK fetched the manifest without one, so keep it dark.
+  const theme = store.get(UI_THEME_COOKIE)?.value === "light" ? "light" : "dark";
   const palette = resolvePalette(store.get(UI_PALETTE_COOKIE)?.value);
-  const storedHue = Number.parseInt(
-    store.get(UI_PALETTE_HUE_COOKIE)?.value ?? "",
-    10,
-  );
+  const storedHue = Number.parseInt(store.get(UI_PALETTE_HUE_COOKIE)?.value ?? "", 10);
 
   const manifest = buildManifest({
     theme,
