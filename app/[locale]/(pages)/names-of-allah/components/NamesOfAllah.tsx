@@ -53,7 +53,13 @@ export default function NamesOfAllah() {
 
     return NAMES.filter((name) =>
       matchesSearchTokens(
-        [name.nameAr, name.transliteration, name.nameEn, name.descriptionEn].join(" "),
+        [
+          name.nameAr,
+          name.transliteration,
+          name.nameEn,
+          name.descriptionEn,
+          name.descriptionAr,
+        ].join(" "),
         term,
       ),
     );
@@ -97,10 +103,6 @@ export default function NamesOfAllah() {
 
         {filteredNames.length === 0 ? (
           <div className="py-16 text-center">
-            <AppIcon
-              icon={IconStars}
-              className="mb-4 text-4xl text-muted-foreground/30"
-            />
             <p className="text-lg text-muted-foreground">{t("namesOfAllah.noResults")}</p>
           </div>
         ) : (
@@ -278,9 +280,11 @@ export default function NamesOfAllah() {
           </ul>
         )}
 
-        <p className="mt-8 rounded-xl border border-border/60 bg-card/40 p-4 text-xs leading-relaxed text-muted-foreground">
-          {t("namesOfAllah.disclaimer")}
-        </p>
+        {filteredNames.length > 0 ? (
+          <p className="mt-8 rounded-xl border border-border/60 bg-card/40 p-4 text-xs leading-relaxed text-muted-foreground">
+            {t("namesOfAllah.disclaimer")}
+          </p>
+        ) : null}
       </PageShell>
     </>
   );
