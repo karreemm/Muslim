@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muslim — غير متصل | Offline</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #fbf7ee;
+        color: #2c2112;
+        padding: 1.5rem;
+      }
+      main {
+        max-width: 30rem;
+        border: 1px solid #e4d4b7;
+        background: #fffdf8;
+        border-radius: 1.25rem;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 16px 40px rgb(60 40 10 / 0.08);
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 1.5rem;
+      }
+      p {
+        margin: 0 0 1.25rem;
+        line-height: 1.8;
+        color: #665536;
+      }
+      a {
+        display: inline-block;
+        border-radius: 0.75rem;
+        background: #a87719;
+        color: #fff;
+        padding: 0.75rem 1.25rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .en {
+        direction: ltr;
+        margin-top: 1.25rem;
+        font-size: 0.9rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #15120d;
+          color: #f4ead7;
+        }
+        main {
+          border-color: #3d3324;
+          background: #1e1a13;
+        }
+        p {
+          color: #c9b999;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>أنت غير متصل بالإنترنت</h1>
+      <p>
+        لا يمكن تحميل هذه الصفحة الآن. الصفحات التي زرتها سابقًا قد تظل متاحة
+        دون اتصال، ويمكنك العودة إلى الصفحة الرئيسية عند توفر الاتصال.
+      </p>
+      <a href="/ar">العودة إلى الرئيسية</a>
+      <p class="en">
+        You are offline. Previously visited pages may still be available.
+        Return home when your connection is back.
+      </p>
+      <a href="/en" dir="ltr">Back to home</a>
+    </main>
+  </body>
+</html>
