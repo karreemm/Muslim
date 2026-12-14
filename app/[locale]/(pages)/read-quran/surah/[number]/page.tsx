@@ -3,7 +3,7 @@ import { surahNames } from "@/constants/quranData";
 import { QuranTextContent } from "@/components/seo/QuranTextContent";
 import { isLocale } from "@/lib/i18n";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { createMetadata, localizedUrl } from "@/lib/seo";
+import { localizedUrl } from "@/lib/seo";
 import SurahClient from "./SurahClient";
 
 export function generateStaticParams() {

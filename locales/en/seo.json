@@ -86,11 +86,15 @@
   },
   "hadithChapter": {
     "title": "{{book}} - Chapter {{number}}",
-    "description": "Read chapter {{number}} of {{book}} with search, pagination, and favourite hadiths."
+    "description": "Read chapter {{number}} of {{book}} with hadith text in Arabic and English, search, pagination, and favourite hadiths."
   },
   "reciter": {
     "title": "Listen to {{name}}",
     "description": "Listen to full surahs of the Holy Quran recited by {{name}}, with quick seeking and downloads."
+  },
+  "reciterSurah": {
+    "title": "Surah {{surah}} by {{reciter}}",
+    "description": "Listen to Surah {{surah}} of the Holy Quran recited by {{reciter}} in {{rewaya}} style, with quick seeking and downloads."
   },
   "azkarCategory": {
     "title": "{{name}}",
@@ -103,6 +107,14 @@
   "sadaqaMemorialFallback": {
     "title": "Sadaqa Jariyah Memorial",
     "description": "A Sadaqa Jariyah memorial page with Quran recitation and duas for a loved one."
+  },
+  "recitation": {
+    "title": "Recite from Memory",
+    "description": "Practice reciting the Quran from memory on your device with word-by-word feedback. Recitation does not correct or grade tajweed rules."
+  },
+  "recitationHistory": {
+    "title": "My Recitations",
+    "description": "Review your saved recitation sessions, accuracy, and mistakes on this device."
   },
   "more": {
     "title": "More",

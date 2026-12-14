@@ -1,5 +1,5 @@
 import { siteDescription, siteName, SITE_URL } from "@/lib/seo";
-import { localeDirections, locales, type Locale } from "@/lib/i18n";
+import { localeDirections, type Locale } from "@/lib/i18n";
 
 export function SurahAudioJsonLd({
   name,

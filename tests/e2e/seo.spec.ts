@@ -216,6 +216,8 @@ test("llms.txt is available and uses the configured site origin", async ({
   const text = await response.text();
   expect(text).toContain("# Muslim");
   expect(text).toContain("/read-quran/surah/1");
+  expect(text).toContain("## بالعربية");
+  expect(text).toContain("/en/recitation");
 });
 
 test("robots.txt and sitemap.xml expose both locales", async ({ request }) => {
@@ -227,9 +229,22 @@ test("robots.txt and sitemap.xml expose both locales", async ({ request }) => {
 
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
-  const sitemapText = await sitemap.text();
+  const sitemapIndex = await sitemap.text();
+  expect(sitemapIndex).toContain("<sitemapindex");
+  expect(sitemapIndex).toContain("/sitemaps/core/sitemap.xml");
+  expect(sitemapIndex).toContain("/sitemaps/listen-0/sitemap.xml");
+
+  const coreSitemap = await request.get("/sitemaps/core/sitemap.xml");
+  expect(coreSitemap.ok()).toBeTruthy();
+  const sitemapText = await coreSitemap.text();
   expect(sitemapText).toContain("/en/read-quran/surah/1");
   expect(sitemapText).toContain("/ar/read-quran/surah/1");
   expect(sitemapText).toContain('hreflang="ar"');
   expect(sitemapText).toContain('hreflang="en"');
+  expect(sitemapText).toContain("/en/recitation");
+
+  const listenSitemap = await request.get("/sitemaps/listen-0/sitemap.xml");
+  expect(listenSitemap.ok()).toBeTruthy();
+  const listenText = await listenSitemap.text();
+  expect(listenText).toContain("/listen-quran/reciter/");
 });

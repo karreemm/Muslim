@@ -1,10 +1,15 @@
 // @vitest-environment node
 
 import { describe, expect, it } from "vitest";
-import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { buildManifest } from "@/lib/manifest";
 import { SITE_URL, createMetadata, localizedUrl } from "@/lib/seo";
+import {
+  SITEMAP_IDS,
+  getCoreSitemapEntries,
+  getListenSurahEntriesSlice,
+  renderSitemapIndex,
+} from "@/lib/seo/sitemap";
 import { absoluteSiteUrl } from "@/lib/site";
 import { DEFAULT_EDITION_ID } from "@/lib/services/listenQuran/mp3quran";
 
@@ -74,7 +79,7 @@ describe("createMetadata", () => {
 });
 
 describe("sitemap", () => {
-  const entries = sitemap();
+  const entries = getCoreSitemapEntries(new Date("2026-12-14"));
   const urls = entries.map((entry) => entry.url);
 
   it("contains all core routes in both locales", () => {
@@ -88,6 +93,7 @@ describe("sitemap", () => {
         "/azkar",
         "/prayer-times",
         "/search-ayah",
+        "/recitation",
       ]) {
         expect(urls).toContain(localizedUrl(locale as "ar" | "en", route));
       }
@@ -108,12 +114,37 @@ describe("sitemap", () => {
     }
   });
 
+  it("includes listen reciter-surah pages in split sitemap chunks", () => {
+    const listenEntries = getListenSurahEntriesSlice(0, 200);
+    expect(listenEntries.length).toBe(200);
+    expect(
+      listenEntries.some((entry) =>
+        /\/listen-quran\/reciter\/[^/]+\/\d+$/.test(entry.url),
+      ),
+    ).toBe(true);
+    expect(listenEntries[0].alternates).toEqual(
+      expect.objectContaining({
+        ar: expect.stringContaining("/ar/listen-quran/reciter/"),
+        en: expect.stringContaining("/en/listen-quran/reciter/"),
+      }),
+    );
+  });
+
+  it("renders a sitemap index pointing at every chunk", () => {
+    const index = renderSitemapIndex();
+    expect(index).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+    for (const id of SITEMAP_IDS) {
+      expect(index).toContain(`${SITE_URL}/sitemaps/${id}/sitemap.xml`);
+    }
+  });
+
   it("declares hreflang alternates for every entry", () => {
     for (const entry of entries) {
-      expect(entry.alternates?.languages).toEqual(
+      expect(entry.alternates).toEqual(
         expect.objectContaining({
           ar: expect.stringContaining("/ar"),
           en: expect.stringContaining("/en"),
+          "x-default": expect.stringContaining("/ar"),
         }),
       );
     }
@@ -124,6 +155,9 @@ describe("sitemap", () => {
       expect(urls).not.toContain(localizedUrl(locale as "ar" | "en", "/saved-ayahs"));
       expect(urls).not.toContain(localizedUrl(locale as "ar" | "en", "/favourites"));
       expect(urls).not.toContain(localizedUrl(locale as "ar" | "en", "/sadaqat"));
+      expect(urls).not.toContain(
+        localizedUrl(locale as "ar" | "en", "/recitation/history"),
+      );
     }
   });
 });
@@ -147,6 +181,8 @@ describe("robots", () => {
     expect(rules[0].disallow).toEqual(
       expect.arrayContaining(["/api/", "/*/sadaqat", "/*/saved-ayahs", "/*/favourites"]),
     );
+    expect(rules[0].disallow).toContain("/*/recitation/history");
+    expect(rules[0].disallow).not.toContain("/*/recitation");
   });
 });
 

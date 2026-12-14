@@ -12,8 +12,8 @@ export async function generateMetadata({
 
   return createMetadata({
     locale,
-    title: translate(locale, "recitation.history.title"),
-    description: translate(locale, "recitation.history.subtitle"),
+    title: translate(locale, "seo.recitationHistory.title"),
+    description: translate(locale, "seo.recitationHistory.description"),
     path: "/recitation/history",
     noIndex: true,
   });

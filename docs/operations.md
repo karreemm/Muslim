@@ -88,6 +88,11 @@ the commit. Database changes are additive, so no schema rollback is needed.
 - `app/manifest.webmanifest` stays `no-store` intentionally because it varies
   by theme/palette cookies.
 - `/llms.txt`, `/robots.txt`, and `/sitemap.xml` are publicly cacheable.
+  `/sitemap.xml` is an index over `/sitemaps/core/sitemap.xml` and the
+  `/sitemaps/listen-*/sitemap.xml` chunks (kept under the 50k-URL limit). The
+  core chunk includes hadith chapter URLs when `HADITH_API_KEY` is valid; listen
+  chunks include reciter-surah pages. `/recitation` is indexable; recitation
+  history stays noindex.
 - The service worker (`/sw.js`) caches the offline shell, visited HTML
   (network-first), hashed assets/fonts/layout data, and never caches API,
   recitation model assets, or Next RSC payloads. Its cache version follows the

@@ -142,6 +142,15 @@ const nextConfig = {
           },
         ],
       },
+      {
+        source: "/sitemaps/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
       // Vercel ignores query strings for static-file cache keys but includes
       // the deployment URL; see docs/operations.md for the layout cache.
       {

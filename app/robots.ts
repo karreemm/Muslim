@@ -13,7 +13,6 @@ export default function robots(): MetadataRoute.Robots {
           "/*/saved-ayahs",
           "/*/favourites",
           "/*/khatmat",
-          "/*/recitation",
           "/*/recitation/history",
           "/*/read-quran/khatma",
           "/*/more",
