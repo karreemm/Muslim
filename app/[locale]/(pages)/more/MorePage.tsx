@@ -19,7 +19,7 @@ import { useBottomNav } from "@/context/navigation/BottomNavContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useMediaQuery } from "@/hooks/general/useMediaQuery";
 import { localizePath } from "@/lib/i18n";
-import { NAV_DESTINATIONS } from "@/constants/navigation";
+import { ENABLED_NAV_DESTINATIONS } from "@/constants/navigation";
 import { BarEditor } from "@/components/layout/navigation/BarEditor";
 import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
 
@@ -37,10 +37,10 @@ export default function MorePage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const inBar = new Set(items);
-  const otherDestinations = NAV_DESTINATIONS.filter(
+  const otherDestinations = ENABLED_NAV_DESTINATIONS.filter(
     (destination) => destination.group !== "saved" && !inBar.has(destination.id),
   );
-  const savedDestinations = NAV_DESTINATIONS.filter(
+  const savedDestinations = ENABLED_NAV_DESTINATIONS.filter(
     (destination) => destination.group === "saved" && !inBar.has(destination.id),
   );
 
@@ -149,7 +149,11 @@ export default function MorePage() {
             className="surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <AppIcon icon={destination.icon} className="text-lg" />
+              <AppIcon
+                icon={destination.icon}
+                stroke={destination.id === "recitation" ? 1.75 : undefined}
+                className="text-lg"
+              />
             </span>
             <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
               {t(destination.labelKey)}

@@ -66,14 +66,18 @@ export const useAyahInteraction = (
   const handleSaveAyah = useCallback(async () => {
     if (!selectedVerseKey) return;
 
-    const { surah: surahNumber, ayah: ayahNumber } = getSurahAndAyah(selectedVerseKey);
+    const { surah: surahNumber, ayah: ayahNumber } =
+      getSurahAndAyah(selectedVerseKey);
 
     const verse =
       (resolveVerse ? await resolveVerse(selectedVerseKey) : undefined) ??
       verses.find((v) => v.verse_key === selectedVerseKey);
     if (!verse) return;
 
-    const text = verse.words.map((word) => word.text_uthmani || word.code_v2).join(" ");
+    const text = verse.words
+      .filter((word) => word.char_type_name !== "end")
+      .map((word) => word.text_uthmani || word.code_v2)
+      .join(" ");
 
     const surahInfo = surahNames.find((s) => s.number === surahNumber);
     if (!surahInfo) return;

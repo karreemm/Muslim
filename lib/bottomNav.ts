@@ -2,12 +2,14 @@ import {
   BOTTOM_NAV_MAX,
   BOTTOM_NAV_MIN,
   DEFAULT_BOTTOM_NAV_IDS,
-  NAV_DESTINATION_IDS,
+  ENABLED_NAV_DESTINATIONS,
   type NavDestinationId,
 } from "@/constants/navigation";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 
-const VALID_IDS = new Set<string>(NAV_DESTINATION_IDS);
+const VALID_IDS = new Set<string>(
+  ENABLED_NAV_DESTINATIONS.map((destination) => destination.id),
+);
 
 /**
  * Normalizes a stored bottom-bar value:

@@ -17,12 +17,15 @@ import {
   IconHeadphones,
   IconLanguage,
   IconLoader2,
+  IconMicrophone,
   IconPhoto,
   IconRepeat,
   IconX,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
+import Link from "@/components/i18n/LocalizedLink";
+import { RECITATION_ENABLED } from "@/lib/recitation/constants";
 
 interface AyahPopoverProps {
   isOpen: boolean;
@@ -86,7 +89,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
       listenQueue,
     );
 
-    const { contentRef, left, top, isMobile, POPOVER_WIDTH } = useAyahPopoverPosition(
+    const { contentRef, left, top, POPOVER_WIDTH } = useAyahPopoverPosition(
       position,
       isOpen,
     );
@@ -122,11 +125,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
       <div
         dir={language === "ar" ? "rtl" : "ltr"}
         ref={popoverRef}
-        className="fixed z-[9999] rounded-xl sm:rounded-2xl shadow-2xl shadow-primary/20 
-        border border-border/50 bg-card/95 backdrop-blur-xl text-card-foreground 
+        className="fixed z-[9999] rounded-xl shadow-2xl shadow-primary/20
+        border border-border/50 bg-card/95 backdrop-blur-xl text-card-foreground
         overflow-hidden transition-all duration-200 ease-out
-        min-w-[260px] sm:min-w-[280px] 
-        max-w-[calc(100vw-32px)] sm:max-w-[320px]"
+        min-w-[240px] max-w-[calc(100vw-32px)]"
         style={{
           top: `${top}px`,
           left: `${left}px`,
@@ -135,29 +137,29 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
         onClick={(e) => e.stopPropagation()}
       >
         <div ref={contentRef}>
-          <div className="flex items-center justify-between px-3 py-2 sm:px-5 sm:py-3 border-b border-border/50 bg-muted/30">
-            <span className="font-bold text-foreground text-sm sm:text-base">
+          <div className="flex items-center justify-between px-2.5 py-2 border-b border-border/50 bg-muted/30">
+            <span className="font-bold text-foreground text-xs">
               {t("readQuran.ayahWithNumber", { number: ayahNumber })}
             </span>
             <button
               onClick={onClose}
-              className="rounded-lg sm:rounded-xl transition-all duration-200 
-              w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center
+              className="rounded-lg transition-all duration-200
+              w-7 h-7 flex items-center justify-center
               hover:bg-secondary text-muted-foreground hover:text-foreground"
             >
-              <AppIcon icon={IconX} className="text-xs sm:text-sm" />
+              <AppIcon icon={IconX} className="text-[11px]" />
             </button>
           </div>
 
           <div
-            className={`p-1.5 sm:p-2 grid gap-1 ${isMobile ? "grid-cols-2" : "grid-cols-1"}`}
+            className="p-1 grid grid-cols-2 gap-0.5"
           >
             {khatmaMode ? (
               <button
                 onClick={handleSaveToKhatmaClick}
                 disabled={isSavedToKhatma}
                 aria-live="polite"
-                className={`w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-300
+                className={`w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-300
                 ${
                   isSavedToKhatma
                     ? "bg-success/10 text-success cursor-not-allowed ring-1 ring-success/30"
@@ -165,15 +167,15 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 }`}
               >
                 <div
-                  className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg transition-colors duration-300 ${isSavedToKhatma ? "bg-success/20" : "bg-secondary/50"}`}
+                  className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-300 ${isSavedToKhatma ? "bg-success/20" : "bg-secondary/50"}`}
                 >
                   {isSavedToKhatma ? (
-                    <AppIcon icon={IconCircleCheckFilled} className="text-xs sm:text-sm" />
+                    <AppIcon icon={IconCircleCheckFilled} className="text-[11px]" />
                   ) : (
                     <KhatmaIcon className="text-sm" />
                   )}
                 </div>
-                <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                   {isSavedToKhatma
                     ? t("khatmat.savedAyah")
                     : t("khatmat.saveAyah")}
@@ -184,7 +186,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 onClick={handleSaveClick}
                 disabled={isSaved}
                 aria-live="polite"
-                className={`w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-300
+                className={`w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-300
                 ${
                   isSaved
                     ? "bg-success/10 text-success cursor-not-allowed ring-1 ring-success/30"
@@ -192,14 +194,14 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 }`}
               >
                 <div
-                  className={`flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg transition-colors duration-300 ${isSaved ? "bg-success/20" : "bg-secondary/50"}`}
+                  className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-300 ${isSaved ? "bg-success/20" : "bg-secondary/50"}`}
                 >
                   <AppIcon
                     icon={isSaved ? IconCircleCheckFilled : IconBookmarkFilled}
-                    className="text-xs sm:text-sm"
+                    className="text-[11px]"
                   />
                 </div>
-                <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                   {isSaved ? t("common.saved") : t("readQuran.popover.saveAyah")}
                 </span>
               </button>
@@ -208,20 +210,20 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
             <button
               onClick={handleListenClick}
               disabled={isLoadingAudio}
-              className="w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-200
+              className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
               hover:bg-secondary text-foreground hover:text-primary disabled:opacity-50"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
                 <AppIcon
                   icon={isLoadingAudio ? IconLoader2 : IconHeadphones}
-                  className={`text-xs sm:text-sm ${isLoadingAudio ? "animate-spin" : ""} ${isPlaying ? "text-primary" : ""}`}
+                  className={`text-[11px] ${isLoadingAudio ? "animate-spin" : ""} ${isPlaying ? "text-primary" : ""}`}
                 />
               </div>
-              <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                 {isLoadingAudio ? t("common.loading") : t("readQuran.popover.listenAyah")}
               </span>
               {isPlaying && (
-                <div className="flex gap-0.5 items-end h-3 sm:h-4">
+                <div className="flex gap-0.5 items-end h-3">
                   {[0, 0.1, 0.2, 0.3].map((delay) => (
                     <div
                       key={delay}
@@ -237,41 +239,57 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               )}
             </button>
 
+            {RECITATION_ENABLED ? (
+              <Link
+                href={`/recitation?mode=range&surah=${surahNumber}&from=${ayahNumber}`}
+                onClick={onClose}
+                className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
+                hover:bg-secondary text-foreground hover:text-primary"
+              >
+                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
+                  <AppIcon icon={IconMicrophone} className="text-[11px]" />
+                </div>
+                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+                  {t("recitation.startFromAyah")}
+                </span>
+              </Link>
+            ) : null}
+
             <button
               onClick={onStartHifz}
-              className="w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-200
+              className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
               hover:bg-secondary text-foreground hover:text-primary"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <AppIcon icon={IconRepeat} className="text-xs sm:text-sm" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
+                <AppIcon icon={IconRepeat} className="text-[11px]" />
               </div>
-              <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.startHifz")}
               </span>
             </button>
 
             <button
               onClick={onOpenTafseer}
-              className="w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-200
+              className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
               hover:bg-secondary text-foreground hover:text-primary"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <AppIcon icon={IconQuestionMark} className="text-xs sm:text-sm" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
+                <AppIcon icon={IconQuestionMark} className="text-[11px]" />
               </div>
-              <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.viewTafseer")}
               </span>
             </button>
 
             <button
               onClick={onOpenTranslation}
-              className="w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-200
+              className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
               hover:bg-secondary text-foreground hover:text-primary"
             >
-              <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                <AppIcon icon={IconLanguage} className="text-xs sm:text-sm" />
+              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
+                <AppIcon icon={IconLanguage} className="text-[11px]" />
               </div>
-              <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.viewTranslation")}
               </span>
             </button>
@@ -279,13 +297,13 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
             {onConvertToImage && (
               <button
                 onClick={onConvertToImage}
-                className="w-full px-2 py-2 sm:px-4 sm:py-2.5 flex items-center gap-2 rounded-lg sm:rounded-xl transition-all duration-200
+                className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
                 hover:bg-secondary text-foreground hover:text-primary"
               >
-                <div className="flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-md sm:rounded-lg bg-secondary/50">
-                  <AppIcon icon={IconPhoto} className="text-xs sm:text-sm" />
+                <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
+                  <AppIcon icon={IconPhoto} className="text-[11px]" />
                 </div>
-                <span className="flex-1 text-start font-medium text-xs sm:text-sm truncate">
+                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
                   {t("readQuran.popover.convertToImage")}
                 </span>
               </button>

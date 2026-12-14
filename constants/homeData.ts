@@ -3,11 +3,13 @@ import {
   IconClock,
   IconCompass,
   IconHeadphones,
+  IconMicrophone,
   IconPhoto,
   IconRadio,
   IconRepeat,
   IconSearch,
 } from "@tabler/icons-react";
+import { RECITATION_ENABLED } from "@/lib/recitation/constants";
 import type { Icon as TablerIcon } from "@tabler/icons-react";
 import IconQuranStand from "@/components/icons/IconQuranStand";
 import { DuaNavIcon } from "@/components/icons/DuaIcon";
@@ -54,6 +56,17 @@ export const featuredFeatures: HomeFeature[] = [
     desc: "features.listenQuran.desc",
     gradient: "from-primary/20 to-primary/5",
   },
+  ...(RECITATION_ENABLED
+    ? [
+        {
+          href: "/recitation",
+          icon: IconMicrophone,
+          title: "features.recitation.title",
+          desc: "features.recitation.desc",
+          gradient: "from-primary/20 to-primary/5",
+        },
+      ]
+    : []),
   {
     href: "/names-of-allah",
     icon: AllahIcon as unknown as TablerIcon,

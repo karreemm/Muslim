@@ -7,6 +7,8 @@
   "namesOfAllah": "Names of Allah",
   "namesOfAllahShort": "Names",
   "listenQuran": "Quran Kareem",
+  "recitation": "Recite",
+  "recite": "Recite",
   "searchAyah": "Search Ayah",
   "generateAyahImage": "Ayah Image Generator",
   "favourites": "Favourites",
@@ -25,6 +27,8 @@
   "moreSubtitle": "All destinations and settings in one place",
   "mySaved": "My saved",
   "myKhatmat": "My Khatmat",
+  "recitationHistory": "My Recitations",
+  "recitationHistoryShort": "Recitations",
   "bottomBar": "Bottom bar",
   "editBottomBar": "Edit bottom bar",
   "editBarHint": "{{min}} to {{max}} items. Drag to reorder",
@@ -50,6 +54,7 @@
     "readQuran": "Read the Quran in Uthmani script",
     "namesOfAllah": "The beautiful names of Allah with their meanings and where they appear in the Quran",
     "listenQuran": "Listen to Quran recitations",
+    "recitation": "Recite from memory, on your device",
     "radios": "Live Quran radio stations",
     "prayerTimes": "Prayer times for your location",
     "azkar": "Morning and evening azkar",
@@ -62,6 +67,7 @@
     "savedAyahs": "The ayahs you saved",
     "favourites": "Favourite surahs, hadiths, and azkar",
     "yourSadaqat": "The memorial pages you created",
-    "myKhatmat": "Your khatmat and reading positions"
+    "myKhatmat": "Your khatmat and reading positions",
+    "recitationHistory": "Your saved recitation results"
   }
 }

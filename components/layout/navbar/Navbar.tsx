@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MuslimLogo } from "@/components/icons/MuslimLogo";
 import Link from "@/components/i18n/LocalizedLink";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { stripLocaleFromPathname } from "@/lib/i18n";
 import { NAV_DESTINATION_MAP } from "@/constants/navigation";
+import { RECITATION_ENABLED } from "@/lib/recitation/constants";
 import { IconSettings } from "@tabler/icons-react";
 import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
 import KhatmaMenu from "./KhatmaMenu";
@@ -21,9 +20,13 @@ const readRoutes = [
   NAV_DESTINATION_MAP.adhkar,
 ] as const;
 
-const listenRoutes = [NAV_DESTINATION_MAP.listen, NAV_DESTINATION_MAP.radio] as const;
+const listenRoutes = [
+  NAV_DESTINATION_MAP.listen,
+  NAV_DESTINATION_MAP.radio,
+] as const;
 
 const toolsRoutes = [
+  ...(RECITATION_ENABLED ? [NAV_DESTINATION_MAP.recitation] : []),
   NAV_DESTINATION_MAP.prayer,
   NAV_DESTINATION_MAP.qibla,
   NAV_DESTINATION_MAP.search,
@@ -34,6 +37,7 @@ const toolsRoutes = [
 
 const savedRoutes = [
   NAV_DESTINATION_MAP.khatmat,
+  ...(RECITATION_ENABLED ? [NAV_DESTINATION_MAP["recitation-history"]] : []),
   NAV_DESTINATION_MAP.bookmarks,
   NAV_DESTINATION_MAP.favorites,
   NAV_DESTINATION_MAP["my-sadaqat"],
@@ -41,8 +45,6 @@ const savedRoutes = [
 
 export default function Navbar() {
   const { t } = useTranslation();
-  const pathname = usePathname();
-  const activePath = stripLocaleFromPathname(pathname);
   const [isNavVisible, setIsNavVisible] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const lastScrollY = useRef(0);
@@ -89,7 +91,11 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-1">
             <NavMenu label={t("navbar.read")} routes={readRoutes} />
             <NavMenu label={t("navbar.listen")} routes={listenRoutes} />
-            <NavMenu label={t("navbar.tools")} routes={toolsRoutes} columns={2} />
+            <NavMenu
+              label={t("navbar.tools")}
+              routes={toolsRoutes}
+              columns={2}
+            />
           </div>
 
           <div className="flex items-center gap-2">
@@ -111,7 +117,10 @@ export default function Navbar() {
 
       <div className="hidden h-[64px] w-full lg:block" aria-hidden="true" />
 
-      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <SettingsDialog
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+      />
     </div>
   );
 }

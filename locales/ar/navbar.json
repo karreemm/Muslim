@@ -7,6 +7,8 @@
   "namesOfAllah": "أسماء الله الحسنى",
   "namesOfAllahShort": "الأسماء",
   "listenQuran": "القرآن الكريم",
+  "recitation": "التسميع",
+  "recite": "التسميع",
   "searchAyah": "البحث عن آية",
   "generateAyahImage": "آية الى صورة",
   "favourites": "المفضلة",
@@ -25,6 +27,8 @@
   "moreSubtitle": "كل الوجهات والإعدادات في مكان واحد",
   "mySaved": "محفوظاتي",
   "myKhatmat": "ختماتي",
+  "recitationHistory": "تسميعاتي",
+  "recitationHistoryShort": "تسميعاتي",
   "bottomBar": "الشريط السفلي",
   "editBottomBar": "تعديل الشريط السفلي",
   "editBarHint": "من {{min}} إلى {{max}} عناصر، واسحب لإعادة الترتيب",
@@ -50,6 +54,7 @@
     "readQuran": "اقرأ القرآن بالرسم العثماني",
     "namesOfAllah": "أسماء الله الحسنى ومعانيها ومواضعها في القرآن الكريم",
     "listenQuran": "استمع للقرآن بأصوات القراء",
+    "recitation": "سمّع محفوظك، دون أن يغادر صوتك جهازك",
     "radios": "إذاعات القرآن المباشرة",
     "prayerTimes": "مواقيت الصلاة حسب موقعك",
     "azkar": "أذكار الصباح والمساء",
@@ -62,6 +67,7 @@
     "savedAyahs": "الآيات التي حفظتها",
     "favourites": "السور والأحاديث والأذكار المفضلة",
     "yourSadaqat": "صفحات الصدقة التي أنشأتها",
-    "myKhatmat": "ختماتك ومواضع توقفك"
+    "myKhatmat": "ختماتك ومواضع توقفك",
+    "recitationHistory": "نتائج تسميعك المحفوظة"
   }
 }

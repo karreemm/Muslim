@@ -57,7 +57,7 @@ export const useAyahPopoverPosition = (
   }, []);
 
   const isMobile = viewport.width < 640;
-  const POPOVER_WIDTH = Math.min(isMobile ? 280 : 320, viewport.width - 32);
+  const POPOVER_WIDTH = Math.min(250, viewport.width - 32);
   const MARGIN = 16;
   const VERTICAL_OFFSET = 12;
 

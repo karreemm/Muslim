@@ -6,6 +6,7 @@ import {
   IconHeartFilled,
   IconHome,
   IconLayoutGrid,
+  IconMicrophone,
   IconPhoto,
   IconRadio,
   IconSearch,
@@ -13,17 +14,23 @@ import {
 } from "@tabler/icons-react";
 
 import { AllahIcon } from "@/components/icons/AllahIcon";
+import { MicCheckIcon } from "@/components/icons/MicCheckIcon";
+import { RECITATION_ENABLED } from "@/lib/recitation/constants";
 
 import IconQuranStand from "@/components/icons/IconQuranStand";
 import { DuaNavIcon } from "@/components/icons/DuaIcon";
 import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
-import { CreateSadaqahIcon, MySadaqatIcon } from "@/components/icons/SadaqahIcons";
+import {
+  CreateSadaqahIcon,
+  MySadaqatIcon,
+} from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
 
 export type NavDestinationId =
   | "home"
   | "read"
+  | "recitation"
   | "names-of-allah"
   | "listen"
   | "radio"
@@ -36,6 +43,7 @@ export type NavDestinationId =
   | "tasbih"
   | "sadaqa"
   | "khatmat"
+  | "recitation-history"
   | "bookmarks"
   | "favorites"
   | "my-sadaqat";
@@ -56,6 +64,8 @@ export type NavDestination = {
   removable: boolean;
   /** Only the root route counts as active. */
   exact?: boolean;
+  /** Span the full width of a two-column nav menu. */
+  fullWidth?: boolean;
 };
 
 export const NAV_GROUP_ORDER: readonly NavGroupId[] = [
@@ -92,6 +102,18 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
     descriptionKey: "navbar.descriptions.readQuran",
     group: "quran",
     removable: true,
+  },
+  {
+    id: "recitation",
+    href: "/recitation",
+    icon: IconMicrophone,
+    labelKey: "navbar.recitation",
+    shortLabelKey: "navbar.recite",
+    descriptionKey: "navbar.descriptions.recitation",
+    group: "quran",
+    removable: true,
+    fullWidth: true,
+    exact: true,
   },
   {
     id: "names-of-allah",
@@ -205,6 +227,16 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
     removable: true,
   },
   {
+    id: "recitation-history",
+    href: "/recitation/history",
+    icon: MicCheckIcon as unknown as TablerIcon,
+    labelKey: "navbar.recitationHistory",
+    shortLabelKey: "navbar.recitationHistoryShort",
+    descriptionKey: "navbar.descriptions.recitationHistory",
+    group: "saved",
+    removable: true,
+  },
+  {
     id: "bookmarks",
     href: "/saved-ayahs",
     icon: IconBookmarkFilled,
@@ -238,7 +270,18 @@ export const NAV_DESTINATION_MAP: Record<NavDestinationId, NavDestination> =
     NAV_DESTINATIONS.map((destination) => [destination.id, destination]),
   ) as Record<NavDestinationId, NavDestination>;
 
-export const NAV_DESTINATION_IDS = NAV_DESTINATIONS.map((destination) => destination.id);
+export const NAV_DESTINATION_IDS = NAV_DESTINATIONS.map(
+  (destination) => destination.id,
+);
+
+/** Destinations that are available under the current feature flags. */
+export function isDestinationEnabled(destination: NavDestination): boolean {
+  if (destination.id === "recitation-history") return RECITATION_ENABLED;
+  return destination.id !== "recitation" || RECITATION_ENABLED;
+}
+
+export const ENABLED_NAV_DESTINATIONS =
+  NAV_DESTINATIONS.filter(isDestinationEnabled);
 
 export const MORE_DESTINATION = {
   id: "more",
@@ -269,7 +312,8 @@ export function isDestinationActive(
     typeof destination === "string" ? getDestination(destination) : destination;
 
   if (!resolved) return false;
-  if (resolved.exact || resolved.href === "/") return pathname === "/";
+  if (resolved.href === "/") return pathname === "/";
+  if (resolved.exact) return pathname === resolved.href;
 
   return pathname === resolved.href || pathname.startsWith(`${resolved.href}/`);
 }

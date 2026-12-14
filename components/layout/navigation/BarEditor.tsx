@@ -15,9 +15,11 @@ import { useBottomNav } from "@/context/navigation/BottomNavContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import {
   BOTTOM_NAV_MAX,
+  ENABLED_NAV_DESTINATIONS,
   MORE_DESTINATION,
-  NAV_DESTINATIONS,
   getDestination,
+  isDestinationEnabled,
+  type NavDestination,
 } from "@/constants/navigation";
 
 type BarEditorProps = {
@@ -45,13 +47,16 @@ export function BarEditor({ open, onClose }: BarEditorProps) {
 
   const selected = items
     .map((id) => getDestination(id))
-    .filter((destination) => destination !== undefined);
+    .filter(
+      (destination): destination is NavDestination =>
+        destination !== undefined && isDestinationEnabled(destination),
+    );
 
-  const available = NAV_DESTINATIONS.filter(
+  const available = ENABLED_NAV_DESTINATIONS.filter(
     (destination) => destination.removable && !items.includes(destination.id),
   );
 
-  const handleAdd = (id: (typeof NAV_DESTINATIONS)[number]["id"]) => {
+  const handleAdd = (id: (typeof ENABLED_NAV_DESTINATIONS)[number]["id"]) => {
     if (items.length >= BOTTOM_NAV_MAX) {
       setMessage(t("navbar.barFull"));
       return;
@@ -63,7 +68,7 @@ export function BarEditor({ open, onClose }: BarEditorProps) {
     setMessage(null);
   };
 
-  const handleRemove = (id: (typeof NAV_DESTINATIONS)[number]["id"]) => {
+  const handleRemove = (id: (typeof ENABLED_NAV_DESTINATIONS)[number]["id"]) => {
     if (!remove(id)) {
       setMessage(t("navbar.barMinimum", { min: 2 }));
       return;

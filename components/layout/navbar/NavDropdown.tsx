@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { IconChevronDown, type Icon as TablerIcon } from "@tabler/icons-react";
 import { usePathname } from "next/navigation";
 
@@ -166,43 +166,78 @@ export default function NavMenu({
           <div className={columns === 2 ? "grid grid-cols-2 gap-1 p-1" : "py-1"}>
             {routes.map((route) => {
               const active = isDestinationActive(route, activePath);
+              const fullWidth = columns === 2 && !!route.fullWidth;
 
               return (
-                <Link
-                  key={route.id}
-                  href={route.href}
-                  data-nav-menu-item=""
-                  onClick={() => close()}
-                  aria-current={active ? "page" : undefined}
-                  className={`group flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-200 ${
-                    active
-                      ? "bg-primary/10 font-semibold text-primary"
-                      : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
-                  } ${isArabic ? "hover:pr-5" : "hover:pl-5"}`}
-                  role="menuitem"
-                >
-                  <div
-                    className={`flex items-center justify-center w-7 h-7 rounded-lg transition-colors ${
+                <Fragment key={route.id}>
+                  <Link
+                    href={route.href}
+                    data-nav-menu-item=""
+                    onClick={() => close()}
+                    aria-current={active ? "page" : undefined}
+                    className={`group flex items-center gap-3 px-4 text-sm transition-all duration-200 ${
+                      fullWidth
+                        ? "col-span-2 justify-center py-3.5"
+                        : "py-2.5"
+                    } ${
                       active
-                        ? "bg-primary/20"
-                        : "bg-secondary/50 group-hover:bg-primary/10"
+                        ? "bg-primary/10 font-semibold text-primary"
+                        : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
+                    } ${
+                      fullWidth
+                        ? ""
+                        : isArabic
+                          ? "hover:pr-5"
+                          : "hover:pl-5"
                     }`}
+                    role="menuitem"
                   >
-                    <AppIcon
-                      icon={route.icon}
-                      className={route.id === "hadith" ? "text-sm" : "text-xs"}
-                    />
-                  </div>
-                  <span>{t(route.labelKey)}</span>
-                  {active && (
-                    <AppIcon
-                      icon={IconChevronDown}
-                      className={`text-xs text-primary ml-auto ${
-                        isArabic ? "rotate-90" : "-rotate-90"
+                    <div
+                      className={`flex items-center justify-center transition-colors ${
+                        fullWidth
+                          ? "h-10 w-10 rounded-xl"
+                          : "w-7 h-7 rounded-lg"
+                      } ${
+                        active
+                          ? "bg-primary/20"
+                          : "bg-secondary/50 group-hover:bg-primary/10"
                       }`}
+                    >
+                      <AppIcon
+                        icon={route.icon}
+                        stroke={fullWidth ? 1.75 : undefined}
+                        className={
+                          fullWidth
+                            ? "text-xl"
+                            : route.id === "hadith"
+                              ? "text-sm"
+                              : "text-xs"
+                        }
+                      />
+                    </div>
+                    <span
+                      className={
+                        fullWidth ? "text-base font-semibold" : undefined
+                      }
+                    >
+                      {t(route.labelKey)}
+                    </span>
+                    {active && !fullWidth && (
+                      <AppIcon
+                        icon={IconChevronDown}
+                        className={`text-xs text-primary ml-auto ${
+                          isArabic ? "rotate-90" : "-rotate-90"
+                        }`}
+                      />
+                    )}
+                  </Link>
+                  {fullWidth ? (
+                    <div
+                      aria-hidden="true"
+                      className="col-span-2 my-0.5 h-px bg-border/60"
                     />
-                  )}
-                </Link>
+                  ) : null}
+                </Fragment>
               );
             })}
           </div>

@@ -42,11 +42,16 @@ export default function FeaturesSection({
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-md group-hover:shadow-primary/25">
                 <AppIcon
                   icon={feature.icon}
+                  stroke={feature.href === "/recitation" ? 1.75 : undefined}
                   className={`${feature.href === "/read-hadith" ? "text-2xl" : "text-lg"}`}
                 />
               </div>
 
-              <h3 className="mb-2 text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+              <h3
+                className={`mb-2 text-lg ${
+                  feature.href === "/recitation" ? "font-semibold" : "font-bold"
+                } text-foreground group-hover:text-primary transition-colors`}
+              >
                 {t(`home.${feature.title}`)}
               </h3>
 

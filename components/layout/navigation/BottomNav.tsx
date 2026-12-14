@@ -11,6 +11,8 @@ import {
   MORE_DESTINATION,
   getDestination,
   isDestinationActive,
+  isDestinationEnabled,
+  type NavDestination,
 } from "@/constants/navigation";
 import { stripLocaleFromPathname } from "@/lib/i18n";
 import {
@@ -41,7 +43,10 @@ export default function BottomNav() {
 
   const destinations = items
     .map((id) => getDestination(id))
-    .filter((destination) => destination !== undefined);
+    .filter(
+      (destination): destination is NavDestination =>
+        destination !== undefined && isDestinationEnabled(destination),
+    );
 
   const moreIsActive =
     activePath === MORE_DESTINATION.href ||
