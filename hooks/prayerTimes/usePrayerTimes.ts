@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getPrayerTimes } from "@/lib/services/prayerTimes/GetPrayerTimes";
 import type { PrayerTimings } from "@/lib/services/prayerTimes/GetPrayerTimes";
 import { formatTime12h } from "@/lib/dateFormatting";
@@ -24,6 +24,7 @@ export interface UsePrayerTimesProps {
   date: string;
   language: "en" | "ar";
   initialTimings?: PrayerTimings | null;
+  initialDate?: string;
 }
 
 function formatTimings(timings: PrayerTimings): PrayerTimings {
@@ -42,6 +43,7 @@ export const usePrayerTimes = ({
   date,
   language,
   initialTimings = null,
+  initialDate,
 }: UsePrayerTimesProps): UsePrayerTimesReturn => {
   const [prayerTimes, setPrayerTimes] = useState<PrayerTimings | null>(() =>
     initialTimings ? formatTimings(initialTimings) : null,
@@ -51,8 +53,19 @@ export const usePrayerTimes = ({
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const loadedDateRef = useRef<string | null>(
+    initialTimings ? (initialDate ?? null) : null,
+  );
 
   useEffect(() => {
+    if (loadedDateRef.current && loadedDateRef.current !== date) {
+      loadedDateRef.current = null;
+      setPrayerTimes(null);
+      setRawPrayerTimes(null);
+    }
+
+    let active = true;
+
     const fetchPrayerTimes = async () => {
       if (!address) return;
 
@@ -68,16 +81,23 @@ export const usePrayerTimes = ({
           address.longitude,
         );
 
+        if (!active) return;
+
+        loadedDateRef.current = date;
         setRawPrayerTimes(timings);
         setPrayerTimes(formatTimings(timings));
       } catch (err) {
+        if (!active) return;
         setError(err instanceof Error ? err.message : "An unknown error occurred");
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
-    fetchPrayerTimes();
+    void fetchPrayerTimes();
+    return () => {
+      active = false;
+    };
   }, [address, date, language]);
 
   return { prayerTimes, rawPrayerTimes, loading, error };

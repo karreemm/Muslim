@@ -151,6 +151,20 @@ export function formatHijriDate(date: string, language: "en" | "ar"): string {
   return `${toArabicNumber(hijriDay)} ${hijriArabicMonthNames[hijriMonth]}، ${toArabicNumber(hijriYear)}`;
 }
 
+export function formatLocalDateKey(date: Date = new Date()): string {
+  return `${String(date.getDate()).padStart(2, "0")}-${String(
+    date.getMonth() + 1,
+  ).padStart(2, "0")}-${date.getFullYear()}`;
+}
+
+export function millisecondsUntilNextLocalMidnight(
+  now: Date = new Date(),
+): number {
+  const nextMidnight = new Date(now);
+  nextMidnight.setHours(24, 0, 0, 0);
+  return Math.max(0, nextMidnight.getTime() - now.getTime());
+}
+
 export function formatTime12h(value: string): string {
   const [hourPart, minutePart] = value.split(":");
   const hour = Number(hourPart);

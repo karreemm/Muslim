@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import {
   formatGregorianDate,
   formatHijriDate,
+  formatLocalDateKey,
   formatTime12h,
+  millisecondsUntilNextLocalMidnight,
 } from "@/lib/dateFormatting";
 
 describe("formatGregorianDate", () => {
@@ -26,6 +28,24 @@ describe("formatHijriDate", () => {
     expect(formatHijriDate("11-03-2024", "en")).toBe("1 Ramadan, 1445");
     expect(formatHijriDate("11-03-2024", "ar")).toBe("١ رمضان، ١٤٤٥");
     expect(formatHijriDate("26-06-2025", "en")).toBe("1 Muharram, 1447");
+  });
+});
+
+describe("local date rollover helpers", () => {
+  it("formats local dates as dd-mm-yyyy", () => {
+    expect(formatLocalDateKey(new Date(2026, 0, 2, 12, 0))).toBe("02-01-2026");
+    expect(formatLocalDateKey(new Date(2026, 11, 31, 23, 59))).toBe(
+      "31-12-2026",
+    );
+  });
+
+  it("calculates milliseconds until the next local midnight", () => {
+    expect(
+      millisecondsUntilNextLocalMidnight(new Date(2026, 11, 31, 23, 59, 30)),
+    ).toBe(30_000);
+    expect(
+      millisecondsUntilNextLocalMidnight(new Date(2026, 11, 31, 0, 0, 0)),
+    ).toBe(86_400_000);
   });
 });
 

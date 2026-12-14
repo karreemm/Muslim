@@ -144,6 +144,7 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
     date,
     language,
     initialTimings,
+    initialDate,
   });
 
   const { nextPrayer, currentPrayer, isCurrentWindow, timeRemaining, elapsedTime } =
