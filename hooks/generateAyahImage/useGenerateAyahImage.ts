@@ -8,7 +8,7 @@ import {
   MAX_AYAH_IMAGE_LINES,
 } from "@/utils/ayahImageUtils";
 import { useAyahSelection } from "./useAyahSelection";
-import { useAyahDropdowns } from "./useAyahDropdowns";
+import { useAyahDropdowns } from "@/hooks/general/useAyahDropdowns";
 import { useAyahPalette } from "./useAyahPalette";
 import { useAyahData } from "./useAyahData";
 import type { AyahImageData } from "@/types/ayahImage";
@@ -25,8 +25,12 @@ export function useGenerateAyahImage(
   defaults: GenerateAyahImageDefaults,
 ) {
   const { t } = useTranslation();
-  const [pendingAyahData, setPendingAyahData] = useState<AyahImageData | null>(null);
-  const [appliedAyahData, setAppliedAyahData] = useState<AyahImageData | null>(null);
+  const [pendingAyahData, setPendingAyahData] = useState<AyahImageData | null>(
+    null,
+  );
+  const [appliedAyahData, setAppliedAyahData] = useState<AyahImageData | null>(
+    null,
+  );
   const [isApplyingAyahSelection, setIsApplyingAyahSelection] = useState(false);
 
   const {
@@ -59,6 +63,8 @@ export function useGenerateAyahImage(
     ayahDropdownItems,
     selectedSurahLabel,
     selectedAyahLabel,
+    surahEmptyLabel,
+    ayahEmptyLabel,
     setSurahQuery,
     setAyahQuery,
     setShowSurahDropdown,
@@ -119,7 +125,10 @@ export function useGenerateAyahImage(
   );
 
   useEffect(() => {
-    if (loadedSurahNumber !== pendingSelection.surahNumber || surahVerses.length === 0)
+    if (
+      loadedSurahNumber !== pendingSelection.surahNumber ||
+      surahVerses.length === 0
+    )
       return;
     const data = buildAyahImageData(pendingSelection, surahVerses);
     setPendingAyahData(data);
@@ -254,7 +263,9 @@ export function useGenerateAyahImage(
       setAppliedAyahData(committedData);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : t("generateAyahImage.applySelectionError"),
+        err instanceof Error
+          ? err.message
+          : t("generateAyahImage.applySelectionError"),
       );
     } finally {
       setIsApplyingAyahSelection(false);
@@ -284,7 +295,8 @@ export function useGenerateAyahImage(
     isSingleAyahSelection: pendingAyahData?.isSingleAyahSelection ?? true,
     showAyahNumberForSingle: pendingSelection.showAyahNumber,
     specificPartEnabled: pendingSelection.specificPartEnabled,
-    specificPartStartWordIndex: pendingSelection.specificPartStartWordIndex ?? 0,
+    specificPartStartWordIndex:
+      pendingSelection.specificPartStartWordIndex ?? 0,
     specificPartEndWordIndex:
       pendingSelection.specificPartEndWordIndex ??
       Math.max(0, (pendingAyahData?.totalSelectableWords ?? 1) - 1),
@@ -309,6 +321,8 @@ export function useGenerateAyahImage(
     hasPendingAyahChanges,
     selectedSurahLabel,
     selectedAyahLabel,
+    surahEmptyLabel,
+    ayahEmptyLabel,
     surahDropdownItems,
     ayahDropdownItems,
     selectSurah,

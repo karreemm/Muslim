@@ -28,7 +28,7 @@
     "app/[locale]/(pages)/generate-ayah-image/components/AyahSelectorSection.tsx",
     "app/[locale]/(pages)/generate-ayah-image/components/GenerateAyahImageSkeleton.tsx",
     "app/[locale]/(pages)/generate-ayah-image/components/ImagePaletteSelector.tsx",
-    "app/[locale]/(pages)/generate-ayah-image/components/SearchableDropdown.tsx",
+    "components/general/SearchableDropdown.tsx",
     "app/[locale]/(pages)/home/components/CtaSection.tsx",
     "app/[locale]/(pages)/home/components/HeroSection.tsx",
     "app/[locale]/(pages)/read-quran/components/general/QuranPageRenderer.tsx",

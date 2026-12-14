@@ -6,11 +6,14 @@ import { useLanguage } from "../../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
 
 import DataTable from "@/components/general/DataTable";
+import { ExpandableText } from "@/components/general/ExpandableText";
+import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import { hadithBooks } from "../../../../../constants/hadithData";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { IconButton } from "@/components/ui/IconButton";
 import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
 export default function FavouriteHadithsTable() {
@@ -19,6 +22,11 @@ export default function FavouriteHadithsTable() {
   const { t } = useTranslation();
   const router = useRouter();
   const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  const toggleExpanded = (key: string) => {
+    setExpandedKey((current) => (current === key ? null : key));
+  };
 
   const handleNavigate = (hadith: any) => {
     const hadithNumber = hadith.numberEn;
@@ -87,7 +95,9 @@ export default function FavouriteHadithsTable() {
       title: t("common.book"),
       align: "center" as const,
       render: (item: any) => (
-        <span className="font-medium text-foreground">{getBookName(item.bookId)}</span>
+        <span className="font-medium text-foreground">
+          {getBookName(item.bookId)}
+        </span>
       ),
     },
     {
@@ -136,6 +146,62 @@ export default function FavouriteHadithsTable() {
         keyExtractor={(item) => `${item.bookId}-${item.numberEn}`}
         actions={actions}
         emptyTitle={t("favourites.hadith.noFavourites")}
+        renderMobileCard={(item, idx) => {
+          const key = `${item.bookId}-${item.numberEn}`;
+          const isExpanded = expandedKey === key;
+
+          return (
+            <MobileRecordCard
+              title={getBookName(item.bookId ?? "") ?? item.bookId ?? ""}
+              badge={
+                idx === 0 ? (
+                  <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                    <span className="mt-0.5">{t("common.latest")}</span>
+                  </span>
+                ) : undefined
+              }
+              subtitle={
+                <ExpandableText
+                  text={item.text}
+                  expanded={isExpanded}
+                  onToggle={() => toggleExpanded(key)}
+                  className="text-[15px] leading-relaxed text-foreground/80"
+                  showAllLabel={t("common.showAll")}
+                  showLessLabel={t("common.showLess")}
+                />
+              }
+              aside={
+                <span className="inline-flex h-10 min-w-10 items-center justify-center rounded-full border border-border bg-secondary/50 px-2 font-mono font-medium text-foreground">
+                  {language === "ar" ? item.numberAr : item.numberEn}
+                </span>
+              }
+              actions={
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate(item)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    <IconExternalLink className="h-4 w-4" />
+                    {t("common.goTo")}
+                  </button>
+                  <div className="flex items-center gap-1">
+                    <ShareModal url={getShareUrl(item)} />
+                    <IconButton
+                      label={t("common.remove")}
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setDeleteTarget(item)}
+                    >
+                      <IconTrash className="h-4 w-4" />
+                    </IconButton>
+                  </div>
+                </>
+              }
+            />
+          );
+        }}
         clearAllAction={
           favoriteHadiths.length > 0
             ? {

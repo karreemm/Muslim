@@ -84,6 +84,8 @@ export default function GenerateAyahImage() {
     hasPendingAyahChanges,
     selectedSurahLabel,
     selectedAyahLabel,
+    surahEmptyLabel,
+    ayahEmptyLabel,
     surahDropdownItems,
     ayahDropdownItems,
     selectSurah,
@@ -129,7 +131,10 @@ export default function GenerateAyahImage() {
       }
 
       const waitStart = Date.now();
-      while (!headerReadyForExportRef.current && Date.now() - waitStart < 5500) {
+      while (
+        !headerReadyForExportRef.current &&
+        Date.now() - waitStart < 5500
+      ) {
         await new Promise((resolve) => window.setTimeout(resolve, 50));
       }
 
@@ -150,14 +155,19 @@ export default function GenerateAyahImage() {
             : surahNames[exportSurahNumber - 1]?.en,
       });
       const filenameAyah = t("generateAyahImage.filenameAyah", {
-        number: language === "ar" ? toArabicNumber(exportAyahNumber) : exportAyahNumber,
+        number:
+          language === "ar"
+            ? toArabicNumber(exportAyahNumber)
+            : exportAyahNumber,
       });
       link.download = `${filenameSurah} - ${filenameAyah}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
       setExportError(
-        err instanceof Error ? err.message : t("generateAyahImage.exportFailed"),
+        err instanceof Error
+          ? err.message
+          : t("generateAyahImage.exportFailed"),
       );
     } finally {
       setIsExporting(false);
@@ -181,16 +191,20 @@ export default function GenerateAyahImage() {
             separatorLabel={t("generateAyahImage.ayahOr")}
             surahLabel={t("generateAyahImage.surahLabel")}
             ayahLabel={t("generateAyahImage.ayahLabel")}
-            surahSearchPlaceholder={t("generateAyahImage.surahSearchPlaceholder")}
+            surahSearchPlaceholder={t(
+              "generateAyahImage.surahSearchPlaceholder",
+            )}
             ayahSearchPlaceholder={t("generateAyahImage.ayahSearchPlaceholder")}
-            noSurahFound={t("generateAyahImage.noSurahFound")}
-            noAyahFound={t("generateAyahImage.noAyahFound")}
+            surahEmptyLabel={surahEmptyLabel}
+            ayahEmptyLabel={ayahEmptyLabel}
             ayahLoadingLabel={t("generateAyahImage.ayahSnippetLoading")}
             selectedSurah={selectedSurah}
             selectedAyah={selectedAyah}
             beforeLabel={t("generateAyahImage.beforeAyahs")}
             afterLabel={t("generateAyahImage.afterAyahs")}
-            lineLimitLabel={t("generateAyahImage.lineLimit", { max: maxAyahImageLines })}
+            lineLimitLabel={t("generateAyahImage.lineLimit", {
+              max: maxAyahImageLines,
+            })}
             showAyahNumberLabel={t("generateAyahImage.showAyahNumber")}
             specificPartLabel={t("generateAyahImage.specificPart")}
             submitLabel={t("generateAyahImage.submitAyahSelection")}
@@ -237,8 +251,12 @@ export default function GenerateAyahImage() {
             title={t("generateAyahImage.paletteTitle")}
             presetsTitle={t("generateAyahImage.palettePredefined")}
             detailsTitle={t("generateAyahImage.imageDetailsTitle")}
-            websiteAttributionTitle={t("generateAyahImage.websiteAttributionTitle")}
-            websiteAttributionHelper={t("generateAyahImage.websiteAttributionHelper")}
+            websiteAttributionTitle={t(
+              "generateAyahImage.websiteAttributionTitle",
+            )}
+            websiteAttributionHelper={t(
+              "generateAyahImage.websiteAttributionHelper",
+            )}
             selectedMode={paletteMode}
             showWebsiteAttribution={showWebsiteAttribution}
             onShowWebsiteAttributionChange={setShowWebsiteAttribution}
@@ -263,7 +281,9 @@ export default function GenerateAyahImage() {
             ) : (
               <span className="inline-flex items-center gap-2">
                 <AppIcon icon={IconDownload} />
-                <span className="mt-1">{t("generateAyahImage.downloadPng")}</span>
+                <span className="mt-1">
+                  {t("generateAyahImage.downloadPng")}
+                </span>
               </span>
             )}
           </button>

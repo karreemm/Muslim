@@ -5,10 +5,10 @@ import Loading from "./Loading";
 
 import { useTranslation } from "@/hooks/general/useTranslation";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
-import { Button } from "@/components/ui/Button";
+import { ClearAllButton } from "@/components/general/ClearAllButton";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
-import { IconInbox, IconTrash } from "@tabler/icons-react";
+import { IconInbox } from "@tabler/icons-react";
 
 interface Column<T> {
   key: string;
@@ -47,6 +47,17 @@ interface DataTableProps<T> {
   showLatestBadge?: boolean;
   maxHeight?: string;
   containerClassName?: string;
+  /** Keep the caller's order instead of reversing (newest-first data). */
+  preserveOrder?: boolean;
+  /** Key of the row whose details are open. */
+  expandedKey?: string | null;
+  /** Rendered below the matching row when it is expanded. */
+  renderExpanded?: (item: T) => React.ReactNode;
+  /** Called when a row body is clicked. Action buttons stop propagation. */
+  onRowClick?: (item: T) => void;
+  rowClassName?: (item: T) => string;
+  /** When provided, phones render these cards instead of the table. */
+  renderMobileCard?: (item: T, index: number) => React.ReactNode;
 }
 
 export default function DataTable<T>({
@@ -61,6 +72,12 @@ export default function DataTable<T>({
   showLatestBadge = true,
   maxHeight = "50vh",
   containerClassName = "",
+  preserveOrder = false,
+  expandedKey = null,
+  renderExpanded,
+  onRowClick,
+  rowClassName,
+  renderMobileCard,
 }: DataTableProps<T>) {
   const [mounted, setMounted] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -72,7 +89,7 @@ export default function DataTable<T>({
 
   const actionsHeaderLabel = t("common.actions");
 
-  const displayData = [...data].reverse();
+  const displayData = preserveOrder ? data : [...data].reverse();
 
   if (isLoading) {
     return <Loading />;
@@ -100,116 +117,153 @@ export default function DataTable<T>({
         ${containerClassName}
       `}
     >
-      <div className="surface-card relative shadow-lg overflow-hidden">
-        <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight }}>
-          <table className="w-full text-sm">
-            <thead className="bg-primary text-primary-foreground sticky top-0 z-20">
-              <tr>
-                {columns.map((col) => (
-                  <th
-                    key={col.key}
-                    className={`
-                      py-4 px-6 font-semibold text-xs uppercase tracking-wider
+      {renderMobileCard ? (
+        <div className="space-y-3 md:hidden">
+          {displayData.map((item, idx) => (
+            <React.Fragment key={keyExtractor(item, idx)}>
+              {renderMobileCard(item, idx)}
+            </React.Fragment>
+          ))}
+        </div>
+      ) : null}
+
+      <div className={renderMobileCard ? "hidden md:block" : undefined}>
+        <div className="surface-card relative shadow-lg overflow-hidden">
+          <div
+            className="overflow-x-auto overflow-y-auto"
+            style={{ maxHeight }}
+          >
+            <table className="w-full text-sm">
+              <thead className="bg-primary text-primary-foreground sticky top-0 z-20">
+                <tr>
+                  {columns.map((col) => (
+                    <th
+                      key={col.key}
+                      className={`
+                      py-3 px-3 sm:py-4 sm:px-6 font-semibold text-xs uppercase tracking-wider
                       ${col.align === "center" ? "text-center" : col.align === "right" ? "text-right" : "text-left"}
                       ${col.hiddenOnMobile ? "hidden md:table-cell" : ""}
                     `}
-                    style={{ width: col.width }}
-                  >
-                    {col.title}
-                  </th>
-                ))}
-                {actions && actions.length > 0 && (
-                  <th
-                    className="py-4 px-6 font-semibold text-xs uppercase tracking-wider text-center"
-                    suppressHydrationWarning
-                  >
-                    {actionsHeaderLabel}
-                  </th>
-                )}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/50">
-              {displayData.map((item, idx) => (
-                <tr
-                  key={keyExtractor(item, idx)}
-                  className="group bg-card hover:bg-primary/5 transition-colors duration-200"
-                >
-                  {columns.map((col) => (
-                    <td
-                      key={col.key}
-                      className={`
-                        px-6 py-4 whitespace-nowrap
-                        ${col.align === "center" ? "text-center" : col.align === "right" ? "text-right" : "text-left"}
-                        ${col.hiddenOnMobile ? "hidden md:table-cell" : ""}
-                      `}
+                      style={{ width: col.width }}
                     >
-                      {col.render ? (
-                        col.render(item, idx)
-                      ) : (
-                        <div className="flex flex-col items-center gap-1">
-                          {showLatestBadge && idx === 0 && (
-                            <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-medium border border-primary/20">
-                              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                              Latest
-                            </span>
-                          )}
-                          <span className="text-foreground">
-                            {(item as any)[col.key]}
-                          </span>
-                        </div>
-                      )}
-                    </td>
+                      {col.title}
+                    </th>
                   ))}
                   {actions && actions.length > 0 && (
-                    <td className="px-6 py-4">
-                      <div className="flex items-center justify-center gap-4">
-                        {actions.map((action, actionIdx) =>
-                          action.customRender ? (
-                            <React.Fragment key={actionIdx}>
-                              {action.customRender(item)}
-                            </React.Fragment>
-                          ) : (
-                            <IconButton
-                              key={actionIdx}
-                              label={action.label}
-                              variant={action.variant || "ghost"}
-                              size="sm"
-                              onClick={() => action.onClick(item)}
-                              className="hover:scale-110"
-                            >
-                              {action.icon}
-                            </IconButton>
-                          ),
-                        )}
-                      </div>
-                    </td>
+                    <th
+                      className="py-3 px-3 sm:py-4 sm:px-6 font-semibold text-xs uppercase tracking-wider text-center"
+                      suppressHydrationWarning
+                    >
+                      {actionsHeaderLabel}
+                    </th>
                   )}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-border/50">
+                {displayData.map((item, idx) => {
+                  const rowKey = keyExtractor(item, idx);
+                  const isExpanded = expandedKey === rowKey;
 
-        <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-card/80 to-transparent pointer-events-none" />
+                  return (
+                    <React.Fragment key={rowKey}>
+                      <tr
+                        onClick={
+                          onRowClick ? () => onRowClick(item) : undefined
+                        }
+                        className={`group bg-card hover:bg-primary/5 transition-colors duration-200 ${
+                          onRowClick ? "cursor-pointer" : ""
+                        } ${isExpanded ? "bg-primary/5" : ""} ${
+                          rowClassName?.(item) ?? ""
+                        }`}
+                      >
+                        {columns.map((col) => (
+                          <td
+                            key={col.key}
+                            className={`
+                            px-3 py-3 sm:px-6 sm:py-4 whitespace-nowrap
+                            ${col.align === "center" ? "text-center" : col.align === "right" ? "text-right" : "text-left"}
+                            ${col.hiddenOnMobile ? "hidden md:table-cell" : ""}
+                          `}
+                          >
+                            {col.render ? (
+                              col.render(item, idx)
+                            ) : (
+                              <div className="flex flex-col items-center gap-1">
+                                {showLatestBadge && idx === 0 && (
+                                  <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-medium border border-primary/20">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                                    Latest
+                                  </span>
+                                )}
+                                <span className="text-foreground">
+                                  {(item as any)[col.key]}
+                                </span>
+                              </div>
+                            )}
+                          </td>
+                        ))}
+                        {actions && actions.length > 0 && (
+                          <td className="px-3 py-3 sm:px-6 sm:py-4">
+                            <div className="flex items-center justify-center gap-1 sm:gap-4">
+                              {actions.map((action, actionIdx) =>
+                                action.customRender ? (
+                                  <React.Fragment key={actionIdx}>
+                                    {action.customRender(item)}
+                                  </React.Fragment>
+                                ) : (
+                                  <IconButton
+                                    key={actionIdx}
+                                    label={action.label}
+                                    variant={action.variant || "ghost"}
+                                    size="sm"
+                                    onClick={(event) => {
+                                      event.stopPropagation();
+                                      action.onClick(item);
+                                    }}
+                                    className="hover:scale-110"
+                                  >
+                                    {action.icon}
+                                  </IconButton>
+                                ),
+                              )}
+                            </div>
+                          </td>
+                        )}
+                      </tr>
+                      {renderExpanded && isExpanded ? (
+                        <tr className="bg-primary/5">
+                          <td
+                            colSpan={columns.length + (actions?.length ? 1 : 0)}
+                            className="p-0"
+                          >
+                            {renderExpanded(item)}
+                          </td>
+                        </tr>
+                      ) : null}
+                    </React.Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-card/80 to-transparent pointer-events-none" />
+        </div>
       </div>
 
       {clearAllAction && (
         <>
-          <div className="flex justify-end">
-            <Button
-              variant="ghost"
-              onClick={() => setIsDeleteModalOpen(true)}
-              className="group border border-destructive/20 bg-destructive/10 px-6 py-3 text-destructive hover:bg-destructive hover:text-destructive-foreground"
-            >
-              <IconTrash className="h-4 w-4 transition-transform group-hover:rotate-12" />
-              {clearAllAction.label}
-            </Button>
-          </div>
+          <ClearAllButton
+            label={clearAllAction.label}
+            onClick={() => setIsDeleteModalOpen(true)}
+          />
 
           {isDeleteModalOpen && (
             <DeleteConfirmModal
               isOpen={isDeleteModalOpen}
-              title={clearAllAction.confirmationTitle || t("common.confirmDeletion")}
+              title={
+                clearAllAction.confirmationTitle || t("common.confirmDeletion")
+              }
               description={
                 clearAllAction.confirmationDescription ||
                 t("common.deleteAllItemsConfirm")

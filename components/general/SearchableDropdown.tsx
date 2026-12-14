@@ -17,7 +17,7 @@ interface SearchableDropdownProps {
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;
   items: DropdownItem[];
-  onSelect: (value: number) => void;
+  onSelect: (value: number, item: DropdownItem) => void;
   emptyLabel: string;
   disabled?: boolean;
 }
@@ -128,19 +128,35 @@ export default function SearchableDropdown({
               key={item.value}
               type="button"
               onClick={() => {
-                onSelect(item.value);
+                onSelect(item.value, item);
                 onSearchChange("");
                 setIsOpen(false);
               }}
               className="w-full rounded-lg px-3 py-2.5 text-start hover:bg-muted transition-colors flex items-start gap-2"
             >
-              <span className="flex flex-col">
-                <span className="text-sm text-foreground">{item.label}</span>
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="truncate text-sm text-foreground">
+                  {item.label}
+                </span>
+                {item.description ? (
+                  <span
+                    className="block truncate pb-5 text-[13px] leading-8 text-muted-foreground"
+                    style={{
+                      fontFamily:
+                        "var(--font-amiri-quran), 'Amiri Quran', serif",
+                    }}
+                    dir="rtl"
+                  >
+                    {item.description}
+                  </span>
+                ) : null}
               </span>
             </button>
           ))
         ) : (
-          <div className="px-3 py-4 text-sm text-muted-foreground">{emptyLabel}</div>
+          <div className="px-3 py-4 text-sm text-muted-foreground">
+            {emptyLabel}
+          </div>
         )}
       </div>
     </div>

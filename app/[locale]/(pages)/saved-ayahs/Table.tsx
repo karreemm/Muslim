@@ -6,8 +6,11 @@ import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
 
 import DataTable from "@/components/general/DataTable";
+import { ExpandableText } from "@/components/general/ExpandableText";
+import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { IconButton } from "@/components/ui/IconButton";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import ShareModal from "@/components/modals/ShareModal";
@@ -21,6 +24,14 @@ export default function SavedAyahsTable() {
   const { t } = useTranslation();
   const router = useRouter();
   const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  const displayText = (text: string) =>
+    text.replace(/\s*(?:\d+|[٠-٩]+)\s*$/u, "").trim();
+
+  const toggleExpanded = (key: string) => {
+    setExpandedKey((current) => (current === key ? null : key));
+  };
 
   const handleNavigate = (ayah: any) => {
     const href = localizePath(
@@ -85,7 +96,7 @@ export default function SavedAyahsTable() {
           dir="rtl"
           className="max-w-md truncate quran-text text-muted-foreground"
         >
-          {item.text}
+          {displayText(item.text)}
         </div>
       ),
     },
@@ -115,7 +126,10 @@ export default function SavedAyahsTable() {
 
   return (
     <PageShell>
-      <PageHeader title={t("savedAyahs.title")} subtitle={t("savedAyahs.subtitle")} />
+      <PageHeader
+        title={t("savedAyahs.title")}
+        subtitle={t("savedAyahs.subtitle")}
+      />
 
       <DataTable
         columns={columns}
@@ -134,6 +148,54 @@ export default function SavedAyahsTable() {
             : undefined
         }
         maxHeight="60vh"
+        renderMobileCard={(item) => {
+          const key = `${item.SurahNumber}-${item.ayahNumberEn}`;
+          const isExpanded = expandedKey === key;
+
+          return (
+            <MobileRecordCard
+              title={language === "ar" ? item.surahNameAr : item.surahNameEn}
+              subtitle={
+                <ExpandableText
+                  text={displayText(item.text)}
+                  expanded={isExpanded}
+                  onToggle={() => toggleExpanded(key)}
+                  className="quran-text text-[15px] text-foreground/80"
+                  showAllLabel={t("common.showAll")}
+                  showLessLabel={t("common.showLess")}
+                />
+              }
+              aside={
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-secondary/50 font-mono font-medium text-foreground">
+                  {language === "ar" ? item.ayahNumberAr : item.ayahNumberEn}
+                </span>
+              }
+              actions={
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate(item)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    <IconExternalLink className="h-4 w-4" />
+                    {t("common.goTo")}
+                  </button>
+                  <div className="flex items-center gap-1">
+                    <ShareModal url={getShareUrl(item)} />
+                    <IconButton
+                      label={t("common.remove")}
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setDeleteTarget(item)}
+                    >
+                      <IconTrash className="h-4 w-4" />
+                    </IconButton>
+                  </div>
+                </>
+              }
+            />
+          );
+        }}
       />
 
       <DeleteConfirmModal

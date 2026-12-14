@@ -6,12 +6,15 @@ import { useLanguage } from "../../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
 
 import DataTable from "@/components/general/DataTable";
+import { ExpandableText } from "@/components/general/ExpandableText";
+import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import { AzkarCategories } from "../../../../../constants/azkarData";
 import { toArabicNumber } from "../../../../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { IconButton } from "@/components/ui/IconButton";
 import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
 
 export default function FavouriteAzkarTable() {
@@ -20,11 +23,19 @@ export default function FavouriteAzkarTable() {
   const { t } = useTranslation();
   const router = useRouter();
   const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [expandedKey, setExpandedKey] = useState<string | null>(null);
+
+  const toggleExpanded = (key: string) => {
+    setExpandedKey((current) => (current === key ? null : key));
+  };
 
   const handleNavigate = (zekr: any) => {
     const zekrr = AzkarCategories.find((b) => b.ar === zekr.category);
     router.push(
-      localizePath(language, `/azkar/category/${zekrr?.id}?zekr=${zekr.number}`),
+      localizePath(
+        language,
+        `/azkar/category/${zekrr?.id}?zekr=${zekr.number}`,
+      ),
     );
   };
 
@@ -126,6 +137,66 @@ export default function FavouriteAzkarTable() {
         keyExtractor={(item) => `${item.category}-${item.number}`}
         actions={actions}
         emptyTitle={t("favourites.azkar.noFavourites")}
+        renderMobileCard={(item, idx) => {
+          const key = `${item.category}-${item.number}`;
+          const isExpanded = expandedKey === key;
+
+          return (
+            <MobileRecordCard
+              title={getCategoryName(item.category) ?? item.category}
+              badge={
+                idx === 0 ? (
+                  <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                    <span className="mt-0.5">{t("common.latest")}</span>
+                  </span>
+                ) : undefined
+              }
+              subtitle={
+                <ExpandableText
+                  text={item.content}
+                  expanded={isExpanded}
+                  onToggle={() => toggleExpanded(key)}
+                  className="text-[15px] leading-relaxed text-foreground/80"
+                  showAllLabel={t("common.showAll")}
+                  showLessLabel={t("common.showLess")}
+                />
+              }
+              aside={
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-secondary/50 font-mono font-medium text-foreground">
+                  {language === "en"
+                    ? item.number
+                    : toArabicNumber(item.number)}
+                </span>
+              }
+              actions={
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate(item)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    <IconExternalLink className="h-4 w-4" />
+                    {t("common.goTo")}
+                  </button>
+                  <div className="flex items-center gap-1">
+                    {getShareUrl(item) ? (
+                      <ShareModal url={getShareUrl(item)} />
+                    ) : null}
+                    <IconButton
+                      label={t("common.remove")}
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setDeleteTarget(item)}
+                    >
+                      <IconTrash className="h-4 w-4" />
+                    </IconButton>
+                  </div>
+                </>
+              }
+            />
+          );
+        }}
         clearAllAction={
           favoriteAzkar.length > 0
             ? {

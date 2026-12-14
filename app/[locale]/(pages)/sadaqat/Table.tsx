@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { useSadaqaGarya } from "../../../../context/features/SadaqatContext";
 
 import DataTable from "@/components/general/DataTable";
+import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import ShareModal from "../../../../components/modals/ShareModal";
 import { useRouter } from "next/navigation";
 import { ClipLoader } from "react-spinners";
@@ -15,11 +16,17 @@ import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import HasUpdatesCard from "@/components/general/HasUpdatesCard";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { IconButton } from "@/components/ui/IconButton";
 import {
   readLocalDeleteTokens,
   writeLocalDeleteTokens,
 } from "@/lib/sadaqaGarya/localDeleteTokens";
-import { IconExternalLink, IconLock, IconTrash, IconUsers } from "@tabler/icons-react";
+import {
+  IconExternalLink,
+  IconLock,
+  IconTrash,
+  IconUsers,
+} from "@tabler/icons-react";
 
 export default function DeceasedPersonsTable() {
   const {
@@ -30,7 +37,9 @@ export default function DeceasedPersonsTable() {
     hasDatabaseError,
     retryLoading,
   } = useSadaqaGarya();
-  const [shareableUrls, setShareableUrls] = useState<Record<string, string>>({});
+  const [shareableUrls, setShareableUrls] = useState<Record<string, string>>(
+    {},
+  );
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{
     id: string;
@@ -77,7 +86,9 @@ export default function DeceasedPersonsTable() {
         {
           method: "DELETE",
           credentials: "include",
-          headers: deleteToken ? { "x-sadaqa-delete-token": deleteToken } : undefined,
+          headers: deleteToken
+            ? { "x-sadaqa-delete-token": deleteToken }
+            : undefined,
         },
       );
 
@@ -86,7 +97,10 @@ export default function DeceasedPersonsTable() {
         try {
           const payload = await response.json();
           if (payload?.error) {
-            message = response.status === 401 ? t("sadaqa.table.onlyOwn") : payload.error;
+            message =
+              response.status === 401
+                ? t("sadaqa.table.onlyOwn")
+                : payload.error;
           }
         } catch {}
         setDeleteError(message);
@@ -153,7 +167,9 @@ export default function DeceasedPersonsTable() {
       variant: "ghost" as const,
       onClick: () => {},
       customRender: (item: any) =>
-        shareableUrls[item.slug] ? <ShareModal url={shareableUrls[item.slug]} /> : null,
+        shareableUrls[item.slug] ? (
+          <ShareModal url={shareableUrls[item.slug]} />
+        ) : null,
     },
     {
       icon: <IconTrash className="w-4 h-4" />,
@@ -205,7 +221,10 @@ export default function DeceasedPersonsTable() {
 
   return (
     <PageShell>
-      <PageHeader title={t("sadaqa.table.title")} subtitle={t("sadaqa.table.subtitle")} />
+      <PageHeader
+        title={t("sadaqa.table.title")}
+        subtitle={t("sadaqa.table.subtitle")}
+      />
 
       <DataTable
         columns={columns}
@@ -214,6 +233,47 @@ export default function DeceasedPersonsTable() {
         actions={actions}
         emptyTitle={t("sadaqa.table.noSadaqat")}
         maxHeight="50vh"
+        renderMobileCard={(item) => (
+          <MobileRecordCard
+            title={language === "ar" ? item.nameAr : item.nameEn}
+            actions={
+              <>
+                <button
+                  type="button"
+                  onClick={() => handleNavigation(item.slug)}
+                  className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                >
+                  <IconExternalLink className="h-4 w-4" />
+                  {t("common.view")}
+                </button>
+                <div className="flex items-center gap-1">
+                  {shareableUrls[item.slug] ? (
+                    <ShareModal url={shareableUrls[item.slug]} />
+                  ) : null}
+                  {canDeleteDeceased(item.slug) ? (
+                    <IconButton
+                      label={t("common.delete")}
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => openDeleteModal(item)}
+                    >
+                      <IconTrash className="h-4 w-4" />
+                    </IconButton>
+                  ) : (
+                    <IconButton
+                      label={t("sadaqa.table.cannotDelete")}
+                      variant="ghost"
+                      size="sm"
+                      disabled
+                    >
+                      <IconLock className="h-4 w-4" />
+                    </IconButton>
+                  )}
+                </div>
+              </>
+            }
+          />
+        )}
       />
 
       <DeleteConfirmModal

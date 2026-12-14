@@ -4,10 +4,12 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import DataTable from "@/components/general/DataTable";
+import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { KhatmaNameModal } from "@/components/khatmat/KhatmaNameModal";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { IconButton } from "@/components/ui/IconButton";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useKhatmat } from "@/context/features/KhatmatContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -22,13 +24,8 @@ export default function KhatmatTable() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const router = useRouter();
-  const {
-    khatmas,
-    latestKhatma,
-    isHydrated,
-    renameKhatma,
-    removeKhatma,
-  } = useKhatmat();
+  const { khatmas, latestKhatma, isHydrated, renameKhatma, removeKhatma } =
+    useKhatmat();
 
   const [editTarget, setEditTarget] = useState<Khatma | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Khatma | null>(null);
@@ -44,9 +41,7 @@ export default function KhatmatTable() {
 
   const handleContinue = (khatma: Khatma) => {
     showAppLoader();
-    router.push(
-      localizePath(language, `/read-quran/khatma/${khatma.id}`),
-    );
+    router.push(localizePath(language, `/read-quran/khatma/${khatma.id}`));
   };
 
   const columns = [
@@ -170,6 +165,89 @@ export default function KhatmatTable() {
         emptyTitle={t("khatmat.emptyTitle")}
         emptyDescription={t("khatmat.emptyDescription")}
         maxHeight="60vh"
+        renderMobileCard={(item) => {
+          const updatedAt = new Date(item.updatedAt);
+          const isLatest = latestKhatma?.id === item.id;
+
+          return (
+            <MobileRecordCard
+              title={language === "ar" ? item.nameAr : item.nameEn}
+              badge={
+                isLatest ? (
+                  <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                    <span className="mt-0.5">{t("khatmat.latest")}</span>
+                  </span>
+                ) : undefined
+              }
+              subtitle={
+                item.anchor
+                  ? `${t("khatmat.page", {
+                      number: localizedNumber(item.anchor.page ?? item.page),
+                    })} / ${t("khatmat.ayah", {
+                      number: localizedNumber(item.anchor.ayahNumber),
+                    })}`
+                  : t("khatmat.page", {
+                      number: localizedNumber(item.page),
+                    })
+              }
+              aside={
+                <div className="flex items-center gap-2">
+                  <div className="h-2 w-20 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className="h-full rounded-full bg-primary transition-all duration-500"
+                      style={{ width: `${item.percent}%` }}
+                    />
+                  </div>
+                  <span className="text-xs font-semibold tabular-nums text-foreground">
+                    {localizedNumber(item.percent)}%
+                  </span>
+                </div>
+              }
+              meta={
+                <>
+                  {new Intl.DateTimeFormat(localeTag, {
+                    dateStyle: "medium",
+                  }).format(updatedAt)}
+                  {" / "}
+                  {new Intl.DateTimeFormat(localeTag, {
+                    timeStyle: "short",
+                  }).format(updatedAt)}
+                </>
+              }
+              actions={
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleContinue(item)}
+                    className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/10"
+                  >
+                    <IconExternalLink className="h-4 w-4" />
+                    {t("khatmat.continue")}
+                  </button>
+                  <div className="flex items-center gap-1">
+                    <IconButton
+                      label={t("common.edit")}
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setEditTarget(item)}
+                    >
+                      <IconPencil className="h-4 w-4" />
+                    </IconButton>
+                    <IconButton
+                      label={t("common.remove")}
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => setDeleteTarget(item)}
+                    >
+                      <IconTrash className="h-4 w-4" />
+                    </IconButton>
+                  </div>
+                </>
+              }
+            />
+          );
+        }}
       />
 
       <KhatmaNameModal

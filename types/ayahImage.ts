@@ -4,6 +4,9 @@ export interface DropdownItem {
   value: number;
   label: string;
   meta?: string;
+  /** Matching ayah text for content search results. */
+  description?: string;
+  ayahNumber?: number;
 }
 
 export interface AyahImageData {
