@@ -1,10 +1,10 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
-import { hadithBooks } from "@/constants/hadithData";
-import { useChapterHadiths } from "@/hooks/readHadith/useChapterHadiths";
-import { useChapterInfo } from "@/hooks/readHadith/useChapterInfo";
+import {
+  useChapterHadiths,
+  type InitialChapterHadiths,
+} from "@/hooks/readHadith/useChapterHadiths";
 import Pagination from "@/components/general/Pagination";
 import { HadithCardSkeleton } from "../../../../components/HadithCardSkeleton";
 
@@ -26,10 +26,25 @@ import {
 import { AppIcon } from "@/components/icons/AppIcon";
 import SearchNavbar from "@/components/search/SearchNavbar";
 
-export default function ChapterHadithsPage() {
-  const params = useParams();
-  const bookSlug = params.slug as string;
-  const chapterNumber = params.chapterNumber as string;
+interface ChapterClientProps {
+  bookSlug: string;
+  chapterNumber: string;
+  bookNameEn: string;
+  bookNameAr: string;
+  chapterNameEn: string;
+  chapterNameAr: string;
+  initialHadiths: InitialChapterHadiths;
+}
+
+export default function ChapterHadithsPage({
+  bookSlug,
+  chapterNumber,
+  bookNameEn,
+  bookNameAr,
+  chapterNameEn,
+  chapterNameAr,
+  initialHadiths,
+}: ChapterClientProps) {
   const { language } = useLanguage();
   const isArabic = language === "ar";
   const { t } = useTranslation();
@@ -43,18 +58,15 @@ export default function ChapterHadithsPage() {
     totalHadiths,
     searchQuery,
     showingSingleHadith,
-    hadithNumber,
     setSearchQuery,
     handlePageChange,
     clearHadithFilter,
     isFavorite,
     toggleFavorite,
-  } = useChapterHadiths(bookSlug, chapterNumber, 10);
+  } = useChapterHadiths(bookSlug, chapterNumber, 10, initialHadiths);
 
-  const book = hadithBooks.find((b) => b.slug === bookSlug);
-  const chapter = useChapterInfo(bookSlug, chapterNumber);
-  const chapterName =
-    (language === "en" ? chapter?.chapterEnglish : chapter?.chapterArabic)?.trim() ?? "";
+  const bookName = isArabic ? bookNameAr : bookNameEn;
+  const chapterName = (isArabic ? chapterNameAr : chapterNameEn).trim();
 
   const getStatusIcon = (status: string) => {
     const s = status.toLowerCase();
@@ -82,7 +94,7 @@ export default function ChapterHadithsPage() {
       }
     >
       <PageHeader
-        title={language === "en" ? book?.name_en : book?.name_ar}
+        title={bookName}
         subtitle={
           <>
             {chapterName

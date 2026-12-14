@@ -1,6 +1,5 @@
-import { useState, useEffect, useCallback } from "react";
-import { useSearchParams } from "next/navigation";
-import { Hadith } from "@/types/hadith";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { Hadith, PaginatedResponse } from "@/types/hadith";
 import {
   getChapterHadiths,
   searchHadiths,
@@ -9,23 +8,41 @@ import {
 import { useFavoriteHadiths } from "@/context/favourites/FavoriteHadithsContext";
 import { removeDiacritics, toEnglishNumber } from "@/utils/helpers";
 
+export interface InitialChapterHadiths {
+  hadiths: Hadith[];
+  currentPage: number;
+  totalPages: number;
+  totalHadiths: number;
+}
+
 export function useChapterHadiths(
   bookSlug: string,
   chapterNumber: string,
   itemsPerPage: number = 10,
+  initial?: InitialChapterHadiths,
 ) {
-  const searchParams = useSearchParams();
-
-  const [hadiths, setHadiths] = useState<Hadith[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [hadithNumber, setHadithNumber] = useState<string | null>(null);
+  const [hadiths, setHadiths] = useState<Hadith[]>(initial?.hadiths ?? []);
+  const [loading, setLoading] = useState(!initial);
   const [error, setError] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [totalHadiths, setTotalHadiths] = useState(0);
+  const [currentPage, setCurrentPage] = useState(initial?.currentPage ?? 1);
+  const [totalPages, setTotalPages] = useState(initial?.totalPages ?? 1);
+  const [totalHadiths, setTotalHadiths] = useState(initial?.totalHadiths ?? 0);
   const [searchQuery, setSearchQuery] = useState("");
   const [isSearching, setIsSearching] = useState(false);
+  const skipInitialFetchRef = useRef(Boolean(initial));
 
-  const hadithNumber = searchParams.get("hadith");
+  useEffect(() => {
+    const syncHadithFromUrl = () => {
+      const value = new URLSearchParams(window.location.search).get("hadith");
+      setHadithNumber(value);
+    };
+
+    syncHadithFromUrl();
+    window.addEventListener("popstate", syncHadithFromUrl);
+    return () => window.removeEventListener("popstate", syncHadithFromUrl);
+  }, []);
+
   const showingSingleHadith = !!hadithNumber && !isSearching;
 
   const { favoriteHadiths, addFavoriteHadith, removeFavoriteHadith } =
@@ -34,6 +51,11 @@ export function useChapterHadiths(
   useEffect(() => {
     async function fetchHadiths() {
       if (!bookSlug || !chapterNumber) return;
+
+      if (skipInitialFetchRef.current) {
+        skipInitialFetchRef.current = false;
+        return;
+      }
 
       try {
         setLoading(true);
@@ -71,9 +93,16 @@ export function useChapterHadiths(
     }
 
     if (!isSearching) {
-      fetchHadiths();
+      void fetchHadiths();
     }
-  }, [bookSlug, chapterNumber, currentPage, itemsPerPage, isSearching, hadithNumber]);
+  }, [
+    bookSlug,
+    chapterNumber,
+    currentPage,
+    itemsPerPage,
+    isSearching,
+    hadithNumber,
+  ]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -96,7 +125,7 @@ export function useChapterHadiths(
       const numericQuery = toEnglishNumber(rawQuery);
       const isNumberSearch = /^\d+$/.test(numericQuery);
 
-      let data;
+      let data: PaginatedResponse<Hadith>;
       if (isNumberSearch) {
         data = await searchHadithByNumber(numericQuery, bookSlug);
       } else {

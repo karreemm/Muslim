@@ -1,54 +1,19 @@
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { HadithChapter } from "@/types/hadith";
-import { getChapters } from "@/lib/services/readHadith/HadithApiService";
 import { matchesSearchTokens } from "@/utils/helpers";
 
-export function useBookChapters(bookSlug: string, itemsPerPage: number = 20) {
-  const [allChapters, setAllChapters] = useState<HadithChapter[]>([]);
-  const [chapters, setChapters] = useState<HadithChapter[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function useBookChapters(
+  bookSlug: string,
+  itemsPerPage: number = 20,
+  initialChapters: HadithChapter[] = [],
+) {
+  const [allChapters] = useState<HadithChapter[]>(initialChapters);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    async function fetchChapters() {
-      if (!bookSlug) return;
-
-      try {
-        setLoading(true);
-        const data = await getChapters(bookSlug, itemsPerPage, currentPage);
-
-        if ("chapters" in data && data.chapters) {
-          setChapters(data.chapters.data);
-          setAllChapters(data.chapters.data);
-          setTotalPages(data.chapters.last_page);
-        } else if (Array.isArray(data)) {
-          setChapters(data);
-          setAllChapters(data);
-          setTotalPages(1);
-        }
-
-        setError(null);
-      } catch (err) {
-        setError("Failed to load chapters");
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchChapters();
-  }, [bookSlug, currentPage, itemsPerPage]);
-
-  useEffect(() => {
-    if (!searchQuery.trim()) {
-      setChapters(allChapters);
-      return;
-    }
-
-    const filtered = allChapters.filter((chapter) =>
+  const filtered = useMemo(() => {
+    if (!searchQuery.trim()) return allChapters;
+    return allChapters.filter((chapter) =>
       matchesSearchTokens(
         `${chapter.chapterArabic ?? ""} ${chapter.chapterEnglish ?? ""} ${
           chapter.chapterNumber ?? ""
@@ -56,9 +21,14 @@ export function useBookChapters(bookSlug: string, itemsPerPage: number = 20) {
         searchQuery,
       ),
     );
+  }, [allChapters, searchQuery]);
 
-    setChapters(filtered);
-  }, [searchQuery, allChapters]);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));
+  const safePage = Math.min(currentPage, totalPages);
+  const chapters = filtered.slice(
+    (safePage - 1) * itemsPerPage,
+    safePage * itemsPerPage,
+  );
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -67,17 +37,22 @@ export function useBookChapters(bookSlug: string, itemsPerPage: number = 20) {
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
+    setCurrentPage(1);
   };
 
   const clearSearch = () => {
     setSearchQuery("");
+    setCurrentPage(1);
   };
+
+  // `bookSlug` is kept for call-site symmetry and future client filtering.
+  void bookSlug;
 
   return {
     chapters,
-    loading,
-    error,
-    currentPage,
+    loading: false,
+    error: null as string | null,
+    currentPage: safePage,
     totalPages,
     searchQuery,
     handlePageChange,

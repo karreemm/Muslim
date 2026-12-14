@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { hadithBooks } from "@/constants/hadithData";
+import { getIndexedHadithChapters } from "@/lib/hadith/chapterIndex";
+import { isLocale } from "@/lib/i18n";
+import type { HadithChapter } from "@/types/hadith";
 import BookClient from "./BookClient";
 
 export const revalidate = 86400;
@@ -14,12 +16,29 @@ export default async function Page({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
-  if (!hadithBooks.some((book) => book.slug === slug)) notFound();
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+
+  const book = hadithBooks.find((item) => item.slug === slug);
+  if (!book) notFound();
+
+  const initialChapters: HadithChapter[] = getIndexedHadithChapters(slug).map(
+    (chapter, index) => ({
+      id: index + 1,
+      chapterNumber: chapter.chapterNumber,
+      chapterEnglish: chapter.chapterEnglish,
+      chapterArabic: chapter.chapterArabic,
+      chapterUrdu: "",
+      bookSlug: slug,
+    }),
+  );
 
   return (
-    <Suspense fallback={<div className="min-h-[50vh]" />}>
-      <BookClient />
-    </Suspense>
+    <BookClient
+      bookSlug={slug}
+      bookNameEn={book.name_en}
+      bookNameAr={book.name_ar}
+      initialChapters={initialChapters}
+    />
   );
 }
