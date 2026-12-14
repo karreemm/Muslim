@@ -4,7 +4,6 @@ import {
   LANGUAGE_COOKIE,
   defaultLocale,
   isLocale,
-  resolveLocale,
   type Locale,
 } from "@/lib/i18n";
 import {
@@ -42,17 +41,10 @@ export function proxy(request: NextRequest) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-locale", pathLocale);
 
-    // Keep the saved language in sync with the URL so `/` can redirect
-    // without guessing on the next visit.
-    const response = NextResponse.next({ request: { headers: requestHeaders } });
-    if (request.cookies.get(LANGUAGE_COOKIE)?.value !== pathLocale) {
-      response.cookies.set(LANGUAGE_COOKIE, pathLocale, {
-        path: "/",
-        maxAge: 60 * 60 * 24 * 365,
-        sameSite: "lax",
-      });
-    }
-    return response;
+    // Do not set the language cookie here. LanguageContext keeps it in sync
+    // on the client, and keeping public HTML free of Set-Cookie makes it
+    // cacheable at the CDN edge.
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const cookieLocale = request.cookies.get(LANGUAGE_COOKIE)?.value;
@@ -82,10 +74,16 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/",
+    "/ar/more",
+    "/ar/more/:path*",
+    "/en/more",
+    "/en/more/:path*",
     /*
-     * Run on page routes only. API routes, Next internals, metadata files,
-     * and public assets keep their own paths.
+     * Only run for unprefixed paths (root, legacy links, unsupported
+     * locales). Localized public pages other than `/more` are served without
+     * proxy overhead so their HTML can be cached at the CDN edge.
      */
-    "/((?!api|_next/static|_next/image|_vercel|tilawa|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|css|js|mjs|map|json|txt|xml|webmanifest|onnx|wasm)$).*)",
+    "/((?!api|_next/static|_next/image|_vercel|tilawa|ar/|en/|ar$|en$|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|llms.txt|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|css|js|mjs|map|json|txt|xml|webmanifest|onnx|wasm)$).*)",
   ],
 };

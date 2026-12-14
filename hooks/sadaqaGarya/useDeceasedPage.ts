@@ -17,7 +17,6 @@ export default function useDeceasedPage(slug: string) {
     try {
       const response = await fetch(`/api/sadaqa-garya/${slug}`, {
         method: "GET",
-        cache: "no-store",
       });
 
       if (response.ok) {

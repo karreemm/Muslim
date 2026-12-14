@@ -146,7 +146,7 @@ async function getSadaqaRecordBySlugFromSupabase(
     {
       method: "GET",
       headers: supabaseHeaders(),
-      cache: "no-store",
+      next: { revalidate: 60 },
     },
   );
 

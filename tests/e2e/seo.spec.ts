@@ -196,6 +196,28 @@ test("square app icons are available and declared", async ({ request }) => {
   );
 });
 
+test("localized public pages are cacheable and do not set a language cookie", async ({
+  request,
+}) => {
+  const response = await request.get("/en/read-quran/surah/1", {
+    headers: { "accept-language": "ar" },
+  });
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["set-cookie"]).toBeUndefined();
+  expect(response.headers()["cache-control"]).not.toContain("no-store");
+});
+
+test("llms.txt is available and uses the configured site origin", async ({
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"]).toContain("text/plain");
+  const text = await response.text();
+  expect(text).toContain("# Muslim");
+  expect(text).toContain("/read-quran/surah/1");
+});
+
 test("robots.txt and sitemap.xml expose both locales", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.ok()).toBeTruthy();
