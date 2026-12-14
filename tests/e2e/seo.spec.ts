@@ -252,25 +252,16 @@ test("robots.txt allows noindex pages and points to the sitemap", async ({
   expect(robotsText).not.toContain("/*/favourites");
 });
 
-test("sitemap.xml exposes both locales", async ({ request }) => {
+test("sitemap.xml exposes public URLs for both locales", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
-  const sitemapIndex = await sitemap.text();
-  expect(sitemapIndex).toContain("<sitemapindex");
-  expect(sitemapIndex).toContain("/sitemaps/core/sitemap.xml");
-  expect(sitemapIndex).toContain("/sitemaps/listen-0/sitemap.xml");
-
-  const coreSitemap = await request.get("/sitemaps/core/sitemap.xml");
-  expect(coreSitemap.ok()).toBeTruthy();
-  const sitemapText = await coreSitemap.text();
+  const sitemapText = await sitemap.text();
+  expect(sitemapText).toContain("<urlset");
   expect(sitemapText).toContain("/en/read-quran/surah/1");
   expect(sitemapText).toContain("/ar/read-quran/surah/1");
+  expect(sitemapText).toContain("/en/read-hadith/book/sahih-bukhari/chapter/1");
   expect(sitemapText).toContain('hreflang="ar"');
   expect(sitemapText).toContain('hreflang="en"');
   expect(sitemapText).toContain("/en/recitation");
-
-  const listenSitemap = await request.get("/sitemaps/listen-0/sitemap.xml");
-  expect(listenSitemap.ok()).toBeTruthy();
-  const listenText = await listenSitemap.text();
-  expect(listenText).toContain("/listen-quran/reciter/");
+  expect(sitemapText).not.toMatch(/\/listen-quran\/reciter\/[^/]+\/\d+</);
 });

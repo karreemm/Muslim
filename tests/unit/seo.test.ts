@@ -5,10 +5,8 @@ import robots from "@/app/robots";
 import { buildManifest } from "@/lib/manifest";
 import { SITE_URL, addBrandOnce, createMetadata, localizedUrl } from "@/lib/seo";
 import {
-  SITEMAP_IDS,
-  getCoreSitemapEntries,
-  getListenSurahEntriesSlice,
-  renderSitemapIndex,
+  getSitemapEntries,
+  renderUrlset,
 } from "@/lib/seo/sitemap";
 import { absoluteSiteUrl } from "@/lib/site";
 import { DEFAULT_EDITION_ID } from "@/lib/services/listenQuran/mp3quran";
@@ -94,7 +92,7 @@ describe("createMetadata", () => {
 });
 
 describe("sitemap", () => {
-  const entries = getCoreSitemapEntries(new Date("2026-12-14"));
+  const entries = getSitemapEntries(new Date("2026-12-14"));
   const urls = entries.map((entry) => entry.url);
 
   it("contains all core routes in both locales", () => {
@@ -123,34 +121,34 @@ describe("sitemap", () => {
       expect(urls).toContain(localizedUrl(locale, "/read-quran/juz/30"));
       expect(urls).toContain(localizedUrl(locale, "/read-hadith/book/sahih-bukhari"));
       expect(urls).toContain(
+        localizedUrl(locale, "/read-hadith/book/sahih-bukhari/chapter/1"),
+      );
+      expect(urls).toContain(
         localizedUrl(locale, `/listen-quran/reciter/${DEFAULT_EDITION_ID}`),
       );
       expect(urls).toContain(localizedUrl(locale, "/azkar/category/morning_azkar"));
     }
   });
 
-  it("includes listen reciter-surah pages in split sitemap chunks", () => {
-    const listenEntries = getListenSurahEntriesSlice(0, 200);
-    expect(listenEntries.length).toBe(200);
+  it("includes indexed hadith chapters but omits reciter-surah pages for now", () => {
     expect(
-      listenEntries.some((entry) =>
-        /\/listen-quran\/reciter\/[^/]+\/\d+$/.test(entry.url),
+      urls.some((url) =>
+        /\/read-hadith\/book\/sahih-muslim\/chapter\/\d+$/.test(url),
       ),
     ).toBe(true);
-    expect(listenEntries[0].alternates).toEqual(
-      expect.objectContaining({
-        ar: expect.stringContaining("/ar/listen-quran/reciter/"),
-        en: expect.stringContaining("/en/listen-quran/reciter/"),
-      }),
-    );
+    expect(
+      urls.some((url) =>
+        /\/listen-quran\/reciter\/[^/]+\/\d+$/.test(url),
+      ),
+    ).toBe(false);
   });
 
-  it("renders a sitemap index pointing at every chunk", () => {
-    const index = renderSitemapIndex();
-    expect(index).toContain('<?xml version="1.0" encoding="UTF-8"?>');
-    for (const id of SITEMAP_IDS) {
-      expect(index).toContain(`${SITE_URL}/sitemaps/${id}/sitemap.xml`);
-    }
+  it("renders a valid urlset", () => {
+    const xml = renderUrlset(entries);
+    expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+    expect(xml).toContain("<urlset");
+    expect(xml).toContain('hreflang="ar"');
+    expect(xml).toContain('hreflang="x-default"');
   });
 
   it("declares hreflang alternates for every entry", () => {

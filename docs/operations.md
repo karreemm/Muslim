@@ -88,11 +88,14 @@ the commit. Database changes are additive, so no schema rollback is needed.
 - `app/manifest.webmanifest` stays `no-store` intentionally because it varies
   by theme/palette cookies.
 - `/llms.txt`, `/robots.txt`, and `/sitemap.xml` are publicly cacheable.
-  `/sitemap.xml` is an index over `/sitemaps/core/sitemap.xml` and the
-  `/sitemaps/listen-*/sitemap.xml` chunks (kept under the 50k-URL limit). The
-  core chunk includes hadith chapter URLs when `HADITH_API_KEY` is valid; listen
-  chunks include reciter-surah pages. `/recitation` is indexable; recitation
-  history stays noindex.
+  `/sitemap.xml` is a single URL set containing static pages, surahs, juz,
+  hadith books and chapters from the committed `data/hadith/chapters.json`
+  index, reciter landing pages, azkar categories, and `/recitation`. Reciter
+  surah pages are intentionally excluded until they are server-rendered with
+  unique content. Missing or empty hadith chapter index data fails the build
+  instead of silently dropping URLs. Recitation history stays noindex.
+- Memorial pages default to `noindex`; creators can opt in to indexing from
+  the create form (`indexable` column, default `false`).
 - The service worker (`/sw.js`) caches the offline shell, visited HTML
   (network-first), hashed assets/fonts/layout data, and never caches API,
   recitation model assets, or Next RSC payloads. Its cache version follows the
