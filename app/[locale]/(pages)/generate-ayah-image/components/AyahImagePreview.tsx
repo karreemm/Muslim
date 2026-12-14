@@ -8,6 +8,7 @@ import QuranPageRenderer from "@/app/[locale]/(pages)/read-quran/components/gene
 import { useQuranPageFont } from "@/hooks/readQuran/useQuranPageFont";
 import { useContainerFontSize } from "@/hooks/readQuran/useContainerFontSize";
 import type { AyahImageData } from "@/types/ayahImage";
+import { SITE_URL } from "@/lib/site";
 import {
   FIXED_AYAH_PALETTES,
   hexToHslTriplet,
@@ -298,7 +299,7 @@ export default function AyahImagePreview({
                   }}
                 />
                 <span dir="ltr" className="text-[hsl(var(--primary))]/30 mt-1">
-                  https://muslim-one.vercel.app
+                  {SITE_URL}
                 </span>
               </div>
             </div>

@@ -16,9 +16,12 @@ which live in Supabase. There is no session store, queue, or in-app cron.
 |---|---|---|
 | Local | `http://localhost:3000` | `.env.local` |
 | Preview (PR) | Vercel preview URL | **not** production Supabase |
-| Production | `https://muslim-one.vercel.app` | Production Supabase |
+| Production | `NEXT_PUBLIC_SITE_URL` (currently `https://muslim-one.vercel.app`) | Production Supabase |
 
-Set `NEXT_PUBLIC_SITE_URL` per environment so canonical URLs and the sitemap match.
+Set `NEXT_PUBLIC_SITE_URL` per environment so canonical URLs, Open Graph,
+JSON-LD, sitemap, robots, share links, and `llms.txt` all use the same origin.
+Changing that one value and redeploying is the only URL update required when
+moving to a custom domain.
 
 ## Environment variables
 
@@ -29,7 +32,7 @@ Set `NEXT_PUBLIC_SITE_URL` per environment so canonical URLs and the sitemap mat
 | `SUPABASE_SADAQA_TABLE` | server | no | Defaults to `sadaqa_garya_records` |
 | `HADITH_API_KEY` | server | yes | Hadith upstream |
 | `HADITH_API_BASE_URL` | server | no | Defaults to `https://hadithapi.com/api` |
-| `NEXT_PUBLIC_SITE_URL` | public | no | Canonical/OG base |
+| `NEXT_PUBLIC_SITE_URL` | public | yes in production | Single origin for canonical/OG/JSON-LD/sitemap/share/llms URLs |
 
 `lib/env.ts` validates lazily, so a missing value fails on first use rather than at
 build time. After adding or rotating a variable: update `.env.example`, Vercel
@@ -63,6 +66,32 @@ not duplicate them in the dashboard. Production strips `console.log`/`debug`.
 
 **Rollback:** Vercel → Deployments → previous → Promote to Production. Then revert
 the commit. Database changes are additive, so no schema rollback is needed.
+
+## Caching and invalidation
+
+- Public content routes are statically prerendered or ISR-cached: Read Quran
+  surahs/juz, azkar categories, Listen reciter pages, hadith books/chapters, and
+  Sadaqa Jariyah memorial pages. Private/local routes (favourites, saved ayahs,
+  khatmat, sadaqat, recitation/history, `/more`) stay dynamic, `no-store`, and
+  `noindex`.
+- `proxy.ts` only runs for `/`, unprefixed legacy links, unsupported locales,
+  and the `/more` gate. It does not set the language cookie on public localized
+  pages; `LanguageContext` syncs that cookie on the client instead. Public HTML
+  therefore has no `Set-Cookie` and can be cached at the CDN edge.
+- `_next/static` and versioned `/layout/*?v=hash`, `/fonts/*?v=…`, and
+  `/tilawa/*` assets are immutable. Unversioned `/icons` and `/images` use a
+  one-day revalidating cache so icon updates are not stuck for a year.
+- Sadaqa memorial API reads use a short public `s-maxage=60` window with
+  stale-while-revalidate. Create/delete mutations return `no-store`; if a
+  memorial changes and a CDN copy is stale, purge the affected path or wait for
+  the short TTL.
+- `app/manifest.webmanifest` stays `no-store` intentionally because it varies
+  by theme/palette cookies.
+- `/llms.txt`, `/robots.txt`, and `/sitemap.xml` are publicly cacheable.
+- The service worker (`/sw.js`) caches the offline shell, visited HTML
+  (network-first), hashed assets/fonts/layout data, and never caches API,
+  recitation model assets, or Next RSC payloads. Its cache version follows the
+  deployment commit so old caches are cleaned on activation.
 
 ## Quran layout cache
 

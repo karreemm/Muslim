@@ -7,7 +7,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/*/sadaqat", "/*/saved-ayahs", "/*/favourites"],
+        disallow: [
+          "/api/",
+          "/*/sadaqat",
+          "/*/saved-ayahs",
+          "/*/favourites",
+          "/*/khatmat",
+          "/*/recitation",
+          "/*/recitation/history",
+          "/*/read-quran/khatma",
+          "/*/more",
+        ],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

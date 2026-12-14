@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { localizePath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 export default function useShareableUrl(slug: string) {
   const { language } = useLanguage();
@@ -15,7 +16,7 @@ export default function useShareableUrl(slug: string) {
         return `${window.location.origin}${path}`;
       }
 
-      return `https://muslim-one.vercel.app${path}`;
+      return `${SITE_URL}${path}`;
     },
     [language],
   );
@@ -28,7 +29,7 @@ export default function useShareableUrl(slug: string) {
       } catch (error) {
         console.error("Error generating shareable URL:", error);
         setShareableUrl(
-          `https://muslim-one.vercel.app${localizePath(language, `/sadaqa-garya/${slug}`)}`,
+          `${SITE_URL}${localizePath(language, `/sadaqa-garya/${slug}`)}`,
         );
       } finally {
         setIsLoading(false);

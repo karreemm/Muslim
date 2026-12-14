@@ -56,7 +56,9 @@ function localizedEntries(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = new Date(
+    process.env.NEXT_PUBLIC_SITE_UPDATED_AT || "2026-12-14",
+  );
 
   return [
     ...staticRoutes.flatMap(({ path, priority, changeFrequency }) =>

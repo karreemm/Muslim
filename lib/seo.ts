@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import {
   type Locale,
   defaultLocale,
@@ -7,16 +8,12 @@ import {
   translate,
 } from "@/lib/i18n";
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://muslim-one.vercel.app"
-).replace(/\/+$/, "");
-
-export const SITE_NAME = "Muslim";
+export { SITE_NAME, SITE_URL };
 
 export const OG_IMAGE = {
-  url: "/readme-images/app.png",
-  width: 1920,
-  height: 970,
+  url: "/images/og-image.png",
+  width: 1200,
+  height: 630,
   alt: "Muslim — Quran, Hadith, Azkar & Prayer Times",
 };
 
@@ -112,9 +109,12 @@ export function createMetadata({
   const fullTitle = pageTitle ? `${pageTitle} | ${localizedSiteName}` : defaultTitle;
   const resolvedDescription = description?.trim() || defaultDescription;
   const canonical = localizedUrl(locale, path);
-  const languages = Object.fromEntries(
-    locales.map((alternate) => [alternate, localizedUrl(alternate, path)]),
-  ) as Record<Locale, string>;
+  const languages = {
+    ...Object.fromEntries(
+      locales.map((alternate) => [alternate, localizedUrl(alternate, path)]),
+    ),
+    "x-default": localizedUrl(defaultLocale, path),
+  } as Record<Locale | "x-default", string>;
 
   const metadata: Metadata = {
     title: root

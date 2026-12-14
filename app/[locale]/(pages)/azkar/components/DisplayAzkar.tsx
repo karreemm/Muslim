@@ -9,6 +9,7 @@ import { useAzkarData } from "@/hooks/azkar/useAzkarData";
 import { useFavoriteZekrActions } from "@/hooks/azkar/useFavoriteZekrActions";
 import { AzkarCategories } from "@/constants/azkarData";
 import { localizePath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 import { AzkarCardSkeleton } from "./AzkarCardSkeleton";
 import ZekrCounter from "./ZekrCounter";
 import { toArabicNumber } from "@/utils/helpers";
@@ -67,7 +68,7 @@ export default function DisplayAzkar({ startingNumber, categoryId }: AzkarPagePr
                   <div className="flex items-center gap-3">
                     <ShareModal
                       size="xl"
-                      url={`https://muslim-one.vercel.app${localizePath(
+                      url={`${SITE_URL}${localizePath(
                         language,
                         `/azkar/category/${zekr?.id}?zekr=${azkar.number}`,
                       )}`}

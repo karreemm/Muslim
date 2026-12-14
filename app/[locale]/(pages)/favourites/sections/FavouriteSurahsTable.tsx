@@ -10,6 +10,7 @@ import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import ShareModal from "../../../../../components/modals/ShareModal";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 import { getReciterNameBySourceId } from "@/lib/reciters/registry";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { IconButton } from "@/components/ui/IconButton";
@@ -26,7 +27,7 @@ export default function FavouriteSurahsTable() {
   useEffect(() => {
     const urls: Record<string, string> = {};
     favoriteSurahs.forEach((surah) => {
-      urls[surah.number] = `https://muslim-one.vercel.app${localizePath(
+      urls[surah.number] = `${SITE_URL}${localizePath(
         language,
         `/listen-quran/reciter/${surah.reciterId}?surah=${surah.number}`,
       )}`;

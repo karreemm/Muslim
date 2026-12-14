@@ -13,6 +13,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { IconButton } from "@/components/ui/IconButton";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { showAppLoader } from "@/lib/loading";
@@ -54,7 +55,7 @@ export default function SavedAyahsTable() {
     if (typeof window !== "undefined") {
       return `${window.location.origin}${path}`;
     }
-    return `https://muslim-one.vercel.app${path}`;
+    return `${SITE_URL}${path}`;
   };
 
   const columns = [

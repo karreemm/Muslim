@@ -12,6 +12,7 @@ import Loading from "@/components/general/Loading";
 import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import HasUpdatesCard from "@/components/general/HasUpdatesCard";
 import { PageShell } from "@/components/ui/PageShell";
@@ -64,7 +65,7 @@ export default function DeceasedPersonsTable() {
       urls[person.slug] =
         typeof window !== "undefined"
           ? `${window.location.origin}${path}`
-          : `https://muslim-one.vercel.app${path}`;
+          : `${SITE_URL}${path}`;
     });
     setShareableUrls(urls);
   }, [deceasedPersons, language]);

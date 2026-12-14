@@ -29,6 +29,7 @@
     "build:quran-layout": "node --experimental-sqlite scripts/build-quran-layout.mjs",
     "build:quran-layout:rehash": "node --experimental-sqlite scripts/build-quran-layout.mjs --rehash",
     "icons:generate": "node scripts/generate-app-icons.mjs",
+    "og:generate": "node scripts/generate-og-image.mjs",
     "check:quran-layout": "node scripts/check-quran-layout.mjs",
     "check:ui": "node scripts/check-ui-consistency.mjs",
     "check:icons": "node scripts/check-icons.mjs",

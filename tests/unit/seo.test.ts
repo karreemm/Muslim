@@ -5,6 +5,7 @@ import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { buildManifest } from "@/lib/manifest";
 import { SITE_URL, createMetadata, localizedUrl } from "@/lib/seo";
+import { absoluteSiteUrl } from "@/lib/site";
 import { DEFAULT_EDITION_ID } from "@/lib/services/listenQuran/mp3quran";
 
 describe("createMetadata", () => {
@@ -22,6 +23,7 @@ describe("createMetadata", () => {
     expect(metadata.alternates?.languages).toEqual({
       ar: `${SITE_URL}/ar/read-quran`,
       en: `${SITE_URL}/en/read-quran`,
+      "x-default": `${SITE_URL}/ar/read-quran`,
     });
     expect(metadata.openGraph?.title).toBe("Read Quran | Muslim");
     expect(metadata.openGraph?.locale).toBe("en_US");
@@ -123,6 +125,16 @@ describe("sitemap", () => {
       expect(urls).not.toContain(localizedUrl(locale as "ar" | "en", "/favourites"));
       expect(urls).not.toContain(localizedUrl(locale as "ar" | "en", "/sadaqat"));
     }
+  });
+});
+
+describe("site URL helper", () => {
+  it("builds absolute URLs from the single configured origin", () => {
+    expect(absoluteSiteUrl("/read-quran")).toBe(`${SITE_URL}/read-quran`);
+    expect(absoluteSiteUrl("images/og-image.png")).toBe(
+      `${SITE_URL}/images/og-image.png`,
+    );
+    expect(absoluteSiteUrl("/")).toBe(SITE_URL);
   });
 });
 

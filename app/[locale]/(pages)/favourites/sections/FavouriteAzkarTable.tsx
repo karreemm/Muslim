@@ -12,6 +12,7 @@ import { AzkarCategories } from "../../../../../constants/azkarData";
 import { toArabicNumber } from "../../../../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { IconButton } from "@/components/ui/IconButton";
@@ -55,7 +56,7 @@ export default function FavouriteAzkarTable() {
 
     return typeof window !== "undefined"
       ? `${window.location.origin}${path}`
-      : `https://muslim-one.vercel.app${path}`;
+      : `${SITE_URL}${path}`;
   };
 
   const columns = [
