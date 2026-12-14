@@ -30,6 +30,8 @@ export const STYLE_LABELS_AR: Record<string, string> = {
   Murattal: "المرتل",
   Mujawwad: "المجوّد",
   Teaching: "المعلّم",
+  "Mu'allim": "المعلّم",
+  Muallim: "المعلّم",
   Mixed: "المنوّع",
 };
 

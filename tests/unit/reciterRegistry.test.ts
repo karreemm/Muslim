@@ -61,6 +61,15 @@ describe("reciter registry", () => {
     );
   });
 
+  it("shows the Husary teaching style in Arabic in the read player", () => {
+    const teaching = reciters.find(
+      (reciter) => reciter.id === "everyayah.husary-muallim",
+    );
+
+    expect(teaching?.NameAr).toContain("المعلّم");
+    expect(teaching?.NameAr).not.toContain("Mu'allim");
+  });
+
   it("matches aliases in either language", () => {
     const minshawi = getReciterById("muhammad-siddiq-al-minshawi");
     expect(minshawi).toBeDefined();

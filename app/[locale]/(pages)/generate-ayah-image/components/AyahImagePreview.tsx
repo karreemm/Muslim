@@ -246,13 +246,10 @@ export default function AyahImagePreview({
                 pageNumber={ayahData.pageNumber}
                 highlightedAyahNumber={0}
                 forceTopSurahHeaderNumber={ayahData.surahNumber}
-                headerColorScopeElement={previewRef.current}
-                paletteHueToken={paletteHue}
                 imageMode
                 showPageNumber={false}
                 onHeaderReadyChange={onHeaderReadyChange}
                 onLayoutReadyChange={setLayoutReady}
-                requireColoredHeaderForReady={isExportMode}
                 fixedHeaderTypography={isExportMode}
                 loadingSkeletonVariant="ayah-image"
                 wordRangeSelection={
