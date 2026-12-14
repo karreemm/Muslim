@@ -184,14 +184,11 @@ test.describe("mobile bottom navigation", () => {
   }) => {
     await openMore(page);
 
-    const card = page.getByRole("link", { name: "Azkar", exact: true });
-    const box = await card.boundingBox();
-    expect(box).not.toBeNull();
-
     await page.getByRole("button", { name: "Settings" }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
 
-    await page.mouse.move(box!.x + 10, box!.y + 5);
+    // Click an exposed part of the backdrop above the bottom sheet.
+    await page.mouse.move(20, 120);
     await page.mouse.down();
     await page.waitForTimeout(100);
     await page.mouse.up();
@@ -218,7 +215,9 @@ test.describe("install card", () => {
 
   test("is visible in a browser tab", async ({ page }) => {
     await page.goto("/en", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText("Keep it one tap away")).toBeVisible();
+    await expect(
+      page.getByText(/Keep Muslim close to you/i).first(),
+    ).toBeVisible();
   });
 
   test("is hidden when running as an installed app", async ({ page }) => {
@@ -242,7 +241,7 @@ test.describe("install card", () => {
     });
 
     await page.goto("/en", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText("Keep it one tap away")).toHaveCount(0);
+    await expect(page.getByText(/Keep Muslim close to you/i)).toHaveCount(0);
   });
 });
 
@@ -315,17 +314,20 @@ test.describe("desktop navigation", () => {
     await page.goto("/en", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#app-loader")).toBeHidden({ timeout: 15_000 });
 
-    await page.getByRole("button", { name: "Language" }).click();
+    await page.getByRole("button", { name: /settings/i }).click();
     await expect(page.getByRole("button", { name: "Arabic" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
 
+    await page.getByRole("button", { name: "My saved" }).click();
     await expect(
-      page.getByRole("link", { name: "Saved Ayahs", exact: true }),
+      page.getByRole("menuitem", { name: "Saved Ayahs", exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Favourites", exact: true }),
+      page.getByRole("menuitem", { name: "Favourites", exact: true }),
     ).toBeVisible();
     await expect(
-      page.getByRole("link", { name: "Your Sadaqat", exact: true }),
+      page.getByRole("menuitem", { name: "Your Sadaqat", exact: true }),
     ).toBeVisible();
   });
 

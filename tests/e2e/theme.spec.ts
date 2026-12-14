@@ -27,7 +27,7 @@ test.describe("theme color scheme", () => {
     await page.addInitScript(() => localStorage.setItem("theme", "dark"));
     await page.goto("/en", { waitUntil: "networkidle" });
 
-    await page.getByRole("button", { name: "Language" }).click();
+    await page.getByRole("button", { name: /settings/i }).click();
     await page.getByRole("button", { name: "Arabic" }).click();
     await page.waitForURL(/\/ar/);
 
@@ -71,7 +71,7 @@ test.describe("theme color scheme", () => {
     });
 
     await page.goto("/en", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Language" }).click();
+    await page.getByRole("button", { name: /settings/i }).click();
     await page.getByRole("button", { name: "Arabic" }).click();
     await page.waitForURL(/\/ar/);
     await page.waitForTimeout(1000);

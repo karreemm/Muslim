@@ -53,7 +53,7 @@ test("Quran search returns results", async ({ page }) => {
   await page.goto("/en/search-ayah", { waitUntil: "domcontentloaded" });
   await page.evaluate(() => document.fonts.ready);
 
-  const searchInput = page.getByRole("textbox", { name: "Search" });
+  const searchInput = page.getByRole("searchbox", { name: "Search" });
   const searchButton = page.getByRole("button", { name: "Search" });
 
   // Hydration can reset a controlled input filled too early in dev.
@@ -134,22 +134,22 @@ test("Sadaqa can be created and deleted with mocked storage", async ({ page }) =
 
   await createButton.click();
 
-  // The first navigation to the dynamic memorial route compiles it in dev, which
-  // can take longer than the default assertion timeout.
+  // The mocked POST only stores the record in the mocked list endpoint, so the
+  // server-rendered memorial page itself would 404; verify the redirect and
+  // then exercise the owned list + delete flow.
   await expect(page).toHaveURL(/\/en\/sadaqa-garya\/test-person$/, {
     timeout: 15_000,
   });
-  await expect(page.getByText("Test Person")).toBeVisible();
 
   await page.goto("/en/sadaqat", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("Test Person")).toBeVisible();
+  await expect(page.getByRole("table").getByText("Test Person")).toBeVisible();
 
   await page.getByRole("button", { name: "Delete" }).first().click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("button", { name: "Delete" }).click();
 
   await expect(dialog.getByRole("button", { name: "Delete" })).toBeHidden();
-  await expect(page.getByText("Test Person", { exact: true })).toBeHidden();
+  await expect(page.getByRole("table").getByText("Test Person")).toHaveCount(0);
 });
 
 test("a saved ayah opens the surah at that ayah", async ({ page }) => {
@@ -170,7 +170,7 @@ test("a saved ayah opens the surah at that ayah", async ({ page }) => {
   });
 
   await page.goto("/en/saved-ayahs", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("Al-Baqara")).toBeVisible();
+  await expect(page.getByRole("table").getByText("Al-Baqara")).toBeVisible();
   await page.getByRole("button", { name: "Go to" }).first().click();
 
   await expect(page).toHaveURL(/\/en\/read-quran\/surah\/2\?ayah=255$/);

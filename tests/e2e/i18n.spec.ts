@@ -1,4 +1,9 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function openLanguageSettings(page: Page) {
+  await page.getByRole("button", { name: /settings/i }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+}
 
 const paths = [
   "",
@@ -73,7 +78,7 @@ test("switching language does not warn about rendering script tags", async ({ pa
   await page.goto("/en/read-quran", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#app-loader")).toBeHidden({ timeout: 15_000 });
 
-  await page.getByRole("button", { name: /language/i }).click();
+  await openLanguageSettings(page);
   await page.getByRole("button", { name: /arabic/i }).click();
 
   await expect(page).toHaveURL(/\/ar\/read-quran$/);
@@ -86,7 +91,7 @@ test("switching language keeps the current page", async ({ page }) => {
   await page.goto("/en/read-quran/surah/1", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#app-loader")).toBeHidden({ timeout: 15_000 });
 
-  await page.getByRole("button", { name: /language/i }).click();
+  await openLanguageSettings(page);
   await page.getByRole("button", { name: /arabic/i }).click();
 
   await expect(page).toHaveURL(/\/ar\/read-quran\/surah\/1$/);
@@ -102,7 +107,7 @@ test("switching language preserves query parameters", async ({ page }) => {
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.waitForTimeout(300);
 
-  await page.getByRole("button", { name: /language/i }).click();
+  await openLanguageSettings(page);
   await page.getByRole("button", { name: /arabic/i }).click();
 
   await expect(page).toHaveURL(/\/ar\/read-quran\/surah\/1\?ayah=7$/);

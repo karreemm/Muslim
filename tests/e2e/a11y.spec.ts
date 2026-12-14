@@ -75,17 +75,17 @@ for (const route of routes) {
   });
 }
 
-test("language dropdown can be used with the keyboard", async ({ page }) => {
+test("language controls can be used with the keyboard", async ({ page }) => {
   await page.goto("/en", { waitUntil: "domcontentloaded" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(800);
 
-  const trigger = page.getByRole("button", { name: /language/i });
+  const trigger = page.getByRole("button", { name: /settings/i });
   await expect(trigger).toBeEnabled();
   await trigger.focus();
   await page.keyboard.press("Enter");
 
-  const arabic = page.getByRole("button", { name: /arabic|العربية/i });
+  const arabic = page.getByRole("button", { name: /arabic/i });
   await expect(arabic).toBeVisible();
   await arabic.focus();
   await page.keyboard.press("Enter");

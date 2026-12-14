@@ -56,7 +56,7 @@ test("Sadaqat recovers locally owned records when the cookie list is empty", asy
 
   await page.goto("/ar/sadaqat", { waitUntil: "domcontentloaded" });
 
-  await expect(page.getByText("شخص تجريبي")).toBeVisible();
+  await expect(page.getByRole("table").getByText("شخص تجريبي")).toBeVisible();
 });
 
 test("Sadaqat shows the empty state only after a successful empty response", async ({
