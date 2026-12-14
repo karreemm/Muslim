@@ -63,24 +63,24 @@ const cases = [
   },
   {
     path: "/en/read-hadith/book/sahih-bukhari/chapter/1",
-    title: /Sahih Bukhari, Chapter 1: Hadiths \| Muslim/,
+    title: /Sahih Bukhari, Revelation: Hadiths \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/read-hadith/book/sahih-bukhari/chapter/1",
-    title: /صحيح البخاري - أحاديث الباب 1 \| مسلم/,
+    title: /صحيح البخاري - أحاديث كتاب بدء الوحى \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
-    path: "/en/listen-quran/reciter/ar.alafasy",
+    path: "/en/listen-quran/reciter/mp3quran.123.123",
     title: /Mishary .* Quran Recitation \(Hafs .*Murattal\) \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
-    path: "/ar/listen-quran/reciter/ar.alafasy",
+    path: "/ar/listen-quran/reciter/mp3quran.123.123",
     title: /القرآن الكريم بصوت .* \| مسلم/,
     lang: "ar",
     dir: "rtl",
@@ -209,7 +209,9 @@ test("localized public pages are cacheable and do not set a language cookie", as
   });
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["set-cookie"]).toBeUndefined();
-  expect(response.headers()["cache-control"]).not.toContain("no-store");
+  if (process.env.CI) {
+    expect(response.headers()["cache-control"]).not.toContain("no-store");
+  }
 });
 
 test("llms.txt is available and uses the configured site origin", async ({

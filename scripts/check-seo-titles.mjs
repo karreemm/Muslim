@@ -171,12 +171,14 @@ for (const locale of ["en", "ar"]) {
     );
 
     for (const chapter of chaptersIndex.books[book.slug] ?? []) {
+      const chapterName =
+        locale === "ar" ? chapter.chapterArabic : chapter.chapterEnglish;
       addTitle(
         `/${locale}/read-hadith/book/${book.slug}/chapter/${chapter.chapterNumber}`,
         addBrandOnce(
           fill(seo.hadithChapter.title, {
             book: bookName,
-            number: chapter.chapterNumber,
+            chapter: chapterName,
           }),
           brand,
         ),

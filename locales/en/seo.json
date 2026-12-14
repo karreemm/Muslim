@@ -85,8 +85,8 @@
     "description": "Read {{name}} online. Browse its chapters, search the hadiths and save your favourites."
   },
   "hadithChapter": {
-    "title": "{{book}}, Chapter {{number}}: Hadiths",
-    "description": "Read the hadiths of {{book}}, chapter {{number}}, in Arabic and English. Search within the chapter and save your favourites."
+    "title": "{{book}}, {{chapter}}: Hadiths",
+    "description": "Read the hadiths of {{book}}, {{chapter}}, in Arabic and English. Search within the chapter and save your favourites."
   },
   "reciter": {
     "title": "{{name}} Quran Recitation ({{edition}})",
