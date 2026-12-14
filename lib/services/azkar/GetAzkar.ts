@@ -1,5 +1,4 @@
-import { fetchJson } from "@/lib/http";
-import { logger } from "@/lib/logger";
+import azkarData from "@/data/azkar/azkar.json";
 
 export interface AzkarItem {
   category: string;
@@ -16,87 +15,87 @@ export interface AzkarData {
   [category: string]: AzkarItem[];
 }
 
-const AZKAR_SOURCE_URL =
-  "https://raw.githubusercontent.com/nawafalqari/azkar-api/56df51279ab6eb86dc2f6202c7de26c8948331c1/azkar.json";
-
-let azkarDataPromise: Promise<AzkarData> | null = null;
-
-function loadAzkarData(): Promise<AzkarData> {
-  if (!azkarDataPromise) {
-    azkarDataPromise = fetchJson<AzkarData>(AZKAR_SOURCE_URL).catch((error) => {
-      azkarDataPromise = null;
-      throw error;
-    });
-  }
-
-  return azkarDataPromise;
-}
+const data = azkarData as unknown as Record<
+  string,
+  Array<Omit<AzkarItem, "totalCount" | "currentCount" | "number">>
+>;
 
 const parseTotalCount = (count: string): number => {
   const parsed = parseInt(count, 10);
   return isNaN(parsed) || parsed <= 0 ? 1 : parsed;
 };
 
-export const fetchAzkarByCategory = async (
-  category: string,
-): Promise<AzkarItem[] | null> => {
-  try {
-    const data = await loadAzkarData();
-    let azkarItems = data[category] || null;
+/**
+ * Azkar are bundled from the pinned dataset so pages render on the server
+ * without depending on a third-party request at runtime.
+ */
+export const getAzkarByCategorySync = (category: string): AzkarItem[] | null => {
+  let azkarItems = data[category] || null;
 
-    if (azkarItems) {
-      if (category === "أذكار الصباح") {
-        azkarItems = azkarItems.filter((_, index) => index !== 0 && index !== 12);
-      }
+  if (!azkarItems) return null;
 
-      if (category === "أدعية قرآنية" || category === "أدعية الأنبياء") {
-        azkarItems = azkarItems.map((item) => ({
-          ...item,
-          content: item.content.replace(/\\n',/g, " ").replace(/'|"/g, "").trim(),
-          reference: item.reference.trim(),
-        }));
-      }
-
-      return azkarItems.map((item, index) => ({
-        ...item,
-        number: index + 1,
-        totalCount: parseTotalCount(item.count),
-        currentCount: 0,
-      }));
-    }
-
-    return null;
-  } catch (error) {
-    logger.error("Error fetching Azkar:", error);
-    return null;
+  if (category === "أذكار الصباح") {
+    azkarItems = azkarItems.filter((_, index) => index !== 0 && index !== 12);
   }
+
+  if (category === "أدعية قرآنية" || category === "أدعية الأنبياء") {
+    azkarItems = azkarItems.map((item) => ({
+      ...item,
+      content: item.content.replace(/\\n',/g, " ").replace(/'|"/g, "").trim(),
+      reference: item.reference.trim(),
+    }));
+  }
+
+  return azkarItems.map((item, index) => ({
+    ...item,
+    number: index + 1,
+    totalCount: parseTotalCount(item.count),
+    currentCount: 0,
+  }));
 };
 
-export const fetchAzkarCategoryCount = async (category: string): Promise<number> => {
-  const azkarItems = await fetchAzkarByCategory(category);
-  return azkarItems?.length ?? 0;
-};
+export const getAzkarCategoryCountSync = (category: string): number =>
+  getAzkarByCategorySync(category)?.length ?? 0;
 
-export const fetchAzkarItem = async (
+export const getAzkarItemSync = (
   category: string,
   itemNumber: number,
-): Promise<AzkarItem | null> => {
-  const azkarItems = await fetchAzkarByCategory(category);
+): AzkarItem | null => {
+  const azkarItems = getAzkarByCategorySync(category);
   if (azkarItems && itemNumber > 0 && itemNumber <= azkarItems.length) {
     return azkarItems[itemNumber - 1];
   }
   return null;
 };
 
-export const fetchAzkarItems = async (
+export const getAzkarItemsSync = (
   category: string,
   startNumber: number,
   count: number = 5,
-): Promise<AzkarItem[] | null> => {
-  const azkarItems = await fetchAzkarByCategory(category);
+): AzkarItem[] | null => {
+  const azkarItems = getAzkarByCategorySync(category);
   if (azkarItems && startNumber > 0 && startNumber <= azkarItems.length) {
     const endNumber = Math.min(startNumber + count - 1, azkarItems.length);
     return azkarItems.slice(startNumber - 1, endNumber);
   }
   return null;
 };
+
+export const fetchAzkarByCategory = async (
+  category: string,
+): Promise<AzkarItem[] | null> => getAzkarByCategorySync(category);
+
+export const fetchAzkarCategoryCount = async (category: string): Promise<number> =>
+  getAzkarCategoryCountSync(category);
+
+export const fetchAzkarItem = async (
+  category: string,
+  itemNumber: number,
+): Promise<AzkarItem | null> => getAzkarItemSync(category, itemNumber);
+
+export const fetchAzkarItems = async (
+  category: string,
+  startNumber: number,
+  count: number = 5,
+): Promise<AzkarItem[] | null> =>
+  getAzkarItemsSync(category, startNumber, count);

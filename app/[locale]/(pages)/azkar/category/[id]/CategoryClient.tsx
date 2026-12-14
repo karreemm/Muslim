@@ -1,69 +1,57 @@
 "use client";
 
-import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/general/LanguageContext";
-import { AzkarCategories } from "@/constants/azkarData";
 import Pagination from "@/components/general/Pagination";
-import { toArabicNumber } from "@/utils/helpers";
 import DisplayZekr from "../../components/DisplayZekr";
 import DisplayAzkar from "../../components/DisplayAzkar";
-import { fetchAzkarCategoryCount } from "@/lib/services/azkar/GetAzkar";
+import { AzkarCategories } from "@/constants/azkarData";
+import { getAzkarCategoryCountSync } from "@/lib/services/azkar/GetAzkar";
 import { useTranslation } from "@/hooks/general/useTranslation";
 
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { IconLoader2, IconPray } from "@tabler/icons-react";
+import { IconLoader2 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
-export default function CategoryPage() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+interface CategoryPageProps {
+  categoryId: string;
+  categoryNameEn: string;
+  categoryNameAr: string;
+}
+
+export default function CategoryPage({
+  categoryId: initialCategoryId,
+  categoryNameEn: initialCategoryNameEn,
+  categoryNameAr: initialCategoryNameAr,
+}: CategoryPageProps) {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const isArabic = language === "ar";
 
-  const [categoryId, setCategoryId] = useState<string>("");
-  const [categoryNameEn, setCategoryNameEn] = useState<string>("");
-  const [categoryNameAr, setCategoryNameAr] = useState<string>("");
+  const category =
+    AzkarCategories.find((item) => item.id === initialCategoryId) ?? null;
+  const categoryId = category?.id ?? initialCategoryId;
+  const categoryNameEn = category?.en ?? initialCategoryNameEn;
+  const categoryNameAr = category?.ar ?? initialCategoryNameAr;
+  const totalCount = category
+    ? getAzkarCategoryCountSync(category.ar) || category.number
+    : 0;
+  const totalPages = Math.ceil(totalCount / 5);
+
   const [zekrNumberEn, setZekrNumberEn] = useState<number | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState<number>(0);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading] = useState(false);
 
   useEffect(() => {
-    const parts = pathname.split("/");
-    const id = parts[parts.length - 1];
-    const zekrNumber = searchParams.get("zekr");
+    const syncZekrFromUrl = () => {
+      const zekrNumber = new URLSearchParams(window.location.search).get("zekr");
+      setZekrNumberEn(zekrNumber ? parseInt(zekrNumber, 10) || null : null);
+    };
 
-    if (id) {
-      setCategoryId(id);
-      const category = AzkarCategories.find((b) => b.id === id);
-      if (category) {
-        fetchAzkarCategoryCount(category.ar).then((count) => {
-          const actualCount = count > 0 ? count : category.number;
-          setTotalPages(Math.ceil(actualCount / 5));
-        });
-      }
-    } else {
-      setCategoryId("morning_azkar");
-    }
-
-    if (zekrNumber) {
-      setZekrNumberEn(parseInt(zekrNumber, 10));
-    } else {
-      setZekrNumberEn(null);
-    }
-  }, [pathname, searchParams]);
-
-  useEffect(() => {
-    if (categoryId) {
-      const zekr = AzkarCategories.find((b) => b.id === categoryId);
-      if (zekr) {
-        setCategoryNameEn(zekr.en);
-        setCategoryNameAr(zekr.ar);
-      }
-    }
+    syncZekrFromUrl();
+    window.addEventListener("popstate", syncZekrFromUrl);
+    return () => window.removeEventListener("popstate", syncZekrFromUrl);
   }, [categoryId]);
 
   const handlePageChange = (page: number) => {
