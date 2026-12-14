@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { LoadingMark } from "@/components/ui/LoadingMark";
+import { PageShell } from "@/components/ui/PageShell";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { RECITATION_ENABLED } from "@/lib/recitation/constants";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, translate } from "@/lib/i18n";
 import RecitationClient from "./RecitationClient";
 
 export default async function RecitationPage({
@@ -16,9 +17,15 @@ export default async function RecitationPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[60vh] items-center justify-center">
-          <LoadingMark />
-        </div>
+        <PageShell width="content">
+          <PageHeader
+            title={translate(locale, "recitation.title")}
+            subtitle={translate(locale, "recitation.subtitle")}
+          />
+          <div className="surface-card p-6 text-center text-sm leading-relaxed text-muted-foreground">
+            {translate(locale, "seo.recitation.description")}
+          </div>
+        </PageShell>
       }
     >
       <RecitationClient />

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { localizePath } from "@/lib/i18n";
 import { surahNames, juzNames } from "../../constants/quranData";
@@ -18,7 +18,6 @@ export const useQuranNavigation = (type: NavigationType) => {
   const pathname = usePathname();
   const router = useRouter();
   const { language } = useLanguage();
-  const [number, setNumber] = useState<string | null>(null);
 
   const config: NavigationConfig = {
     type,
@@ -32,25 +31,32 @@ export const useQuranNavigation = (type: NavigationType) => {
           : "/read-quran/page",
   };
 
+  const segments = pathname.split("/");
+  const trailing = segments[segments.length - 1] ?? "";
+  const parsedTrailing = Number.parseInt(trailing, 10);
+  const number = Number.isInteger(parsedTrailing)
+    ? trailing
+    : null;
+
   const currentNumber = number ? parseInt(number) : 0;
   const hasPrev = currentNumber > 1;
   const hasNext = currentNumber < config.maxNumber;
 
   useEffect(() => {
-    const parts = pathname.split("/");
-    const pageNumber = parts.pop();
-
     if (
-      pageNumber &&
-      !isNaN(parseInt(pageNumber)) &&
-      (parseInt(pageNumber) > config.maxNumber || parseInt(pageNumber) < 1)
+      number &&
+      (parsedTrailing > config.maxNumber || parsedTrailing < 1)
     ) {
       router.push(localizePath(language, `${config.basePath}/1`));
-      return;
     }
-
-    setNumber(pageNumber ?? null);
-  }, [pathname, router, language, config.basePath, config.maxNumber]);
+  }, [
+    number,
+    parsedTrailing,
+    router,
+    language,
+    config.basePath,
+    config.maxNumber,
+  ]);
 
   const handleNavigation = (direction: "next" | "prev") => {
     const currentNum = number ? parseInt(number) : 1;

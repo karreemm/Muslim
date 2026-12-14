@@ -18,30 +18,43 @@ export interface UseDateFormattingReturn {
   setDate: (date: string) => void;
 }
 
-export const useDateFormatting = (): UseDateFormattingReturn => {
+function buildFormattedDates(date: string): FormattedDates {
+  return {
+    gregorian: {
+      en: formatGregorianDate(date, "en"),
+      ar: formatGregorianDate(date, "ar"),
+    },
+    hijri: {
+      en: formatHijriDate(date, "en"),
+      ar: formatHijriDate(date, "ar"),
+    },
+  };
+}
+
+export const useDateFormatting = (
+  initialDate?: string,
+  initialFormattedDates?: FormattedDates,
+): UseDateFormattingReturn => {
   const [date, setDate] = useState<string>(() => {
+    if (initialDate) return initialDate;
     const now = new Date();
     return `${String(now.getDate()).padStart(2, "0")}-${String(
       now.getMonth() + 1,
     ).padStart(2, "0")}-${now.getFullYear()}`;
   });
-  const [formattedDates, setFormattedDates] = useState<FormattedDates>({
-    gregorian: { en: "", ar: "" },
-    hijri: { en: "", ar: "" },
-  });
+  const [formattedDates, setFormattedDates] = useState<FormattedDates>(
+    () =>
+      initialFormattedDates ?? {
+        gregorian: { en: "", ar: "" },
+        hijri: { en: "", ar: "" },
+      },
+  );
 
   useEffect(() => {
-    setFormattedDates({
-      gregorian: {
-        en: formatGregorianDate(date, "en"),
-        ar: formatGregorianDate(date, "ar"),
-      },
-      hijri: {
-        en: formatHijriDate(date, "en"),
-        ar: formatHijriDate(date, "ar"),
-      },
-    });
-  }, [date]);
+    if (!initialFormattedDates || date !== initialDate) {
+      setFormattedDates(buildFormattedDates(date));
+    }
+  }, [date, initialDate, initialFormattedDates]);
 
   return { formattedDates, date, setDate };
 };

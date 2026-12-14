@@ -7,6 +7,8 @@ import {
   usePrayerTimes,
   useDateFormatting,
   useNextPrayer,
+  type PrayerTimings,
+  type FormattedDates,
 } from "../../../../hooks/prayerTimes";
 import { useUserLocation } from "@/hooks/general/useUserLocation";
 import PrayerTimesHeader from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader";
@@ -29,7 +31,17 @@ const prayerNames = {
 
 const prayerKeys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
 
-const PrayerTimes: React.FC = () => {
+interface PrayTimesProps {
+  initialTimings?: PrayerTimings | null;
+  initialDate?: string;
+  initialFormattedDates?: FormattedDates;
+}
+
+const PrayerTimes: React.FC<PrayTimesProps> = ({
+  initialTimings = null,
+  initialDate,
+  initialFormattedDates,
+}) => {
   const { language } = useLanguage() as { language: "en" | "ar" };
   const { t } = useTranslation();
   const {
@@ -50,7 +62,7 @@ const PrayerTimes: React.FC = () => {
     }),
   );
   const manualSelectionRef = useRef(false);
-  const [locationCheckDone, setLocationCheckDone] = useState(false);
+  const [, setLocationCheckDone] = useState(false);
 
   useEffect(() => {
     writeJSON(STORAGE_KEYS.selectedGovernorate, selectedGovernorate);
@@ -119,16 +131,19 @@ const PrayerTimes: React.FC = () => {
     usingDetectedLocation,
   ]);
 
-  const { formattedDates, date } = useDateFormatting();
+  const { formattedDates, date } = useDateFormatting(
+    initialDate,
+    initialFormattedDates,
+  );
   const {
     prayerTimes,
     rawPrayerTimes,
-    loading: prayerTimesLoading,
     error: prayerTimesError,
   } = usePrayerTimes({
     address,
     date,
     language,
+    initialTimings,
   });
 
   const { nextPrayer, currentPrayer, isCurrentWindow, timeRemaining, elapsedTime } =
@@ -167,12 +182,9 @@ const PrayerTimes: React.FC = () => {
       nearestGovernorate?.[language] ??
       t("prayerTimes.currentLocation"))
     : selectedGovernorate[language];
-  // Keep skeletons until the permission check and any resulting location
-  // request are resolved, then until the matching prayer times are fetched.
-  const locationPending =
-    !locationCheckDone || locationStatus === "requesting";
-  const showSkeletons =
-    locationPending || prayerTimesLoading || !prayerTimes;
+  // Server-rendered default (Cairo) times are shown immediately; only show
+  // skeletons when no times are available yet while location resolves.
+  const showSkeletons = !prayerTimes;
 
   return (
     <PageShell

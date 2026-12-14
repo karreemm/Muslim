@@ -22,6 +22,7 @@ export const getPrayerTimes = async (
   date: string,
   latitude?: number,
   longitude?: number,
+  options: { revalidate?: number } = {},
 ): Promise<PrayerTimings> => {
   try {
     let url: string;
@@ -45,7 +46,9 @@ export const getPrayerTimes = async (
     }
 
     const response = await fetchJson<PrayerTimesResponse>(url, {
-      cache: "no-store",
+      ...(options.revalidate
+        ? { next: { revalidate: options.revalidate } }
+        : { cache: "no-store" }),
     });
 
     return response.data.timings;

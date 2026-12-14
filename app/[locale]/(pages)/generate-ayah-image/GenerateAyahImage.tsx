@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 
 import { useLanguage } from "@/context/general/LanguageContext";
 import { usePalette } from "@/context/general/PaletteContext";
@@ -23,7 +22,6 @@ export default function GenerateAyahImage() {
   const { hue } = usePalette();
   const { theme } = useTheme();
   const { t } = useTranslation();
-  const searchParams = useSearchParams();
 
   const previewRef = useRef<HTMLDivElement>(null);
   const exportPreviewRef = useRef<HTMLDivElement>(null);
@@ -31,22 +29,6 @@ export default function GenerateAyahImage() {
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState("");
   const [headerReadyForExport, setHeaderReadyForExport] = useState(false);
-
-  const initialSurah = (() => {
-    const param = searchParams.get("surah");
-    if (!param) return undefined;
-    const num = parseInt(param, 10);
-    if (isNaN(num) || num < 1 || num > 114) return undefined;
-    return num;
-  })();
-
-  const initialAyah = (() => {
-    const param = searchParams.get("ayah");
-    if (!param) return undefined;
-    const num = parseInt(param, 10);
-    if (isNaN(num) || num < 1 || num > 6236) return undefined;
-    return num;
-  })();
 
   useEffect(() => {
     headerReadyForExportRef.current = headerReadyForExport;
@@ -112,9 +94,34 @@ export default function GenerateAyahImage() {
   } = useGenerateAyahImage(language, {
     customHue: hue,
     theme,
-    initialSurah,
-    initialAyah,
   });
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const surahParam = params.get("surah");
+    const ayahParam = params.get("ayah");
+    if (!surahParam) return;
+    const surahNumber = Number.parseInt(surahParam, 10);
+    const ayahNumber = ayahParam ? Number.parseInt(ayahParam, 10) : 1;
+    if (
+      !Number.isInteger(surahNumber) ||
+      surahNumber < 1 ||
+      surahNumber > 114
+    ) {
+      return;
+    }
+    if (
+      !Number.isInteger(ayahNumber) ||
+      ayahNumber < 1 ||
+      ayahNumber > 6236
+    ) {
+      return;
+    }
+    selectPredefinedAyah(surahNumber, ayahNumber);
+    // Apply URL defaults once on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleExport = async () => {
     if (!exportPreviewRef.current || !canExport) return;

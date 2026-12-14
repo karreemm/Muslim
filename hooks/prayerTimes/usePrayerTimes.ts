@@ -23,15 +23,32 @@ export interface UsePrayerTimesProps {
   address: LocationData | null;
   date: string;
   language: "en" | "ar";
+  initialTimings?: PrayerTimings | null;
+}
+
+function formatTimings(timings: PrayerTimings): PrayerTimings {
+  return {
+    Fajr: formatTime12h(timings.Fajr),
+    Sunrise: formatTime12h(timings.Sunrise),
+    Dhuhr: formatTime12h(timings.Dhuhr),
+    Asr: formatTime12h(timings.Asr),
+    Maghrib: formatTime12h(timings.Maghrib),
+    Isha: formatTime12h(timings.Isha),
+  };
 }
 
 export const usePrayerTimes = ({
   address,
   date,
   language,
+  initialTimings = null,
 }: UsePrayerTimesProps): UsePrayerTimesReturn => {
-  const [prayerTimes, setPrayerTimes] = useState<PrayerTimings | null>(null);
-  const [rawPrayerTimes, setRawPrayerTimes] = useState<PrayerTimings | null>(null);
+  const [prayerTimes, setPrayerTimes] = useState<PrayerTimings | null>(() =>
+    initialTimings ? formatTimings(initialTimings) : null,
+  );
+  const [rawPrayerTimes, setRawPrayerTimes] = useState<PrayerTimings | null>(
+    initialTimings,
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,17 +69,7 @@ export const usePrayerTimes = ({
         );
 
         setRawPrayerTimes(timings);
-
-        const formattedPrayerTimes: PrayerTimings = {
-          Fajr: formatTime12h(timings.Fajr),
-          Sunrise: formatTime12h(timings.Sunrise),
-          Dhuhr: formatTime12h(timings.Dhuhr),
-          Asr: formatTime12h(timings.Asr),
-          Maghrib: formatTime12h(timings.Maghrib),
-          Isha: formatTime12h(timings.Isha),
-        };
-
-        setPrayerTimes(formattedPrayerTimes);
+        setPrayerTimes(formatTimings(timings));
       } catch (err) {
         setError(err instanceof Error ? err.message : "An unknown error occurred");
       } finally {

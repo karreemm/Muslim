@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { QuranTextContent } from "@/components/seo/QuranTextContent";
@@ -42,9 +41,7 @@ export default async function Page({
           },
         ]}
       />
-      <Suspense fallback={<div className="min-h-[50vh]" />}>
-        <JuzClient />
-      </Suspense>
+      <JuzClient />
       <QuranTextContent locale={locale} juzNumber={juzNumber} />
     </>
   );
