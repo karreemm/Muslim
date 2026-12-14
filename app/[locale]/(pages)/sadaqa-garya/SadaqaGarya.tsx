@@ -27,11 +27,13 @@ export default function SadaqaGaryaPage() {
     nameAr,
     messageEn,
     messageAr,
+    indexable,
     isSubmitting,
     setNameEn,
     setNameAr,
     setMessageEn,
     setMessageAr,
+    setIndexable,
     handleSubmit,
     validateForm,
   } = useSadaqaGaryaForm();
@@ -123,6 +125,23 @@ export default function SadaqaGaryaPage() {
               messageEnLabel={t("sadaqa.form.messageEnLabel")}
               messageArLabel={t("sadaqa.form.messageArLabel")}
             />
+
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border/60 bg-background/50 p-4">
+              <input
+                type="checkbox"
+                checked={indexable}
+                onChange={(event) => setIndexable(event.target.checked)}
+                className="mt-1 h-4 w-4 accent-primary"
+              />
+              <span className="space-y-1">
+                <span className="block text-sm font-semibold text-foreground">
+                  {t("sadaqa.form.indexableLabel")}
+                </span>
+                <span className="block text-xs leading-relaxed text-muted-foreground">
+                  {t("sadaqa.form.indexableHint")}
+                </span>
+              </span>
+            </label>
 
             <SadaqaSubmitSection
               mounted={mounted}

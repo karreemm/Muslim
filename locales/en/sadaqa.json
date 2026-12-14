@@ -18,7 +18,9 @@
     "messagePlaceholder": "Write a message from the heart...",
     "namePlaceholder": "Mohamed Ahmed",
     "nameRequired": "Please fill both name fields to continue",
-    "subtitle": "Create a memorial page"
+    "subtitle": "Create a memorial page",
+    "indexableLabel": "Allow search engines to index this page",
+    "indexableHint": "Off by default. Leave unchecked to keep this memorial page out of search results."
   },
   "update": {
     "title": "Coming Soon",

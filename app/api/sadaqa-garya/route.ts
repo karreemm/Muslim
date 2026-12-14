@@ -62,6 +62,7 @@ export async function POST(req: Request) {
       messageEn: body?.messageEn,
       messageAr: body?.messageAr,
       slug: body?.slug,
+      indexable: body?.indexable === true,
     });
 
     const tokens = readDeleteTokenMapFromRequest(req);

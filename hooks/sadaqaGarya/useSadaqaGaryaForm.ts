@@ -24,6 +24,7 @@ export default function useSadaqaGaryaForm() {
     "هذه صفحة صدقة جارية للمتوفى. نسأل الله أن يرفع درجته في الجنة ويجعل قبره روضة من رياض الجنة. آمين.",
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [indexable, setIndexable] = useState(false);
 
   const validateForm = () => {
     return nameEn.trim() !== "" && nameAr.trim() !== "";
@@ -53,6 +54,7 @@ export default function useSadaqaGaryaForm() {
           messageEn,
           messageAr,
           slug: uniqueSlug,
+          indexable,
         }),
       });
 
@@ -91,6 +93,7 @@ export default function useSadaqaGaryaForm() {
       "هذه صفحة صدقة جارية للمتوفى. نسأل الله أن يرفع درجته في الجنة ويجعل قبره روضة من رياض الجنة. آمين.",
     );
     setIsSubmitting(false);
+    setIndexable(false);
   };
 
   return {
@@ -98,12 +101,14 @@ export default function useSadaqaGaryaForm() {
     nameAr,
     messageEn,
     messageAr,
+    indexable,
     isSubmitting,
 
     setNameEn,
     setNameAr,
     setMessageEn,
     setMessageAr,
+    setIndexable,
     handleSubmit,
     validateForm,
     resetForm,

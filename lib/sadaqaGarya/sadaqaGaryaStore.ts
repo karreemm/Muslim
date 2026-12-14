@@ -8,6 +8,7 @@ interface CreateDeceasedInput {
   messageEn?: string;
   messageAr?: string;
   slug?: string;
+  indexable?: boolean;
 }
 
 function normalizeText(value: unknown): string {
@@ -33,6 +34,7 @@ interface SupabaseRecord {
   message_ar: string;
   created_at: string;
   delete_token_hash?: string | null;
+  indexable?: boolean | null;
 }
 
 export interface CreateSadaqaRecordResult {
@@ -51,6 +53,7 @@ function mapSupabaseToApp(record: SupabaseRecord): DeceasedPerson {
     messageEn: record.message_en,
     messageAr: record.message_ar,
     createdAt: record.created_at,
+    indexable: record.indexable === true,
   };
 }
 
@@ -67,6 +70,7 @@ function mapAppToSupabase(
     message_ar: record.messageAr,
     created_at: record.createdAt,
     delete_token_hash: deleteTokenHash,
+    indexable: record.indexable === true,
   };
 }
 
@@ -194,6 +198,7 @@ async function createSadaqaRecordInSupabase(
     messageAr,
     slug,
     createdAt,
+    indexable: input.indexable === true,
   };
 
   const deleteToken = generateDeleteToken();

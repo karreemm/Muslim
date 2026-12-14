@@ -6,4 +6,5 @@ export interface DeceasedPerson {
   messageEn: string;
   messageAr: string;
   createdAt: string;
+  indexable: boolean;
 }

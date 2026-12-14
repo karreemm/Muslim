@@ -22,6 +22,7 @@ export async function generateMetadata({
     title: translate(locale, "seo.sadaqaMemorial.title", { name }),
     description: translate(locale, "seo.sadaqaMemorial.description", { name }),
     path: `/sadaqa-garya/${slug}`,
+    noIndex: !record.indexable,
   });
 }
 
