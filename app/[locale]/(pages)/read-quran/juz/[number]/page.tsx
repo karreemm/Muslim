@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { QuranTextContent } from "@/components/seo/QuranTextContent";
 import { isLocale } from "@/lib/i18n";
@@ -17,35 +18,34 @@ export default async function Page({
   params: Promise<{ locale: string; number: string }>;
 }) {
   const { locale, number } = await params;
+  if (!isLocale(locale)) notFound();
   const juzNumber = Number(number);
+  if (!Number.isInteger(juzNumber) || juzNumber < 1 || juzNumber > 30) {
+    notFound();
+  }
 
   return (
     <>
-      {isLocale(locale) && juzNumber >= 1 && juzNumber <= 30 ? (
-        <BreadcrumbJsonLd
-          items={[
-            {
-              name: locale === "ar" ? "الرئيسية" : "Home",
-              url: localizedUrl(locale, "/"),
-            },
-            {
-              name: locale === "ar" ? "قراءة القرآن" : "Read Quran",
-              url: localizedUrl(locale, "/read-quran"),
-            },
-            {
-              name:
-                locale === "ar" ? `الجزء ${juzNumber}` : `Juz ${juzNumber}`,
-              url: localizedUrl(locale, `/read-quran/juz/${juzNumber}`),
-            },
-          ]}
-        />
-      ) : null}
+      <BreadcrumbJsonLd
+        items={[
+          {
+            name: locale === "ar" ? "الرئيسية" : "Home",
+            url: localizedUrl(locale, "/"),
+          },
+          {
+            name: locale === "ar" ? "قراءة القرآن" : "Read Quran",
+            url: localizedUrl(locale, "/read-quran"),
+          },
+          {
+            name: locale === "ar" ? `الجزء ${juzNumber}` : `Juz ${juzNumber}`,
+            url: localizedUrl(locale, `/read-quran/juz/${juzNumber}`),
+          },
+        ]}
+      />
       <Suspense fallback={<div className="min-h-[50vh]" />}>
         <JuzClient />
       </Suspense>
-      {isLocale(locale) && juzNumber >= 1 && juzNumber <= 30 ? (
-        <QuranTextContent locale={locale} juzNumber={juzNumber} />
-      ) : null}
+      <QuranTextContent locale={locale} juzNumber={juzNumber} />
     </>
   );
 }

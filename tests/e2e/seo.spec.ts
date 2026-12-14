@@ -13,118 +13,123 @@ const cases = [
     lang: "ar",
     dir: "rtl",
   },
-  { path: "/en/read-quran", title: /Read Quran \| Muslim/, lang: "en", dir: "ltr" },
+  {
+    path: "/en/read-quran",
+    title: /Read Quran Online by Surah or Juz with Tafsir \| Muslim/,
+    lang: "en",
+    dir: "ltr",
+  },
   {
     path: "/ar/read-quran",
-    title: /قراءة القرآن \| مسلم/,
+    title: /القرآن الكريم مكتوب كاملاً بالرسم العثماني \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/read-quran/surah/1",
-    title: /Surah Al-Fatiha \| Muslim/,
+    title: /Surah Al-Fatiha: Read & Listen with Tafsir \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/read-quran/surah/1",
-    title: /سورة الفاتحة \| مسلم/,
+    title: /سورة الفاتحة مكتوبة كاملة مع التفسير والاستماع \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/read-quran/juz/1",
-    title: /Juz 1 \| Muslim/,
+    title: /Juz 1 of the Quran: Read & Listen \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/read-quran/juz/1",
-    title: /الجزء 1 \| مسلم/,
+    title: /الجزء ١ من القرآن الكريم: قراءة واستماع \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/read-hadith/book/sahih-bukhari",
-    title: /Sahih Bukhari \| Muslim/,
+    title: /Sahih Bukhari: Read Hadith Online by Chapter \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/read-hadith/book/sahih-bukhari",
-    title: /صحيح البخاري \| مسلم/,
+    title: /صحيح البخاري: قراءة الأحاديث حسب الأبواب \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/read-hadith/book/sahih-bukhari/chapter/1",
-    title: /Sahih Bukhari - Chapter 1 \| Muslim/,
+    title: /Sahih Bukhari, Chapter 1: Hadiths \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/read-hadith/book/sahih-bukhari/chapter/1",
-    title: /صحيح البخاري - الباب 1 \| مسلم/,
+    title: /صحيح البخاري - أحاديث الباب 1 \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/listen-quran/reciter/ar.alafasy",
-    title: /Listen to Mishary Alafasy \| Muslim/,
+    title: /Mishary .* Quran Recitation \(Hafs .*Murattal\) \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/listen-quran/reciter/ar.alafasy",
-    title: /الاستماع إلى مشاري العفاسي \| مسلم/,
+    title: /القرآن الكريم بصوت .* \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/azkar/category/morning_azkar",
-    title: /Morning Azkar \| Muslim/,
+    title: /Morning Azkar: Read with Counter \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/azkar/category/morning_azkar",
-    title: /أذكار الصباح \| مسلم/,
+    title: /أذكار الصباح مكتوبة مع العدّاد \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/prayer-times",
-    title: /Prayer Times \| Muslim/,
+    title: /Prayer Times Today: Egypt & Your Location \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/prayer-times",
-    title: /مواقيت الصلاة \| مسلم/,
+    title: /مواقيت الصلاة اليوم في مصر وحسب موقعك \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/qibla",
-    title: /Qibla Direction \| Muslim/,
+    title: /Qibla Direction Finder: Online Qibla Compass \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/qibla",
-    title: /اتجاه القبلة \| مسلم/,
+    title: /تحديد اتجاه القبلة: بوصلة القبلة أونلاين \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/sadaqa-garya",
-    title: /Sadaqa Jariyah \| Muslim/,
+    title: /Create a Sadaqah Jariyah Page for a Loved One \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/sadaqa-garya",
-    title: /صدقة جارية \| مسلم/,
+    title: /إنشاء صفحة صدقة جارية للمتوفى \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
@@ -220,13 +225,34 @@ test("llms.txt is available and uses the configured site origin", async ({
   expect(text).toContain("/en/recitation");
 });
 
-test("robots.txt and sitemap.xml expose both locales", async ({ request }) => {
+test("search-ayah is indexable, but ?q= results are noindex", async ({
+  request,
+}) => {
+  const base = await request.get("/en/search-ayah");
+  expect(base.ok()).toBeTruthy();
+  const baseHtml = await base.text();
+  expect(baseHtml).not.toContain('content="noindex');
+
+  const result = await request.get("/en/search-ayah?q=mercy");
+  expect(result.ok()).toBeTruthy();
+  const resultHtml = await result.text();
+  expect(resultHtml).toContain('content="noindex');
+});
+
+test("robots.txt allows noindex pages and points to the sitemap", async ({
+  request,
+}) => {
   const robots = await request.get("/robots.txt");
   expect(robots.ok()).toBeTruthy();
   const robotsText = await robots.text();
   expect(robotsText).toContain("Sitemap:");
-  expect(robotsText).toContain("/*/sadaqat");
+  expect(robotsText).toContain("Disallow: /api/");
+  expect(robotsText).not.toContain("/*/sadaqat");
+  expect(robotsText).not.toContain("/*/saved-ayahs");
+  expect(robotsText).not.toContain("/*/favourites");
+});
 
+test("sitemap.xml exposes both locales", async ({ request }) => {
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.ok()).toBeTruthy();
   const sitemapIndex = await sitemap.text();

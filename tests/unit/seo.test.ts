@@ -188,15 +188,13 @@ describe("site URL helper", () => {
 });
 
 describe("robots", () => {
-  it("points to the sitemap and blocks private/API routes in every locale", () => {
+  it("points to the sitemap and only blocks API routes", () => {
     const result = robots();
     const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
 
     expect(result.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
-    expect(rules[0].disallow).toEqual(
-      expect.arrayContaining(["/api/", "/*/sadaqat", "/*/saved-ayahs", "/*/favourites"]),
-    );
-    expect(rules[0].disallow).toContain("/*/recitation/history");
+    expect(rules[0].disallow).toEqual(["/api/"]);
+    expect(rules[0].disallow).not.toContain("/*/sadaqat");
     expect(rules[0].disallow).not.toContain("/*/recitation");
   });
 });

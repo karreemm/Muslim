@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { AzkarCategories } from "@/constants/azkarData";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { createMetadata, localizedUrl } from "@/lib/seo";
@@ -13,9 +14,8 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const category = AzkarCategories.find((item) => item.id === id);
-  const name =
-    (locale === "ar" ? category?.ar : category?.en) ??
-    (locale === "ar" ? "الأذكار" : "Azkar");
+  if (!category) notFound();
+  const name = locale === "ar" ? category.ar : category.en;
 
   return createMetadata({
     locale,
@@ -36,9 +36,8 @@ export default async function Layout({
   if (!isLocale(locale)) return children;
 
   const category = AzkarCategories.find((item) => item.id === id);
-  const name =
-    (locale === "ar" ? category?.ar : category?.en) ??
-    (locale === "ar" ? "الأذكار" : "Azkar");
+  if (!category) notFound();
+  const name = locale === "ar" ? category.ar : category.en;
 
   return (
     <>

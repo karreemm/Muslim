@@ -1,0 +1,1860 @@
+{
+  "source": "hadithapi.com",
+  "generatedAt": "2026-12-14",
+  "books": {
+    "sahih-bukhari": [
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "Revelation",
+        "chapterArabic": "كتاب بدء الوحى"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "Belief",
+        "chapterArabic": "كتاب الإيمان"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "Knowledge",
+        "chapterArabic": "كتاب العلم"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "Ablutions (Wudu')",
+        "chapterArabic": "كتاب الوضوء"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "Bathing (Ghusl)",
+        "chapterArabic": "كتاب الغسل"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "Menstrual Periods",
+        "chapterArabic": "كتاب الحيض"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "Rubbing hands and feet with dust (Tayammum)",
+        "chapterArabic": "كتاب التيمم"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "Prayers (Salat)",
+        "chapterArabic": "كتاب الصلاة"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "Times of the Prayers",
+        "chapterArabic": "كتاب مواقيت الصلاة"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "Call to Prayers (Adhaan)",
+        "chapterArabic": "كتاب الأذان"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "Call to Prayers (Adhaan) (Sufa-Tu-Salat)",
+        "chapterArabic": "كتاب الأذان (صفة الصلوة)"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "Friday Prayer",
+        "chapterArabic": "كتاب الجمعة"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "Fear Prayer",
+        "chapterArabic": "كتاب صلاة الخوف"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "The Two Festivals (Eids)",
+        "chapterArabic": "كتاب العيدين"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "Witr Prayer",
+        "chapterArabic": "كتاب الوتر"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "Invoking Allah for Rain (Istisqaa)",
+        "chapterArabic": "كتاب الاستسقاء"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "Eclipses",
+        "chapterArabic": "كتاب الكسوف"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "Prostration During Recital of Qur'an",
+        "chapterArabic": "كتاب سجود القرآن"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "Shortening the Prayers (At-Taqseer)",
+        "chapterArabic": "كتاب تقصير الصلاة"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "Prayer at Night (Tahajjud)",
+        "chapterArabic": "كتاب التهجد"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "Virtues of Prayer at Masjid Makkah and Madinah",
+        "chapterArabic": "كتاب فضل الصلاة"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "Actions while Praying",
+        "chapterArabic": "كتاب العمل في الصلاة"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "Forgetfulness in Prayer",
+        "chapterArabic": "كتاب السهو"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "Funerals (Al-Janaa'iz)",
+        "chapterArabic": "كتاب الجنائز"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "Obligatory Charity Tax (Zakat)",
+        "chapterArabic": "كتاب الزكاة"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "Hajj (Pilgrimage)",
+        "chapterArabic": "كتاب الحج"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "`Umrah (Minor pilgrimage)",
+        "chapterArabic": "كتاب العمرة"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "Pilgrims Prevented from Completing the Pilgrimage",
+        "chapterArabic": "كتاب المحصر"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "Penalty of Hunting while on Pilgrimage",
+        "chapterArabic": "كتاب جزاء الصيد"
+      },
+      {
+        "chapterNumber": "30",
+        "chapterEnglish": "Virtues of Madinah",
+        "chapterArabic": "كتاب فضائل المدينة"
+      },
+      {
+        "chapterNumber": "31",
+        "chapterEnglish": "Fasting",
+        "chapterArabic": "كتاب الصوم"
+      },
+      {
+        "chapterNumber": "32",
+        "chapterEnglish": "Praying at Night in Ramadaan (Taraweeh)",
+        "chapterArabic": "كتاب صلاة التراويح"
+      },
+      {
+        "chapterNumber": "33",
+        "chapterEnglish": "Virtues of the Night of Qadr",
+        "chapterArabic": "كتاب فضل ليلة القدر"
+      },
+      {
+        "chapterNumber": "34",
+        "chapterEnglish": "Retiring to a Mosque for Remembrance of Allah (I'tikaf)",
+        "chapterArabic": "كتاب الاعتكاف"
+      },
+      {
+        "chapterNumber": "35",
+        "chapterEnglish": "Sales and Trade",
+        "chapterArabic": "كتاب البيوع"
+      },
+      {
+        "chapterNumber": "36",
+        "chapterEnglish": "Sales in which a Price is paid for Goods to be Delivered Later (As-Salam)",
+        "chapterArabic": "كتاب السلم"
+      },
+      {
+        "chapterNumber": "37",
+        "chapterEnglish": "Shuf'a",
+        "chapterArabic": "كتاب الشفعة"
+      },
+      {
+        "chapterNumber": "38",
+        "chapterEnglish": "Hiring",
+        "chapterArabic": "كتاب الإجارة"
+      },
+      {
+        "chapterNumber": "39",
+        "chapterEnglish": "Transferance of a Debt from One Person to Another (Al-Hawaala)",
+        "chapterArabic": "كتاب الحوالات"
+      },
+      {
+        "chapterNumber": "40",
+        "chapterEnglish": "Kafalah",
+        "chapterArabic": "كتاب الكفالة"
+      },
+      {
+        "chapterNumber": "41",
+        "chapterEnglish": "Representation, Authorization, Business by Proxy",
+        "chapterArabic": "كتاب الوكالة"
+      },
+      {
+        "chapterNumber": "42",
+        "chapterEnglish": "Agriculture",
+        "chapterArabic": "كتاب المزارعة"
+      },
+      {
+        "chapterNumber": "43",
+        "chapterEnglish": "Distribution of Water",
+        "chapterArabic": "كتاب المساقاة"
+      },
+      {
+        "chapterNumber": "44",
+        "chapterEnglish": "Loans, Payment of Loans, Freezing of Property, Bankruptcy",
+        "chapterArabic": "كتاب الاستقراض"
+      },
+      {
+        "chapterNumber": "45",
+        "chapterEnglish": "Khusoomaat",
+        "chapterArabic": "كتاب الخصومات"
+      },
+      {
+        "chapterNumber": "46",
+        "chapterEnglish": "Lost Things Picked up by Someone (Luqatah)",
+        "chapterArabic": "كتاب اللقطة"
+      },
+      {
+        "chapterNumber": "47",
+        "chapterEnglish": "Oppressions",
+        "chapterArabic": "کتاب المظالم والغصب"
+      },
+      {
+        "chapterNumber": "48",
+        "chapterEnglish": "Partnership",
+        "chapterArabic": "كتاب الشركة"
+      },
+      {
+        "chapterNumber": "49",
+        "chapterEnglish": "Mortgaging",
+        "chapterArabic": "كتاب الرهن"
+      },
+      {
+        "chapterNumber": "50",
+        "chapterEnglish": "Manumission of Slaves",
+        "chapterArabic": "كتاب العتق"
+      },
+      {
+        "chapterNumber": "51",
+        "chapterEnglish": "Makaatib",
+        "chapterArabic": "كتاب المكاتب"
+      },
+      {
+        "chapterNumber": "52",
+        "chapterEnglish": "Gifts",
+        "chapterArabic": "كتاب الهبة"
+      },
+      {
+        "chapterNumber": "53",
+        "chapterEnglish": "Witnesses",
+        "chapterArabic": "كتاب الشهادات"
+      },
+      {
+        "chapterNumber": "54",
+        "chapterEnglish": "Peacemaking",
+        "chapterArabic": "كتاب الصلح"
+      },
+      {
+        "chapterNumber": "55",
+        "chapterEnglish": "Conditions",
+        "chapterArabic": "كتاب الشروط"
+      },
+      {
+        "chapterNumber": "56",
+        "chapterEnglish": "Wills and Testaments (Wasaayaa)",
+        "chapterArabic": "كتاب الوصايا"
+      },
+      {
+        "chapterNumber": "57",
+        "chapterEnglish": "Fighting for the Cause of Allah (Jihaad)",
+        "chapterArabic": "كتاب الجهاد والسير"
+      },
+      {
+        "chapterNumber": "58",
+        "chapterEnglish": "One-fifth of Booty to the Cause of Allah (Khumus)",
+        "chapterArabic": "كتاب فرض الخمس"
+      },
+      {
+        "chapterNumber": "59",
+        "chapterEnglish": "Jizyah and Mawaada'ah",
+        "chapterArabic": "كتاب کتاب الجزیہ والموادعہ"
+      },
+      {
+        "chapterNumber": "60",
+        "chapterEnglish": "Beginning of Creation",
+        "chapterArabic": "كتاب بدء الخلق"
+      },
+      {
+        "chapterNumber": "61",
+        "chapterEnglish": "Prophets",
+        "chapterArabic": "كتاب أحاديث الأنبياء"
+      },
+      {
+        "chapterNumber": "62",
+        "chapterEnglish": "Virtues and Merits of the Prophet (PBUH) and his Companions",
+        "chapterArabic": "كتاب المناقب"
+      },
+      {
+        "chapterNumber": "63",
+        "chapterEnglish": "Companions of the Prophet",
+        "chapterArabic": "كتاب فضائل الصحابة"
+      },
+      {
+        "chapterNumber": "64",
+        "chapterEnglish": "Merits of the Helpers in Madinah (Ansaar)",
+        "chapterArabic": "كتاب مناقب الأنصار"
+      },
+      {
+        "chapterNumber": "65",
+        "chapterEnglish": "Military Expeditions led by the Prophet (PBUH) (Al-Maghaazi)",
+        "chapterArabic": "كتاب المغازي"
+      },
+      {
+        "chapterNumber": "66",
+        "chapterEnglish": "Prophetic Commentary on the Qur'an (Tafseer of the Prophet (PBUH))",
+        "chapterArabic": "كتاب التفسير"
+      },
+      {
+        "chapterNumber": "67",
+        "chapterEnglish": "Virtues of the Qur'an",
+        "chapterArabic": "كتاب فضائل القرآن"
+      },
+      {
+        "chapterNumber": "68",
+        "chapterEnglish": "Wedlock, Marriage (Nikaah)",
+        "chapterArabic": "كتاب النكاح"
+      },
+      {
+        "chapterNumber": "69",
+        "chapterEnglish": "Divorce",
+        "chapterArabic": "كتاب الطلاق"
+      },
+      {
+        "chapterNumber": "70",
+        "chapterEnglish": "Supporting the Family",
+        "chapterArabic": "كتاب النفقات"
+      },
+      {
+        "chapterNumber": "71",
+        "chapterEnglish": "Food, Meals",
+        "chapterArabic": "كتاب الأطعمة"
+      },
+      {
+        "chapterNumber": "72",
+        "chapterEnglish": "Sacrifice on Occasion of Birth (`Aqiqa)",
+        "chapterArabic": "كتاب العقيقة"
+      },
+      {
+        "chapterNumber": "73",
+        "chapterEnglish": "Hunting, Slaughtering",
+        "chapterArabic": "كتاب الذبائح والصيد"
+      },
+      {
+        "chapterNumber": "74",
+        "chapterEnglish": "Al-Adha Festival Sacrifice (Adaahi)",
+        "chapterArabic": "كتاب الأضاحي"
+      },
+      {
+        "chapterNumber": "75",
+        "chapterEnglish": "Drinks",
+        "chapterArabic": "كتاب الأشربة"
+      },
+      {
+        "chapterNumber": "76",
+        "chapterEnglish": "Patients",
+        "chapterArabic": "كتاب المرضى"
+      },
+      {
+        "chapterNumber": "77",
+        "chapterEnglish": "Medicine",
+        "chapterArabic": "كتاب الطب"
+      },
+      {
+        "chapterNumber": "78",
+        "chapterEnglish": "Dress",
+        "chapterArabic": "كتاب اللباس"
+      },
+      {
+        "chapterNumber": "79",
+        "chapterEnglish": "Good Manners and Form (Al-Adab)",
+        "chapterArabic": "كتاب الأدب"
+      },
+      {
+        "chapterNumber": "80",
+        "chapterEnglish": "Asking Permission",
+        "chapterArabic": "كتاب الاستئذان"
+      },
+      {
+        "chapterNumber": "81",
+        "chapterEnglish": "Invocations",
+        "chapterArabic": "كتاب الدعوات"
+      },
+      {
+        "chapterNumber": "82",
+        "chapterEnglish": "To make the Heart Tender (Ar-Riqaq)",
+        "chapterArabic": "كتاب الرقاق"
+      },
+      {
+        "chapterNumber": "83",
+        "chapterEnglish": "Divine Will (Al-Qadar)",
+        "chapterArabic": "كتاب القدر"
+      },
+      {
+        "chapterNumber": "84",
+        "chapterEnglish": "Oaths and Vows",
+        "chapterArabic": "كتاب الأيمان والنذور"
+      },
+      {
+        "chapterNumber": "85",
+        "chapterEnglish": "Expiation for Unfulfilled Oaths",
+        "chapterArabic": "كتاب كفارات الأيمان"
+      },
+      {
+        "chapterNumber": "86",
+        "chapterEnglish": "Laws of Inheritance (Al-Faraa'id)",
+        "chapterArabic": "كتاب الفرائض"
+      },
+      {
+        "chapterNumber": "87",
+        "chapterEnglish": "Limits and Punishments set by Allah (Hudood)",
+        "chapterArabic": "كتاب الحدود"
+      },
+      {
+        "chapterNumber": "88",
+        "chapterEnglish": "Al-Maharbeen",
+        "chapterArabic": "كتاب المحاربين"
+      },
+      {
+        "chapterNumber": "89",
+        "chapterEnglish": "Blood Money (Ad-Diyat)",
+        "chapterArabic": "كتاب الديات"
+      },
+      {
+        "chapterNumber": "90",
+        "chapterEnglish": "Apostates",
+        "chapterArabic": "كتاب استتابة المرتدين"
+      },
+      {
+        "chapterNumber": "91",
+        "chapterEnglish": "(Statements made under) Coercion",
+        "chapterArabic": "كتاب الإكراه"
+      },
+      {
+        "chapterNumber": "92",
+        "chapterEnglish": "Tricks",
+        "chapterArabic": "كتاب الحيل"
+      },
+      {
+        "chapterNumber": "93",
+        "chapterEnglish": "Interpretation of Dreams",
+        "chapterArabic": "كتاب التعبير"
+      },
+      {
+        "chapterNumber": "94",
+        "chapterEnglish": "Afflictions and the End of the World",
+        "chapterArabic": "كتاب الفتن"
+      },
+      {
+        "chapterNumber": "95",
+        "chapterEnglish": "Judgments (Ahkaam)",
+        "chapterArabic": "كتاب الأحكام"
+      },
+      {
+        "chapterNumber": "96",
+        "chapterEnglish": "Wishes",
+        "chapterArabic": "كتاب التمني"
+      },
+      {
+        "chapterNumber": "97",
+        "chapterEnglish": "Accepting Information Given by a Truthful Person",
+        "chapterArabic": "كتاب أخبار الآحاد"
+      },
+      {
+        "chapterNumber": "98",
+        "chapterEnglish": "Holding Fast to the Qur'an and Sunnah",
+        "chapterArabic": "كتاب الاعتصام بال والسنة"
+      },
+      {
+        "chapterNumber": "99",
+        "chapterEnglish": "Oneness, Uniqueness of Allah (Tawheed)",
+        "chapterArabic": "كتاب التوحيد"
+      }
+    ],
+    "sahih-muslim": [
+      {
+        "chapterNumber": "0",
+        "chapterEnglish": "Introduction",
+        "chapterArabic": "كتاب مُقَدِّمَةٌ"
+      },
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "The Book of Faith",
+        "chapterArabic": "كتاب الْإِيمَانِ"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "The Book of Purification",
+        "chapterArabic": "كتاب الطَّهَارَةِ"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "The Book of Menstruation",
+        "chapterArabic": "كتاب الْحَيْضِ"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "The Book of Prayers",
+        "chapterArabic": "كتاب الصَّلَاةِ"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "The Book of Mosques and Places of Prayer",
+        "chapterArabic": "كتاب الْمَسَاجِدِ وَمَوَاضِعِ الصَّلَاة"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "The Book of Prayer - Travellers",
+        "chapterArabic": "كتاب صَلَاةِ الْمُسَافِرِينَ وَقَصْرِهَا"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "The Book Of the Merit Of The Holy Quran",
+        "chapterArabic": "کتاب فَضَائِلِ الْقُرْآنِ وَمَا يَتَعَلَّقُ بِهِ"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "The Book of Prayer - Friday",
+        "chapterArabic": "كتاب الْجُمُعَةِ"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "The Book of Prayer - Two Eids",
+        "chapterArabic": "كتاب صَلَاةِ الْعِيدَيْنِ"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "The Book of Prayer - Rain",
+        "chapterArabic": "كتاب صَلَاةِ الِاسْتِسْقَاءِ"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "The Book of Prayer - Eclipses",
+        "chapterArabic": "كتاب الْكُسُوفِ"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "The Book of Prayer - Funerals",
+        "chapterArabic": "كتاب الْجَنَائِزِ"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "The Book of Zakat",
+        "chapterArabic": "كتاب الزَّكَاةِ"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "The Book of Fasting",
+        "chapterArabic": "كتاب الصِّيَامِ"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "The Book of I'tikaaf",
+        "chapterArabic": "كتاب الِاعْتِكَافِ"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "The Book of Pilgrimage",
+        "chapterArabic": "كتاب الْحَجِّ"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "The Book of Marriage",
+        "chapterArabic": "كتاب النِّكَاحِ"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "The Book of Suckling",
+        "chapterArabic": "كتاب الرِّضَاعِ"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "The Book of Divorce",
+        "chapterArabic": "كتاب الطَّلَاقِ"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "The Book of Invoking Curses",
+        "chapterArabic": "كتاب اللِّعَانِ"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "The Book of Emancipating Slaves",
+        "chapterArabic": "كتاب الْعِتْقِ"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "The Book of Transactions",
+        "chapterArabic": "كتاب الْبُيُوعِ"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "The Book Of Musaqah",
+        "chapterArabic": "كتاب الْمُسَاقَاةِ"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "The Book Of The Rules Of Inheritance",
+        "chapterArabic": "كتاب الْفَرَائِضِ"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "The Book Of Gifts",
+        "chapterArabic": "كتاب الْهِبَاتِ"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "The Book Of Wills",
+        "chapterArabic": "كتاب الْوَصِيَّةِ"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "The Book Of Vows",
+        "chapterArabic": "كتاب النَّذْرِ"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "The Book Of Oaths",
+        "chapterArabic": "كتاب الْأَيْمَانِ"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "The Book of Oaths, Muharibin, Qasas (Retaliation), and Diyat (Blood Money)",
+        "chapterArabic": "كتاب الْقَسَامَةِ وَالْمُحَارِبِينَ وَالْقِصَاصِ وَالدِّيَاتِ"
+      },
+      {
+        "chapterNumber": "30",
+        "chapterEnglish": "The Book Of Legal Punishments",
+        "chapterArabic": "كتاب الْحُدُودِ"
+      },
+      {
+        "chapterNumber": "31",
+        "chapterEnglish": "The Book Of Judicial Decisions",
+        "chapterArabic": "كتاب الْأَقْضِيَةِ"
+      },
+      {
+        "chapterNumber": "32",
+        "chapterEnglish": "The Book Of Lost Property",
+        "chapterArabic": "كتاب اللُّقَطَةِ"
+      },
+      {
+        "chapterNumber": "33",
+        "chapterEnglish": "The Book Of Jihad And Expeditions",
+        "chapterArabic": "كتاب الْجِهَادِ وَالسِّيَرِ"
+      },
+      {
+        "chapterNumber": "34",
+        "chapterEnglish": "The Book of Government",
+        "chapterArabic": "كتاب الْإِمَارَةِ"
+      },
+      {
+        "chapterNumber": "35",
+        "chapterEnglish": "The Book of Hunting , Slaughter and what may be Eaten",
+        "chapterArabic": "كتاب الصَّيْدِ وَالذَّبَائِحِ وَمَا يُؤْكَلُ مِنْ الْحَيَوَانِ"
+      },
+      {
+        "chapterNumber": "36",
+        "chapterEnglish": "The Book of Sacrifices",
+        "chapterArabic": "كتاب الْأَضَاحِيِّ"
+      },
+      {
+        "chapterNumber": "37",
+        "chapterEnglish": "The Book of Drink",
+        "chapterArabic": "كتاب الْأَشْرِبَةِ"
+      },
+      {
+        "chapterNumber": "38",
+        "chapterEnglish": "The Book of Clothes and Adornment",
+        "chapterArabic": "كتاب اللِّبَاسِ وَالزِّينَةِ"
+      },
+      {
+        "chapterNumber": "39",
+        "chapterEnglish": "The Book of Manners and Etiquette",
+        "chapterArabic": "كتاب الْآدَابِ"
+      },
+      {
+        "chapterNumber": "40",
+        "chapterEnglish": "The Book of Greetings",
+        "chapterArabic": "كتاب السَّلَامِ"
+      },
+      {
+        "chapterNumber": "41",
+        "chapterEnglish": "The Book Concerning the use of Correct Words",
+        "chapterArabic": "كتاب الْأَلْفَاظِ مِنْ الْأَدَبِ وَغَيْرِهَا"
+      },
+      {
+        "chapterNumber": "42",
+        "chapterEnglish": "The Book of Poetry",
+        "chapterArabic": "كتاب الشِّعْرِ"
+      },
+      {
+        "chapterNumber": "43",
+        "chapterEnglish": "The Book of Dreams",
+        "chapterArabic": "كتاب الرُّؤْيَا"
+      },
+      {
+        "chapterNumber": "44",
+        "chapterEnglish": "The Book of Virtues",
+        "chapterArabic": "كتاب الْفَضَائِلِ"
+      },
+      {
+        "chapterNumber": "45",
+        "chapterEnglish": "The Book of the Merits of the Companions",
+        "chapterArabic": "كتاب فَضَائِلِ الصَّحَابَةِ"
+      },
+      {
+        "chapterNumber": "46",
+        "chapterEnglish": "The Book of Virtue, Enjoining Good Manners, and Joining of the Ties of Kinship",
+        "chapterArabic": "كتاب الْبِرِّ وَالصِّلَةِ وَالْآدَابِ"
+      },
+      {
+        "chapterNumber": "47",
+        "chapterEnglish": "The Book of Destiny",
+        "chapterArabic": "كتاب الْقَدَرِ"
+      },
+      {
+        "chapterNumber": "48",
+        "chapterEnglish": "The Book of Knowledge",
+        "chapterArabic": "كتاب الْعِلْمِ"
+      },
+      {
+        "chapterNumber": "49",
+        "chapterEnglish": "The Book Pertaining to the Remembrance of Allah, Supplication, Repentance and Seeking Forgiveness",
+        "chapterArabic": "كتاب الذِّكْرِ وَالدُّعَاءِ وَالتَّوْبَةِ وَالِاسْتِغْفَارِ"
+      },
+      {
+        "chapterNumber": "50",
+        "chapterEnglish": "The Book of Repentance",
+        "chapterArabic": "كتاب التَّوْبَةِ"
+      },
+      {
+        "chapterNumber": "51",
+        "chapterEnglish": "Characteristics of The Hypocrites And Rulings Concerning Them",
+        "chapterArabic": "كتاب صِفَاتِ الْمُنَافِقِينَ وَأَحْكَامِهِمْ"
+      },
+      {
+        "chapterNumber": "52",
+        "chapterEnglish": "The Book of Paradise, its Description, its Bounties and its Inhabitants",
+        "chapterArabic": "كتاب الْجَنَّةِ وَصِفَةِ نَعِيمِهَا وَأَهْلِهَا"
+      },
+      {
+        "chapterNumber": "53",
+        "chapterEnglish": "The Book of Tribulations and Portents of the Last Hour",
+        "chapterArabic": "كتاب الْفِتَنِ وَأَشْرَاطِ السَّاعَةِ"
+      },
+      {
+        "chapterNumber": "54",
+        "chapterEnglish": "The Book of Zuhd and Softening of Hearts",
+        "chapterArabic": "كتاب الزُّهْدِ وَالرَّقَائِقِ"
+      },
+      {
+        "chapterNumber": "55",
+        "chapterEnglish": "The Book of Commentary on the Qur'an",
+        "chapterArabic": "كتاب التَّفْسِيرِ"
+      }
+    ],
+    "al-tirmidhi": [
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "The Book on Purification",
+        "chapterArabic": "كتاب الطهارة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "The Book on Salat (Prayer)",
+        "chapterArabic": "كتاب الصلاة"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "The Book on Rulings and issues related to forgetfulness in prayer",
+        "chapterArabic": "كتاب أحكام ومسائل النسيان في الصلاة"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "The Book on Al-Witr",
+        "chapterArabic": "أَبْوَابُ الْوِتْرِ"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "The Book on the Day of Friday",
+        "chapterArabic": "كِتَاب الْجُمُعَةِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "The Book on the Two Eids",
+        "chapterArabic": "أَبْوَابُ الْعِيدَيْنِ عَنْ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "The Book on Traveling",
+        "chapterArabic": "أَبْوَابُ السَّفَرِ"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "The Book on Zakat",
+        "chapterArabic": "كتاب الزكاة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "The Book on Fasting",
+        "chapterArabic": "كتاب الصوم عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "The Book on Hajj",
+        "chapterArabic": "كتاب الحج عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "The Book on Jana`iz (Funerals)",
+        "chapterArabic": "كتاب الجنائز عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "The Book on Marriage",
+        "chapterArabic": "كتاب النكاح عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "The Book on Suckling",
+        "chapterArabic": "كتاب الرضاع"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "The Book on Divorce and Li'an",
+        "chapterArabic": "كتاب الطلاق واللعان عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "The Book on Business",
+        "chapterArabic": "كتاب البيوع عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "The Chapters On Judgements From The Messenger of Allah",
+        "chapterArabic": "كتاب الأحكام عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "The Book on Blood Money",
+        "chapterArabic": "كتاب الديات عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "The Book on Legal Punishments (Al-Hudud)",
+        "chapterArabic": "كتاب الحدود عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "The Book on Hunting",
+        "chapterArabic": "كتاب الصيد والذبائح عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "The Book on Sacrifices",
+        "chapterArabic": "كتاب الأضاحى عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "The Book on Vows and Oaths",
+        "chapterArabic": "كتاب النذور والأيمان عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "The Book on Military Expeditions",
+        "chapterArabic": "كتاب السير عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "The Book on Virtues of Jihad",
+        "chapterArabic": "كتاب فضائل الجهاد عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "The Book on Jihad",
+        "chapterArabic": "كتاب الجهاد عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "The Book on Clothing",
+        "chapterArabic": "كتاب اللباس"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "The Book on Food",
+        "chapterArabic": "كتاب الأطعمة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "The Book on Drinks",
+        "chapterArabic": "كتاب الأشربة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "Chapter on Righteousness And Maintaining Good Relations With Relatives",
+        "chapterArabic": "كتاب البر والصلة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "Chapter on Medicine",
+        "chapterArabic": "كتاب الطب عن رسول اللَّهِ صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "30",
+        "chapterEnglish": "Chapter on Inheritance",
+        "chapterArabic": "كتاب الفرائض عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "31",
+        "chapterEnglish": "Chapter on Wasaya (Wills and Testament)",
+        "chapterArabic": "كتاب الوصايا عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "32",
+        "chapterEnglish": "Chapter on Wala' And Gifts",
+        "chapterArabic": "كتاب الولاء والهبة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "33",
+        "chapterEnglish": "Chapter on Al-Qadar",
+        "chapterArabic": "كتاب القدر عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "34",
+        "chapterEnglish": "Chapter on Al-Fitan",
+        "chapterArabic": "كتاب الفتن عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "35",
+        "chapterEnglish": "Chapter on Dreams",
+        "chapterArabic": "كتاب الرؤيا عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "36",
+        "chapterEnglish": "Chapter on Witnesses",
+        "chapterArabic": "كتاب الشهادات عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "37",
+        "chapterEnglish": "Chapter on Zuhd",
+        "chapterArabic": "كتاب الزهد عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "38",
+        "chapterEnglish": "Chapter on the description of the Day of Judgement, Ar-Riqaq, and Al-Wara`",
+        "chapterArabic": "كتاب صفة القيامة والرقائق والورع عن رسول الله صلى الله"
+      },
+      {
+        "chapterNumber": "39",
+        "chapterEnglish": "Chapter on the description of Paradise",
+        "chapterArabic": "كتاب صفة الجنة عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "40",
+        "chapterEnglish": "The Book on the Description of Hellfire",
+        "chapterArabic": "كتاب صفة جهنم عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "41",
+        "chapterEnglish": "The Book on Faith",
+        "chapterArabic": "كتاب الإيمان عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "42",
+        "chapterEnglish": "Chapter on Knowledge",
+        "chapterArabic": "كتاب العلم عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "43",
+        "chapterEnglish": "Chapter on Seeking Permission",
+        "chapterArabic": "كتاب الاستئذان والآداب عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "44",
+        "chapterEnglish": "Chapter on Manners",
+        "chapterArabic": "كتاب الأدب عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "45",
+        "chapterEnglish": "Chapter on Parables",
+        "chapterArabic": "كتاب الأمثال عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "46",
+        "chapterEnglish": "Chapter on The Virtues of the Qur`an",
+        "chapterArabic": "كتاب فضائل القرآن عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "47",
+        "chapterEnglish": "Chapter on Recitation",
+        "chapterArabic": "كتاب القراءات عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "48",
+        "chapterEnglish": "Chapter on Tafsir",
+        "chapterArabic": "كتاب تفسير القرآن عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "49",
+        "chapterEnglish": "Chapter on Supplication",
+        "chapterArabic": "كتاب الدعوات عن رسول الله صلى الله عليه وسلم"
+      },
+      {
+        "chapterNumber": "50",
+        "chapterEnglish": "Chapter on Virtues",
+        "chapterArabic": "كتاب المناقب عن رسول الله صلى الله عليه وسلم"
+      }
+    ],
+    "abu-dawood": [
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "Purification (Kitab Al-Taharah)",
+        "chapterArabic": "كتاب الطهارة"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "Prayer (Kitab Al-Salat)",
+        "chapterArabic": "كتاب الصلاة"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "The Book Of The Prayer For Rain (Kitab al-Istisqa')",
+        "chapterArabic": "كتاب الاستسقاء"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "Prayer (Kitab Al-Salat): Detailed Rules of Law about the Prayer during Journey",
+        "chapterArabic": "كتاب صلاة السفر"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "Prayer (Kitab Al-Salat): Voluntary Prayers",
+        "chapterArabic": "كتاب التطوع"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "Prayer (Kitab Al-Salat): Detailed Injunctions about Ramadan",
+        "chapterArabic": "كتاب شهر رمضان"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "Prayer (Kitab Al-Salat): Prostration while reciting the Qur'an",
+        "chapterArabic": "كتاب سجود القرآن"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "Prayer (Kitab Al-Salat): Detailed Injunctions about Witr",
+        "chapterArabic": "كتاب الوتر"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "Zakat (Kitab Al-Zakat)",
+        "chapterArabic": "كتاب الزكاة"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "The Book of Lost and Found Items",
+        "chapterArabic": "كتاب اللقطة"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "The Rites of Hajj (Kitab Al-Manasik Wa'l-Hajj)",
+        "chapterArabic": "كتاب المناسك"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "Marriage (Kitab Al-Nikah)",
+        "chapterArabic": "كتاب النكاح"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "Divorce (Kitab Al-Talaq)",
+        "chapterArabic": "كتاب الطلاق"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "Fasting (Kitab Al-Siyam)",
+        "chapterArabic": "كتاب الصوم"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "Jihad (Kitab Al-Jihad)",
+        "chapterArabic": "كتاب الجهاد"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "Sacrifice (Kitab Al-Dahaya)",
+        "chapterArabic": "كتاب الضحايا"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "Game (Kitab Al-Said)",
+        "chapterArabic": "كتاب الصيد"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "Wills (Kitab Al-Wasaya)",
+        "chapterArabic": "كتاب الوصايا"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "Shares of Inheritance (Kitab Al-Fara'id)",
+        "chapterArabic": "كتاب الفرائض"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "Tribute, Spoils, and Rulership (Kitab Al-Kharaj, Wal-Fai' Wal-Imarah)",
+        "chapterArabic": "كتاب الخراج والإمارة والفىء"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "Funerals (Kitab Al-Jana'iz)",
+        "chapterArabic": "كتاب الجنائز"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "Oaths and Vows (Kitab Al-Aiman Wa Al-Nudhur)",
+        "chapterArabic": "كتاب الأيمان والنذور"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "Commercial Transactions (Kitab Al-Buyu)",
+        "chapterArabic": "كتاب البيوع"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "Wages (Kitab Al-Ijarah)",
+        "chapterArabic": "كتاب الإجارة"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "The Office of the Judge (Kitab Al-Aqdiyah)",
+        "chapterArabic": "كتاب الأقضية"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "Knowledge (Kitab Al-Ilm)",
+        "chapterArabic": "كتاب العلم"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "Drinks (Kitab Al-Ashribah)",
+        "chapterArabic": "كتاب الأشربة"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "Foods (Kitab Al-At'imah)",
+        "chapterArabic": "كتاب الأطعمة"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "Medicine (Kitab Al-Tibb)",
+        "chapterArabic": "كتاب الطب"
+      },
+      {
+        "chapterNumber": "30",
+        "chapterEnglish": "Divination and Omens (Kitab Al-Kahanah Wa Al-Tatayyur)",
+        "chapterArabic": "كتاب الكهانة و التطير"
+      },
+      {
+        "chapterNumber": "31",
+        "chapterEnglish": "The Book of Manumission of Slaves",
+        "chapterArabic": "كتاب العتق"
+      },
+      {
+        "chapterNumber": "32",
+        "chapterEnglish": "Dialects and Readings of the Qur'an (Kitab Al-Huruf Wa Al-Qira'at)",
+        "chapterArabic": "كتاب الحروف والقراءات"
+      },
+      {
+        "chapterNumber": "33",
+        "chapterEnglish": "Hot Baths (Kitab Al-Hammam)",
+        "chapterArabic": "كتاب الحمَّام"
+      },
+      {
+        "chapterNumber": "34",
+        "chapterEnglish": "Clothing (Kitab Al-Libas)",
+        "chapterArabic": "كتاب اللباس"
+      },
+      {
+        "chapterNumber": "35",
+        "chapterEnglish": "Combing the Hair (Kitab Al-Tarajjul)",
+        "chapterArabic": "كتاب الترجل"
+      },
+      {
+        "chapterNumber": "36",
+        "chapterEnglish": "Signet-Rings (Kitab Al-Khatam)",
+        "chapterArabic": "كتاب الخاتم"
+      },
+      {
+        "chapterNumber": "37",
+        "chapterEnglish": "Trials and Fierce Battles (Kitab Al-Fitan Wa Al-Malahim)",
+        "chapterArabic": "كتاب الفتن والملاحم"
+      },
+      {
+        "chapterNumber": "38",
+        "chapterEnglish": "The Promised Deliverer (Kitab Al-Mahdi)",
+        "chapterArabic": "كتاب المهدى"
+      },
+      {
+        "chapterNumber": "39",
+        "chapterEnglish": "Battles (Kitab Al-Malahim)",
+        "chapterArabic": "كتاب الملاحم"
+      },
+      {
+        "chapterNumber": "40",
+        "chapterEnglish": "Prescribed Punishments (Kitab Al-Hudud)",
+        "chapterArabic": "كتاب الحدود"
+      },
+      {
+        "chapterNumber": "41",
+        "chapterEnglish": "Types of Blood-Wit (Kitab Al-Diyat)",
+        "chapterArabic": "كتاب الديات"
+      },
+      {
+        "chapterNumber": "42",
+        "chapterEnglish": "Model Behavior of the Prophet (Kitab Al-Sunnah)",
+        "chapterArabic": "كتاب السنة"
+      },
+      {
+        "chapterNumber": "43",
+        "chapterEnglish": "General Behavior (Kitab Al-Adab)",
+        "chapterArabic": "كتاب الأدب"
+      }
+    ],
+    "ibn-e-majah": [
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "The Book of the Sunnah",
+        "chapterArabic": "كتاب السنة"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "The Book of Purification and its Sunnah",
+        "chapterArabic": "كتاب الطهارة وسننها"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "The Book of Tayammum (Rubbing Hands And Feet With Dust)",
+        "chapterArabic": "كتاب التيمم"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "The Book of the Prayer",
+        "chapterArabic": "كتاب الصلاة"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "The Book of the Adhan and the Sunnah Regarding It",
+        "chapterArabic": "كتاب الأذان والسنة فيها"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "The Book on the Mosques and the Congregations",
+        "chapterArabic": "كتاب المساجد والجماعات"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "Establishing the Prayer and the Sunnah Regarding Them",
+        "chapterArabic": "كتاب إقامة الصلاة والسنة فيها"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "Chapter Regarding Funerals",
+        "chapterArabic": "كتاب الجنائز"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "Fasting",
+        "chapterArabic": "كتاب الصيام"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "The Chapter Regarding Zakat",
+        "chapterArabic": "كتاب الزكاة"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "The Chapter on Marriage",
+        "chapterArabic": "كتاب النكاح"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "The Chapter on Divorce",
+        "chapterArabic": "كتاب الطلاق"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "The Chapter on Expiation",
+        "chapterArabic": "كتاب الكفارات"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "The Chapter on Business Transactions",
+        "chapterArabic": "كتاب التجارات"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "The Chapter on Rulings",
+        "chapterArabic": "كتاب الأحكام"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "The Chapter on Gifts",
+        "chapterArabic": "كتاب الهبات"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "The Chapter on Charity",
+        "chapterArabic": "كتاب الصدقات"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "The Chapter on Pawning",
+        "chapterArabic": "كتاب الرهون"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "The Chapter on Pre-emption",
+        "chapterArabic": "كتاب الشفعة"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "The Chapter on Lost Property",
+        "chapterArabic": "كتاب اللقطة"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "The Chapter on Manumission (of Slaves)",
+        "chapterArabic": "كتاب العتق"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "The Chapter on Legal Punishments",
+        "chapterArabic": "كتاب الحدود"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "The Chapter on Blood Money",
+        "chapterArabic": "كتاب الديات"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "The Chapter on Wills",
+        "chapterArabic": "كتاب الوصايا"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "The Chapter on Shares of Inheritance",
+        "chapterArabic": "كتاب الفرائض"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "The Chapter on Jihad",
+        "chapterArabic": "كتاب الجهاد"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "The Chapter on Hajj Rituals",
+        "chapterArabic": "كتاب المناسك"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "The Chapter on Sacrifices",
+        "chapterArabic": "كتاب الأضاحي"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "The Chapter on Slaughtering",
+        "chapterArabic": "كتاب الذبائح"
+      },
+      {
+        "chapterNumber": "30",
+        "chapterEnglish": "The Chapter on Hunting",
+        "chapterArabic": "كتاب الصيد"
+      },
+      {
+        "chapterNumber": "31",
+        "chapterEnglish": "The Chapter on Food",
+        "chapterArabic": "كتاب الأطعمة"
+      },
+      {
+        "chapterNumber": "32",
+        "chapterEnglish": "The Chapter on Drinks",
+        "chapterArabic": "كتاب الأشربة"
+      },
+      {
+        "chapterNumber": "33",
+        "chapterEnglish": "The Chapter on Medicine",
+        "chapterArabic": "كتاب الطب"
+      },
+      {
+        "chapterNumber": "34",
+        "chapterEnglish": "The Chapter on Dress",
+        "chapterArabic": "كتاب اللباس"
+      },
+      {
+        "chapterNumber": "35",
+        "chapterEnglish": "Etiquette",
+        "chapterArabic": "كتاب الأدب"
+      },
+      {
+        "chapterNumber": "36",
+        "chapterEnglish": "Supplication",
+        "chapterArabic": "كتاب الدعاء"
+      },
+      {
+        "chapterNumber": "37",
+        "chapterEnglish": "Interpretation of Dreams",
+        "chapterArabic": "كتاب تعبير الرؤيا"
+      },
+      {
+        "chapterNumber": "38",
+        "chapterEnglish": "Tribulations",
+        "chapterArabic": "كتاب الفتن"
+      },
+      {
+        "chapterNumber": "39",
+        "chapterEnglish": "Zuhd",
+        "chapterArabic": "كتاب الزهد"
+      }
+    ],
+    "sunan-nasai": [
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "The Book of Purification",
+        "chapterArabic": "كتاب الطهارة"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "The Book of Water",
+        "chapterArabic": "كتاب المياه"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "The Book of Menstruation and Istihadah",
+        "chapterArabic": "كتاب الحيض والاستحاضة"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "The Book of Ghusl and Tayammum",
+        "chapterArabic": "كتاب الغسل والتيمم"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "The Book of Salah",
+        "chapterArabic": "كتاب الصلاة"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "The Book of the Times (of Prayer)",
+        "chapterArabic": "كتاب المواقيت"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "The Book of the Adhan (The Call to Prayer)",
+        "chapterArabic": "كتاب الأذان"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "The Book of the Masjids",
+        "chapterArabic": "كتاب المساجد"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "The Book of the Qiblah",
+        "chapterArabic": "كتاب القبلة"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "The Book of Leading the Prayer (Al-Imamah)",
+        "chapterArabic": "كتاب الإمامة"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "The Book of the Commencement of the Prayer",
+        "chapterArabic": "كتاب الافتتاح"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "The Book of The At-Tatbiq (Clasping One's Hands Together)",
+        "chapterArabic": "كتاب التطبيق"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "The Book of Forgetfulness (In Prayer)",
+        "chapterArabic": "كتاب السهو"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "The Book of Jumu`ah (Friday Prayer)",
+        "chapterArabic": "كتاب الجمعة"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "The Book of Shortening the Prayer When Traveling",
+        "chapterArabic": "كتاب تقصير الصلاة فى السفر"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "The Book of Eclipses",
+        "chapterArabic": "كتاب الكسوف"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "The Book of Praying for Rain (Al-Istisqa`)",
+        "chapterArabic": "كتاب الاستسقاء"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "The Book of the Fear Prayer",
+        "chapterArabic": "كتاب صلاة الخوف"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "The Book of the Prayer for the Two `Eids",
+        "chapterArabic": "كتاب صلاة العيدين"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "The Book of Qiyam Al-Lail (The Night Prayer) and Voluntary Prayers During the Day",
+        "chapterArabic": "كتاب قيام الليل وتطوع النهار"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "The Book of Funerals",
+        "chapterArabic": "كتاب الجنائز"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "The Book of Fasting",
+        "chapterArabic": "كتاب الصيام"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "The Book of Zakah",
+        "chapterArabic": "كتاب الزكاة"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "The Book of Hajj",
+        "chapterArabic": "كتاب مناسك الحج"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "The Book of Jihad",
+        "chapterArabic": "كتاب الجهاد"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "The Book of Marriage",
+        "chapterArabic": "كتاب النكاح"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "The Book of the Kind Treatment of Women",
+        "chapterArabic": "كتاب عشرة النساء"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "The Book of Divorce",
+        "chapterArabic": "كتاب الطلاق"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "The Book of Horses, Races and Shooting",
+        "chapterArabic": "كتاب الخيل"
+      },
+      {
+        "chapterNumber": "30",
+        "chapterEnglish": "The Book of Endowments",
+        "chapterArabic": "كتاب الإحباس"
+      },
+      {
+        "chapterNumber": "31",
+        "chapterEnglish": "The Book of Wills",
+        "chapterArabic": "كتاب الوصايا"
+      },
+      {
+        "chapterNumber": "32",
+        "chapterEnglish": "The Book of Presents",
+        "chapterArabic": "كتاب النحل"
+      },
+      {
+        "chapterNumber": "33",
+        "chapterEnglish": "The Book of Gifts",
+        "chapterArabic": "كتاب الهبة"
+      },
+      {
+        "chapterNumber": "34",
+        "chapterEnglish": "The Book of Ar-Ruqba",
+        "chapterArabic": "كتاب الرقبى"
+      },
+      {
+        "chapterNumber": "35",
+        "chapterEnglish": "The Book of `Umra",
+        "chapterArabic": "كتاب العمرى"
+      },
+      {
+        "chapterNumber": "36",
+        "chapterEnglish": "The Book of Oaths and Vows",
+        "chapterArabic": "كتاب الأيمان والنذور"
+      },
+      {
+        "chapterNumber": "37",
+        "chapterEnglish": "The Book of Agriculture",
+        "chapterArabic": "كتاب المزارعة"
+      },
+      {
+        "chapterNumber": "38",
+        "chapterEnglish": "The Book of Fighting [The Prohibition of Bloodshed]",
+        "chapterArabic": "كتاب تحريم الدم"
+      },
+      {
+        "chapterNumber": "39",
+        "chapterEnglish": "The Book Of The Distribution Of Al-Fay'",
+        "chapterArabic": "كتاب قسم الفىء"
+      },
+      {
+        "chapterNumber": "40",
+        "chapterEnglish": "The Book of al-Bay`ah",
+        "chapterArabic": "كتاب البيعة"
+      },
+      {
+        "chapterNumber": "41",
+        "chapterEnglish": "The Book of Al-`Aqiqah",
+        "chapterArabic": "كتاب العقيقة"
+      },
+      {
+        "chapterNumber": "42",
+        "chapterEnglish": "The Book of Al-Fara` and Al-`Atirah",
+        "chapterArabic": "كتاب الفرع والعتيرة"
+      },
+      {
+        "chapterNumber": "43",
+        "chapterEnglish": "The Book of Hunting and Slaughtering",
+        "chapterArabic": "كتاب الصيد والذبائح"
+      },
+      {
+        "chapterNumber": "44",
+        "chapterEnglish": "The Book of Ad-Dahaya (Sacrifices)",
+        "chapterArabic": "كتاب الضحايا"
+      },
+      {
+        "chapterNumber": "45",
+        "chapterEnglish": "The Book of Financial Transactions",
+        "chapterArabic": "كتاب البيوع"
+      },
+      {
+        "chapterNumber": "46",
+        "chapterEnglish": "The Book of Oaths (qasamah), Retaliation and Blood Money",
+        "chapterArabic": "كتاب القسامة"
+      },
+      {
+        "chapterNumber": "47",
+        "chapterEnglish": "The Book of Cutting off the Hand of the Thief",
+        "chapterArabic": "كتاب قطع السارق"
+      },
+      {
+        "chapterNumber": "48",
+        "chapterEnglish": "The Book Of Faith and its Signs",
+        "chapterArabic": "كتاب الإيمان وشرائعه"
+      },
+      {
+        "chapterNumber": "49",
+        "chapterEnglish": "The Book of Adornment",
+        "chapterArabic": "كتاب الزينة من السنن"
+      },
+      {
+        "chapterNumber": "50",
+        "chapterEnglish": "The Book of the Etiquette of Judges",
+        "chapterArabic": "كتاب آداب القضاة"
+      },
+      {
+        "chapterNumber": "51",
+        "chapterEnglish": "The Book of Seeking Refuge with Allah",
+        "chapterArabic": "كتاب الاستعاذة"
+      },
+      {
+        "chapterNumber": "52",
+        "chapterEnglish": "The Book of Drinks",
+        "chapterArabic": "كتاب الأشربة"
+      }
+    ],
+    "mishkat": [
+      {
+        "chapterNumber": "1",
+        "chapterEnglish": "Faith",
+        "chapterArabic": "كتاب الإيمان"
+      },
+      {
+        "chapterNumber": "2",
+        "chapterEnglish": "Knowledge",
+        "chapterArabic": "كتاب العلم"
+      },
+      {
+        "chapterNumber": "3",
+        "chapterEnglish": "Purification",
+        "chapterArabic": "كتاب الطهارة"
+      },
+      {
+        "chapterNumber": "4",
+        "chapterEnglish": "Prayer",
+        "chapterArabic": "كتاب الصلاة"
+      },
+      {
+        "chapterNumber": "5",
+        "chapterEnglish": "Funerals",
+        "chapterArabic": "كتاب الجنائز"
+      },
+      {
+        "chapterNumber": "6",
+        "chapterEnglish": "Zakat",
+        "chapterArabic": "كتاب الزكاة"
+      },
+      {
+        "chapterNumber": "7",
+        "chapterEnglish": "Fasting",
+        "chapterArabic": "كتاب الصوم"
+      },
+      {
+        "chapterNumber": "8",
+        "chapterEnglish": "The Excellent Qualities of the Qur'an",
+        "chapterArabic": "كتاب فضائل القرآن"
+      },
+      {
+        "chapterNumber": "9",
+        "chapterEnglish": "Supplications",
+        "chapterArabic": "كتاب الدعوات"
+      },
+      {
+        "chapterNumber": "10",
+        "chapterEnglish": "The Rites of Pilgrimage",
+        "chapterArabic": "كتاب المناسك"
+      },
+      {
+        "chapterNumber": "11",
+        "chapterEnglish": "Business Transactions",
+        "chapterArabic": "كتاب البيوع"
+      },
+      {
+        "chapterNumber": "12",
+        "chapterEnglish": "Inheritance and Wills",
+        "chapterArabic": "كتاب الفرائض والوصايا"
+      },
+      {
+        "chapterNumber": "13",
+        "chapterEnglish": "Marriage",
+        "chapterArabic": "كتاب النكاح"
+      },
+      {
+        "chapterNumber": "14",
+        "chapterEnglish": "Emancipation",
+        "chapterArabic": "كتاب العتق"
+      },
+      {
+        "chapterNumber": "15",
+        "chapterEnglish": "Retaliation",
+        "chapterArabic": "كتاب القصاص"
+      },
+      {
+        "chapterNumber": "16",
+        "chapterEnglish": "Prescribed Punishments",
+        "chapterArabic": "كتاب الحدود"
+      },
+      {
+        "chapterNumber": "17",
+        "chapterEnglish": "The Offices of Commander and Qadi",
+        "chapterArabic": "كتاب الإمارة والقضاء"
+      },
+      {
+        "chapterNumber": "18",
+        "chapterEnglish": "Jihad",
+        "chapterArabic": "كتاب الجهاد"
+      },
+      {
+        "chapterNumber": "19",
+        "chapterEnglish": "Game and Animals Which May Be Slaughtered",
+        "chapterArabic": "كتاب الصيد والذبائح"
+      },
+      {
+        "chapterNumber": "20",
+        "chapterEnglish": "Foods",
+        "chapterArabic": "كتاب الأطعمة"
+      },
+      {
+        "chapterNumber": "21",
+        "chapterEnglish": "Clothing",
+        "chapterArabic": "كتاب اللباس"
+      },
+      {
+        "chapterNumber": "22",
+        "chapterEnglish": "Medicine and Spells",
+        "chapterArabic": "كتاب الطب والرقى"
+      },
+      {
+        "chapterNumber": "23",
+        "chapterEnglish": "Visions",
+        "chapterArabic": "كتاب الرؤيا"
+      },
+      {
+        "chapterNumber": "24",
+        "chapterEnglish": "Etiquette",
+        "chapterArabic": "كتاب الْآدَاب"
+      },
+      {
+        "chapterNumber": "25",
+        "chapterEnglish": "Things that soften the heart",
+        "chapterArabic": "کتاب الرقاق"
+      },
+      {
+        "chapterNumber": "26",
+        "chapterEnglish": "Tribulations",
+        "chapterArabic": "کتاب الفتن"
+      },
+      {
+        "chapterNumber": "27",
+        "chapterEnglish": "The Conditions of Resurrection",
+        "chapterArabic": "كتاب أَحْوَال الْقِيَامَة وبدء الْخلق"
+      },
+      {
+        "chapterNumber": "28",
+        "chapterEnglish": "Virtues and merits",
+        "chapterArabic": "كتاب الْفَضَائِل وَالشَّمَائِل"
+      },
+      {
+        "chapterNumber": "29",
+        "chapterEnglish": "Virtues",
+        "chapterArabic": "كتاب المناقب"
+      }
+    ]
+  }
+}

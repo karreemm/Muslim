@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { hadithBooks } from "@/constants/hadithData";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { hasIndexedHadithChapter } from "@/lib/hadith/chapterIndex";
 import { createMetadata, localizedUrl } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
 
@@ -13,9 +15,8 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
 
   const book = hadithBooks.find((item) => item.slug === slug);
-  const name =
-    (locale === "ar" ? book?.name_ar : book?.name_en) ??
-    (locale === "ar" ? "الحديث" : "Hadith");
+  if (!book || !hasIndexedHadithChapter(slug, chapterNumber)) notFound();
+  const name = locale === "ar" ? book.name_ar : book.name_en;
 
   return createMetadata({
     locale,
@@ -42,9 +43,8 @@ export default async function Layout({
   if (!isLocale(locale)) return children;
 
   const book = hadithBooks.find((item) => item.slug === slug);
-  const bookName =
-    (locale === "ar" ? book?.name_ar : book?.name_en) ??
-    (locale === "ar" ? "الحديث" : "Hadith");
+  if (!book || !hasIndexedHadithChapter(slug, chapterNumber)) notFound();
+  const bookName = locale === "ar" ? book.name_ar : book.name_en;
 
   return (
     <>
