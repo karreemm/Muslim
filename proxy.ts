@@ -86,6 +86,6 @@ export const config = {
      * Run on page routes only. API routes, Next internals, metadata files,
      * and public assets keep their own paths.
      */
-    "/((?!api|_next/static|_next/image|_vercel|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|css|js|mjs|map|json|txt|xml|webmanifest)$).*)",
+    "/((?!api|_next/static|_next/image|_vercel|tilawa|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|css|js|mjs|map|json|txt|xml|webmanifest|onnx|wasm)$).*)",
   ],
 };

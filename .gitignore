@@ -48,3 +48,7 @@ next-env.d.ts
 # Quran layout sources (download locally; see data/layout/README.md)
 /data/layout/*
 !/data/layout/README.md
+
+# Recitation model assets (fetched at build time; never committed)
+/public/tilawa/
+/.cache/tilawa/

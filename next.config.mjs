@@ -2,7 +2,7 @@ const isProduction = process.env.NODE_ENV === "production";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProduction ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProduction ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
@@ -28,6 +28,14 @@ const nextConfig = {
   },
   experimental: {
     globalNotFound: true,
+  },
+  turbopack: {
+    resolveAlias: {
+      // Tilawa imports the all-backends bundle. The app only runs WASM, and
+      // the JSEP/WebGPU build hangs during warm-up inside a worker without
+      // cross-origin isolation. Use the smaller WASM-only entry instead.
+      "onnxruntime-web/all": "onnxruntime-web/wasm",
+    },
   },
   async headers() {
     return [
@@ -57,7 +65,7 @@ const nextConfig = {
           {
             key: "Permissions-Policy",
             value:
-              "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), clipboard-write=(self)",
+              "camera=(), microphone=(self), geolocation=(self), payment=(), usb=(), clipboard-write=(self)",
           },
           {
             key: "Cross-Origin-Opener-Policy",
@@ -66,6 +74,15 @@ const nextConfig = {
           {
             key: "X-Permitted-Cross-Domain-Policies",
             value: "none",
+          },
+        ],
+      },
+      {
+        source: "/tilawa/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },

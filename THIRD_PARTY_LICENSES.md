@@ -22,8 +22,8 @@ redistributed as a standalone font package.
 
 ## Images
 
-- `logo.png`, `bismillah.png`, `app.png`, `surah-header.webp`, and the PWA icons
-  are project-generated.
+- `logo.png`, `bismillah.png`, `app.png`, and the PWA icons are
+  project-generated.
 - `kaaba.png` comes from Flaticon: **“Kaaba free icon” by rizky maulidhani**,
   from the **Ramadan And Muslim** pack, style **Rizky Maulidhani Color Fill**.
   It is used as a small functional Qibla image, not as the main element of a
@@ -89,3 +89,26 @@ the assets below, which remain the property of their respective owners.
 
 Files generated from this data are covered by the same notice.
 This repository grants no rights to these assets.
+
+## Recitation assets
+
+The on-device recitation feature uses:
+
+- **Tilawa** (`@tilawa/core@2.4.0`) — MIT — code. https://github.com/yazinsai/tilawa
+- **Tilawa v3 model weights**
+  (`tilawa-v3-full-c16-l256-int8@1`,
+  `tilawa-v3-lite-c16-l256-int8@1`) — **CC BY 4.0** — credit “Tilawa
+  (tilawa.dev)” and the training sources in Tilawa’s `NOTICE.md`. Use the full
+  notice text shipped next to the assets.
+- **Tilawa reference** (`ref-v3.json`) — MIT; derived from Tanzil Uthmani text.
+  Credit Tanzil (https://tanzil.net/) and keep the text verbatim.
+- **ONNX Runtime Web** (`onnxruntime-web@1.30.0`) — MIT.
+- **ONNX Runtime Node** (`onnxruntime-node@1.30.0`, development only) — MIT.
+
+The model weights are redistributed unmodified (int8). The v3 model card states
+CC BY 4.0; the package `NOTICE.md` separately covers the v2 and 1.0 weights.
+The 0.x Quran-Lab NPL-1.2 artefacts are not used.
+
+Full notices are also written to `public/tilawa/v3/NOTICE.md` by
+`scripts/recitation/fetch-assets.mjs`.
+

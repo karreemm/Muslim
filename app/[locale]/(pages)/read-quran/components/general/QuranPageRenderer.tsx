@@ -50,14 +50,11 @@ interface QuranPageRendererProps {
   verses?: QuranVerse[];
   prependSurahHeaders?: { surahNumber: number }[];
   forceTopSurahHeaderNumber?: number;
-  headerColorScopeElement?: HTMLElement | null;
-  paletteHueToken?: number;
   imageMode?: boolean;
   forcePrimaryText?: boolean;
   readOnly?: boolean;
   onHeaderReadyChange?: (ready: boolean) => void;
   onLayoutReadyChange?: (ready: boolean) => void;
-  requireColoredHeaderForReady?: boolean;
   fixedHeaderTypography?: boolean;
   loadingSkeletonVariant?: "default" | "ayah-image";
   onSaveToKhatma?: (surahNumber: number, ayahNumber: number) => void;
@@ -79,6 +76,150 @@ interface QuranPageRendererProps {
     onStartWordIndexChange: (index: number) => void;
     onEndWordIndexChange: (index: number) => void;
   };
+  recitation?: RecitationPageDecoration;
+}
+
+export type RecitationWordStatus =
+  | "pending"
+  | "correct"
+  | "wrong"
+  | "missed"
+  | "unclear";
+
+export interface RecitationPartDecoration {
+  status: RecitationWordStatus;
+  revealed: boolean;
+  lastRecited: boolean;
+  hinted?: boolean;
+}
+
+export interface RecitationWordDecoration extends RecitationPartDecoration {
+  /** 37:130: one layout word, two independently revealed engine words. */
+  parts?: [RecitationPartDecoration, RecitationPartDecoration];
+}
+
+export interface RecitationPageDecoration {
+  /** Keyed by layout word id. */
+  words: ReadonlyMap<number, RecitationWordDecoration>;
+  /** Layout word ids inside the selected passage. */
+  inScopeWordIds: ReadonlySet<number>;
+  /** Keyed by verse key, e.g. "2:255". */
+  ayahStates?: ReadonlyMap<
+    string,
+    "current" | "complete" | "mistake" | "skipped"
+  >;
+  /** Number of confirmed extra words near each verse key. */
+  extraCounts?: ReadonlyMap<string, number>;
+  onWordActivate?: (word: QuranLayoutWord, partIndex?: number) => void;
+  onExtraActivate?: (surah: number, ayah: number) => void;
+  /** Absolutely positioned overlay rendered inside the page content. */
+  overlay?: React.ReactNode;
+}
+
+function recitationTextClass(part: RecitationPartDecoration) {
+  if (part.status === "correct" && part.lastRecited) return "text-primary";
+  if (part.hinted) return "text-muted-foreground";
+  return "";
+}
+
+function splitRecitationHtml(
+  word: QuranLayoutWord,
+  pageFontActive: boolean,
+  count: number,
+) {
+  const fallback = pageFontActive
+    ? word.code_v2 || word.text_uthmani
+    : word.text_uthmani;
+
+  if (count <= 1) return [fallback];
+
+  if (pageFontActive) {
+    const glyphs = Array.from(word.code_v2 || word.text_uthmani);
+    if (glyphs.length >= count) {
+      const size = Math.ceil(glyphs.length / count);
+      return Array.from({ length: count }, (_, index) =>
+        glyphs.slice(index * size, (index + 1) * size).join(""),
+      );
+    }
+  }
+
+  const tokens = (word.text_uthmani || "").split(/\s+/).filter(Boolean);
+  if (tokens.length === count) return tokens;
+
+  return [fallback];
+}
+
+function RecitationPartMark({
+  part,
+  onActivate,
+}: {
+  part: RecitationPartDecoration;
+  onActivate?: () => void;
+}) {
+  if (part.status === "correct") {
+    if (!part.lastRecited) return null;
+    return (
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary"
+      />
+    );
+  }
+
+  if (part.status === "pending") return null;
+
+  const badge =
+    part.status === "wrong"
+      ? "bg-destructive text-destructive-foreground"
+      : part.status === "missed"
+        ? "bg-destructive/10 text-destructive ring-1 ring-destructive/30"
+        : "bg-info/10 text-info ring-1 ring-info/30";
+  const icon =
+    part.status === "wrong" ? "!" : part.status === "missed" ? "×" : "?";
+  const line =
+    part.status === "wrong"
+      ? "h-0.5 rounded-full bg-destructive"
+      : part.status === "missed"
+        ? "border-b-2 border-dashed border-destructive/60"
+        : "border-b-2 border-dotted border-info/70";
+
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 -bottom-px ${line}`}
+      />
+      <span
+        role={onActivate ? "button" : undefined}
+        tabIndex={onActivate ? 0 : undefined}
+        aria-label={onActivate ? "Show word" : undefined}
+        onClick={
+          onActivate
+            ? (event) => {
+                event.stopPropagation();
+                onActivate();
+              }
+            : undefined
+        }
+        onKeyDown={
+          onActivate
+            ? (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onActivate();
+                }
+              }
+            : undefined
+        }
+        className={`absolute left-1/2 top-1/2 z-20 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[8px] font-bold leading-none ${badge} ${
+          onActivate ? "pointer-events-auto cursor-pointer" : ""
+        }`}
+      >
+        {icon}
+      </span>
+    </>
+  );
 }
 
 const DEFAULT_SKELETON_LINE_WIDTHS = [
@@ -199,13 +340,11 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     verses,
     prependSurahHeaders,
     forceTopSurahHeaderNumber,
-    headerColorScopeElement,
     imageMode = false,
     forcePrimaryText = false,
     readOnly = false,
     onHeaderReadyChange,
     onLayoutReadyChange,
-    requireColoredHeaderForReady = false,
     fixedHeaderTypography = false,
     loadingSkeletonVariant = "default",
     onSaveToKhatma,
@@ -217,6 +356,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     fitLinesToWidth = false,
     wideHeaderSpacing = false,
     wordRangeSelection,
+    recitation,
   }) => {
     const { fontReadyForPage, fontTriedForPage, pageFontName } =
       useQuranPageFont(pageNumber);
@@ -547,6 +687,11 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           ? `ayah-${wordAyah}-${wordSurah}`
           : undefined;
 
+      const ayahState = recitation?.ayahStates?.get(word.verse_key);
+      const isOutOfScope = recitation
+        ? !recitation.inScopeWordIds.has(word.id)
+        : false;
+
       if (isAyahNumber) {
         return (
           <span
@@ -554,7 +699,14 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
             data-verse-key={word.verse_key}
             data-logical-word-key={word.logical_word_key}
             data-quran-word=""
-            className={`relative inline-block align-baseline ${getWordStateClass(word.verse_key)}`}
+            data-ayah-end=""
+            className={`relative inline-block align-baseline ${
+              isOutOfScope
+                ? "text-muted-foreground/40"
+                : ayahState === "current"
+                  ? "text-primary"
+                  : ""
+            } ${getWordStateClass(word.verse_key)}`}
             style={{ fontFamily: pageFontActive ? "inherit" : undefined }}
           >
             {pageFontActive ? (
@@ -600,9 +752,171 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
                 </span>
               </span>
             )}
+            {recitation && !isOutOfScope
+              ? (() => {
+                  const extraCount =
+                    recitation.extraCounts?.get(word.verse_key) ?? 0;
+                  if (extraCount === 0) return null;
+                  const interactive = !!recitation.onExtraActivate;
+                  return (
+                    <span
+                      role={interactive ? "button" : undefined}
+                      tabIndex={interactive ? 0 : undefined}
+                      aria-label={
+                        interactive
+                          ? `Extra words near ${word.verse_key}`
+                          : undefined
+                      }
+                      onClick={
+                        interactive
+                          ? (event) => {
+                              event.stopPropagation();
+                              recitation.onExtraActivate?.(
+                                Number(wordSurah),
+                                Number(wordAyah),
+                              );
+                            }
+                          : undefined
+                      }
+                      onKeyDown={
+                        interactive
+                          ? (event) => {
+                              if (
+                                event.key === "Enter" ||
+                                event.key === " "
+                              ) {
+                                event.preventDefault();
+                                recitation.onExtraActivate?.(
+                                  Number(wordSurah),
+                                  Number(wordAyah),
+                                );
+                              }
+                            }
+                          : undefined
+                      }
+                      className="absolute bottom-full left-1/2 z-20 mb-0.5 flex h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full bg-destructive text-destructive-foreground text-xs font-bold leading-none shadow-sm"
+                    >
+                      +
+                    </span>
+                  );
+                })()
+              : null}
           </span>
         );
       }
+
+      const wordDecoration = recitation?.words.get(word.id);
+      const wordInScope = recitation
+        ? recitation.inScopeWordIds.has(word.id)
+        : true;
+
+      const recitationContent = recitation ? (
+        (() => {
+          const parts =
+            wordDecoration?.parts ??
+            (wordDecoration ? [wordDecoration] : []);
+          if (parts.length === 0) {
+            return (
+              <span
+                className={styles.quranWord}
+                style={{ visibility: "hidden" }}
+                dangerouslySetInnerHTML={{
+                  __html: pageFontActive
+                    ? word.code_v2 || word.text_uthmani
+                    : word.text_uthmani,
+                }}
+              />
+            );
+          }
+
+          const htmlParts = splitRecitationHtml(
+            word,
+            pageFontActive,
+            parts.length,
+          );
+
+          const actionable =
+            wordInScope &&
+            !!wordDecoration &&
+            wordDecoration.status !== "correct";
+
+          if (parts.length === 1) {
+            const part = parts[0];
+            return (
+              <>
+                <span
+                  className={`${styles.quranWord} ${recitationTextClass(part)}`}
+                  style={{
+                    visibility: part.revealed ? "visible" : "hidden",
+                    fontFamily: pageFontActive ? "inherit" : undefined,
+                    cursor: actionable ? "pointer" : undefined,
+                  }}
+                  onClick={
+                    actionable
+                      ? (event) => {
+                          event.stopPropagation();
+                          recitation.onWordActivate?.(word);
+                        }
+                      : undefined
+                  }
+                  dangerouslySetInnerHTML={{
+                    __html: htmlParts[0] ?? "",
+                  }}
+                />
+                <RecitationPartMark
+                  part={part}
+                  onActivate={
+                    actionable
+                      ? () => recitation.onWordActivate?.(word)
+                      : undefined
+                  }
+                />
+              </>
+            );
+          }
+
+          return parts.map((part, index) => (
+            <span
+              key={index}
+              className="relative z-10 inline-block"
+              data-recitation-part={index}
+              data-recitation-line={
+                part.status === "pending" && !part.revealed
+                  ? "show"
+                  : undefined
+              }
+              onClick={
+                actionable
+                  ? (event) => {
+                      event.stopPropagation();
+                      recitation.onWordActivate?.(word, index);
+                    }
+                  : undefined
+              }
+            >
+              <span
+                className={`${styles.quranWord} ${recitationTextClass(part)}`}
+                style={{
+                  visibility: part.revealed ? "visible" : "hidden",
+                  fontFamily: pageFontActive ? "inherit" : undefined,
+                  cursor: actionable ? "pointer" : undefined,
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: htmlParts[index] ?? "",
+                }}
+              />
+              <RecitationPartMark
+                part={part}
+                onActivate={
+                  actionable
+                    ? () => recitation.onWordActivate?.(word, index)
+                    : undefined
+                }
+              />
+            </span>
+          ));
+        })()
+      ) : null;
 
       const wordContent = (
         <>
@@ -774,12 +1088,25 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           data-verse-key={word.verse_key}
           data-logical-word-key={word.logical_word_key}
           data-quran-word=""
-          className={`relative inline-block align-baseline ${getWordStateClass(word.verse_key)} ${
+          data-recitation-status={wordDecoration?.status}
+          data-recitation-in-scope={recitation ? wordInScope : undefined}
+          data-recitation-last={
+            wordDecoration?.lastRecited ? "true" : undefined
+          }
+          data-recitation-line={
+            recitation &&
+            !wordDecoration?.parts &&
+            wordDecoration?.status === "pending" &&
+            !wordDecoration.revealed
+              ? "show"
+              : undefined
+          }
+          className={`relative inline-block align-baseline ${recitation ? "z-10" : ""} ${getWordStateClass(word.verse_key)} ${
             isNameWord ? "text-primary" : ""
           }`}
           style={{ fontFamily: pageFontActive ? "inherit" : undefined }}
         >
-          {wordContent}
+          {recitation ? recitationContent : wordContent}
         </span>
       );
     };
@@ -813,10 +1140,8 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           <QuranSurahHeader
             surahNameAr={info.arTashkeel}
             surahNumber={headerSurahNumber}
-            colorScopeElement={headerColorScopeElement}
             usePrimaryText={forcePrimaryText}
             onReadyChange={onHeaderReadyChange}
-            requireColoredReady={requireColoredHeaderForReady}
             fixedTypography={fixedHeaderTypography}
             showBasmala={showBasmala && surahHasBasmala}
           />
@@ -990,6 +1315,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
           onPointerUp={isWordRangeSelectionEnabled ? endSelectionDrag : undefined}
           onPointerCancel={isWordRangeSelectionEnabled ? endSelectionDrag : undefined}
         >
+          {recitation?.overlay}
           {forceTopSurahHeaderNumber !== undefined &&
             renderHeader(forceTopSurahHeaderNumber, "forced-top-header", true)}
 

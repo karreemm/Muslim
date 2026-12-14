@@ -18,6 +18,7 @@ import type {
 let indexPromise: Promise<QuranLayoutIndex> | null = null;
 const pagePromises = new Map<number, Promise<QuranPageLayout>>();
 const surahPromises = new Map<number, Promise<QuranVerse[]>>();
+const rangePromises = new Map<string, Promise<QuranVerse[]>>();
 const juzPromises = new Map<number, Promise<QuranVerse[]>>();
 const versePromises = new Map<string, Promise<QuranVerse>>();
 
@@ -134,6 +135,55 @@ export async function getSurahVerses(surahNumber: number) {
   });
 
   surahPromises.set(surahNumber, promise);
+  return promise;
+}
+
+export async function getAyahRangePages(
+  surahNumber: number,
+  fromAyah: number,
+  toAyah: number,
+) {
+  const index = await loadQuranLayoutIndex();
+  const pages = new Set<number>();
+
+  for (let ayah = fromAyah; ayah <= toAyah; ayah += 1) {
+    const pageNumbers = index.verseToPages[`${surahNumber}:${ayah}`];
+    if (!pageNumbers || pageNumbers.length === 0) {
+      throw new Error(`Verse ${surahNumber}:${ayah} is not in the layout index`);
+    }
+    for (const pageNumber of pageNumbers) pages.add(pageNumber);
+  }
+
+  return [...pages].sort((a, b) => a - b);
+}
+
+export async function getVersesForAyahRange(
+  surahNumber: number,
+  fromAyah: number,
+  toAyah: number,
+) {
+  const key = `${surahNumber}:${fromAyah}:${toAyah}`;
+  const existing = rangePromises.get(key);
+  if (existing) return existing;
+
+  const promise = (async () => {
+    const pages = await getAyahRangePages(surahNumber, fromAyah, toAyah);
+    const layouts = await Promise.all(pages.map(loadQuranPage));
+    const words = layouts
+      .flatMap(wordsFromPage)
+      .filter((word) => {
+        const { surah, ayah } = parseVerseKey(word.verse_key);
+        return (
+          surah === surahNumber && ayah >= fromAyah && ayah <= toAyah
+        );
+      });
+    return buildVerses(words);
+  })().catch((error) => {
+    rangePromises.delete(key);
+    throw error;
+  });
+
+  rangePromises.set(key, promise);
   return promise;
 }
 
@@ -299,6 +349,7 @@ export function clearQuranLayoutCache() {
   indexPromise = null;
   pagePromises.clear();
   surahPromises.clear();
+  rangePromises.clear();
   juzPromises.clear();
   versePromises.clear();
 }

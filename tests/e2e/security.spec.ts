@@ -11,11 +11,13 @@ test("security headers are applied to pages and APIs", async ({ request }) => {
     expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
     expect(headers["strict-transport-security"]).toContain("max-age=63072000");
     expect(headers["permissions-policy"]).toContain("camera=()");
+    expect(headers["permissions-policy"]).toContain("microphone=(self)");
     expect(headers["permissions-policy"]).toContain("geolocation=(self)");
     expect(headers["permissions-policy"]).toContain("clipboard-write=(self)");
 
     const csp = headers["content-security-policy-report-only"];
     expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("'wasm-unsafe-eval'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("report-uri /api/csp-report");
     expect(csp).toContain("https://api.quran.com");
@@ -76,6 +78,17 @@ test("CSP report endpoint rejects oversized or malformed reports", async ({
     data: Buffer.from("{not-json", "utf8"),
   });
   expect(malformed.status()).toBe(400);
+});
+
+test("recitation assets are not locale-redirected", async ({ request }) => {
+  for (const path of [
+    "/tilawa/v3/runtime/ort/1.30.0/ort-wasm-simd-threaded.mjs",
+    "/layout/pages/1.json",
+  ]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect([301, 302, 307, 308]).not.toContain(response.status());
+    expect(response.headers()["location"]).toBeUndefined();
+  }
 });
 
 test("proxy and search inputs are validated", async ({ request }) => {

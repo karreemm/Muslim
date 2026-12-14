@@ -8,7 +8,7 @@ import React, {
   useState,
 } from "react";
 
-export type AudioSource = "read" | "listen" | "radio";
+export type AudioSource = "read" | "listen" | "radio" | "recitation";
 
 type StopHandler = () => void;
 
