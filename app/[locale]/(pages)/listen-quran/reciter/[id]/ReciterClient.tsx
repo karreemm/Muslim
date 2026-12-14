@@ -16,18 +16,25 @@ import {
   availableSurahs,
   editionReciterName,
   findEdition,
+  type Mp3QuranCatalog,
 } from "@/lib/services/listenQuran/mp3quran";
 import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalog";
 
-export default function ListenReciterPage() {
+export default function ListenReciterPage({
+  id: idProp,
+  initialCatalog,
+}: {
+  id?: string;
+  initialCatalog?: Mp3QuranCatalog | null;
+} = {}) {
   const params = useParams<{ id: string }>();
-  const id = typeof params.id === "string" ? params.id : "";
+  const id = idProp ?? (typeof params.id === "string" ? params.id : "");
   const { language } = useLanguage();
   const { t } = useTranslation();
   const router = useRouter();
   const isArabic = language === "ar";
 
-  const { catalog, loading, error } = useMp3QuranCatalog();
+  const { catalog, loading, error } = useMp3QuranCatalog(initialCatalog);
   const edition = catalog ? findEdition(catalog, id) : undefined;
   const [query, setQuery] = useState("");
 

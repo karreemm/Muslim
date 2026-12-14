@@ -1,10 +1,13 @@
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import catalogData from "@/public/data/listenQuran/mp3quran-catalog.json";
+import type { Mp3QuranCatalog } from "@/lib/services/listenQuran/mp3quran";
 import {
   isSurahAvailableInEdition,
   resolveReciterEdition,
 } from "@/lib/services/listenQuran/reciterEdition";
 import ReciterSurahClient from "./ReciterSurahClient";
+
+const catalog = catalogData as unknown as Mp3QuranCatalog;
 
 export const revalidate = 86400;
 
@@ -32,8 +35,10 @@ export default async function Page({
   }
 
   return (
-    <Suspense fallback={<div className="min-h-[50vh]" />}>
-      <ReciterSurahClient />
-    </Suspense>
+    <ReciterSurahClient
+      id={id}
+      surahNumber={surahNumber}
+      initialCatalog={catalog}
+    />
   );
 }

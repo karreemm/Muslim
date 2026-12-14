@@ -17,6 +17,7 @@ import {
   editionReciterName,
   findEdition,
   surahAudioUrl,
+  type Mp3QuranCatalog,
 } from "@/lib/services/listenQuran/mp3quran";
 import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalog";
 import {
@@ -27,19 +28,26 @@ import {
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
-export default function ListenSurahPage() {
+export default function ListenSurahPage({
+  id: idProp,
+  surahNumber: surahNumberProp,
+  initialCatalog,
+}: {
+  id?: string;
+  surahNumber?: number;
+  initialCatalog?: Mp3QuranCatalog | null;
+} = {}) {
   const params = useParams<{ id: string; surah: string }>();
-  const id = typeof params.id === "string" ? params.id : "";
-  const surahNumber = Number.parseInt(
-    typeof params.surah === "string" ? params.surah : "",
-    10,
-  );
+  const id = idProp ?? (typeof params.id === "string" ? params.id : "");
+  const surahNumber =
+    surahNumberProp ??
+    Number.parseInt(typeof params.surah === "string" ? params.surah : "", 10);
   const { language } = useLanguage();
   const { t } = useTranslation();
   const router = useRouter();
   const isArabic = language === "ar";
 
-  const { catalog, loading, error } = useMp3QuranCatalog();
+  const { catalog, loading, error } = useMp3QuranCatalog(initialCatalog);
   const edition = catalog ? findEdition(catalog, id) : undefined;
   const { playTrack } = useListenAudio();
   const [isSidebarExpanded, setIsSidebarExpanded] = useState(false);

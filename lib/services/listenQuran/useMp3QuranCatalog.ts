@@ -25,11 +25,15 @@ export function loadMp3QuranCatalog(): Promise<Mp3QuranCatalog> {
   return catalogPromise;
 }
 
-export function useMp3QuranCatalog() {
-  const [catalog, setCatalog] = useState<Mp3QuranCatalog | null>(null);
+export function useMp3QuranCatalog(initialCatalog?: Mp3QuranCatalog | null) {
+  const [catalog, setCatalog] = useState<Mp3QuranCatalog | null>(
+    initialCatalog ?? null,
+  );
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (catalog) return;
+
     let cancelled = false;
     loadMp3QuranCatalog()
       .then((data) => {
@@ -43,7 +47,7 @@ export function useMp3QuranCatalog() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [catalog]);
 
   return { catalog, loading: !catalog && !error, error };
 }

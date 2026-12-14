@@ -18,6 +18,7 @@ import {
   DEFAULT_STYLE_KEY,
   editionReciterName,
   editionSearchText,
+  type Mp3QuranCatalog,
   type Mp3QuranEdition,
 } from "@/lib/services/listenQuran/mp3quran";
 import { matchesSearchTokens } from "@/utils/helpers";
@@ -33,13 +34,17 @@ function localizedName(edition: Mp3QuranEdition, language: string) {
   return editionReciterName(edition, language);
 }
 
-export default function ListenQuranPage() {
+export default function ListenQuranPage({
+  initialCatalog,
+}: {
+  initialCatalog?: Mp3QuranCatalog | null;
+}) {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const router = useRouter();
   const isArabic = language === "ar";
 
-  const { catalog, loading, error } = useMp3QuranCatalog();
+  const { catalog, loading, error } = useMp3QuranCatalog(initialCatalog);
   const { starredIds, toggleStar } = useStarredEditions();
   const [rewayaId, setRewayaId] = useState<number>(DEFAULT_REWAYA_ID);
   const [styleKey, setStyleKey] = useState<string>(DEFAULT_STYLE_KEY);
