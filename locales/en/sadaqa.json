@@ -22,6 +22,14 @@
     "indexableLabel": "Allow search engines to index this page",
     "indexableHint": "Off by default. Leave unchecked to keep this memorial page out of search results."
   },
+  "edit": {
+    "title": "Edit memorial page",
+    "description": "Update the names, messages, and search indexing choice.",
+    "submit": "Save changes",
+    "saving": "Saving...",
+    "failed": "Could not save changes",
+    "onlyOwn": "You can only edit pages you created from this browser."
+  },
   "update": {
     "title": "Coming Soon",
     "message": "Sadaqa Garya is currently under update and will be available again soon.",

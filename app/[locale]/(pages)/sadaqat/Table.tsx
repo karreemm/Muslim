@@ -15,6 +15,8 @@ import { localizePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import HasUpdatesCard from "@/components/general/HasUpdatesCard";
+import EditSadaqaModal from "./EditSadaqaModal";
+import type { DeceasedPerson } from "@/types/sadaqa";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { IconButton } from "@/components/ui/IconButton";
@@ -25,6 +27,7 @@ import {
 import {
   IconExternalLink,
   IconLock,
+  IconPencil,
   IconTrash,
   IconUsers,
 } from "@tabler/icons-react";
@@ -32,6 +35,7 @@ import {
 export default function DeceasedPersonsTable() {
   const {
     deceasedPersons,
+    addDeceasedPerson,
     removeDeceasedPerson,
     isLoading,
     canDeleteDeceased,
@@ -49,6 +53,7 @@ export default function DeceasedPersonsTable() {
   } | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string>("");
+  const [editTarget, setEditTarget] = useState<DeceasedPerson | null>(null);
   const [mounted, setMounted] = useState(false);
   const { language } = useLanguage();
   const { t } = useTranslation();
@@ -173,6 +178,24 @@ export default function DeceasedPersonsTable() {
         ) : null,
     },
     {
+      icon: <IconPencil className="w-4 h-4" />,
+      label: t("common.edit"),
+      variant: "ghost" as const,
+      onClick: (item: DeceasedPerson) => setEditTarget(item),
+      customRender: (item: DeceasedPerson) =>
+        canDeleteDeceased(item.slug) ? (
+          <button
+            type="button"
+            onClick={() => setEditTarget(item)}
+            className="text-primary transition-all duration-200 hover:scale-110"
+            title={t("common.edit")}
+            aria-label={t("common.edit")}
+          >
+            <IconPencil className="w-4 h-4" />
+          </button>
+        ) : null,
+    },
+    {
       icon: <IconTrash className="w-4 h-4" />,
       label: t("common.delete"),
       variant: "destructive" as const,
@@ -253,6 +276,16 @@ export default function DeceasedPersonsTable() {
                   ) : null}
                   {canDeleteDeceased(item.slug) ? (
                     <IconButton
+                      label={t("common.edit")}
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setEditTarget(item)}
+                    >
+                      <IconPencil className="h-4 w-4" />
+                    </IconButton>
+                  ) : null}
+                  {canDeleteDeceased(item.slug) ? (
+                    <IconButton
                       label={t("common.delete")}
                       variant="destructive"
                       size="sm"
@@ -275,6 +308,15 @@ export default function DeceasedPersonsTable() {
             }
           />
         )}
+      />
+
+      <EditSadaqaModal
+        person={editTarget}
+        onClose={() => setEditTarget(null)}
+        onSaved={(updated) => {
+          addDeceasedPerson(updated);
+          setEditTarget(null);
+        }}
       />
 
       <DeleteConfirmModal

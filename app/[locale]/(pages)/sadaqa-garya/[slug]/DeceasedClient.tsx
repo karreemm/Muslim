@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useParams } from "next/navigation";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
+import type { DeceasedPerson } from "@/types/sadaqa";
 import Loading from "@/components/general/Loading";
 import {
   useDeceasedPage,
@@ -16,14 +16,21 @@ import DeceasedHero from "./components/DeceasedHero";
 import SurahSection from "./components/SurahSection";
 import DuaSection from "./components/DuaSection";
 
-export default function DeceasedPage() {
-  const { slug } = useParams<{ slug: string }>();
+interface DeceasedClientProps {
+  slug: string;
+  initialRecord?: DeceasedPerson | null;
+}
+
+export default function DeceasedPage({
+  slug,
+  initialRecord = null,
+}: DeceasedClientProps) {
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(Boolean(initialRecord));
 
   const { deceased, expandedSurah, loading, toggleSurahExpansion, goHome } =
-    useDeceasedPage(slug);
+    useDeceasedPage(slug, initialRecord);
   const {
     versesByCard,
     loading: versesLoading,

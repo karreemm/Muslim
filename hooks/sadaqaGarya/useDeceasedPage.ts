@@ -5,12 +5,17 @@ import { localizePath } from "@/lib/i18n";
 import { DeceasedPerson } from "@/types/sadaqa";
 import { logger } from "@/lib/logger";
 
-export default function useDeceasedPage(slug: string) {
+export default function useDeceasedPage(
+  slug: string,
+  initialDeceased?: DeceasedPerson | null,
+) {
   const router = useRouter();
   const { language } = useLanguage();
-  const [deceased, setDeceased] = useState<DeceasedPerson | null>(null);
+  const [deceased, setDeceased] = useState<DeceasedPerson | null>(
+    initialDeceased ?? null,
+  );
   const [expandedSurah, setExpandedSurah] = useState<number | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(!initialDeceased);
   const [error, setError] = useState<string | null>(null);
 
   const loadDeceasedData = useCallback(async () => {
@@ -38,10 +43,10 @@ export default function useDeceasedPage(slug: string) {
   }, [slug]);
 
   useEffect(() => {
-    if (slug) {
+    if (!initialDeceased && slug) {
       loadDeceasedData();
     }
-  }, [slug, loadDeceasedData]);
+  }, [slug, loadDeceasedData, initialDeceased]);
 
   const toggleSurahExpansion = (index: number) => {
     setExpandedSurah(expandedSurah === index ? null : index);

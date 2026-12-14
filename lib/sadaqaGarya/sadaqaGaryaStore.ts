@@ -44,6 +44,19 @@ export interface CreateSadaqaRecordResult {
 
 export type DeleteSadaqaRecordResult = "deleted" | "unauthorized" | "not_found";
 
+interface UpdateDeceasedInput {
+  nameEn: string;
+  nameAr: string;
+  messageEn?: string;
+  messageAr?: string;
+  indexable?: boolean;
+}
+
+export type UpdateSadaqaRecordResult =
+  | { status: "updated"; deceased: DeceasedPerson }
+  | { status: "unauthorized" }
+  | { status: "not_found" };
+
 function mapSupabaseToApp(record: SupabaseRecord): DeceasedPerson {
   return {
     id: record.id,
@@ -150,7 +163,7 @@ async function getSadaqaRecordBySlugFromSupabase(
     {
       method: "GET",
       headers: supabaseHeaders(),
-      next: { revalidate: 60 },
+      cache: "no-store",
     },
   );
 
@@ -278,6 +291,73 @@ async function deleteSadaqaRecordBySlugFromSupabase(
   return rows.length > 0 ? "deleted" : "not_found";
 }
 
+async function updateSadaqaRecordInSupabase(
+  slug: string,
+  deleteToken: string,
+  input: UpdateDeceasedInput,
+): Promise<UpdateSadaqaRecordResult> {
+  const normalizedSlug = normalizeText(slug);
+  const nameEn = normalizeText(input.nameEn);
+  const nameAr = normalizeText(input.nameAr);
+  if (!normalizedSlug) return { status: "not_found" };
+  if (!nameEn || !nameAr) {
+    throw new Error("nameEn and nameAr are required");
+  }
+
+  const lookupResponse = await supabaseRequest(
+    `?slug=eq.${encodeURIComponent(normalizedSlug)}&select=id,delete_token_hash&limit=1`,
+    {
+      method: "GET",
+      headers: supabaseHeaders(),
+      cache: "no-store",
+    },
+  );
+
+  if (!lookupResponse.ok) {
+    throw new Error("Failed to fetch Sadaqa record from Supabase");
+  }
+
+  const existingRows = (await lookupResponse.json()) as Array<{
+    id: string;
+    delete_token_hash?: string | null;
+  }>;
+
+  if (existingRows.length === 0) {
+    return { status: "not_found" };
+  }
+
+  const storedHash = existingRows[0].delete_token_hash || "";
+  if (storedHash && storedHash !== hashDeleteToken(deleteToken)) {
+    return { status: "unauthorized" };
+  }
+
+  const response = await supabaseRequest(
+    `?slug=eq.${encodeURIComponent(normalizedSlug)}&select=*`,
+    {
+      method: "PATCH",
+      headers: supabaseHeaders("return=representation"),
+      body: JSON.stringify({
+        name_en: nameEn,
+        name_ar: nameAr,
+        message_en: normalizeText(input.messageEn),
+        message_ar: normalizeText(input.messageAr),
+        indexable: input.indexable === true,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to update Sadaqa record in Supabase");
+  }
+
+  const rows = (await response.json()) as SupabaseRecord[];
+  if (rows.length === 0) {
+    return { status: "not_found" };
+  }
+
+  return { status: "updated", deceased: mapSupabaseToApp(rows[0]) };
+}
+
 export async function readSadaqaRecords(): Promise<DeceasedPerson[]> {
   return readSadaqaRecordsFromSupabase();
 }
@@ -299,4 +379,12 @@ export async function deleteSadaqaRecordBySlug(
   deleteToken: string,
 ): Promise<DeleteSadaqaRecordResult> {
   return deleteSadaqaRecordBySlugFromSupabase(slug, deleteToken);
+}
+
+export async function updateSadaqaRecord(
+  slug: string,
+  deleteToken: string,
+  input: UpdateDeceasedInput,
+): Promise<UpdateSadaqaRecordResult> {
+  return updateSadaqaRecordInSupabase(slug, deleteToken, input);
 }

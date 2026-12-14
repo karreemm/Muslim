@@ -30,16 +30,26 @@ function parseDeleteTokenMap(rawValue: string | undefined): DeleteTokenMap {
     return {};
   }
 
-  try {
-    const decoded = decodeURIComponent(rawValue);
-    const parsed = JSON.parse(decoded);
-    if (!parsed || typeof parsed !== "object") {
-      return {};
+  let decoded = rawValue;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      const parsed = JSON.parse(decoded);
+      if (!parsed || typeof parsed !== "object") {
+        return {};
+      }
+      return parsed as DeleteTokenMap;
+    } catch {
+      try {
+        const next = decodeURIComponent(decoded);
+        if (next === decoded) return {};
+        decoded = next;
+      } catch {
+        return {};
+      }
     }
-    return parsed as DeleteTokenMap;
-  } catch {
-    return {};
   }
+
+  return {};
 }
 
 export function readDeleteTokenMapFromRequest(req: Request): DeleteTokenMap {

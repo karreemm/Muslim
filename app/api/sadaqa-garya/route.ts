@@ -54,14 +54,32 @@ export async function POST(req: Request) {
     );
   }
 
+  let body: Record<string, unknown>;
   try {
-    const body = await req.json();
+    body = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json(
+      { error: "Invalid request body" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const nameEn = typeof body?.nameEn === "string" ? body.nameEn.trim() : "";
+  const nameAr = typeof body?.nameAr === "string" ? body.nameAr.trim() : "";
+  if (!nameEn || !nameAr) {
+    return NextResponse.json(
+      { error: "nameEn and nameAr are required" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  try {
     const result = await createSadaqaRecord({
-      nameEn: body?.nameEn,
-      nameAr: body?.nameAr,
-      messageEn: body?.messageEn,
-      messageAr: body?.messageAr,
-      slug: body?.slug,
+      nameEn,
+      nameAr,
+      messageEn: typeof body?.messageEn === "string" ? body.messageEn : "",
+      messageAr: typeof body?.messageAr === "string" ? body.messageAr : "",
+      slug: typeof body?.slug === "string" ? body.slug : undefined,
       indexable: body?.indexable === true,
     });
 
@@ -87,7 +105,7 @@ export async function POST(req: Request) {
     logger.error("POST /api/sadaqa-garya failed:", error);
     return NextResponse.json(
       { error: "Failed to create record" },
-      { status: 400, headers: { "Cache-Control": "no-store" } },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
     );
   }
 }
