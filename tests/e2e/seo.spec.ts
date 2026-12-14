@@ -3,13 +3,13 @@ import { expect, test } from "@playwright/test";
 const cases = [
   {
     path: "/en",
-    title: /Muslim - Quran, Hadith, Azkar & Prayer Times/,
+    title: /Muslim: Read Quran Online, Hadith, Azkar & Prayer Times/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar",
-    title: /مسلم - القرآن والحديث والأذكار ومواقيت الصلاة/,
+    title: /مسلم: القرآن الكريم والحديث والأذكار ومواقيت الصلاة/,
     lang: "ar",
     dir: "rtl",
   },

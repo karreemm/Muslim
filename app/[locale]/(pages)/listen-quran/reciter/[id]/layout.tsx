@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import mp3quranIndex from "@/data/audio/mp3quran-index.json";
+import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { LEGACY_RECITER_MAP } from "@/lib/services/listenQuran/mp3quran";
 import { getReciterByMp3QuranId, getReciterName } from "@/lib/reciters/registry";
+import {
+  getReciterEditionLabel,
+  resolveReciterEdition,
+} from "@/lib/services/listenQuran/reciterEdition";
 import { createMetadata, localizedUrl } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
 
@@ -14,18 +17,22 @@ export async function generateMetadata({
   const { locale, id } = await params;
   if (!isLocale(locale)) return {};
 
-  const editionId = LEGACY_RECITER_MAP[id] ?? id;
-  const edition = mp3quranIndex.editions.find((item) => item.id === editionId);
+  const { editionId, edition } = resolveReciterEdition(id);
+  if (!edition) notFound();
+
   const reciter = getReciterByMp3QuranId(Number(editionId.split(".")[1]));
   const name =
     getReciterName(reciter, locale) ??
-    (locale === "ar" ? edition?.nameAr : edition?.nameEn) ??
-    (locale === "ar" ? "قارئ القرآن" : "Quran Reciter");
+    (locale === "ar" ? edition.nameAr : edition.nameEn);
+  const editionLabel = getReciterEditionLabel(edition, locale);
   const canonicalPath = `/listen-quran/reciter/${editionId}`;
 
   return createMetadata({
     locale,
-    title: translate(locale, "seo.reciter.title", { name }),
+    title: translate(locale, "seo.reciter.title", {
+      name,
+      edition: editionLabel,
+    }),
     description: translate(locale, "seo.reciter.description", { name }),
     path: canonicalPath,
   });
@@ -41,13 +48,13 @@ export default async function Layout({
   const { locale, id } = await params;
   if (!isLocale(locale)) return children;
 
-  const editionId = LEGACY_RECITER_MAP[id] ?? id;
-  const edition = mp3quranIndex.editions.find((item) => item.id === editionId);
+  const { editionId, edition } = resolveReciterEdition(id);
+  if (!edition) notFound();
+
   const reciter = getReciterByMp3QuranId(Number(editionId.split(".")[1]));
   const name =
     getReciterName(reciter, locale) ??
-    (locale === "ar" ? edition?.nameAr : edition?.nameEn) ??
-    (locale === "ar" ? "قارئ القرآن" : "Quran Reciter");
+    (locale === "ar" ? edition.nameAr : edition.nameEn);
 
   return (
     <>

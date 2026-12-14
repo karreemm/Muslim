@@ -15,7 +15,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localesRoot = path.join(root, "locales");
 const locales = ["en", "ar"];
 
-const DIGIT_ALLOWLIST = new Set(["common.notFoundCode"]);
+const DIGIT_ALLOWLIST = new Set(["common.notFoundCode", "seo.namesOfAllah.title"]);
 
 function collectFlat(dir, base, out = {}) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

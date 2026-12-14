@@ -1,124 +1,124 @@
 {
   "site": {
     "name": "Muslim",
-    "title": "Muslim - for all muslims",
-    "description": "Muslim is an open-source Islamic platform for reading and listening to the Quran, exploring authentic Hadith, daily Azkar, prayer times, live radio, and more."
+    "title": "Muslim: Quran, Hadith, Azkar & Prayer Times",
+    "description": "Muslim is an open-source Islamic platform to read and listen to the Quran, explore authentic Hadith, follow daily Azkar, check prayer times and more."
   },
   "home": {
-    "title": "Muslim - for all muslims",
-    "description": "Read and listen to the Holy Quran, explore authentic Hadith collections, follow daily Azkar, check prayer times, and listen to live Islamic radio - all in one place."
+    "title": "Muslim: Read Quran Online, Hadith, Azkar & Prayer Times",
+    "description": "Read and listen to the Holy Quran, explore authentic Hadith, follow morning and evening Azkar, check prayer times and tune in to live Islamic radio."
   },
   "readQuran": {
-    "title": "Read Quran",
-    "description": "Read the Holy Quran by Surah or Juz in the Uthmani script with tafseer, translation, saved ayahs, and audio."
+    "title": "Read Quran Online by Surah or Juz with Tafsir",
+    "description": "Read the Holy Quran online in Uthmani script, by Surah or Juz, with Tafsir, translation and audio. Save ayahs and come back to them anytime."
   },
   "khatmat": {
-    "title": "My Khatmat",
-    "description": "Track your khatmat, reading positions, and Quran completion progress."
+    "title": "My Khatmat: Quran Completion Tracker",
+    "description": "Track each Quran khatmah, keep your reading position and see how close you are to completing the Holy Quran."
   },
   "readHadith": {
-    "title": "Read Hadith",
-    "description": "Browse authentic Hadith collections, search by text or number, and save your favourite hadiths."
+    "title": "Authentic Hadith Collections: Read & Search",
+    "description": "Browse authentic Hadith collections online, search by text or hadith number, and save your favourite hadiths."
   },
   "listenQuran": {
-    "title": "Listen to Quran",
-    "description": "Listen to the Holy Quran in full-surah recordings by renowned reciters, with rewaya and style filters, quick seeking, and downloads."
+    "title": "Listen to Quran Online: Full Surah Recitations",
+    "description": "Listen to the Holy Quran by renowned reciters. Filter by rewaya and style, seek quickly and download full surahs."
   },
   "radios": {
-    "title": "Live Islamic Radio",
-    "description": "Listen to live Islamic radio stations, including Quran, Ruqyah, Fatawa, and translated recitations."
+    "title": "Live Quran Radio & Islamic Stations",
+    "description": "Listen live to Islamic radio online: Quran recitation, Ruqyah, Fatawa and translated recitations."
   },
   "namesOfAllah": {
-    "title": "The Names of Allah",
-    "description": "Explore the most beautiful names of Allah with their meanings, transliteration, and where they appear in the Quran."
+    "title": "99 Names of Allah with Meanings (Asma ul Husna)",
+    "description": "Learn the beautiful names of Allah (Asma ul Husna) with transliteration, meanings and where they appear in the Quran."
   },
   "azkar": {
-    "title": "Azkar & Duas",
-    "description": "Daily morning and evening Azkar, duas, and tasbeeh counters with progress tracking."
+    "title": "Morning & Evening Azkar and Daily Duas",
+    "description": "Read the morning and evening Azkar (Adhkar) and daily duas, with tasbeeh counters that track your progress."
   },
   "prayerTimes": {
-    "title": "Prayer Times",
-    "description": "Accurate prayer times, next-prayer countdown, and Hijri and Gregorian dates for Egyptian governorates."
+    "title": "Prayer Times Today: Egypt & Your Location",
+    "description": "Today's prayer times by Egyptian governorate or your current location, with a next-prayer countdown and Hijri and Gregorian dates."
   },
   "qibla": {
-    "title": "Qibla Direction",
-    "description": "Find the Qibla direction from your location with a live compass when supported, or a calculated true-north bearing."
+    "title": "Qibla Direction Finder: Online Qibla Compass",
+    "description": "Find the Qibla direction from your location using a live compass on supported devices, or a calculated true-north bearing."
   },
   "tasbeeh": {
-    "title": "Tasbeeh Counter",
-    "description": "A simple digital tasbeeh counter with goals, keyboard shortcuts, and locally saved progress."
+    "title": "Online Tasbeeh Counter (Digital Tasbih)",
+    "description": "Count your dhikr with a simple digital tasbeeh counter: set goals, use keyboard shortcuts and keep your progress saved."
   },
   "searchAyah": {
-    "title": "Search the Quran",
-    "description": "Search the Holy Quran by word or phrase and jump straight to any ayah."
+    "title": "Quran Search: Find Any Ayah by Word or Phrase",
+    "description": "Search the Holy Quran by word or phrase and jump straight to the ayah you are looking for."
   },
   "generateAyahImage": {
-    "title": "Ayah to Image",
-    "description": "Turn any Quran ayah into a beautifully styled image for sharing."
+    "title": "Quran Ayah Image Maker",
+    "description": "Turn any Quran ayah into a beautifully styled image you can share with family and friends."
   },
   "sadaqaGarya": {
-    "title": "Sadaqa Jariyah",
-    "description": "Create a Sadaqa Jariyah memorial page for a loved one with Quran recitation and duas."
+    "title": "Create a Sadaqah Jariyah Page for a Loved One",
+    "description": "Create a Sadaqah Jariyah memorial page with Quran recitation and duas in memory of someone you love."
   },
   "sadaqat": {
-    "title": "My Sadaqat",
-    "description": "The Sadaqa Jariyah memorial pages you created in this browser."
+    "title": "My Sadaqah Jariyah Pages",
+    "description": "The Sadaqah Jariyah memorial pages you created in this browser."
   },
   "favourites": {
-    "title": "Favourites",
-    "description": "Your saved Surahs, Hadith, and Azkar."
+    "title": "My Favourites",
+    "description": "Your saved Surahs, Hadith and Azkar in one place."
   },
   "savedAyahs": {
-    "title": "Saved Ayahs",
-    "description": "Your saved Quran ayahs."
+    "title": "My Saved Ayahs",
+    "description": "The Quran ayahs you saved, ready to read again."
   },
   "surah": {
-    "title": "Surah {{name}}",
-    "description": "Read Surah {{name}} of the Holy Quran in the Uthmani script with tafseer, translation, and audio."
+    "title": "Surah {{name}}: Read & Listen with Tafsir",
+    "description": "Read Surah {{name}} online in Uthmani script with Tafsir, translation and audio recitation."
   },
   "juz": {
-    "title": "Juz {{number}}",
-    "description": "Read Juz {{number}} of the Holy Quran in the Uthmani script with tafseer, translation, and audio."
+    "title": "Juz {{number}} of the Quran: Read & Listen",
+    "description": "Read Juz {{number}} of the Holy Quran in Uthmani script with Tafsir, translation and audio recitation."
   },
   "hadithBook": {
-    "title": "{{name}}",
-    "description": "Explore {{name}} with chapter navigation, search, pagination, and favourite hadiths."
+    "title": "{{name}}: Read Hadith Online by Chapter",
+    "description": "Read {{name}} online. Browse its chapters, search the hadiths and save your favourites."
   },
   "hadithChapter": {
-    "title": "{{book}} - Chapter {{number}}",
-    "description": "Read chapter {{number}} of {{book}} with hadith text in Arabic and English, search, pagination, and favourite hadiths."
+    "title": "{{book}}, Chapter {{number}}: Hadiths",
+    "description": "Read the hadiths of {{book}}, chapter {{number}}, in Arabic and English. Search within the chapter and save your favourites."
   },
   "reciter": {
-    "title": "Listen to {{name}}",
-    "description": "Listen to full surahs of the Holy Quran recited by {{name}}, with quick seeking and downloads."
+    "title": "{{name}} Quran Recitation ({{edition}})",
+    "description": "Listen to the Holy Quran recited by {{name}}. Play full surahs online, seek quickly and download them."
   },
   "reciterSurah": {
-    "title": "Surah {{surah}} by {{reciter}}",
-    "description": "Listen to Surah {{surah}} of the Holy Quran recited by {{reciter}} in {{rewaya}} style, with quick seeking and downloads."
+    "title": "Surah {{surah}} by {{reciter}} ({{edition}})",
+    "description": "Listen to Surah {{surah}} recited by {{reciter}}. Rewaya: {{rewaya}}. Seek quickly and download the recitation."
   },
   "azkarCategory": {
-    "title": "{{name}}",
-    "description": "Read and track {{name}} with per-zekr counters and daily progress."
+    "title": "{{name}}: Read with Counter",
+    "description": "Read {{name}} with a counter for each zekr and keep track of your daily progress."
   },
   "sadaqaMemorial": {
-    "title": "Sadaqa Jariyah for {{name}}",
-    "description": "A Sadaqa Jariyah memorial page for {{name}} with Quran recitation and duas."
+    "title": "Sadaqah Jariyah for {{name}}",
+    "description": "A Sadaqah Jariyah page in memory of {{name}}. Listen to the Quran, make dua and share the reward."
   },
   "sadaqaMemorialFallback": {
-    "title": "Sadaqa Jariyah Memorial",
-    "description": "A Sadaqa Jariyah memorial page with Quran recitation and duas for a loved one."
+    "title": "Sadaqah Jariyah Memorial Page",
+    "description": "A memorial page with Quran recitation and duas as Sadaqah Jariyah for a loved one."
   },
   "recitation": {
-    "title": "Recite from Memory",
-    "description": "Practice reciting the Quran from memory on your device with word-by-word feedback. Recitation does not correct or grade tajweed rules."
+    "title": "Quran Memorization Practice: Recite from Memory",
+    "description": "Practice reciting the Quran from memory on your device with word-by-word feedback. It does not correct or grade tajweed."
   },
   "recitationHistory": {
     "title": "My Recitations",
-    "description": "Review your saved recitation sessions, accuracy, and mistakes on this device."
+    "description": "Review the recitation sessions saved on this device, with your accuracy and mistakes."
   },
   "more": {
-    "title": "More",
-    "description": "All Muslim destinations together with bottom bar, theme, and language settings."
+    "title": "More: All Sections and Settings",
+    "description": "All Muslim sections, plus bottom bar, theme and language settings."
   },
   "notFound": {
     "title": "Page Not Found",

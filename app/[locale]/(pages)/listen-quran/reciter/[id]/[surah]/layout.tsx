@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import mp3quranIndex from "@/data/audio/mp3quran-index.json";
+import { notFound } from "next/navigation";
 import { surahNames } from "@/constants/quranData";
 import { BreadcrumbJsonLd, SurahAudioJsonLd } from "@/components/seo/JsonLd";
 import { createMetadata, localizedUrl } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
-import { LEGACY_RECITER_MAP } from "@/lib/services/listenQuran/mp3quran";
+import {
+  getReciterEditionLabel,
+  isSurahAvailableInEdition,
+  resolveReciterEdition,
+} from "@/lib/services/listenQuran/reciterEdition";
 import { getReciterByMp3QuranId, getReciterName } from "@/lib/reciters/registry";
-
-function resolveEdition(id: string) {
-  const editionId = LEGACY_RECITER_MAP[id] ?? id;
-  return {
-    editionId,
-    edition: mp3quranIndex.editions.find((item) => item.id === editionId),
-  };
-}
 
 export async function generateMetadata({
   params,
@@ -25,30 +21,37 @@ export async function generateMetadata({
 
   const surahNumber = Number.parseInt(surah, 10);
   const surahMeta = surahNames[surahNumber - 1];
-  const { editionId, edition } = resolveEdition(id);
+  const { editionId, edition } = resolveReciterEdition(id);
+  if (
+    !edition ||
+    !surahMeta ||
+    !Number.isInteger(surahNumber) ||
+    !isSurahAvailableInEdition(edition, surahNumber)
+  ) {
+    notFound();
+  }
+
   const reciter = getReciterByMp3QuranId(Number(editionId.split(".")[1]));
   const reciterName =
     getReciterName(reciter, locale) ??
-    (locale === "ar" ? edition?.nameAr : edition?.nameEn) ??
-    (locale === "ar" ? "قارئ القرآن" : "Quran Reciter");
-  const surahName =
-    (locale === "ar" ? surahMeta?.ar : surahMeta?.en) ??
-    (locale === "ar" ? "سورة" : "Surah");
-  const rewaya =
-    (locale === "ar" ? edition?.rewayaAr : edition?.rewayaEn) ?? "";
+    (locale === "ar" ? edition.nameAr : edition.nameEn);
+  const surahName = locale === "ar" ? surahMeta.ar : surahMeta.en;
+  const editionLabel = getReciterEditionLabel(edition, locale);
+  const rewaya = locale === "ar" ? edition.rewayaAr : edition.rewayaEn;
 
   return createMetadata({
     locale,
     title: translate(locale, "seo.reciterSurah.title", {
       surah: surahName,
       reciter: reciterName,
+      edition: editionLabel,
     }),
     description: translate(locale, "seo.reciterSurah.description", {
       surah: surahName,
       reciter: reciterName,
       rewaya,
     }),
-    path: `/listen-quran/reciter/${editionId}/${surah}`,
+    path: `/listen-quran/reciter/${editionId}/${surahNumber}`,
   });
 }
 
@@ -62,9 +65,16 @@ export default async function Layout({
   const { locale, id, surah } = await params;
   const surahNumber = Number.parseInt(surah, 10);
   const surahMeta = surahNames[surahNumber - 1];
-  const { editionId, edition } = resolveEdition(id);
+  const { editionId, edition } = resolveReciterEdition(id);
 
-  if (!isLocale(locale) || !edition || !surahMeta) {
+  if (
+    !isLocale(locale) ||
+    !edition ||
+    !surahMeta ||
+    !Number.isInteger(surahNumber) ||
+    !isSurahAvailableInEdition(edition, surahNumber)
+  ) {
+    if (isLocale(locale)) notFound();
     return children;
   }
 
@@ -73,7 +83,7 @@ export default async function Layout({
     getReciterName(reciter, locale) ??
     (locale === "ar" ? edition.nameAr : edition.nameEn);
   const surahName = locale === "ar" ? surahMeta.ar : surahMeta.en;
-  const path = `/listen-quran/reciter/${editionId}/${surah}`;
+  const path = `/listen-quran/reciter/${editionId}/${surahNumber}`;
   const base = edition.server.endsWith("/") ? edition.server : `${edition.server}/`;
 
   return (

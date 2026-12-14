@@ -93,6 +93,26 @@ type CreateMetadataInput = {
   root?: boolean;
 };
 
+/**
+ * Append the site name once. Titles from locale files may already include the
+ * brand (for example the home title), so never append a second copy.
+ */
+export function addBrandOnce(title: string, brand: string): string {
+  const cleaned = title.trim();
+  if (!cleaned) return brand;
+  if (
+    cleaned === brand ||
+    cleaned.startsWith(`${brand}:`) ||
+    cleaned.startsWith(`${brand} `) ||
+    cleaned.endsWith(` ${brand}`) ||
+    cleaned.includes(` | ${brand}`) ||
+    cleaned.includes(` - ${brand}`)
+  ) {
+    return cleaned;
+  }
+  return `${cleaned} | ${brand}`;
+}
+
 export function createMetadata({
   locale,
   title,
@@ -103,10 +123,15 @@ export function createMetadata({
   root = false,
 }: CreateMetadataInput): Metadata {
   const localizedSiteName = siteName(locale);
-  const defaultTitle = siteTitle(locale);
-  const defaultDescription = siteDescription(locale);
+  const siteDefaultTitle = siteTitle(locale);
+  const homeTitle = translate(locale, "seo.home.title");
+  const homeDescription = translate(locale, "seo.home.description");
+  const defaultTitle = root ? homeTitle : siteDefaultTitle;
+  const defaultDescription = root ? homeDescription : siteDescription(locale);
   const pageTitle = title?.trim();
-  const fullTitle = pageTitle ? `${pageTitle} | ${localizedSiteName}` : defaultTitle;
+  const fullTitle = pageTitle
+    ? addBrandOnce(pageTitle, localizedSiteName)
+    : defaultTitle;
   const resolvedDescription = description?.trim() || defaultDescription;
   const canonical = localizedUrl(locale, path);
   const languages = {

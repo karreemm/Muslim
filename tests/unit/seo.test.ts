@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import { buildManifest } from "@/lib/manifest";
-import { SITE_URL, createMetadata, localizedUrl } from "@/lib/seo";
+import { SITE_URL, addBrandOnce, createMetadata, localizedUrl } from "@/lib/seo";
 import {
   SITEMAP_IDS,
   getCoreSitemapEntries,
@@ -65,9 +65,12 @@ describe("createMetadata", () => {
     const child = createMetadata({ locale: "en", title: "Read Quran" });
 
     expect(root.title).toEqual({
-      default: "Muslim - for all muslims",
+      default: "Muslim: Read Quran Online, Hadith, Azkar & Prayer Times",
       template: "%s | Muslim",
     });
+    expect(root.description).toBe(
+      "Read and listen to the Holy Quran, explore authentic Hadith, follow morning and evening Azkar, check prayer times and tune in to live Islamic radio.",
+    );
     expect(root.metadataBase?.toString()).toBe(`${SITE_URL}/`);
     expect(root.icons).toMatchObject({
       apple: expect.arrayContaining([
@@ -75,6 +78,18 @@ describe("createMetadata", () => {
       ]),
     });
     expect(child.metadataBase).toBeUndefined();
+  });
+
+  it("adds the brand once even when a title already includes it", () => {
+    expect(addBrandOnce("Read Quran Online", "Muslim")).toBe(
+      "Read Quran Online | Muslim",
+    );
+    expect(
+      addBrandOnce("Muslim: Read Quran Online, Hadith, Azkar & Prayer Times", "Muslim"),
+    ).toBe("Muslim: Read Quran Online, Hadith, Azkar & Prayer Times");
+    expect(addBrandOnce("مسلم: القرآن الكريم والحديث والأذكار", "مسلم")).toBe(
+      "مسلم: القرآن الكريم والحديث والأذكار",
+    );
   });
 });
 

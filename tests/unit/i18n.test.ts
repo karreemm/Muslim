@@ -81,15 +81,21 @@ describe("locale paths", () => {
 
 describe("translate", () => {
   it("returns language-specific content", () => {
-    expect(translate("en", "seo.readQuran.title")).toBe("Read Quran");
-    expect(translate("ar", "seo.readQuran.title")).toBe("قراءة القرآن");
+    expect(translate("en", "seo.readQuran.title")).toBe(
+      "Read Quran Online by Surah or Juz with Tafsir",
+    );
+    expect(translate("ar", "seo.readQuran.title")).toBe(
+      "القرآن الكريم مكتوب كاملاً بالرسم العثماني",
+    );
   });
 
   it("interpolates params", () => {
     expect(translate("en", "seo.surah.title", { name: "Al-Fatiha" })).toBe(
-      "Surah Al-Fatiha",
+      "Surah Al-Fatiha: Read & Listen with Tafsir",
     );
-    expect(translate("ar", "seo.juz.title", { number: 1 })).toBe("الجزء ١");
+    expect(translate("ar", "seo.juz.title", { number: 1 })).toBe(
+      "الجزء ١ من القرآن الكريم: قراءة واستماع",
+    );
   });
 
   it("localizes numeric params for Arabic", () => {
