@@ -126,7 +126,8 @@ describe("sitemap", () => {
       expect(urls).toContain(
         localizedUrl(locale, `/listen-quran/reciter/${DEFAULT_EDITION_ID}`),
       );
-      expect(urls).toContain(localizedUrl(locale, "/azkar/category/morning_azkar"));
+      expect(urls).toContain(localizedUrl(locale, "/azkar/category/27"));
+      expect(urls).toContain(localizedUrl(locale, "/azkar/parent/daily"));
     }
   });
 

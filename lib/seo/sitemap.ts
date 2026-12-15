@@ -1,5 +1,8 @@
 import { hadithBooks } from "@/constants/hadithData";
-import { AzkarCategories } from "@/constants/azkarData";
+import {
+  getAzkarCategorySummaries,
+  getAzkarParents,
+} from "@/lib/services/azkar/GetAzkar";
 import mp3quranIndex from "@/data/audio/mp3quran-index.json";
 import { getIndexedHadithChapters } from "@/lib/hadith/chapterIndex";
 import { locales, type Locale } from "@/lib/i18n";
@@ -118,7 +121,15 @@ export function getSitemapEntries(
         lastModified,
       ),
     ),
-    ...AzkarCategories.flatMap((category) =>
+    ...getAzkarParents("en").flatMap((parent) =>
+      localizedEntries(
+        `/azkar/parent/${parent.id}`,
+        0.6,
+        "monthly",
+        lastModified,
+      ),
+    ),
+    ...getAzkarCategorySummaries("en").flatMap((category) =>
       localizedEntries(
         `/azkar/category/${category.id}`,
         0.6,

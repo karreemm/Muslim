@@ -29,7 +29,9 @@ function loadTs(file) {
 const en = readJson("locales/en/seo.json");
 const ar = readJson("locales/ar/seo.json");
 const { surahNames } = loadTs("constants/quranData.ts");
-const { AzkarCategories } = loadTs("constants/azkarData.ts");
+const azkarAr = readJson("data/azkar/ar.json").categories;
+const azkarEn = readJson("data/azkar/en.json").categories;
+const azkarLayout = readJson("data/azkar/layout.json");
 const { hadithBooks } = loadTs("constants/hadithData.ts");
 const mp3quranIndex = readJson("data/audio/mp3quran-index.json");
 const mp3quranCatalog = readJson("public/data/listenQuran/mp3quran-catalog.json");
@@ -215,10 +217,22 @@ for (const locale of ["en", "ar"]) {
     }
   }
 
-  for (const category of AzkarCategories) {
-    const name = locale === "ar" ? category.ar : category.en;
+  for (const parent of azkarLayout.parents) {
+    const name = locale === "ar" ? parent.title.ar : parent.title.en;
     addTitle(
-      `/${locale}/azkar/category/${category.id}`,
+      `/${locale}/azkar/parent/${parent.id}`,
+      addBrandOnce(fill(seo.azkarParent.title, { name }), brand),
+      locale,
+    );
+  }
+
+  for (const categoryId of Object.keys(azkarAr)) {
+    const name =
+      locale === "ar"
+        ? (azkarAr[categoryId]?.title ?? azkarEn[categoryId]?.title)
+        : (azkarEn[categoryId]?.title ?? azkarAr[categoryId]?.title);
+    addTitle(
+      `/${locale}/azkar/category/${categoryId}`,
       addBrandOnce(fill(seo.azkarCategory.title, { name }), brand),
       locale,
     );
