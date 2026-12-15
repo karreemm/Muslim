@@ -45,10 +45,8 @@ export const useDateFormatting = (
   );
   const [formattedDates, setFormattedDates] = useState<FormattedDates>(
     () =>
-      initialFormattedDates ?? {
-        gregorian: { en: "", ar: "" },
-        hijri: { en: "", ar: "" },
-      },
+      initialFormattedDates ??
+      buildFormattedDates(initialDate ?? formatLocalDateKey()),
   );
 
   useEffect(() => {

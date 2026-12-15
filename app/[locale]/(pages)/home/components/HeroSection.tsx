@@ -1,28 +1,39 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { IconCalendarSmile, IconUser } from "@tabler/icons-react";
 
-import { MuslimLogo } from "@/components/icons/MuslimLogo";
 import { KhatmaNameModal } from "@/components/khatmat/KhatmaNameModal";
 import { useLanguage } from "@/context/general/LanguageContext";
+import { useUserProfile } from "@/context/general/UserProfileContext";
 import { useKhatmat } from "@/context/features/KhatmatContext";
+import { useDateFormatting, type FormattedDates } from "@/hooks/prayerTimes";
 import { defaultKhatmaNames } from "@/lib/khatmat";
 import { localizePath } from "@/lib/i18n";
 import { showAppLoader } from "@/lib/loading";
-import { GeometricPattern } from "@/utils/decorations";
 import type { ArrowIcon, TranslateFn } from "../types";
 
 type HeroSectionProps = {
   t: TranslateFn;
   arrowIcon: ArrowIcon;
+  initialDate: string;
+  initialFormattedDates: FormattedDates;
 };
 
-export default function HeroSection({ t }: HeroSectionProps) {
+export default function HeroSection({
+  t,
+  initialDate,
+  initialFormattedDates,
+}: HeroSectionProps) {
   const router = useRouter();
   const { language } = useLanguage();
+  const { profile } = useUserProfile();
+  const { formattedDates } = useDateFormatting(initialDate, initialFormattedDates);
   const { khatmas, latestKhatma, createKhatma } = useKhatmat();
   const [startOpen, setStartOpen] = useState(false);
+  const greetingRef = useRef<HTMLHeadingElement>(null);
+  const [greetingWrapped, setGreetingWrapped] = useState(false);
 
   const nextOrdinal = useMemo(
     () => khatmas.reduce((max, item) => Math.max(max, item.ordinal), 0) + 1,
@@ -44,48 +55,89 @@ export default function HeroSection({ t }: HeroSectionProps) {
     openKhatma(khatma.id);
   };
 
+  const activeName =
+    language === "ar" ? profile.nameAr.trim() : profile.nameEn.trim();
+  const greeting = activeName
+    ? t("home.hero.greeting", { name: activeName })
+    : t("home.hero.defaultGreeting");
+  const initial = activeName ? Array.from(activeName)[0] : "";
+  const avatarLetter =
+    language === "en" ? initial.toLocaleUpperCase("en") : initial;
+  const hijriDate =
+    language === "ar" ? formattedDates.hijri.ar : formattedDates.hijri.en;
+  const gregorianDate =
+    language === "ar"
+      ? formattedDates.gregorian.ar
+      : formattedDates.gregorian.en;
+
+  useEffect(() => {
+    const element = greetingRef.current;
+    if (!element) return;
+
+    const measure = () => {
+      const styles = window.getComputedStyle(element);
+      const fontSize = Number.parseFloat(styles.fontSize) || 16;
+      const lineHeight = Number.parseFloat(styles.lineHeight) || fontSize * 1.4;
+      const height = element.getBoundingClientRect().height;
+      setGreetingWrapped(height > lineHeight * 1.5);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [greeting, language]);
+
   return (
     <>
-      <section className="relative overflow-hidden rounded-[2.5rem] border border-border bg-card/80 backdrop-blur-md shadow-2xl shadow-primary/5">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/10" />
-
-        <GeometricPattern className="text-primary/5 w-64 h-64 -top-20 -right-20 rotate-12" />
-        <GeometricPattern className="text-accent/5 w-48 h-48 -bottom-10 -left-10 -rotate-12" />
-        <GeometricPattern className="text-primary/5 w-32 h-32 top-20 right-20 rotate-45 opacity-50" />
-
-        <div className="relative flex flex-col items-center justify-center text-center px-6 py-12 sm:py-16">
-          <div className="mb-6 flex items-center justify-center gap-2">
-            <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-primary/10 text-primary shadow-lg shadow-primary/10">
-              <MuslimLogo className="text-3xl sm:text-4xl" />
+      <section className="relative rounded-[2.5rem] border border-border bg-card/80 shadow-2xl shadow-primary/5 backdrop-blur-md">
+        <div className="relative px-6 py-8 text-start sm:px-8 sm:py-10">
+          <div
+            className={`flex gap-2 sm:gap-3 ${
+              greetingWrapped ? "items-start" : "items-center"
+            }`}
+          >
+            <div
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary shadow-sm sm:h-8 sm:w-8 sm:text-base"
+              aria-hidden={Boolean(avatarLetter)}
+            >
+              {avatarLetter ? (
+                avatarLetter
+              ) : (
+                <IconUser className="h-4 w-4" aria-hidden="true" />
+              )}
             </div>
-            <span className="md:hidden mt-1 text-primary text-3xl font-bold">
-              {t("home.brandName")}
-            </span>
+
+            <h1
+              ref={greetingRef}
+              className="type-card min-w-0 flex-1 text-base font-semibold leading-snug text-foreground sm:text-lg"
+            >
+              {greeting}
+            </h1>
           </div>
 
-          <h1
-            className="type-display leading-[1.15] text-foreground max-w-4xl"
-            style={{ textWrap: "balance" }}
-          >
-            {t("home.hero.title")
-              .split(/(مسلم|Muslim)/g)
-              .map((part, index) =>
-                part === "مسلم" || part === "Muslim" ? (
-                  <span key={index} className="text-primary">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                ),
-              )}
-          </h1>
+          <div className="mt-2 flex items-center gap-2 text-muted-foreground sm:gap-3">
+            <span
+              className="flex h-7 w-7 shrink-0 items-center justify-center sm:h-8 sm:w-8"
+              aria-hidden="true"
+            >
+              <IconCalendarSmile className="h-4 w-4 shrink-0" />
+            </span>
+            <p className="min-w-0 flex-1 text-xs font-semibold leading-snug sm:text-sm">
+              {hijriDate} / {gregorianDate}
+            </p>
+          </div>
 
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
             {latestKhatma ? (
               <button
                 type="button"
                 onClick={() => openKhatma(latestKhatma.id)}
-                className="group inline-flex items-center gap-2 rounded-2xl bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 active:translate-y-0 w-full sm:w-auto justify-center"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:translate-y-0 sm:w-auto"
               >
                 <span>{t("khatmat.continueLatest")}</span>
               </button>
@@ -94,9 +146,9 @@ export default function HeroSection({ t }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => setStartOpen(true)}
-              className={`group inline-flex items-center gap-2 rounded-2xl px-7 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 w-full sm:w-auto justify-center ${
+              className={`group inline-flex w-full items-center justify-center gap-2 rounded-2xl px-7 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${
                 latestKhatma
-                  ? "border border-border bg-background/80 text-foreground hover:bg-secondary/50 hover:border-primary/30 backdrop-blur-sm"
+                  ? "border border-border bg-background/80 text-foreground backdrop-blur-sm hover:border-primary/30 hover:bg-secondary/50"
                   : "bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25"
               }`}
             >

@@ -9,7 +9,10 @@
     "description": "Whether you want to read, listen, or remember Allah, this website is designed to make your journey with the Quran and your daily ibadah easier and more consistent.",
     "primaryCta": "Start reading",
     "secondaryCta": "Start listening",
-    "imageAlt": "App preview"
+    "imageAlt": "App preview",
+    "greeting": "Peace be upon you, {{name}}",
+    "defaultName": "my friend",
+    "defaultGreeting": "Peace be upon you, my friend"
   },
   "features": {
     "heading": "What you’ll use every day",
