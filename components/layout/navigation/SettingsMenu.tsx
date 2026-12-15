@@ -20,7 +20,7 @@ export function SettingsDialog({
       title={t("common.settings")}
       closeLabel={t("common.close")}
     >
-      <SettingsContent onClose={onClose} />
+      <SettingsContent open={open} onClose={onClose} />
     </BottomSheet>
   );
 }
