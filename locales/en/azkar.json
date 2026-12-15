@@ -13,5 +13,20 @@
   "repeat": "Repeat",
   "times": "times",
   "completed": "azkar completed",
-  "subtitle": "Choose the type of azkar you want"
+  "subtitle": "Choose the type of azkar you want",
+  "searchPlaceholder": "Search azkar and categories...",
+  "searchCategoriesPlaceholder": "Search categories...",
+  "searchAzkarPlaceholder": "Search in this category...",
+  "starred": "Starred",
+  "star": "Star category",
+  "unstar": "Remove from starred",
+  "categories": "Categories",
+  "parents": "Main Sections",
+  "categoriesCount": "{{count}} categories",
+  "azkarCountOne": "{{count}} zekr",
+  "azkarCountTwo": "{{count}} azkar",
+  "azkarCountFew": "{{count}} azkar",
+  "azkarCountMany": "{{count}} azkar",
+  "backToAzkar": "All Azkar",
+  "backToParent": "Back to categories"
 }

@@ -13,5 +13,20 @@
   "repeat": "تكرار",
   "times": "مرات",
   "completed": "ذِكر مكتمل",
-  "subtitle": "اختر نوع الأذكار الذي تريد"
+  "subtitle": "اختر نوع الأذكار الذي تريد",
+  "searchPlaceholder": "ابحث في الأذكار والأقسام...",
+  "searchCategoriesPlaceholder": "ابحث في الأقسام...",
+  "searchAzkarPlaceholder": "ابحث داخل هذا القسم...",
+  "starred": "المفضلة",
+  "star": "إضافة القسم إلى المفضلة",
+  "unstar": "إزالة من المفضلة",
+  "categories": "الأقسام",
+  "parents": "الأقسام الرئيسية",
+  "categoriesCount": "{{count}} قسم",
+  "azkarCountOne": "{{count}} ذكر",
+  "azkarCountTwo": "{{count}} ذكرين",
+  "azkarCountFew": "{{count}} أذكار",
+  "azkarCountMany": "{{count}} ذكر",
+  "backToAzkar": "كل الأذكار",
+  "backToParent": "العودة إلى الأقسام"
 }

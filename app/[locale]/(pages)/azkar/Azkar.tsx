@@ -1,142 +1,215 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Link from "@/components/i18n/LocalizedLink";
 import { useLanguage } from "@/context/general/LanguageContext";
-import { AzkarCategories } from "@/constants/azkarData";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { useZekrCounter } from "@/context/features/ZekrCounterContext";
-import { getAzkarCategoryCountSync } from "@/lib/services/azkar/GetAzkar";
-import { toArabicNumber } from "@/utils/helpers";
-
+import SearchNavbar from "@/components/search/SearchNavbar";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import {
-  IconAlarm,
-  IconArrowLeft,
-  IconArrowRight,
-  IconBed,
-  IconBook2,
-  IconCircleCheckFilled,
-  IconMoon,
-  IconScript,
-  IconSun,
-} from "@tabler/icons-react";
-import type { Icon as TablerIcon } from "@tabler/icons-react";
-import { AppIcon } from "@/components/icons/AppIcon";
-import IconPray from "@/components/icons/IconPray";
-import IconQuranStand from "@/components/icons/IconQuranStand";
-import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
-
-const categoryIcons: Record<string, TablerIcon> = {
-  morning_azkar: IconSun,
-  evening_azkar: IconMoon,
-  post_salah_azkar: IconPray as unknown as TablerIcon,
-  tasbeeh: SebhaNavIcon,
-  sleep_azkar: IconBed,
-  wake_up_azkar: IconAlarm,
-  quranic_duas: IconQuranStand,
-  prophets_duas: IconScript,
-  default: IconBook2,
-};
+  getAzkarCategory,
+  getAzkarCategorySummaries,
+  getAzkarParents,
+} from "@/lib/services/azkar/GetAzkar";
+import { useStarredAzkarCategories } from "@/hooks/azkar/useStarredAzkarCategories";
+import { matchesSearchTokens } from "@/utils/helpers";
+import { IconLayoutGrid } from "@tabler/icons-react";
+import AzkarCategoryCard from "./components/AzkarCategoryCard";
+import { getAzkarIcon } from "./components/azkarIcons";
+import { getAzkarCountLabel } from "./components/azkarCount";
 
 export default function AzkarCategoriesPage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const isArabic = language === "ar";
-  const { getCategoryCompletedCount } = useZekrCounter();
+  const [query, setQuery] = useState("");
+  const { isStarred, toggleStar } = useStarredAzkarCategories();
 
-  const categoryCounts = Object.fromEntries(
-    AzkarCategories.map((item) => [item.id, getAzkarCategoryCountSync(item.ar)]),
-  ) as Record<string, number>;
+  const parents = useMemo(() => getAzkarParents(language), [language]);
+  const categories = useMemo(
+    () => getAzkarCategorySummaries(language),
+    [language],
+  );
 
-  const getCategoryIcon = (categoryId: string) => {
-    return categoryIcons[categoryId] || categoryIcons.default;
-  };
+  const trimmedQuery = query.trim();
+  const filteredParents = useMemo(() => {
+    if (!trimmedQuery) return parents;
+    return parents.filter((parent) =>
+      matchesSearchTokens(`${parent.title.ar} ${parent.title.en}`, query),
+    );
+  }, [parents, query, trimmedQuery]);
 
-  const display = (value: number) => (isArabic ? toArabicNumber(value) : `${value}`);
+  const filteredCategories = useMemo(() => {
+    if (!trimmedQuery) return categories;
+    return categories.filter((category) => {
+      if (
+        matchesSearchTokens(`${category.title.ar} ${category.title.en}`, query)
+      ) {
+        return true;
+      }
+      const fullCategory = getAzkarCategory(category.id, language);
+      return Boolean(
+        fullCategory?.items.some((item) =>
+          matchesSearchTokens(
+            `${item.content} ${item.description} ${item.reference}`,
+            query,
+          ),
+        ),
+      );
+    });
+  }, [categories, query, trimmedQuery, language]);
+
+  const starredCategories = useMemo(
+    () => categories.filter((category) => isStarred(category.id)),
+    [categories, isStarred],
+  );
 
   return (
-    <PageShell>
-      <PageHeader
-        title={t("azkar.title")}
-        subtitle={t("azkar.subtitle")}
-        quote={<RouteQuote quote={ROUTE_QUOTES.azkar} />}
+    <>
+      <SearchNavbar
+        language={language}
+        search={{
+          value: query,
+          onChange: setQuery,
+          placeholder: t("azkar.searchPlaceholder"),
+        }}
+        filters={[]}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {AzkarCategories.map((item) => {
-          const icon = getCategoryIcon(item.id);
-          const completedCount = getCategoryCompletedCount(item.ar);
-          const totalCount = categoryCounts[item.id] || item.number;
-          const isCategoryDone = totalCount > 0 && completedCount >= totalCount;
+      <PageShell>
+        <PageHeader
+          title={t("azkar.title")}
+          subtitle={t("azkar.subtitle")}
+          quote={<RouteQuote quote={ROUTE_QUOTES.azkar} />}
+        />
 
-          return (
-            <Link
-              key={item.id}
-              href={`/azkar/category/${item.id}`}
-              className={`group relative overflow-hidden rounded-2xl border bg-card/70 p-5
-                  transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-primary/10
-                  backdrop-blur-sm ${
-                    isCategoryDone
-                      ? "border-primary/40"
-                      : "border-border hover:border-primary/30"
-                  }`}
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative z-10 flex items-center gap-4">
-                <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-xl transition-all duration-300 shadow-lg ${
-                    isCategoryDone
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110"
-                  }`}
-                >
-                  <AppIcon icon={icon} className="text-2xl" />
-                </div>
-
-                <div className="flex-1">
-                  <h3 className="type-subsection group-hover:text-primary transition-colors ">
-                    {isArabic ? item.ar : item.en}
-                  </h3>
-                  <p className="text-sm mt-1 tabular-nums">
-                    <span
-                      className={
-                        isCategoryDone
-                          ? "text-primary font-bold"
-                          : "text-muted-foreground"
-                      }
-                    >
-                      {display(completedCount)}
-                    </span>
-                    <span className="text-muted-foreground">
-                      {" "}
-                      / {display(totalCount)} {t("azkar.completed")}
-                    </span>
-                    {isCategoryDone && (
-                      <AppIcon
-                        icon={IconCircleCheckFilled}
-                        className="mx-2 text-primary"
-                      />
-                    )}
-                  </p>
-                </div>
-
-                <div className="opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <AppIcon
-                      icon={isArabic ? IconArrowLeft : IconArrowRight}
-                      className="text-sm"
+        {trimmedQuery ? (
+          <div className="page-stack">
+            {filteredCategories.length > 0 ? (
+              <section>
+                <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  <AppIcon icon={getAzkarIcon("IconBook2")} className="text-base" />
+                  {t("azkar.categories")}
+                </h2>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {filteredCategories.map((category) => (
+                    <AzkarCategoryCard
+                      key={category.id}
+                      category={category}
+                      language={language}
+                      isStarred={isStarred(category.id)}
+                      onToggleStar={() => toggleStar(category.id)}
+                      starLabel={t("azkar.star")}
+                      unstarLabel={t("azkar.unstar")}
+                      itemsCountLabel={getAzkarCountLabel(
+                        t,
+                        language,
+                        category.itemCount,
+                      )}
                     />
-                  </div>
+                  ))}
                 </div>
+              </section>
+            ) : null}
+
+            {filteredParents.length > 0 ? (
+              <section>
+                <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  <AppIcon icon={IconLayoutGrid} className="text-base" />
+                  {t("azkar.parents")}
+                </h2>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {filteredParents.map((parent) => (
+                    <ParentCard key={parent.id} parent={parent} isArabic={isArabic} />
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {filteredCategories.length === 0 && filteredParents.length === 0 ? (
+              <div className="py-16 text-center text-muted-foreground">
+                <p className="text-lg">{t("common.noResults")}</p>
               </div>
-            </Link>
-          );
-        })}
+            ) : null}
+          </div>
+        ) : (
+          <div className="page-stack">
+            {starredCategories.length > 0 ? (
+              <section>
+                <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                  {t("azkar.starred")}
+                </h2>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {starredCategories.map((category) => (
+                    <AzkarCategoryCard
+                      key={category.id}
+                      category={category}
+                      language={language}
+                      isStarred={isStarred(category.id)}
+                      onToggleStar={() => toggleStar(category.id)}
+                      starLabel={t("azkar.star")}
+                      unstarLabel={t("azkar.unstar")}
+                      itemsCountLabel={getAzkarCountLabel(
+                        t,
+                        language,
+                        category.itemCount,
+                      )}
+                    />
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            <section>
+              <h2 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-muted-foreground">
+                {t("azkar.parents")}
+              </h2>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {parents.map((parent) => (
+                  <ParentCard key={parent.id} parent={parent} isArabic={isArabic} />
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+      </PageShell>
+    </>
+  );
+}
+
+function ParentCard({
+  parent,
+  isArabic,
+}: {
+  parent: ReturnType<typeof getAzkarParents>[number];
+  isArabic: boolean;
+}) {
+  const { t } = useTranslation();
+  const title = isArabic ? parent.title.ar : parent.title.en;
+
+  return (
+    <Link
+      href={`/azkar/parent/${parent.id}`}
+      className="group relative overflow-hidden surface-card p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
+    >
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="relative z-10 flex items-center gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-300 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground">
+          <AppIcon icon={getAzkarIcon(parent.icon)} className="text-2xl" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="type-subsection leading-snug transition-colors group-hover:text-primary">
+            {title}
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t("azkar.categoriesCount", { count: parent.categoryCount })}
+          </p>
+        </div>
       </div>
-    </PageShell>
+    </Link>
   );
 }

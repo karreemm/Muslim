@@ -96,6 +96,10 @@
     "title": "Surah {{surah}} by {{reciter}} ({{edition}})",
     "description": "Listen to Surah {{surah}} recited by {{reciter}}. Rewaya: {{rewaya}}. Seek quickly and download the recitation."
   },
+  "azkarParent": {
+    "title": "{{name}}: Azkar Categories",
+    "description": "Browse {{name}} categories and read the azkar in Arabic and English."
+  },
   "azkarCategory": {
     "title": "{{name}}: Read with Counter",
     "description": "Read {{name}} with a counter for each zekr and keep track of your daily progress."

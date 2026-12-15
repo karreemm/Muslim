@@ -8,11 +8,14 @@ import { useRouter } from "next/navigation";
 import DataTable from "@/components/general/DataTable";
 import { ExpandableText } from "@/components/general/ExpandableText";
 import { MobileRecordCard } from "@/components/general/MobileRecordCard";
-import { AzkarCategories } from "../../../../../constants/azkarData";
 import { toArabicNumber } from "../../../../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import {
+  getAzkarCategoryTitleSync,
+  resolveAzkarCategoryId,
+} from "@/lib/services/azkar/GetAzkar";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { IconButton } from "@/components/ui/IconButton";
@@ -30,28 +33,26 @@ export default function FavouriteAzkarTable() {
     setExpandedKey((current) => (current === key ? null : key));
   };
 
+  const categoryIdFor = (zekr: any) =>
+    resolveAzkarCategoryId(zekr.categoryId ?? zekr.category);
+
   const handleNavigate = (zekr: any) => {
-    const zekrr = AzkarCategories.find((b) => b.ar === zekr.category);
     router.push(
       localizePath(
         language,
-        `/azkar/category/${zekrr?.id}?zekr=${zekr.number}`,
+        `/azkar/category/${categoryIdFor(zekr)}?zekr=${zekr.number}`,
       ),
     );
   };
 
-  const getCategoryName = (categoryAr: string) => {
-    const cat = AzkarCategories.find((b) => b.ar === categoryAr);
-    return language === "ar" ? cat?.ar : cat?.en;
-  };
+  const getCategoryName = (categoryId: string) =>
+    getAzkarCategoryTitleSync(categoryId, language);
 
   const getShareUrl = (zekr: any) => {
-    const category = AzkarCategories.find((b) => b.ar === zekr.category);
-    if (!category) return "";
-
+    const categoryId = categoryIdFor(zekr);
     const path = localizePath(
       language,
-      `/azkar/category/${category.id}?zekr=${zekr.number}`,
+      `/azkar/category/${categoryId}?zekr=${zekr.number}`,
     );
 
     return typeof window !== "undefined"
@@ -68,8 +69,8 @@ export default function FavouriteAzkarTable() {
       render: (item: any, idx: number) => (
         <div className="flex flex-col items-center gap-1">
           {idx === 0 && (
-            <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-medium border border-primary/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+            <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
               <span className="mt-0.5">{t("common.latest")}</span>
             </span>
           )}
@@ -84,8 +85,8 @@ export default function FavouriteAzkarTable() {
       title: t("common.category"),
       align: "center" as const,
       render: (item: any) => (
-        <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary/50 text-foreground text-sm font-medium border border-border">
-          {getCategoryName(item.category)}
+        <span className="inline-flex items-center rounded-full border border-border bg-secondary/50 px-3 py-1 text-sm font-medium text-foreground">
+          {getCategoryName(categoryIdFor(item))}
         </span>
       ),
     },
@@ -96,8 +97,8 @@ export default function FavouriteAzkarTable() {
       hiddenOnMobile: true,
       render: (item: any) => (
         <div
-          dir="rtl"
-          className="max-w-md truncate text-muted-foreground leading-relaxed"
+          dir={language === "ar" ? "rtl" : "ltr"}
+          className="max-w-md truncate leading-relaxed text-muted-foreground"
         >
           {item.content}
         </div>
@@ -107,13 +108,13 @@ export default function FavouriteAzkarTable() {
 
   const actions = [
     {
-      icon: <IconExternalLink className="w-4 h-4" />,
+      icon: <IconExternalLink className="h-4 w-4" />,
       label: t("common.goTo"),
       variant: "primary" as const,
       onClick: handleNavigate,
     },
     {
-      icon: <IconShare2 className="w-4 h-4" />,
+      icon: <IconShare2 className="h-4 w-4" />,
       label: t("common.share"),
       variant: "ghost" as const,
       onClick: () => {},
@@ -123,7 +124,7 @@ export default function FavouriteAzkarTable() {
       },
     },
     {
-      icon: <IconTrash className="w-4 h-4" />,
+      icon: <IconTrash className="h-4 w-4" />,
       label: t("common.remove"),
       variant: "destructive" as const,
       onClick: (item: any) => setDeleteTarget(item),
@@ -135,16 +136,16 @@ export default function FavouriteAzkarTable() {
       <DataTable
         columns={columns}
         data={favoriteAzkar}
-        keyExtractor={(item) => `${item.category}-${item.number}`}
+        keyExtractor={(item) => `${item.categoryId ?? item.category}-${item.number}`}
         actions={actions}
         emptyTitle={t("favourites.azkar.noFavourites")}
         renderMobileCard={(item, idx) => {
-          const key = `${item.category}-${item.number}`;
+          const key = `${item.categoryId ?? item.category}-${item.number}`;
           const isExpanded = expandedKey === key;
 
           return (
             <MobileRecordCard
-              title={getCategoryName(item.category) ?? item.category}
+              title={getCategoryName(categoryIdFor(item))}
               badge={
                 idx === 0 ? (
                   <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
@@ -204,7 +205,10 @@ export default function FavouriteAzkarTable() {
                 label: t("favourites.azkar.clearAllAzkar"),
                 onClick: () => {
                   favoriteAzkar.forEach((zekr) =>
-                    removeFavoriteAzkar(zekr.number || 0, zekr.category),
+                    removeFavoriteAzkar(
+                      zekr.number || 0,
+                      zekr.categoryId ?? zekr.category,
+                    ),
                   );
                 },
                 confirmationTitle: t("common.confirmDeletion"),
@@ -220,9 +224,13 @@ export default function FavouriteAzkarTable() {
         description={t("favourites.azkar.removeConfirm")}
         confirmText={t("common.delete")}
         cancelText={t("common.cancel")}
+        isProcessing={false}
         onConfirm={() => {
           if (deleteTarget) {
-            removeFavoriteAzkar(deleteTarget.number, deleteTarget.category);
+            removeFavoriteAzkar(
+              deleteTarget.number,
+              deleteTarget.categoryId ?? deleteTarget.category,
+            );
           }
           setDeleteTarget(null);
         }}

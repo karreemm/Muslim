@@ -6,7 +6,12 @@ import { useZekrCounter } from "@/context/features/ZekrCounterContext";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { STORAGE_KEYS, readJSON, readString, writeString } from "@/lib/storage";
 
-const POST_SALAH_CATEGORY = "أذكار بعد السلام من الصلاة المفروضة";
+const POST_SALAH_CATEGORY = "25";
+
+const DEFAULT_ADDRESS = {
+  city: { en: "Cairo", ar: "القاهرة" },
+  country: { en: "Egypt", ar: "مصر" },
+};
 
 const PRAYER_ORDER = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
 type PrayerName = (typeof PRAYER_ORDER)[number];
@@ -38,7 +43,7 @@ export function usePostSalahAzkarReset() {
   const [address, setAddress] = useState<{
     city: { en: string; ar: string };
     country: { en: string; ar: string };
-  } | null>(null);
+  }>(DEFAULT_ADDRESS);
 
   useEffect(() => {
     const saved = readJSON<{ en: string; ar: string } | null>(
@@ -48,7 +53,7 @@ export function usePostSalahAzkarReset() {
     if (saved) {
       setAddress({
         city: saved,
-        country: { en: "Egypt", ar: "مصر" },
+        country: DEFAULT_ADDRESS.country,
       });
     }
   }, []);
@@ -62,7 +67,7 @@ export function usePostSalahAzkarReset() {
       if (saved) {
         setAddress({
           city: saved,
-          country: { en: "Egypt", ar: "مصر" },
+          country: DEFAULT_ADDRESS.country,
         });
       }
     }, 60000);
@@ -84,10 +89,14 @@ export function usePostSalahAzkarReset() {
       const period = getCurrentPrayerPeriod(rawPrayerTimes);
       if (!period) return;
 
+      const currentDate = new Date()
+        .toLocaleDateString("en-GB")
+        .replace(/\//g, "-");
+      const marker = `${currentDate}:${period}`;
       const lastReset = readString(STORAGE_KEYS.postSalahResetMarker);
-      if (lastReset !== period) {
+      if (lastReset !== marker) {
         resetCategory(POST_SALAH_CATEGORY);
-        writeString(STORAGE_KEYS.postSalahResetMarker, period);
+        writeString(STORAGE_KEYS.postSalahResetMarker, marker);
       }
     };
 

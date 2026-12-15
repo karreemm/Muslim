@@ -2,54 +2,47 @@
 
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-
 import ShareModal from "@/components/modals/ShareModal";
-import { useSingleZekr } from "@/hooks/azkar/useSingleZekr";
 import { useFavoriteZekrActions } from "@/hooks/azkar/useFavoriteZekrActions";
 import Link from "@/components/i18n/LocalizedLink";
 import { localizePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import type { AzkarItem } from "@/lib/services/azkar/GetAzkar";
 import { toArabicNumber } from "@/utils/helpers";
 import ZekrCounter from "./ZekrCounter";
-import { AzkarCardSkeleton } from "./AzkarCardSkeleton";
 import {
   IconArrowLeft,
   IconArrowRight,
-  IconHash,
   IconHeart,
   IconHeartFilled,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
 interface SingleZekrProps {
-  zekrNumber: number;
+  zekr: AzkarItem | null;
   categoryId: string;
 }
 
-export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps) {
+export default function DisplayZekr({ zekr, categoryId }: SingleZekrProps) {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const isArabic = language === "ar";
-
-  const { zekr, zekrData, loading } = useSingleZekr(categoryId, zekrNumber);
   const { useFavoriteStatus } = useFavoriteZekrActions(categoryId);
   const { isFav, toggle: handleLoveClick } = useFavoriteStatus(zekr);
 
-  if (loading) {
+  if (!zekr) {
     return (
-      <div className="flex flex-col gap-6">
-        <AzkarCardSkeleton />
+      <div className="py-16 text-center text-muted-foreground">
+        <p className="text-lg">{t("common.noResults")}</p>
       </div>
     );
   }
 
-  if (!zekr) return null;
-
   return (
     <div className="flex flex-col gap-6">
       <Link
-        href={`/azkar/category/${zekrData?.id ?? categoryId}`}
-        className="group inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors w-fit"
+        href={`/azkar/category/${categoryId}`}
+        className="group inline-flex w-fit items-center gap-2 text-muted-foreground transition-colors hover:text-primary"
       >
         <AppIcon
           icon={isArabic ? IconArrowRight : IconArrowLeft}
@@ -58,15 +51,16 @@ export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps)
         <span className="font-medium">{t("common.backToList")}</span>
       </Link>
 
-      <div className="group relative overflow-hidden surface-card transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 backdrop-blur-sm">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="group relative overflow-hidden surface-card transition-all duration-500 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 backdrop-blur-sm">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         <div className="relative z-10 p-6">
-          <div className="flex items-start justify-between mb-5">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold">
-              <AppIcon icon={IconHash} className="text-xs" />
+          <div className="mb-5 flex items-start justify-between">
+            <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
               <span>
-                {isArabic ? `${toArabicNumber(zekr.number!)}` : `${zekr.number}`}
+                {isArabic
+                  ? toArabicNumber(zekr.number)
+                  : zekr.number}
               </span>
             </div>
 
@@ -75,24 +69,31 @@ export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps)
                 size="xl"
                 url={`${SITE_URL}${localizePath(
                   language,
-                  `/azkar/category/${zekrData?.id ?? categoryId}?zekr=${zekr.number}`,
+                  `/azkar/category/${categoryId}?zekr=${zekr.number}`,
                 )}`}
               />
 
               <button
+                type="button"
                 onClick={handleLoveClick}
+                aria-label={
+                  isFav ? "Remove from favourites" : "Add to favourites"
+                }
                 className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 ${
                   isFav
                     ? "bg-destructive/10 text-destructive"
                     : "bg-secondary/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                 }`}
               >
-                <AppIcon icon={isFav ? IconHeartFilled : IconHeart} className="text-lg" />
+                <AppIcon
+                  icon={isFav ? IconHeartFilled : IconHeart}
+                  className="text-lg"
+                />
               </button>
 
               <ZekrCounter
                 categoryId={categoryId}
-                number={zekr.number!}
+                number={zekr.number}
                 totalCount={zekr.totalCount}
               />
             </div>
@@ -100,15 +101,23 @@ export default function DisplayZekr({ zekrNumber, categoryId }: SingleZekrProps)
 
           <div className="space-y-4">
             <p
-              dir="rtl"
-              className="tex-base lg:text-xl leading-loose text-foreground text-center  font-medium"
+              dir={isArabic ? "rtl" : "ltr"}
+              className={`text-base font-medium leading-loose text-foreground text-center lg:text-xl ${
+                isArabic ? "" : "font-sans"
+              }`}
             >
               {zekr.content}
             </p>
 
             {zekr.description && (
-              <p className="text-center text-muted-foreground text-sm md:text-base leading-relaxed pt-4 border-t border-border/30">
+              <p className="border-t border-border/30 pt-4 text-center text-sm leading-relaxed text-muted-foreground md:text-base">
                 {zekr.description}
+              </p>
+            )}
+
+            {zekr.reference && (
+              <p className="text-center text-xs text-muted-foreground">
+                {zekr.reference}
               </p>
             )}
           </div>

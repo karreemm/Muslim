@@ -1,9 +1,14 @@
 import { notFound } from "next/navigation";
-import { AzkarCategories } from "@/constants/azkarData";
+import {
+  getAzkarCategorySummaries,
+  resolveAzkarCategoryId,
+} from "@/lib/services/azkar/GetAzkar";
 import CategoryClient from "./CategoryClient";
 
 export function generateStaticParams() {
-  return AzkarCategories.map((category) => ({ id: category.id }));
+  return getAzkarCategorySummaries("ar").map((category) => ({
+    id: category.id,
+  }));
 }
 
 export default async function Page({
@@ -12,16 +17,10 @@ export default async function Page({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { id } = await params;
-  const category = AzkarCategories.find((item) => item.id === id);
-  if (!category) {
+  const categoryId = resolveAzkarCategoryId(id);
+  if (!getAzkarCategorySummaries("ar").some((item) => item.id === categoryId)) {
     notFound();
   }
 
-  return (
-    <CategoryClient
-      categoryId={category.id}
-      categoryNameEn={category.en}
-      categoryNameAr={category.ar}
-    />
-  );
+  return <CategoryClient categoryId={categoryId} />;
 }

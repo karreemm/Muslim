@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "parents": [
+    {
+      "id": "daily",
+      "title": {
+        "ar": "الأذكار اليومية",
+        "en": "Daily Azkar"
+      },
+      "categories": [
+        "27",
+        "1",
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "icon": "IconCalendarSmile"
+    },
+    {
+      "id": "prayer",
+      "title": {
+        "ar": "الصلاة",
+        "en": "Prayer"
+      },
+      "categories": [
+        "15",
+        "8",
+        "9",
+        "12",
+        "13",
+        "14",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "26",
+        "25",
+        "32",
+        "33"
+      ],
+      "icon": "IconPray"
+    },
+    {
+      "id": "tasbeeh",
+      "title": {
+        "ar": "التسابيح والذكر",
+        "en": "Tasbeeh & Dhikr"
+      },
+      "categories": [
+        "tasabih",
+        "130",
+        "131",
+        "129",
+        "107"
+      ],
+      "icon": "SebhaNavIcon"
+    },
+    {
+      "id": "duas",
+      "title": {
+        "ar": "الأدعية",
+        "en": "Duas"
+      },
+      "categories": [
+        "quran_duas",
+        "prophets_duas"
+      ],
+      "icon": "DuaIcon"
+    },
+    {
+      "id": "home",
+      "title": {
+        "ar": "البيت واللباس",
+        "en": "Home & Clothing"
+      },
+      "categories": [
+        "6",
+        "7",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "icon": "IconHome"
+    },
+    {
+      "id": "food_fasting",
+      "title": {
+        "ar": "الطعام والصيام",
+        "en": "Food & Fasting"
+      },
+      "categories": [
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "74",
+        "75",
+        "76"
+      ],
+      "icon": "IconToolsKitchen2"
+    },
+    {
+      "id": "travel",
+      "title": {
+        "ar": "السفر",
+        "en": "Travel"
+      },
+      "categories": [
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105"
+      ],
+      "icon": "IconPlane"
+    },
+    {
+      "id": "hajj",
+      "title": {
+        "ar": "الحج والعمرة",
+        "en": "Hajj & Umrah"
+      },
+      "categories": [
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121"
+      ],
+      "icon": "KaabaIcon"
+    },
+    {
+      "id": "hardship",
+      "title": {
+        "ar": "الهم والكرب والشدائد",
+        "en": "Hardship & Distress"
+      },
+      "categories": [
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "82",
+        "88",
+        "92",
+        "106",
+        "122",
+        "123",
+        "126",
+        "128"
+      ],
+      "icon": "IconHeartBroken"
+    },
+    {
+      "id": "health_death",
+      "title": {
+        "ar": "المرض والموت",
+        "en": "Sickness & Death"
+      },
+      "categories": [
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "124",
+        "125"
+      ],
+      "icon": "IconHeartbeat"
+    },
+    {
+      "id": "manners_nature",
+      "title": {
+        "ar": "آداب وأحوال عامة",
+        "en": "Manners & General"
+      },
+      "categories": [
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "89",
+        "90",
+        "91",
+        "93",
+        "94",
+        "108",
+        "109",
+        "112",
+        "113",
+        "114",
+        "127",
+        "132",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "110",
+        "111"
+      ],
+      "icon": "IconUsersGroup"
+    }
+  ],
+  "featured": [
+    {
+      "id": "smart_time",
+      "type": "time_based",
+      "rules": [
+        {
+          "when": "fajr_to_dhuhr",
+          "category": "27"
+        },
+        {
+          "when": "asr_to_maghrib",
+          "category": "27"
+        },
+        {
+          "when": "isha_to_fajr",
+          "category": "28"
+        },
+        {
+          "when": "default",
+          "category": "27"
+        }
+      ]
+    },
+    {
+      "id": "after_prayer",
+      "type": "category",
+      "category": "25"
+    },
+    {
+      "id": "tasabih",
+      "type": "category",
+      "category": "tasabih"
+    },
+    {
+      "id": "sleep_or_wake",
+      "type": "category",
+      "category": "28"
+    },
+    {
+      "id": "continue",
+      "type": "history",
+      "fallback_category": "1"
+    }
+  ]
+}

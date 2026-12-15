@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
+import { resolveAzkarCategoryId } from "@/lib/services/azkar/categoryAliases";
 
 interface AzkarItem {
   category: string;
@@ -36,8 +37,19 @@ export const FavoriteAzkarProvider: React.FC<{ children: ReactNode }> = ({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const storedFavorites = readJSON<FavoriteAzkarItem[]>(STORAGE_KEYS.favoriteAzkar, []);
-    setFavoriteAzkar(Array.isArray(storedFavorites) ? storedFavorites : []);
+    const storedFavorites = readJSON<FavoriteAzkarItem[]>(
+      STORAGE_KEYS.favoriteAzkar,
+      [],
+    );
+    const normalizedFavorites = Array.isArray(storedFavorites)
+      ? storedFavorites.map((favorite) => ({
+          ...favorite,
+          categoryId: resolveAzkarCategoryId(
+            favorite.categoryId ?? favorite.category,
+          ),
+        }))
+      : [];
+    setFavoriteAzkar(normalizedFavorites);
     setIsHydrated(true);
   }, []);
 

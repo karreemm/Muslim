@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AzkarCategories } from "@/constants/azkarData";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { createMetadata, localizedUrl } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
+import {
+  getAzkarCategorySummary,
+  getAzkarParents,
+  resolveAzkarCategoryId,
+} from "@/lib/services/azkar/GetAzkar";
 
 export async function generateMetadata({
   params,
@@ -13,15 +17,15 @@ export async function generateMetadata({
   const { locale, id } = await params;
   if (!isLocale(locale)) return {};
 
-  const category = AzkarCategories.find((item) => item.id === id);
+  const category = getAzkarCategorySummary(id, locale);
   if (!category) notFound();
-  const name = locale === "ar" ? category.ar : category.en;
+  const name = locale === "ar" ? category.title.ar : category.title.en;
 
   return createMetadata({
     locale,
     title: translate(locale, "seo.azkarCategory.title", { name }),
     description: translate(locale, "seo.azkarCategory.description", { name }),
-    path: `/azkar/category/${id}`,
+    path: `/azkar/category/${category.id}`,
   });
 }
 
@@ -35,9 +39,17 @@ export default async function Layout({
   const { locale, id } = await params;
   if (!isLocale(locale)) return children;
 
-  const category = AzkarCategories.find((item) => item.id === id);
+  const category = getAzkarCategorySummary(id, locale);
   if (!category) notFound();
-  const name = locale === "ar" ? category.ar : category.en;
+  const name = locale === "ar" ? category.title.ar : category.title.en;
+  const parent = getAzkarParents(locale).find(
+    (item) => item.id === category.parentId,
+  );
+  const parentName = parent
+    ? locale === "ar"
+      ? parent.title.ar
+      : parent.title.en
+    : "";
 
   return (
     <>
@@ -51,9 +63,20 @@ export default async function Layout({
             name: locale === "ar" ? "الأذكار" : "Azkar",
             url: localizedUrl(locale, "/azkar"),
           },
+          ...(parent
+            ? [
+                {
+                  name: parentName,
+                  url: localizedUrl(locale, `/azkar/parent/${parent.id}`),
+                },
+              ]
+            : []),
           {
             name,
-            url: localizedUrl(locale, `/azkar/category/${id}`),
+            url: localizedUrl(
+              locale,
+              `/azkar/category/${resolveAzkarCategoryId(id)}`,
+            ),
           },
         ]}
       />

@@ -1,119 +1,110 @@
 "use client";
 
-import { useLanguage } from "@/context/general/LanguageContext";
-
 import ShareModal from "@/components/modals/ShareModal";
-import useMediaQuery from "@/hooks/general/useMediaQuery";
-import { useAzkarCategory } from "@/hooks/azkar/useAzkarCategory";
-import { useAzkarData } from "@/hooks/azkar/useAzkarData";
+import { useLanguage } from "@/context/general/LanguageContext";
 import { useFavoriteZekrActions } from "@/hooks/azkar/useFavoriteZekrActions";
-import { AzkarCategories } from "@/constants/azkarData";
 import { localizePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
-import { AzkarCardSkeleton } from "./AzkarCardSkeleton";
-import ZekrCounter from "./ZekrCounter";
+import type { AzkarItem } from "@/lib/services/azkar/GetAzkar";
 import { toArabicNumber } from "@/utils/helpers";
-import { IconHash, IconHeart, IconHeartFilled, IconShare2 } from "@tabler/icons-react";
+import { IconHeart, IconHeartFilled } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import ZekrCounter from "./ZekrCounter";
 
-interface AzkarPageProps {
-  startingNumber: number;
+interface DisplayAzkarProps {
+  items: AzkarItem[];
   categoryId: string;
 }
 
-export default function DisplayAzkar({ startingNumber, categoryId }: AzkarPageProps) {
+export default function DisplayAzkar({ items, categoryId }: DisplayAzkarProps) {
   const { language } = useLanguage();
-  const isMdOrLarger = useMediaQuery("(min-width: 768px)");
   const isArabic = language === "ar";
-
-  useAzkarCategory(categoryId);
-  const { azkarItems, loading } = useAzkarData(categoryId, startingNumber);
   const { handleLoveClick, isFavorite } = useFavoriteZekrActions(categoryId);
-
-  if (loading) {
-    return (
-      <div className="flex flex-col gap-6">
-        {[...Array(3)].map((_, i) => (
-          <AzkarCardSkeleton key={i} />
-        ))}
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col gap-6">
-      {azkarItems &&
-        azkarItems.map((azkar, index) => {
-          const zekr = AzkarCategories.find((b) => b.ar === azkar.category);
-          const fav = isFavorite(azkar.number!);
+      {items.map((azkar) => {
+        const fav = isFavorite(azkar.number);
+        return (
+          <div
+            key={`${azkar.id}-${azkar.number}`}
+            className="group relative overflow-hidden surface-card transition-all duration-500 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 backdrop-blur-sm"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-          return (
-            <div
-              key={index}
-              className="group relative overflow-hidden surface-card 
-                transition-all duration-500 hover:shadow-xl hover:shadow-primary/10 
-                hover:border-primary/30 backdrop-blur-sm"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative z-10 p-6">
-                <div className="flex items-start justify-between mb-5">
-                  <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold">
-                    <AppIcon icon={IconHash} className="text-xs" />
-                    <span>
-                      {isArabic ? `${toArabicNumber(azkar.number!)}` : `${azkar.number}`}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <ShareModal
-                      size="xl"
-                      url={`${SITE_URL}${localizePath(
-                        language,
-                        `/azkar/category/${zekr?.id}?zekr=${azkar.number}`,
-                      )}`}
-                    />
-
-                    <button
-                      onClick={() => handleLoveClick(azkar)}
-                      className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 ${
-                        fav
-                          ? "bg-destructive/10 text-destructive"
-                          : "bg-secondary/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                      }`}
-                    >
-                      <AppIcon
-                        icon={fav ? IconHeartFilled : IconHeart}
-                        className="text-lg"
-                      />
-                    </button>
-
-                    <ZekrCounter
-                      categoryId={categoryId}
-                      number={azkar.number!}
-                      totalCount={azkar.totalCount}
-                    />
-                  </div>
+            <div className="relative z-10 p-6">
+              <div className="mb-5 flex items-start justify-between">
+                <div className="inline-flex items-center rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
+                  <span>
+                    {isArabic
+                      ? toArabicNumber(azkar.number)
+                      : azkar.number}
+                  </span>
                 </div>
 
-                <div className="space-y-4">
-                  <p
-                    dir="rtl"
-                    className="tex-base lg:text-xl leading-loose text-foreground text-center  font-medium"
-                  >
-                    {azkar.content}
-                  </p>
+                <div className="flex items-center gap-3">
+                  <ShareModal
+                    size="xl"
+                    url={`${SITE_URL}${localizePath(
+                      language,
+                      `/azkar/category/${categoryId}?zekr=${azkar.number}`,
+                    )}`}
+                  />
 
-                  {azkar.description && (
-                    <p className="text-center text-muted-foreground text-sm md:text-base leading-relaxed pt-4 border-t border-border/30">
-                      {azkar.description}
-                    </p>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => handleLoveClick(azkar)}
+                    aria-label={
+                      fav
+                        ? "Remove from favourites"
+                        : "Add to favourites"
+                    }
+                    className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 ${
+                      fav
+                        ? "bg-destructive/10 text-destructive"
+                        : "bg-secondary/50 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                    }`}
+                  >
+                    <AppIcon
+                      icon={fav ? IconHeartFilled : IconHeart}
+                      className="text-lg"
+                    />
+                  </button>
+
+                  <ZekrCounter
+                    categoryId={categoryId}
+                    number={azkar.number}
+                    totalCount={azkar.totalCount}
+                  />
                 </div>
               </div>
+
+              <div className="space-y-4">
+                <p
+                  dir={isArabic ? "rtl" : "ltr"}
+                  className={`text-base font-medium leading-loose text-foreground text-center lg:text-xl ${
+                    isArabic ? "" : "font-sans"
+                  }`}
+                >
+                  {azkar.content}
+                </p>
+
+                {azkar.description && (
+                  <p className="border-t border-border/30 pt-4 text-center text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {azkar.description}
+                  </p>
+                )}
+
+                {azkar.reference && (
+                  <p className="text-center text-xs text-muted-foreground">
+                    {azkar.reference}
+                  </p>
+                )}
+              </div>
             </div>
-          );
-        })}
+          </div>
+        );
+      })}
     </div>
   );
 }

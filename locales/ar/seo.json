@@ -96,6 +96,10 @@
     "title": "سورة {{surah}} بصوت {{reciter}} ({{edition}})",
     "description": "استمع إلى سورة {{surah}} بصوت {{reciter}} برواية {{rewaya}}، مع التنقل السريع وتحميل التلاوة."
   },
+  "azkarParent": {
+    "title": "{{name}}: أقسام الأذكار",
+    "description": "تصفح أقسام {{name}} واقرأ الأذكار بالعربية والإنجليزية."
+  },
   "azkarCategory": {
     "title": "{{name}} مكتوبة مع العدّاد",
     "description": "اقرأ {{name}} مكتوبة مع عدّاد لكل ذكر، وتابع تقدمك اليومي."
