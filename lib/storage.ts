@@ -15,6 +15,8 @@ export const STORAGE_KEYS = {
   favoriteSurahs: "favoriteSurahs",
   favoriteHadiths: "favoriteHadiths",
   favoriteAzkar: "favoriteAzkar",
+  starredAzkarCategories: "starredAzkarCategories:v1",
+  userProfile: "userProfile:v1",
   savedAyahs: "savedAyahs",
   favoriteRadioStations: "favoriteRadioStations",
   audioPlaybackRate: "audioPlaybackRate",

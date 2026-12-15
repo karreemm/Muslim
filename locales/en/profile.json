@@ -1,0 +1,14 @@
+{
+  "promptTitle": "Welcome",
+  "promptDescription": "Tell us your name so we can greet you properly",
+  "nameEnLabel": "Name in English",
+  "nameArLabel": "Name in Arabic",
+  "nameEnPlaceholder": "e.g. Ahmed",
+  "nameArPlaceholder": "e.g. أحمد",
+  "save": "Save name",
+  "skip": "Skip",
+  "requiredHint": "Enter both the English and Arabic names to save.",
+  "editTitle": "Profile",
+  "saveProfile": "Save",
+  "saved": "Profile saved"
+}

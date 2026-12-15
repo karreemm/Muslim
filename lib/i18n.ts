@@ -20,6 +20,7 @@ import enRadio from "@/locales/en/radio.json";
 import enNamesOfAllah from "@/locales/en/namesOfAllah.json";
 import enSeo from "@/locales/en/seo.json";
 import enRecitation from "@/locales/en/recitation.json";
+import enProfile from "@/locales/en/profile.json";
 
 import arNavbar from "@/locales/ar/navbar.json";
 import arHome from "@/locales/ar/home.json";
@@ -43,6 +44,7 @@ import arRadio from "@/locales/ar/radio.json";
 import arNamesOfAllah from "@/locales/ar/namesOfAllah.json";
 import arSeo from "@/locales/ar/seo.json";
 import arRecitation from "@/locales/ar/recitation.json";
+import arProfile from "@/locales/ar/profile.json";
 
 export const locales = ["ar", "en"] as const;
 
@@ -81,6 +83,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     namesOfAllah: enNamesOfAllah,
     seo: enSeo,
     recitation: enRecitation,
+    profile: enProfile,
   },
   ar: {
     navbar: arNavbar,
@@ -105,6 +108,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     namesOfAllah: arNamesOfAllah,
     seo: arSeo,
     recitation: arRecitation,
+    profile: arProfile,
   },
 };
 

@@ -1,0 +1,14 @@
+{
+  "promptTitle": "أهلاً بك",
+  "promptDescription": "أخبرنا باسمك لنرحب بك بشكل أفضل",
+  "nameEnLabel": "الاسم بالإنجليزية",
+  "nameArLabel": "الاسم بالعربية",
+  "nameEnPlaceholder": "مثال: Ahmed",
+  "nameArPlaceholder": "مثال: أحمد",
+  "save": "حفظ الاسم",
+  "skip": "تخطي",
+  "requiredHint": "أدخل الاسمين بالإنجليزية والعربية للحفظ.",
+  "editTitle": "الملف الشخصي",
+  "saveProfile": "حفظ",
+  "saved": "تم حفظ الملف الشخصي"
+}

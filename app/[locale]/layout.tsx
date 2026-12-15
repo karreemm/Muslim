@@ -25,6 +25,8 @@ import { amiriQuran, kufam } from "@/lib/fonts";
 import { isLocale, localeDirection, locales, type Locale } from "@/lib/i18n";
 import ThemeLoadingOverlay from "@/components/layout/ThemeLoadingOverlay";
 import { ThemeColorSync } from "@/components/general/ThemeColorSync";
+import { UserProfileProvider } from "@/context/general/UserProfileContext";
+import ProfileNamePrompt from "@/components/profile/ProfileNamePrompt";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -73,6 +75,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className={`font bg-background dark:bg-background`}>
         <WebsiteJsonLd locale={language} />
         <LanguageContextProvider initialLocale={language}>
+          <UserProfileProvider>
           <ThemeLoadingOverlay />
           <ThemeContextProvider>
             <PaletteContextProvider>
@@ -90,6 +93,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                                 <TasbeehContextProvider>
                                   <KhatmatProvider>
                                     <PageLayout>{children}</PageLayout>
+                                    <ProfileNamePrompt />
                                   </KhatmatProvider>
                                 </TasbeehContextProvider>
                               </ZekrCounterProvider>
@@ -103,6 +107,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
               </AudioSessionProvider>
             </PaletteContextProvider>
           </ThemeContextProvider>
+          </UserProfileProvider>
         </LanguageContextProvider>
         <ServiceWorkerRegister />
         <Analytics />
