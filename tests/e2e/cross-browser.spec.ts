@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("home renders in the active locale", async ({ page }) => {
   await page.goto("/en", { waitUntil: "domcontentloaded" });
 

@@ -75,6 +75,12 @@ for (const route of routes) {
   });
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("language controls can be used with the keyboard", async ({ page }) => {
   await page.goto("/en", { waitUntil: "domcontentloaded" });
   await page.evaluate(() => document.fonts.ready);
@@ -85,10 +91,15 @@ test("language controls can be used with the keyboard", async ({ page }) => {
   await trigger.focus();
   await page.keyboard.press("Enter");
 
-  const arabic = page.getByRole("button", { name: /arabic/i });
+  const languageTab = page.getByRole("tab", { name: /language/i });
+  await expect(languageTab).toBeVisible();
+  await languageTab.focus();
+  await page.keyboard.press("Enter");
+
+  const arabic = page.getByRole("radio", { name: /arabic/i });
   await expect(arabic).toBeVisible();
   await arabic.focus();
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
 
   await expect(page).toHaveURL(/\/ar$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");

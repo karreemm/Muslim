@@ -61,6 +61,12 @@ async function mockSearch(page: Page) {
   );
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test.describe("mobile bottom navigation", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -315,7 +321,12 @@ test.describe("desktop navigation", () => {
     await expect(page.locator("#app-loader")).toBeHidden({ timeout: 15_000 });
 
     await page.getByRole("button", { name: /settings/i }).click();
-    await expect(page.getByRole("button", { name: "Arabic" })).toBeVisible();
+    await expect(page.getByRole("tab", { name: /profile/i })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await page.getByRole("tab", { name: /language/i }).click();
+    await expect(page.getByRole("radio", { name: "Arabic" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();
 

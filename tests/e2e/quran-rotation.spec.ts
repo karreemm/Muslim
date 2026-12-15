@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 360, height: 800 } });
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("keeps a deep-linked ayah visible and restores the portrait font size", async ({
   page,
 }) => {

@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function openLanguageSettings(page: Page) {
   await page.getByRole("button", { name: /settings/i }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("tab", { name: /language/i }).click();
 }
 
 const paths = [
@@ -30,6 +31,12 @@ const paths = [
 ];
 
 const routes = ["ar", "en"].flatMap((locale) => paths.map((path) => `/${locale}${path}`));
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
 
 test("main routes do not log missing translation keys in either locale", async ({
   page,
@@ -79,7 +86,7 @@ test("switching language does not warn about rendering script tags", async ({ pa
   await expect(page.locator("#app-loader")).toBeHidden({ timeout: 15_000 });
 
   await openLanguageSettings(page);
-  await page.getByRole("button", { name: /arabic/i }).click();
+  await page.getByRole("radio", { name: /arabic/i }).click();
 
   await expect(page).toHaveURL(/\/ar\/read-quran$/);
   await page.waitForTimeout(500);
@@ -92,7 +99,7 @@ test("switching language keeps the current page", async ({ page }) => {
   await expect(page.locator("#app-loader")).toBeHidden({ timeout: 15_000 });
 
   await openLanguageSettings(page);
-  await page.getByRole("button", { name: /arabic/i }).click();
+  await page.getByRole("radio", { name: /arabic/i }).click();
 
   await expect(page).toHaveURL(/\/ar\/read-quran\/surah\/1$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
@@ -108,7 +115,7 @@ test("switching language preserves query parameters", async ({ page }) => {
   await page.waitForTimeout(300);
 
   await openLanguageSettings(page);
-  await page.getByRole("button", { name: /arabic/i }).click();
+  await page.getByRole("radio", { name: /arabic/i }).click();
 
   await expect(page).toHaveURL(/\/ar\/read-quran\/surah\/1\?ayah=7$/);
 });

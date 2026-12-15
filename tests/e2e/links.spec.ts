@@ -44,6 +44,12 @@ async function allowMoreRoute(page: import("@playwright/test").Page, route: stri
   ]);
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("internal links keep the active locale", async ({ page }) => {
   test.setTimeout(120_000);
 

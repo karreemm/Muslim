@@ -26,6 +26,12 @@ async function readLineProgress(page: Page) {
   });
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("updates the reading progress by the last visible line", async ({ page }) => {
   test.setTimeout(180_000);
 

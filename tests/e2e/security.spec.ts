@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("security headers are applied to pages and APIs", async ({ request }) => {
   for (const path of ["/en", "/ar", "/api/search-quran?q=ab"]) {
     const response = await request.get(path);

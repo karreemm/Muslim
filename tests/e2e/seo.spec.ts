@@ -86,14 +86,14 @@ const cases = [
     dir: "rtl",
   },
   {
-    path: "/en/azkar/category/morning_azkar",
-    title: /Morning Azkar: Read with Counter \| Muslim/,
+    path: "/en/azkar/category/27",
+    title: /Words of remembrance for morning and evening: Read with Counter \| Muslim/,
     lang: "en",
     dir: "ltr",
   },
   {
-    path: "/ar/azkar/category/morning_azkar",
-    title: /أذكار الصباح مكتوبة مع العدّاد \| مسلم/,
+    path: "/ar/azkar/category/27",
+    title: /أذكار الصباح والمساء مكتوبة مع العدّاد \| مسلم/,
     lang: "ar",
     dir: "rtl",
   },
@@ -170,6 +170,12 @@ for (const entry of cases) {
     );
   });
 }
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
 
 test("square app icons are available and declared", async ({ request }) => {
   for (const icon of [

@@ -176,6 +176,12 @@ async function waitForSettledBlock(page: Page, pageNumber: number) {
   return readJustification(page, pageNumber);
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("justifies mushaf lines to one shared block width", async ({ page }) => {
   test.setTimeout(240_000);
 

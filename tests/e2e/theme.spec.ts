@@ -3,6 +3,12 @@ import { expect, test, type Page } from "@playwright/test";
 const colorScheme = (page: Page) =>
   page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test.describe("theme color scheme", () => {
   test.use({ colorScheme: "dark" });
 
@@ -28,7 +34,8 @@ test.describe("theme color scheme", () => {
     await page.goto("/en", { waitUntil: "networkidle" });
 
     await page.getByRole("button", { name: /settings/i }).click();
-    await page.getByRole("button", { name: "Arabic" }).click();
+    await page.getByRole("tab", { name: /language/i }).click();
+    await page.getByRole("radio", { name: "Arabic" }).click();
     await page.waitForURL(/\/ar/);
 
     await expect
@@ -72,7 +79,8 @@ test.describe("theme color scheme", () => {
 
     await page.goto("/en", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /settings/i }).click();
-    await page.getByRole("button", { name: "Arabic" }).click();
+    await page.getByRole("tab", { name: /language/i }).click();
+    await page.getByRole("radio", { name: "Arabic" }).click();
     await page.waitForURL(/\/ar/);
     await page.waitForTimeout(1000);
 

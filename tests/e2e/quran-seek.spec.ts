@@ -72,6 +72,12 @@ async function expectInReadingViewport(page: Page, ayahId: string) {
     .toBe(true);
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test.describe("deep-linked ayah seek", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 

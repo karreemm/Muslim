@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 
 const STORAGE_KEY = "quranPagesPerView";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test.describe("Quran reader page view", () => {
   test("shows consecutive surah pages side by side on desktop", async ({
     page,

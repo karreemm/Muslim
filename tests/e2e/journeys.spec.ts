@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test("read Quran opens a surah from the index", async ({ page }) => {
   await page.goto("/en/read-quran", { waitUntil: "domcontentloaded" });
 
@@ -16,11 +22,16 @@ test("azkar opens a category from the index", async ({ page }) => {
   await page.goto("/en/azkar", { waitUntil: "domcontentloaded" });
 
   await page
-    .getByRole("link", { name: /Morning Azkar/i })
+    .getByRole("link", { name: /Daily Azkar/i })
     .first()
     .click();
+  await expect(page).toHaveURL(/\/en\/azkar\/parent\/daily$/);
 
-  await expect(page).toHaveURL(/\/en\/azkar\/category\/morning_azkar$/);
+  await page
+    .getByRole("link", { name: /Words of remembrance for morning and evening/i })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/\/en\/azkar\/category\/27$/);
   await expect(page.locator("body")).toBeVisible();
 });
 

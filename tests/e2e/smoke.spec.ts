@@ -48,6 +48,12 @@ async function allowMoreRoute(page: import("@playwright/test").Page, route: stri
   ]);
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
+
 test.describe("route smoke", () => {
   for (const route of englishRoutes) {
     test(`${route} renders without an HTTP error`, async ({ page }) => {

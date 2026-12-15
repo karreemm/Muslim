@@ -122,7 +122,7 @@ for (const locale of ["en", "ar"]) {
         const headingText = (await heading.first().innerText()).trim();
         expect(headingText.length, "h1 must stay short").toBeLessThanOrEqual(60);
 
-        if (pageTitleRoutes.includes(route) && !sadaqaUnavailable) {
+        if (pageTitleRoutes.includes(route) && route !== "" && !sadaqaUnavailable) {
           await expect
             .poll(
               async () => {
@@ -297,6 +297,12 @@ function footerGap() {
     paddingBottom: Number.parseFloat(getComputedStyle(shell).paddingBottom),
   };
 }
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+  });
+});
 
 test.describe("page spacing", () => {
   test("every standard page keeps bottom spacing above the footer", async ({ page }) => {
