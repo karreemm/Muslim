@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -10,7 +10,7 @@ import { AppIcon } from "@/components/icons/AppIcon";
 
 interface ZekrCounterProps {
   categoryId: string;
-  number: number;
+  number: number | string;
   totalCount: number;
 }
 

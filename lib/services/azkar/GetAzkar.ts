@@ -1,6 +1,5 @@
-import arData from "@/data/azkar/ar.json";
-import enData from "@/data/azkar/en.json";
 import layoutData from "@/data/azkar/layout.json";
+import azkarData from "@/data/azkar/azkar.json";
 import { resolveAzkarCategoryId } from "./categoryAliases";
 
 export { resolveAzkarCategoryId } from "./categoryAliases";
@@ -8,25 +7,6 @@ export { resolveAzkarCategoryId } from "./categoryAliases";
 export interface LocalizedText {
   ar: string;
   en: string;
-}
-
-interface RawAzkarItem {
-  id: number;
-  content: string;
-  count: number;
-  icon?: string;
-  description?: string;
-  reference?: string;
-}
-
-interface RawAzkarCategory {
-  title: string;
-  icon?: string;
-  items: RawAzkarItem[];
-}
-
-interface RawAzkarFile {
-  categories: Record<string, RawAzkarCategory>;
 }
 
 interface RawAzkarParent {
@@ -41,6 +21,111 @@ interface RawLayout {
   parents: RawAzkarParent[];
 }
 
+interface RawStructuredQuranToken {
+  kind?: string;
+  code_v2: string;
+}
+
+interface RawStructuredQuranPageBlock {
+  page: number;
+  tokens?: RawStructuredQuranToken[];
+  code_v2?: string[];
+}
+
+interface RawStructuredQuranRef {
+  surah: number;
+  ayah: string;
+}
+
+interface RawStructuredSegment {
+  id: string;
+  type: string;
+  recite?: boolean;
+  ar: string;
+  en?: string;
+  ayahs?: string[];
+  ayahs_en?: string[];
+  ref?: RawStructuredQuranRef;
+  page?: number;
+  page_blocks?: RawStructuredQuranPageBlock[];
+  basmala?: boolean;
+  repeat?: number;
+  repeat_note?: string;
+  repeat_note_en?: string;
+  when?: string;
+  when_note?: string;
+  label_en?: string;
+}
+
+interface RawStructuredLocalizedText {
+  ar?: string;
+  en?: string;
+}
+
+interface RawStructuredItem {
+  id: number;
+  count?: number;
+  icon?: string;
+  description?: RawStructuredLocalizedText | string;
+  reference?: RawStructuredLocalizedText | string;
+  segments: RawStructuredSegment[];
+  count_note?: string;
+  footnote_en?: string;
+  translation_en?: string;
+}
+
+interface RawStructuredCategory {
+  title?: RawStructuredLocalizedText;
+  icon?: string;
+  items: RawStructuredItem[];
+}
+
+interface RawStructuredFile {
+  categories: Record<string, RawStructuredCategory>;
+}
+
+export type AzkarSegmentType =
+  | "zekr"
+  | "quran"
+  | "narration"
+  | "hadith"
+  | "instruction"
+  | "optional"
+  | "variant"
+  | "note";
+
+export interface AzkarQuranToken {
+  kind: "word" | "ayah-end";
+  codeV2: string;
+}
+
+export interface AzkarQuranPageBlock {
+  page: number;
+  tokens: AzkarQuranToken[];
+}
+
+export interface AzkarSegment {
+  id: string;
+  type: AzkarSegmentType;
+  recite: boolean;
+  text: string;
+  ar: string;
+  en: string;
+  ayahs: string[];
+  ayahsEn: string[];
+  surah?: number;
+  ayahStart?: number;
+  ayahEnd?: number;
+  page?: number;
+  pageBlocks?: AzkarQuranPageBlock[];
+  basmala: boolean;
+  repeat?: number;
+  repeatNote: string;
+  when?: string;
+  whenNote: string;
+  labelEn: string;
+}
+
 export interface AzkarItem {
   id: number;
   number: number;
@@ -51,8 +136,12 @@ export interface AzkarItem {
   totalCount: number;
   currentCount: number;
   content: string;
+  segments: AzkarSegment[];
   description: string;
   reference: string;
+  countNote: string;
+  footnoteEn: string;
+  translationEn: string;
 }
 
 export interface AzkarCategorySummary {
@@ -75,9 +164,8 @@ export interface AzkarCategoryInfo extends AzkarCategorySummary {
   items: AzkarItem[];
 }
 
-const arCategories = (arData as unknown as RawAzkarFile).categories;
-const enCategories = (enData as unknown as RawAzkarFile).categories;
 const parents = (layoutData as unknown as RawLayout).parents;
+const azkarCategories = (azkarData as unknown as RawStructuredFile).categories;
 
 
 
@@ -109,15 +197,27 @@ function pickText(locale: string, ar: string | undefined, en: string | undefined
   return (locale === "ar" ? ar || en : en || ar) ?? "";
 }
 
+function structuredLocalized(value: unknown): { ar?: string; en?: string } {
+  if (typeof value === "string") return { ar: value, en: value };
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return {
+      ar: typeof record.ar === "string" ? record.ar : undefined,
+      en: typeof record.en === "string" ? record.en : undefined,
+    };
+  }
+  return {};
+}
+
 export function getAzkarParents(locale: string): AzkarParentSummary[] {
   const collator = collatorFor(locale);
   return parents
     .map((parent) => {
       const categoryIds = parent.categories
         .map(String)
-        .filter((id) => Boolean(arCategories[id]));
+        .filter((id) => Boolean(azkarCategories[id]?.items?.length));
       const itemCount = categoryIds.reduce(
-        (total, id) => total + (arCategories[id]?.items.length ?? 0),
+        (total, id) => total + (azkarCategories[id]?.items.length ?? 0),
         0,
       );
       return {
@@ -137,17 +237,20 @@ export function getAzkarParent(parentId: string): RawAzkarParent | undefined {
 
 export function getAzkarCategorySummaries(locale: string): AzkarCategorySummary[] {
   const collator = collatorFor(locale);
-  return Object.keys(arCategories)
+  return Object.keys(azkarCategories)
+    .filter((id) => (azkarCategories[id]?.items?.length ?? 0) > 0)
     .map((id) => {
-      const arCategory = arCategories[id];
-      const enCategory = enCategories[id];
-      const title = localizedTitle(normalizeTitle(arCategory?.title), normalizeTitle(enCategory?.title), locale);
+      const category = azkarCategories[id];
       return {
         id,
         parentId: categoryParentMap.get(id) ?? "",
-        title,
-        icon: arCategory?.icon ?? enCategory?.icon ?? "IconSparkles",
-        itemCount: arCategory?.items.length ?? 0,
+        title: localizedTitle(
+          normalizeTitle(category?.title?.ar),
+          normalizeTitle(category?.title?.en),
+          locale,
+        ),
+        icon: category?.icon ?? "IconSparkles",
+        itemCount: category?.items.length ?? 0,
       };
     })
     .sort((a, b) =>
@@ -170,25 +273,22 @@ export function getAzkarCategoriesByParent(
   if (!parent) return [];
   const order = new Map(parent.categories.map((id, index) => [String(id), index]));
   const collator = collatorFor(locale);
-  return Object.keys(arCategories)
-    .filter((id) => order.has(id))
+  return Object.keys(azkarCategories)
+    .filter(
+      (id) => order.has(id) && (azkarCategories[id]?.items?.length ?? 0) > 0,
+    )
     .map((id) => {
-      const arCategory = arCategories[id];
-      const enCategory = enCategories[id];
+      const category = azkarCategories[id];
       return {
         id,
         parentId,
         title: localizedTitle(
-          normalizeTitle(arCategory?.title),
-          normalizeTitle(enCategory?.title),
+          normalizeTitle(category?.title?.ar),
+          normalizeTitle(category?.title?.en),
           locale,
         ),
-        icon:
-          arCategory?.icon ??
-          enCategory?.icon ??
-          parent.icon ??
-          "IconSparkles",
-        itemCount: arCategory?.items.length ?? 0,
+        icon: category?.icon ?? parent.icon ?? "IconSparkles",
+        itemCount: category?.items.length ?? 0,
       };
     })
     .sort((a, b) =>
@@ -204,41 +304,115 @@ export function getAzkarCategory(
   locale: string = "ar",
 ): AzkarCategoryInfo | null {
   const id = resolveAzkarCategoryId(categoryId);
-  const arCategory = arCategories[id];
-  if (!arCategory) return null;
+  const azkarCategory = azkarCategories[id];
+  if (!azkarCategory || !azkarCategory.items?.length) {
+    return null;
+  }
 
-  const enCategory = enCategories[id];
   const title = localizedTitle(
-    normalizeTitle(arCategory.title),
-    normalizeTitle(enCategory?.title),
+    normalizeTitle(azkarCategory.title?.ar),
+    normalizeTitle(azkarCategory.title?.en),
     locale,
   );
-  const enItemsById = new Map(
-    (enCategory?.items ?? []).map((item) => [item.id, item]),
-  );
-
   const parent = parents.find(
     (item) => item.id === (categoryParentMap.get(id) ?? ""),
   );
-  const categoryIcon =
-    arCategory.icon ?? enCategory?.icon ?? parent?.icon ?? "IconSparkles";
-  const items = arCategory.items.map((arItem, index) => {
-    const enItem = enItemsById.get(arItem.id);
-    const count = Number(arItem.count) > 0 ? Number(arItem.count) : 1;
-    return {
-      id: arItem.id,
-      number: arItem.id || index + 1,
-      category: id,
-      categoryId: id,
-      icon: arItem.icon ?? enItem?.icon ?? categoryIcon,
-      count: String(arItem.count ?? count),
-      totalCount: count,
-      currentCount: 0,
-      content: pickText(locale, arItem.content, enItem?.content),
-      description: pickText(locale, arItem.description, enItem?.description),
-      reference: pickText(locale, arItem.reference, enItem?.reference),
-    } satisfies AzkarItem;
-  });
+  const categoryIcon = azkarCategory.icon ?? parent?.icon ?? "IconSparkles";
+  const items = azkarCategory.items
+    .map((structuredItem, index) => {
+      const rawSegments = structuredItem.segments ?? [];
+      if (!rawSegments.length) return null;
+      const structuredCount = Number(structuredItem.count ?? 1);
+      const count =
+        Number.isFinite(structuredCount) && structuredCount > 0
+          ? structuredCount
+          : 1;
+      const segments: AzkarSegment[] = rawSegments.map((segment) => {
+          const ayahParts = String(segment.ref?.ayah ?? "")
+            .split("-")
+            .map((value) => Number(value))
+            .filter((value) => Number.isFinite(value));
+          const segmentType = segment.type as AzkarSegmentType;
+          const ar = segment.ar ?? "";
+          const en =
+            segment.en ??
+            (segment.ayahs_en && segment.ayahs_en.length
+              ? segment.ayahs_en.join(" ")
+              : "");
+          return {
+            id: segment.id,
+            type: segmentType,
+            recite: Boolean(segment.recite),
+            text:
+              segmentType === "quran"
+                ? locale === "ar"
+                  ? ar
+                  : en
+                : locale === "ar"
+                  ? ar || en
+                  : en,
+            ar,
+            en,
+            ayahs: locale === "ar" ? (segment.ayahs ?? []) : (segment.ayahs_en ?? []),
+            ayahsEn: segment.ayahs_en ?? [],
+            ...(segment.type === "quran"
+              ? {
+                  surah: segment.ref?.surah,
+                  ayahStart: ayahParts[0],
+                  ayahEnd: ayahParts[1] ?? ayahParts[0],
+                  page: segment.page,
+                  pageBlocks: segment.page_blocks?.map((block) => ({
+                    page: block.page,
+                    tokens: block.tokens
+                      ? block.tokens.map((token) => ({
+                          kind:
+                            token.kind === "ayah-end"
+                              ? ("ayah-end" as const)
+                              : ("word" as const),
+                          codeV2: token.code_v2,
+                        }))
+                      : (block.code_v2 ?? []).map((codeV2) => ({
+                          kind: "word" as const,
+                          codeV2,
+                        })),
+                  })),
+                  basmala: Boolean(segment.basmala),
+                }
+              : {}),
+            basmala: Boolean(segment.basmala),
+            repeat: segment.repeat,
+            repeatNote:
+              locale === "ar"
+                ? segment.repeat_note ?? ""
+                : segment.repeat_note_en ?? "",
+            when: segment.when,
+            whenNote: segment.when_note ?? "",
+            labelEn: segment.label_en ?? "",
+          } satisfies AzkarSegment;
+      });
+
+      const structuredDescription = structuredLocalized(structuredItem.description);
+      const structuredReference = structuredLocalized(structuredItem.reference);
+
+      return {
+        id: structuredItem.id,
+        number: structuredItem.id || index + 1,
+        category: id,
+        categoryId: id,
+        icon: structuredItem.icon ?? categoryIcon,
+        count: String(count),
+        totalCount: count,
+        currentCount: 0,
+        content: segments.map((segment) => segment.text).filter(Boolean).join(" "),
+        segments,
+        description: pickText(locale, structuredDescription.ar, structuredDescription.en),
+        reference: pickText(locale, structuredReference.ar, structuredReference.en),
+        countNote: structuredItem.count_note ?? "",
+        footnoteEn: structuredItem.footnote_en ?? "",
+        translationEn: structuredItem.translation_en ?? "",
+      } satisfies AzkarItem;
+    })
+    .filter((item): item is AzkarItem => item !== null);
 
   return {
     id,
@@ -276,13 +450,10 @@ export function getAzkarCategoryTitleSync(
 
 export function getAzkarCategoryCountSync(
   categoryId: string,
-  locale: string = "ar",
+  _locale: string = "ar",
 ): number {
   const id = resolveAzkarCategoryId(categoryId);
-  const arCategory = arCategories[id];
-  if (!arCategory) return 0;
-  if (locale === "ar") return arCategory.items.length;
-  return enCategories[id]?.items.length ?? arCategory.items.length;
+  return azkarCategories[id]?.items.length ?? 0;
 }
 
 export function getAzkarByCategorySync(

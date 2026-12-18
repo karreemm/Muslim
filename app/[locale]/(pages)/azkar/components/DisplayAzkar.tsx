@@ -9,7 +9,7 @@ import type { AzkarItem } from "@/lib/services/azkar/GetAzkar";
 import { toArabicNumber } from "@/utils/helpers";
 import { IconHeart, IconHeartFilled } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
-import ZekrCounter from "./ZekrCounter";
+import AzkarSegments from "./AzkarSegments";
 
 interface DisplayAzkarProps {
   items: AzkarItem[];
@@ -25,6 +25,9 @@ export default function DisplayAzkar({ items, categoryId }: DisplayAzkarProps) {
     <div className="flex flex-col gap-6">
       {items.map((azkar) => {
         const fav = isFavorite(azkar.number);
+        const hasQuranSegment = azkar.segments.some(
+          (segment) => segment.type === "quran",
+        );
         return (
           <div
             key={`${azkar.id}-${azkar.number}`}
@@ -70,24 +73,26 @@ export default function DisplayAzkar({ items, categoryId }: DisplayAzkarProps) {
                       className="text-lg"
                     />
                   </button>
-
-                  <ZekrCounter
-                    categoryId={categoryId}
-                    number={azkar.number}
-                    totalCount={azkar.totalCount}
-                  />
                 </div>
               </div>
 
               <div className="space-y-4">
-                <p
-                  dir={isArabic ? "rtl" : "ltr"}
-                  className={`text-base font-medium leading-loose text-foreground text-center lg:text-xl ${
-                    isArabic ? "" : "font-sans"
-                  }`}
-                >
-                  {azkar.content}
-                </p>
+                <AzkarSegments
+                  segments={azkar.segments}
+                  language={language}
+                  categoryId={categoryId}
+                  itemNumber={azkar.number}
+                  itemTotalCount={azkar.totalCount}
+                />
+
+                {!isArabic && azkar.translationEn && (
+                  <p
+                    data-item-translation-en=""
+                    className="border-t border-border/30 pt-4 text-center font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
+                  >
+                    {azkar.translationEn}
+                  </p>
+                )}
 
                 {azkar.description && (
                   <p className="border-t border-border/30 pt-4 text-center text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -95,7 +100,16 @@ export default function DisplayAzkar({ items, categoryId }: DisplayAzkarProps) {
                   </p>
                 )}
 
-                {azkar.reference && (
+                {!isArabic && azkar.footnoteEn && (
+                  <p
+                    data-item-footnote-en=""
+                    className="text-center font-sans text-xs leading-relaxed text-muted-foreground/85"
+                  >
+                    {azkar.footnoteEn}
+                  </p>
+                )}
+
+                {azkar.reference && !hasQuranSegment && (
                   <p className="text-center text-xs text-muted-foreground">
                     {azkar.reference}
                   </p>

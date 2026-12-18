@@ -28,5 +28,7 @@
   "azkarCountFew": "{{count}} azkar",
   "azkarCountMany": "{{count}} azkar",
   "backToAzkar": "All Azkar",
-  "backToParent": "Back to categories"
+  "backToParent": "Back to categories",
+  "quranReferenceSingle": "Surah {{surah}} | Ayah {{ayah}}",
+  "quranReferenceRange": "Surah {{surah}} | Ayat {{from}}–{{to}}"
 }

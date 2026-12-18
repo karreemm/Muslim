@@ -28,5 +28,7 @@
   "azkarCountFew": "{{count}} أذكار",
   "azkarCountMany": "{{count}} ذكر",
   "backToAzkar": "كل الأذكار",
-  "backToParent": "العودة إلى الأقسام"
+  "backToParent": "العودة إلى الأقسام",
+  "quranReferenceSingle": "سورة {{surah}} | الآية {{ayah}}",
+  "quranReferenceRange": "سورة {{surah}} | الآيات {{from}}–{{to}}"
 }

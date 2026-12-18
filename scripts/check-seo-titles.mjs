@@ -29,8 +29,7 @@ function loadTs(file) {
 const en = readJson("locales/en/seo.json");
 const ar = readJson("locales/ar/seo.json");
 const { surahNames } = loadTs("constants/quranData.ts");
-const azkarAr = readJson("data/azkar/ar.json").categories;
-const azkarEn = readJson("data/azkar/en.json").categories;
+const azkarCategories = readJson("data/azkar/azkar.json").categories;
 const azkarLayout = readJson("data/azkar/layout.json");
 const { hadithBooks } = loadTs("constants/hadithData.ts");
 const mp3quranIndex = readJson("data/audio/mp3quran-index.json");
@@ -226,11 +225,12 @@ for (const locale of ["en", "ar"]) {
     );
   }
 
-  for (const categoryId of Object.keys(azkarAr)) {
+  for (const categoryId of Object.keys(azkarCategories)) {
+    const category = azkarCategories[categoryId];
     const name =
       locale === "ar"
-        ? (azkarAr[categoryId]?.title ?? azkarEn[categoryId]?.title)
-        : (azkarEn[categoryId]?.title ?? azkarAr[categoryId]?.title);
+        ? (category?.title?.ar ?? category?.title?.en)
+        : (category?.title?.en ?? category?.title?.ar);
     addTitle(
       `/${locale}/azkar/category/${categoryId}`,
       addBrandOnce(fill(seo.azkarCategory.title, { name }), brand),

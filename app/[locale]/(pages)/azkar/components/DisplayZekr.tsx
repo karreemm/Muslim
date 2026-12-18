@@ -9,7 +9,7 @@ import { localizePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import type { AzkarItem } from "@/lib/services/azkar/GetAzkar";
 import { toArabicNumber } from "@/utils/helpers";
-import ZekrCounter from "./ZekrCounter";
+import AzkarSegments from "./AzkarSegments";
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -37,6 +37,10 @@ export default function DisplayZekr({ zekr, categoryId }: SingleZekrProps) {
       </div>
     );
   }
+
+  const hasQuranSegment = zekr.segments.some(
+    (segment) => segment.type === "quran",
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -90,24 +94,26 @@ export default function DisplayZekr({ zekr, categoryId }: SingleZekrProps) {
                   className="text-lg"
                 />
               </button>
-
-              <ZekrCounter
-                categoryId={categoryId}
-                number={zekr.number}
-                totalCount={zekr.totalCount}
-              />
             </div>
           </div>
 
           <div className="space-y-4">
-            <p
-              dir={isArabic ? "rtl" : "ltr"}
-              className={`text-base font-medium leading-loose text-foreground text-center lg:text-xl ${
-                isArabic ? "" : "font-sans"
-              }`}
-            >
-              {zekr.content}
-            </p>
+            <AzkarSegments
+              segments={zekr.segments}
+              language={language}
+              categoryId={categoryId}
+              itemNumber={zekr.number}
+              itemTotalCount={zekr.totalCount}
+            />
+
+            {!isArabic && zekr.translationEn && (
+              <p
+                data-item-translation-en=""
+                className="border-t border-border/30 pt-4 text-center font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
+              >
+                {zekr.translationEn}
+              </p>
+            )}
 
             {zekr.description && (
               <p className="border-t border-border/30 pt-4 text-center text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -115,7 +121,16 @@ export default function DisplayZekr({ zekr, categoryId }: SingleZekrProps) {
               </p>
             )}
 
-            {zekr.reference && (
+            {!isArabic && zekr.footnoteEn && (
+              <p
+                data-item-footnote-en=""
+                className="text-center font-sans text-xs leading-relaxed text-muted-foreground/85"
+              >
+                {zekr.footnoteEn}
+              </p>
+            )}
+
+            {zekr.reference && !hasQuranSegment && (
               <p className="text-center text-xs text-muted-foreground">
                 {zekr.reference}
               </p>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, {
   createContext,
@@ -22,9 +22,9 @@ interface DailyCounts {
 }
 
 interface ZekrCounterContextType {
-  getCount: (categoryId: string, number?: number) => number;
-  increment: (categoryId: string, number: number, totalCount: number) => void;
-  isCompleted: (categoryId: string, number: number, totalCount: number) => boolean;
+  getCount: (categoryId: string, number?: number | string) => number;
+  increment: (categoryId: string, number: number | string, totalCount: number) => void;
+  isCompleted: (categoryId: string, number: number | string, totalCount: number) => boolean;
   getCategoryCompletedCount: (categoryId: string) => number;
   resetDay: () => void;
   resetCategory: (categoryId: string) => void;
@@ -39,7 +39,7 @@ const localDateKey = (date = new Date()) => {
   return `${y}-${m}-${d}`;
 };
 
-const zekrKey = (categoryId: string, number: number) => `${categoryId}__${number}`;
+const zekrKey = (categoryId: string, number: number | string) => `${categoryId}__${number}`;
 
 const categoryPrefix = (categoryId: string) => `${categoryId}__`;
 
@@ -112,7 +112,7 @@ export const ZekrCounterProvider: React.FC<{ children: ReactNode }> = ({ childre
   }, [daily, isHydrated]);
 
   const getCount = useCallback(
-    (categoryId: string, number?: number) => {
+    (categoryId: string, number?: number | string) => {
       if (number === undefined) return 0;
       return daily.counts[zekrKey(categoryId, number)]?.current || 0;
     },
@@ -120,7 +120,7 @@ export const ZekrCounterProvider: React.FC<{ children: ReactNode }> = ({ childre
   );
 
   const increment = useCallback(
-    (categoryId: string, number: number, totalCount: number) => {
+    (categoryId: string, number: number | string, totalCount: number) => {
       setDaily((prev) => {
         const key = zekrKey(categoryId, number);
         const currentEntry = prev.counts[key];
@@ -138,7 +138,7 @@ export const ZekrCounterProvider: React.FC<{ children: ReactNode }> = ({ childre
   );
 
   const isCompleted = useCallback(
-    (categoryId: string, number: number, totalCount: number) => {
+    (categoryId: string, number: number | string, totalCount: number) => {
       return getCount(categoryId, number) >= totalCount;
     },
     [getCount],
