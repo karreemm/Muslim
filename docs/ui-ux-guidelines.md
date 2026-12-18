@@ -62,6 +62,10 @@ Use the semantic roles instead of ad-hoc size classes.
 There is intentionally no `type-display` role; large focal content uses `type-page` or `type-metric`.
 
 Rules:
+- **Brand logo:** monochrome `hsl(var(--primary))` for both “Muslim” and “APP”,
+  so it follows every palette, custom hue, and light/dark theme as one unified
+  mark. Use `MuslimLogo` for the full wordmark and `MuslimIcon` for compact/fav/PWA
+  and loading marks.
 - Root font size stays 16px; use standard Tailwind `rem` sizes.
 - Readable UI text must be at least 12px (`text-xs`).
 - Form controls are at least 16px on phones/coarse pointers to avoid iOS zoom.

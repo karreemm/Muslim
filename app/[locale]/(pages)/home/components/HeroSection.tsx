@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { IconCalendarSmile, IconUser } from "@tabler/icons-react";
 
 import { KhatmaNameModal } from "@/components/khatmat/KhatmaNameModal";
+import { MuslimLogo } from "@/components/icons/MuslimLogo";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useUserProfile } from "@/context/general/UserProfileContext";
 import { useKhatmat } from "@/context/features/KhatmatContext";
@@ -93,7 +94,11 @@ export default function HeroSection({
   }, [greeting, language]);
 
   return (
-    <>
+    <div className="flex flex-col gap-10">
+      <div className="flex justify-center lg:hidden">
+        <MuslimLogo size={46} />
+      </div>
+
       <section className="relative rounded-[2.5rem] border border-border bg-card/80 shadow-2xl shadow-primary/5 backdrop-blur-md">
         <div className="relative px-6 py-8 text-start sm:px-8 sm:py-10">
           <div
@@ -166,6 +171,6 @@ export default function HeroSection({
         onClose={() => setStartOpen(false)}
         onConfirm={handleStart}
       />
-    </>
+    </div>
   );
 }

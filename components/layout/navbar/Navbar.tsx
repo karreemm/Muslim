@@ -78,14 +78,9 @@ export default function Navbar() {
           <Link
             href="/"
             aria-label={t("navbar.home")}
-            className="group flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
+            className="group flex items-center transition-opacity hover:opacity-80"
           >
-            <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <MuslimLogo className="text-xl" />
-            </div>
-            <span className="hidden md:inline-block text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-1">
-              {t("navbar.title")}
-            </span>
+            <MuslimLogo size={34} />
           </Link>
 
           <div className="hidden lg:flex items-center gap-1">

@@ -1018,7 +1018,9 @@ input[type="number"] {
 }
 
 .app-loader-icon {
-  font-size: 1.6rem;
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 @keyframes app-loader-spin {

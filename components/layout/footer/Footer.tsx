@@ -37,14 +37,9 @@ export default function Footer() {
       </div>
 
       <div className="relative z-10 w-[92%] max-w-7xl mx-auto pt-12 pb-[calc(1.5rem+var(--bottom-nav-height))]">
-        <div className="flex flex-col items-center text-center mb-10">
-          <div className="relative mb-5">
-            <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl scale-150" />
-          </div>
-
-          <h2 className="flex items-center gap-2 type-compact text-foreground mb-4 tracking-tight">
-            <MuslimLogo />
-            <p className="mt-2">{t("footer.title")}</p>
+        <div className="flex flex-col items-center text-center mb-8">
+          <h2 className="mb-4 flex justify-center">
+            <MuslimLogo size={44} />
           </h2>
 
           <div className="relative max-w-2xl">
