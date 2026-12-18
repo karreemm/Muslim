@@ -7,6 +7,10 @@
 //   setx GITHUB_PERSONAL_ACCESS_TOKEN "github_pat_..."
 //
 // Toolsets are limited to keep the tool list (and context cost) manageable.
+//
+// Supabase MCP uses browser OAuth (no token stored in this repo). After
+// starting OpenCode, run `/mcps`, select `supabase`, and sign in. Then the
+// Supabase tools become available for project/schema work.
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
@@ -19,6 +23,10 @@
           "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}",
           "X-MCP-Toolsets": "context,repos,issues,pull_requests,actions,governance,secret_protection,dependabot",
         },
+      },
+      "supabase": {
+        "type": "remote",
+        "url": "https://mcp.supabase.com/mcp",
       },
     },
   },
