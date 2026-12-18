@@ -161,7 +161,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
         ) : (
           <div className="flex flex-col gap-3">
             <div>
-              <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
+              <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
                 {t("listenQuran.player.startAyah")}
               </p>
               <div className="flex items-center gap-2">
@@ -187,12 +187,12 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
 
             <div>
               <div className="flex items-center justify-between mb-1.5 px-1">
-                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
                   {t("listenQuran.player.endAyah")}
                 </p>
                 <button
                   onClick={applyWholeSurah}
-                  className="text-[11px] font-semibold text-primary hover:underline"
+                  className="text-xs font-semibold text-primary hover:underline"
                 >
                   {t("listenQuran.player.wholeSurah")}
                 </button>
@@ -223,7 +223,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
         )}
 
         <div>
-          <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
             {t("listenQuran.player.repeatsPerAyah")}
           </p>
           <div className="flex gap-1.5">
@@ -248,7 +248,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
         </div>
 
         <div>
-          <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
             {t("listenQuran.player.whenRangeFinishes")}
           </p>
           <div className="grid grid-cols-2 gap-1 p-1 bg-muted rounded-xl">
@@ -271,7 +271,7 @@ const RepeatModePanel: React.FC<RepeatModePanelProps> = ({
         </div>
 
         <div>
-          <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1.5 px-1">
             {t("listenQuran.player.playbackSpeed")}
           </p>
           <div className="flex gap-1.5">

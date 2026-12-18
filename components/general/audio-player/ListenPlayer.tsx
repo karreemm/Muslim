@@ -510,7 +510,7 @@ function ListenModePlayer() {
                   >
                     <AppIcon
                       icon={IconCheck}
-                      className={`text-[10px] text-primary-foreground ${
+                      className={`text-xs text-primary-foreground ${
                         playbackRate === speed ? "opacity-100" : "opacity-0"
                       }`}
                     />

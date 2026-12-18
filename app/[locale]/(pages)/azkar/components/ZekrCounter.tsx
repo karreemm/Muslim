@@ -95,8 +95,8 @@ export default function ZekrCounter({
             icon={completed ? IconCheck : IconPlus}
             className={`transition-all duration-300 ${
               completed
-                ? "text-[9px] text-primary"
-                : "text-[8px] text-primary/80 group-hover:text-primary"
+                ? "text-xs text-primary"
+                : "text-xs text-primary/80 group-hover:text-primary"
             }`}
           />
         </span>
@@ -110,7 +110,7 @@ export default function ZekrCounter({
         >
           {display(current)}
         </span>
-        <span className="text-muted-foreground/60 text-[10px] font-normal">
+        <span className="text-muted-foreground/60 text-xs font-normal">
           {t("common.of")}
         </span>
         <span className="text-primary font-bold">{display(totalCount)}</span>

@@ -212,7 +212,7 @@ export default function AyahImagePreview({
   return (
     <div className="surface-card p-4 sm:p-5">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="type-subsection">{t("generateAyahImage.imagePreview")}</h3>
+        <h3 className="type-card">{t("generateAyahImage.imagePreview")}</h3>
       </div>
 
       <div
@@ -289,7 +289,7 @@ export default function AyahImagePreview({
                 className="flex items-center justify-center gap-2 font-semibold"
               >
                 <MuslimLogo
-                  className="text-[hsl(var(--primary))]/30"
+                  className="text-primary/30"
                   style={{
                     fontSize: isExportMode
                       ? "15px"
@@ -298,7 +298,7 @@ export default function AyahImagePreview({
                         : `${fontSize * 0.45}px`,
                   }}
                 />
-                <span dir="ltr" className="text-[hsl(var(--primary))]/30 mt-1">
+                <span dir="ltr" className="text-primary/30 mt-1">
                   {SITE_URL}
                 </span>
               </div>

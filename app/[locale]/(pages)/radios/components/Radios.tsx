@@ -176,7 +176,7 @@ export default function Radios() {
           <div className="text-center py-16">
             <AppIcon
               icon={IconRadio}
-              className="text-4xl text-muted-foreground/30 mb-4"
+              className="text-3xl text-muted-foreground/30 mb-4 sm:text-4xl"
             />
             <p className="text-muted-foreground text-lg">{t("radio.noResults")}</p>
           </div>
@@ -302,7 +302,7 @@ function StationCard({
 
         <div className="flex-1 min-w-0">
           <h2
-            className={`type-subsection transition-colors ${
+            className={`type-card transition-colors ${
               active ? "text-primary" : "text-foreground group-hover:text-primary"
             }`}
           >

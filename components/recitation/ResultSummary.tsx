@@ -58,7 +58,7 @@ export function ResultSummary({
   return (
     <div className="space-y-5">
       <section className="surface-card card-pad text-center">
-        <p className="text-5xl font-bold tracking-tight text-primary">
+        <p className="type-metric text-primary">
           {score.score === null
             ? t("recitation.result.noWords")
             : `${score.score}%`}
@@ -97,7 +97,7 @@ export function ResultSummary({
       </section>
 
       <section className="surface-card card-pad space-y-3">
-        <h2 className="text-base font-bold text-foreground">
+        <h2 className="type-card">
           {t("recitation.result.mistakes")}
         </h2>
         {review.length === 0 ? (
@@ -124,7 +124,7 @@ export function ResultSummary({
 
         {state.extras.length > 0 ? (
           <div className="space-y-2">
-            <h3 className="text-sm font-bold text-foreground">
+            <h3 className="type-card">
               {t("recitation.live.extras")}
             </h3>
             {state.extras.map((extra) => (

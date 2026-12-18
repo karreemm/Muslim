@@ -140,7 +140,7 @@ export default function SearchableDropdown({
                 </span>
                 {item.description ? (
                   <span
-                    className="block truncate pb-5 text-[13px] leading-8 text-muted-foreground"
+                    className="block truncate pb-5 text-sm leading-8 text-muted-foreground"
                     style={{
                       fontFamily:
                         "var(--font-amiri-quran), 'Amiri Quran', serif",

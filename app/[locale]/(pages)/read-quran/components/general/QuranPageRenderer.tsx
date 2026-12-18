@@ -212,7 +212,7 @@ function RecitationPartMark({
               }
             : undefined
         }
-        className={`absolute left-1/2 top-1/2 z-20 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[8px] font-bold leading-none ${badge} ${
+        className={`absolute left-1/2 top-1/2 z-20 flex h-3 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-xs font-bold leading-none ${badge} ${
           onActivate ? "pointer-events-auto cursor-pointer" : ""
         }`}
       >

@@ -70,7 +70,7 @@ export function ExpandableText({
           {expanded ? showLessLabel : showAllLabel}
           <AppIcon
             icon={expanded ? IconChevronUp : IconChevronDown}
-            className="text-[11px]"
+            className="text-xs"
           />
         </button>
       ) : null}

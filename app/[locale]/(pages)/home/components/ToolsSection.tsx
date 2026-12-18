@@ -15,7 +15,7 @@ export default function ToolsSection({ t }: ToolsSectionProps) {
       <GeometricPattern className="text-primary/5 w-40 h-40 top-0 right-0 opacity-50" />
 
       <div className="mb-6 flex flex-col gap-2 relative z-10">
-        <h2 className="text-xl sm:type-section">{t("home.tools.heading")}</h2>
+        <h2 className="type-section">{t("home.tools.heading")}</h2>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 relative z-10">
@@ -29,7 +29,7 @@ export default function ToolsSection({ t }: ToolsSectionProps) {
               <AppIcon icon={tool.icon} className="text-base" />
             </div>
             <div>
-              <h3 className="mb-1 text-sm font-bold text-foreground group-hover:text-primary transition-colors">
+              <h3 className="type-card mb-1 group-hover:text-primary transition-colors">
                 {t(`home.${tool.title}`)}
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">

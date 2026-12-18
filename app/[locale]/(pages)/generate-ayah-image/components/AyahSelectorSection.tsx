@@ -313,7 +313,7 @@ export default function AyahSelectorSection({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-[10px] font-bold tracking-[0.35em] text-muted-foreground mt-6 mb-2">
+          <div className="flex items-center gap-3 text-xs font-bold tracking-[0.35em] text-muted-foreground mt-6 mb-2">
             <div className="h-px flex-1 bg-border/60" />
             <span>{separatorLabel}</span>
             <div className="h-px flex-1 bg-border/60" />
@@ -362,7 +362,7 @@ export default function AyahSelectorSection({
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-xl border border-border/50 bg-background/40 p-2">
-                  <p className="text-[11px] text-muted-foreground mb-2">
+                  <p className="text-xs text-muted-foreground mb-2">
                     {beforeLabel}
                   </p>
                   <div className="flex items-center justify-between gap-2">
@@ -389,7 +389,7 @@ export default function AyahSelectorSection({
                 </div>
 
                 <div className="rounded-xl border border-border/50 bg-background/40 p-2">
-                  <p className="text-[11px] text-muted-foreground mb-2">
+                  <p className="text-xs text-muted-foreground mb-2">
                     {afterLabel}
                   </p>
                   <div className="flex items-center justify-between gap-2">
@@ -446,7 +446,7 @@ export default function AyahSelectorSection({
 
               <label className="flex items-center justify-between gap-3 rounded-xl border border-border/50 bg-background/40 px-3 py-2">
                 <span className="inline-flex items-center gap-2 text-xs text-foreground">
-                  <AppIcon icon={IconScissors} className="text-[11px]" />
+                  <AppIcon icon={IconScissors} className="text-xs" />
                   {specificPartLabel}
                 </span>
                 <input

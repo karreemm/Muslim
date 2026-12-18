@@ -33,7 +33,7 @@ export default function PrayerTimesGrid({
   return (
     <div className="rounded-3xl border border-border/50 bg-card/80 backdrop-blur-xl p-5 shadow-xl lg:p-7">
       <div className="flex items-center justify-between mb-5">
-        <h3 className="text-lg font-bold flex items-center gap-2">{title}</h3>
+        <h3 className="type-card flex items-center gap-2">{title}</h3>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -82,8 +82,8 @@ export default function PrayerTimesGrid({
 
               {isNext && (
                 <div className="absolute -top-2 -right-2 w-6 h-6 bg-primary rounded-full flex items-center justify-center shadow-lg animate-pulse">
-                  <span className="text-[10px] text-primary-foreground font-bold">
-                    <AppIcon icon={IconBell} className="text-[10px]" />
+                  <span className="text-xs text-primary-foreground font-bold">
+                    <AppIcon icon={IconBell} className="text-xs" />
                   </span>
                 </div>
               )}

@@ -132,7 +132,7 @@ const Counter = () => {
               <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 {t("tasbeeh.progress")}
               </span>
-              <span className="text-2xl font-bold text-primary">
+              <span className="type-metric text-primary">
                 {Math.round(progress)}%
               </span>
             </div>

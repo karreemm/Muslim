@@ -31,7 +31,7 @@ export default function NextPrayerCard({
               {titleText}
             </p>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground">
+          <h2 className="type-metric text-foreground">
             {prayerLabel || "--"}
           </h2>
           {mode === "next" && subtitleText ? (
@@ -43,7 +43,7 @@ export default function NextPrayerCard({
           <div className="flex items-center gap-3">
             <p
               dir="ltr"
-              className="text-4xl lg:text-5xl font-bold text-primary tabular-nums tracking-tight"
+              className="type-metric text-primary"
             >
               {prayerTime}
             </p>

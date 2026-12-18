@@ -43,7 +43,7 @@ export default function ReadHadithPage({ locale }: { locale: Locale }) {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <AppIcon icon={IconBook2} className="text-lg" />
                   </span>
-                  <h2 className="type-subsection transition-colors group-hover:text-primary">
+                  <h2 className="type-card transition-colors group-hover:text-primary">
                     {name}
                   </h2>
                 </div>

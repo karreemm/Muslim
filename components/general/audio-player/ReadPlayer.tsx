@@ -703,7 +703,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                   >
                     <AppIcon
                       icon={IconRepeat}
-                      className="text-[10px] animate-spin"
+                      className="text-xs animate-spin"
                       style={{
                         color: "hsl(var(--primary))",
                         animationDuration: "3s",
@@ -711,7 +711,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     />
                   </div>
                   <span
-                    className="text-[11px] font-medium truncate"
+                    className="text-xs font-medium truncate"
                     style={{ color: "hsl(var(--primary))" }}
                   >
                     {repeatConfig.startAyah === repeatConfig.endAyah
@@ -727,7 +727,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
                 <div className="flex items-center gap-1">
                   <span
-                    className="text-[11px] font-bold"
+                    className="text-xs font-bold"
                     style={{ color: "hsl(var(--primary))" }}
                   >
                     {t("listenQuran.player.ayahWithNumber", {
@@ -735,7 +735,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     })}
                   </span>
                   <span
-                    className="text-[10px] font-medium"
+                    className="text-xs font-medium"
                     style={{ color: "hsl(var(--primary) / 0.9)" }}
                   >
                     {language === "ar"
@@ -761,7 +761,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
                     e.currentTarget.style.color = "hsl(var(--primary) / 0.6)";
                   }}
                 >
-                  <AppIcon icon={IconX} className="text-[10px]" />
+                  <AppIcon icon={IconX} className="text-xs" />
                 </button>
               </div>
             </div>

@@ -213,7 +213,7 @@ export default function SearchAyah() {
           <>
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-card/50 backdrop-blur-sm rounded-xl p-4 border border-border/30">
               <div>
-                <h2 className="type-subsection ">
+                <h2 className="type-card">
                   {t("searchAyah.resultsFound", { count: totalResults })}
                 </h2>
                 <p className="text-sm text-muted-foreground mt-1">

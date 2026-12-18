@@ -147,7 +147,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               w-7 h-7 flex items-center justify-center
               hover:bg-secondary text-muted-foreground hover:text-foreground"
             >
-              <AppIcon icon={IconX} className="text-[11px]" />
+              <AppIcon icon={IconX} className="text-xs" />
             </button>
           </div>
 
@@ -170,12 +170,12 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                   className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors duration-300 ${isSavedToKhatma ? "bg-success/20" : "bg-secondary/50"}`}
                 >
                   {isSavedToKhatma ? (
-                    <AppIcon icon={IconCircleCheckFilled} className="text-[11px]" />
+                    <AppIcon icon={IconCircleCheckFilled} className="text-xs" />
                   ) : (
                     <KhatmaIcon className="text-sm" />
                   )}
                 </div>
-                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+                <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                   {isSavedToKhatma
                     ? t("khatmat.savedAyah")
                     : t("khatmat.saveAyah")}
@@ -198,10 +198,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 >
                   <AppIcon
                     icon={isSaved ? IconCircleCheckFilled : IconBookmarkFilled}
-                    className="text-[11px]"
+                    className="text-xs"
                   />
                 </div>
-                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+                <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                   {isSaved ? t("common.saved") : t("readQuran.popover.saveAyah")}
                 </span>
               </button>
@@ -216,10 +216,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
                 <AppIcon
                   icon={isLoadingAudio ? IconLoader2 : IconHeadphones}
-                  className={`text-[11px] ${isLoadingAudio ? "animate-spin" : ""} ${isPlaying ? "text-primary" : ""}`}
+                  className={`text-xs ${isLoadingAudio ? "animate-spin" : ""} ${isPlaying ? "text-primary" : ""}`}
                 />
               </div>
-              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+              <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                 {isLoadingAudio ? t("common.loading") : t("readQuran.popover.listenAyah")}
               </span>
               {isPlaying && (
@@ -247,9 +247,9 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 hover:bg-secondary text-foreground hover:text-primary"
               >
                 <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
-                  <AppIcon icon={IconMicrophone} className="text-[11px]" />
+                  <AppIcon icon={IconMicrophone} className="text-xs" />
                 </div>
-                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+                <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                   {t("recitation.startFromAyah")}
                 </span>
               </Link>
@@ -261,9 +261,9 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
-                <AppIcon icon={IconRepeat} className="text-[11px]" />
+                <AppIcon icon={IconRepeat} className="text-xs" />
               </div>
-              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+              <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.startHifz")}
               </span>
             </button>
@@ -274,9 +274,9 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
-                <AppIcon icon={IconQuestionMark} className="text-[11px]" />
+                <AppIcon icon={IconQuestionMark} className="text-xs" />
               </div>
-              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+              <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.viewTafseer")}
               </span>
             </button>
@@ -287,9 +287,9 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
-                <AppIcon icon={IconLanguage} className="text-[11px]" />
+                <AppIcon icon={IconLanguage} className="text-xs" />
               </div>
-              <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+              <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.viewTranslation")}
               </span>
             </button>
@@ -301,9 +301,9 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
                 hover:bg-secondary text-foreground hover:text-primary"
               >
                 <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
-                  <AppIcon icon={IconPhoto} className="text-[11px]" />
+                  <AppIcon icon={IconPhoto} className="text-xs" />
                 </div>
-                <span className="flex-1 text-start font-medium text-[11px] leading-tight whitespace-normal break-words">
+                <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                   {t("readQuran.popover.convertToImage")}
                 </span>
               </button>

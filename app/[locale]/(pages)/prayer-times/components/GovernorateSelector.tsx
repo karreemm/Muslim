@@ -101,7 +101,7 @@ const GovernorateSelector: React.FC<GovernorateSelectorProps> = ({
                     {isSelected && (
                       <AppIcon
                         icon={IconCheck}
-                        className="text-[10px] text-primary-foreground"
+                        className="text-xs text-primary-foreground"
                       />
                     )}
                   </div>

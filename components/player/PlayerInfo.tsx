@@ -71,7 +71,7 @@ export default function PlayerInfo({
       </h3>
       <div
         className={`mt-0.5 flex max-w-full items-center gap-2 text-muted-foreground ${
-          mobile ? "text-[11px]" : "text-xs"
+          mobile ? "text-xs" : "text-xs"
         }`}
       >
         <span className="min-w-0 max-w-full truncate font-medium">{subtitleContent}</span>

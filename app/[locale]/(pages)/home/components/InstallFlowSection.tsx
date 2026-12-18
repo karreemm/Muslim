@@ -125,7 +125,7 @@ export default function InstallFlowSection({ t }: InstallFlowSectionProps) {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5" />
 
       <div className="relative flex flex-col gap-5">
-        <h2 className="type-subsection">
+        <h2 className="type-card">
           {t("home.installFlow.heading")
             .split(/(مسلم|Muslim)/g)
             .map((part, index) =>

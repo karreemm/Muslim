@@ -56,13 +56,13 @@ export function MobileRecordCard({
         ) : null}
       </div>
       {meta || onToggle ? (
-        <div className="mt-2 flex items-center gap-1 text-[11px] text-muted-foreground">
+        <div className="mt-2 flex items-center gap-1 text-xs text-muted-foreground">
           {meta}
           {onToggle ? (
             <AppIcon
               icon={IconChevronDown}
               className={cn(
-                "text-[11px] transition-transform",
+                "text-xs transition-transform",
                 expanded && "rotate-180",
               )}
             />

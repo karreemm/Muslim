@@ -147,7 +147,7 @@ export default function DeceasedPersonsTable() {
       render: (item: any, idx: number) => (
         <div className="flex flex-col items-center gap-1">
           {idx === 0 && (
-            <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-[10px] px-2 py-0.5 rounded-full font-medium border border-primary/20">
+            <span className="inline-flex items-center gap-1 bg-primary/10 text-primary text-xs px-2 py-0.5 rounded-full font-medium border border-primary/20">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               <span className="mt-0.5">{t("common.latest")}</span>
             </span>

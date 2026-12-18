@@ -50,7 +50,7 @@ export default async function GlobalNotFound() {
           <div className="relative z-10 w-full max-w-2xl rounded-3xl border border-border/50 bg-card/80 p-8 text-center shadow-2xl backdrop-blur-xl md:p-12">
             <div
               aria-hidden="true"
-              className="mb-6 bg-gradient-to-b from-primary/20 to-primary/5 bg-clip-text text-[8rem] font-black leading-none text-transparent md:text-[10rem]"
+              className="mb-6 bg-gradient-to-b from-primary/20 to-primary/5 bg-clip-text text-6xl font-black leading-none text-transparent md:text-8xl"
             >
               {translate(locale, "common.notFoundCode")}
             </div>

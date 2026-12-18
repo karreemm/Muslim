@@ -176,11 +176,12 @@ export default function ListenQuranPage({
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 {starred.map((edition) => (
-                  <StarredCard
+                  <EditionCard
                     key={edition.id}
                     edition={edition}
                     language={language}
                     t={t}
+                    isStarred={starredIds.includes(edition.id)}
                     onToggleStar={() => toggleStar(edition.id)}
                   />
                 ))}
@@ -307,7 +308,7 @@ function EditionCard({
         </div>
 
         <div className="min-w-0 flex-1">
-          <h2 className="type-subsection break-words leading-tight transition-colors group-hover:text-primary">
+          <h2 className="type-card break-words leading-tight transition-colors group-hover:text-primary">
             {editionReciterName(edition, language)}
           </h2>
           <p className="mt-1 truncate text-sm text-muted-foreground">
@@ -326,46 +327,3 @@ function EditionCard({
   );
 }
 
-function StarredCard({
-  edition,
-  language,
-  t,
-  onToggleStar,
-}: {
-  edition: Mp3QuranEdition;
-  language: string;
-  t: ReturnType<typeof useTranslation>["t"];
-  onToggleStar: () => void;
-}) {
-  const isArabic = language === "ar";
-  const rewaya = isArabic ? edition.rewayaAr : edition.rewayaEn;
-  const style = isArabic ? edition.styleAr : edition.styleEn;
-
-  return (
-    <div className="group relative surface-card border-primary/20 transition-all duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10">
-      <StarButton
-        isStarred
-        onToggle={onToggleStar}
-        label={t("listenQuran.catalog.unstar")}
-      />
-
-      <Link
-        href={`/listen-quran/reciter/${edition.id}`}
-        className="relative z-10 flex items-center gap-3 p-4 pe-14"
-      >
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105">
-          <AppIcon icon={IconMicrophone} className="text-lg" />
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <h3 className="break-words text-sm font-semibold leading-tight text-foreground group-hover:text-primary">
-            {editionReciterName(edition, language)}
-          </h3>
-          <p className="mt-0.5 truncate text-xs text-muted-foreground">
-            {rewaya} <span className="font-semibold">({style})</span>
-          </p>
-        </div>
-      </Link>
-    </div>
-  );
-}

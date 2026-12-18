@@ -14,7 +14,7 @@ export default function CtaSection({ t }: CtaSectionProps) {
       <GeometricPattern className="text-accent/10 w-64 h-64 -bottom-10 -right-10 -rotate-12" />
 
       <div className="relative z-10 max-w-2xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
+        <h2 className="type-section text-foreground mb-3">
           {t("home.cta.heading")}
         </h2>
         <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">

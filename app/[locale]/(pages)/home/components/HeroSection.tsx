@@ -114,7 +114,7 @@ export default function HeroSection({
 
             <h1
               ref={greetingRef}
-              className="type-card min-w-0 flex-1 text-base font-semibold leading-snug text-foreground sm:text-lg"
+              className="type-card min-w-0 flex-1 leading-snug text-foreground"
             >
               {greeting}
             </h1>

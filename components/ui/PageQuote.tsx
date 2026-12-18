@@ -10,7 +10,7 @@ export type PageQuoteProps = {
   className?: string;
 };
 
-const bracket = "select-none text-[1.15em] text-primary/70";
+const bracket = "select-none text-2xl sm:text-3xl lg:text-4xl text-primary/70";
 const bracketFont = "var(--font-amiri-quran), 'Amiri Quran', serif";
 
 export function PageQuote({ quote, className }: PageQuoteProps) {
@@ -34,7 +34,7 @@ export function PageQuote({ quote, className }: PageQuoteProps) {
       />
       <blockquote
         className={cn(
-          "quran-text text-center text-2xl text-foreground md:text-3xl",
+          "quran-text text-center text-xl text-foreground sm:text-2xl lg:text-3xl",
           !pageFont && !showFallback && "invisible",
         )}
         style={pageFont ? { fontFamily: pageFont } : undefined}

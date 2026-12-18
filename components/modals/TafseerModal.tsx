@@ -131,7 +131,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                     </button>
 
                     <div className="relative flex flex-col items-center text-center">
-                      <Dialog.Title className="text-2xl sm:text-3xl font-bold text-primary-foreground mb-2">
+                      <Dialog.Title className="type-compact text-primary-foreground mb-2">
                         {t("readQuran.tafseer.title")}
                       </Dialog.Title>
                       <div className="flex items-center gap-2 text-primary-foreground/90 text-sm sm:text-base bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">

@@ -202,7 +202,7 @@ function ParentCard({
           <AppIcon icon={getAzkarIcon(parent.icon)} className="text-2xl" />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="type-subsection leading-snug transition-colors group-hover:text-primary">
+          <h3 className="type-card leading-snug transition-colors group-hover:text-primary">
             {title}
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">

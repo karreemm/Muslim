@@ -323,7 +323,7 @@ export default function GoalCelebration({
             ))}
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-bold leading-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
+          <h2 className="type-page leading-tight bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
             {message}
           </h2>
 

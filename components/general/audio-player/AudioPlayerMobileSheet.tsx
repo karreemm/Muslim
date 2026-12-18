@@ -158,7 +158,7 @@ export default function AudioPlayerMobileSheet({
                 >
                   <AppIcon
                     icon={IconCheck}
-                    className={`text-[10px] text-primary-foreground ${
+                    className={`text-xs text-primary-foreground ${
                       playbackRate === speed ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -294,7 +294,7 @@ export default function AudioPlayerMobileSheet({
                     >
                       <AppIcon
                         icon={IconCheck}
-                        className={`text-[10px] ${
+                        className={`text-xs ${
                           skipMode === "verse"
                             ? "text-primary-foreground opacity-100"
                             : "opacity-0"
@@ -320,7 +320,7 @@ export default function AudioPlayerMobileSheet({
                     >
                       <AppIcon
                         icon={IconCheck}
-                        className={`text-[10px] ${
+                        className={`text-xs ${
                           skipMode === "15sec"
                             ? "text-primary-foreground opacity-100"
                             : "opacity-0"

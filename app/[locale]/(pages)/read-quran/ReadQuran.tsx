@@ -78,10 +78,14 @@ export default function ReadQuran() {
                           language === "en" ? "flex flex-col items-start text-left" : ""
                         }
                       >
-                        <h3 className="type-subsection text-2xl leading-tight group-hover:text-primary transition-colors sm:text-3xl">
+                        <h3 className="type-card leading-tight group-hover:text-primary transition-colors">
                           <SurahNameGlyph
                             surahNumber={surah.number}
-                            className={language === "en" ? "-ml-2" : undefined}
+                            className={
+                              language === "en"
+                                ? "-ml-2 type-card-glyph"
+                                : "type-card-glyph"
+                            }
                           />
                         </h3>
                         {language === "en" ? (
@@ -93,7 +97,7 @@ export default function ReadQuran() {
                     </div>
 
                     <div className="flex flex-col items-end gap-1">
-                      <span className="text-2xl font-bold text-primary/80 group-hover:text-primary transition-colors">
+                      <span className="text-xl font-bold text-primary/80 group-hover:text-primary transition-colors sm:text-2xl">
                         {surah.ayahs}
                       </span>
                       <span className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -123,7 +127,7 @@ export default function ReadQuran() {
                       </div>
 
                       <div>
-                        <h3 className="type-subsection group-hover:text-primary transition-colors ">
+                        <h3 className="type-card group-hover:text-primary transition-colors ">
                           {juz.name[language as keyof typeof juz.name]}
                         </h3>
                         <p className="text-sm text-muted-foreground mt-0.5">

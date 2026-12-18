@@ -139,7 +139,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
                   <span className="font-bold text-sm">{ayah.surah.number}</span>
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-foreground  group-hover:text-primary transition-colors">
+                  <h3 className="type-card group-hover:text-primary transition-colors">
                     {isArabic ? ayah.surah.name : ayah.surah.englishName}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-0.5">

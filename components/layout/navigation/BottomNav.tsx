@@ -86,7 +86,7 @@ export default function BottomNav() {
                 >
                   <AppIcon icon={destination.icon} className="text-lg" />
                 </span>
-                <span className="max-w-full text-[10px] font-medium leading-tight sm:text-xs">
+                <span className="max-w-full text-xs font-medium leading-tight sm:text-xs">
                   {label}
                 </span>
               </Link>
@@ -111,7 +111,7 @@ export default function BottomNav() {
             >
               <AppIcon icon={MORE_DESTINATION.icon} className="text-lg" />
             </span>
-            <span className="max-w-full text-[10px] font-medium leading-tight sm:text-xs">
+            <span className="max-w-full text-xs font-medium leading-tight sm:text-xs">
               {t(MORE_DESTINATION.labelKey)}
             </span>
           </Link>

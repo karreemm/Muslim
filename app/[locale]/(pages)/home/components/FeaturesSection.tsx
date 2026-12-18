@@ -20,7 +20,7 @@ export default function FeaturesSection({
       <div className="mb-6 flex flex-col gap-2">
         <div className="flex items-center gap-3">
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent" />
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground text-center">
+          <h2 className="type-section text-foreground text-center">
             {t("home.features.heading")}
           </h2>
           <div className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -47,11 +47,7 @@ export default function FeaturesSection({
                 />
               </div>
 
-              <h3
-                className={`mb-2 text-lg ${
-                  feature.href === "/recitation" ? "font-semibold" : "font-bold"
-                } text-foreground group-hover:text-primary transition-colors`}
-              >
+              <h3 className="type-card mb-2 group-hover:text-primary transition-colors">
                 {t(`home.${feature.title}`)}
               </h3>
 

@@ -42,7 +42,7 @@ export default function Footer() {
             <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl scale-150" />
           </div>
 
-          <h2 className="flex items-center gap-2 text-3xl font-bold text-foreground mb-4 tracking-tight">
+          <h2 className="flex items-center gap-2 type-compact text-foreground mb-4 tracking-tight">
             <MuslimLogo />
             <p className="mt-2">{t("footer.title")}</p>
           </h2>

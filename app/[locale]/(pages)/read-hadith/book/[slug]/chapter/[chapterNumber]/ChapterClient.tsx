@@ -223,7 +223,7 @@ export default function ChapterHadithsPage({
 
                   <div className="mb-6">
                     {hadith.headingArabic && (
-                      <h3 dir="rtl" className="type-subsection text-primary mb-3 ">
+                      <h3 dir="rtl" className="type-card text-primary mb-3 ">
                         {hadith.headingArabic}
                       </h3>
                     )}
@@ -235,7 +235,7 @@ export default function ChapterHadithsPage({
                   {language === "en" && hadith.hadithEnglish && (
                     <div className="mt-6 pt-6 border-t border-border/30">
                       {hadith.headingEnglish && (
-                        <h3 className="text-lg font-bold text-primary mb-2">
+                        <h3 className="type-card text-primary mb-2">
                           {hadith.headingEnglish}
                         </h3>
                       )}

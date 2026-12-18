@@ -149,7 +149,7 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
                     </button>
 
                     <div className="relative flex flex-col items-center text-center">
-                      <Dialog.Title className="text-2xl font-bold text-primary-foreground mb-2">
+                      <Dialog.Title className="type-compact text-primary-foreground mb-2">
                         {t("common.share")}
                       </Dialog.Title>
                       <p className="text-primary-foreground/80 text-sm max-w-[250px]">

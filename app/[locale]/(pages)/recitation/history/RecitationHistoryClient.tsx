@@ -260,7 +260,7 @@ export default function RecitationHistoryClient() {
                 >
                   <span
                     dir="rtl"
-                    className="quran-text min-w-0 flex-1 truncate text-2xl text-foreground"
+                    className="quran-text min-w-0 flex-1 truncate text-lg text-foreground sm:text-xl"
                   >
                     {mistake.expectedText ?? "—"}
                   </span>
@@ -468,7 +468,7 @@ export default function RecitationHistoryClient() {
 
           <div className="surface-card mb-6 flex items-stretch overflow-hidden">
             <div className="flex-1 px-4 py-3 text-center">
-              <p className="text-[11px] font-medium text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 {t("recitation.history.fullSurahsShort")}
               </p>
               <p className="mt-1 text-xl font-bold tabular-nums text-foreground">
@@ -480,7 +480,7 @@ export default function RecitationHistoryClient() {
               aria-hidden="true"
             />
             <div className="flex-1 px-4 py-3 text-center">
-              <p className="text-[11px] font-medium text-muted-foreground">
+              <p className="text-xs font-medium text-muted-foreground">
                 {t("recitation.history.rangesShort")}
               </p>
               <p className="mt-1 text-xl font-bold tabular-nums text-foreground">
@@ -647,7 +647,7 @@ function StatCard({
         highlight && "border-primary/30 bg-primary/5",
       )}
     >
-      <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
+      <p className="text-xs font-medium text-muted-foreground">{label}</p>
       <p className="mt-1 text-xl font-bold tabular-nums text-foreground">
         {value}
       </p>

@@ -74,6 +74,16 @@ const rules = [
     label: "PageHeader size override (all page titles use type-page)",
     test: (text) => /<PageHeader[\s\S]{0,320}?\bsize=/.test(text),
   },
+  {
+    group: "typography",
+    label: "arbitrary fixed font size instead of the standard type scale",
+    test: (text) => /\btext-\[[0-9.]+(?:px|rem)\]/.test(text),
+  },
+  {
+    group: "largeBaseType",
+    label: "unprefixed large text size on mobile (use a responsive type role)",
+    test: (text) => /(?<![:\w-])text-(?:4xl|5xl|6xl|7xl|8xl|9xl)\b/.test(text),
+  },
 ];
 
 const violations = [];

@@ -50,7 +50,7 @@ export default function DeceasedHero({
 
       <p
         className={`
-          text-4xl lg:text-6xl font-bold text-primary mb-6
+          type-page text-primary mb-6
           transition-all duration-500 delay-400
           ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}
         `}
@@ -65,7 +65,7 @@ export default function DeceasedHero({
           ${mounted ? "opacity-100" : "opacity-0"}
         `}
       >
-        <p className="text-lg lg:text-2xl text-foreground/80 italic leading-relaxed relative z-10">
+        <p className="text-base leading-relaxed text-foreground/80 italic relative z-10 sm:text-lg">
           {language === "en"
             ? messageEn || translate("en", "sadaqa.deceased.dua")
             : messageAr || translate("ar", "sadaqa.deceased.dua")}

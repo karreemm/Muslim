@@ -282,7 +282,7 @@ export function SettingsContent({ open, onClose }: SettingsContentProps) {
                     {active ? (
                       <AppIcon
                         icon={IconCheck}
-                        className="absolute inset-0 m-auto text-[9px] text-white"
+                        className="absolute inset-0 m-auto text-xs text-white"
                       />
                     ) : null}
                   </button>

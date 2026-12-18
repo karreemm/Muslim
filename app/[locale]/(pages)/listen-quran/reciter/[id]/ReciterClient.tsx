@@ -207,10 +207,14 @@ export default function ListenReciterPage({
                           language === "en" ? "flex flex-col items-start text-left" : ""
                         }
                       >
-                        <h3 className="type-subsection text-2xl leading-tight transition-colors group-hover:text-primary sm:text-3xl">
+                        <h3 className="type-card leading-tight transition-colors group-hover:text-primary">
                           <SurahNameGlyph
                             surahNumber={surahNumber}
-                            className={language === "en" ? "-ml-2" : undefined}
+                            className={
+                              language === "en"
+                                ? "-ml-2 type-card-glyph"
+                                : "type-card-glyph"
+                            }
                           />
                         </h3>
                         {language === "en" ? (
@@ -222,7 +226,7 @@ export default function ListenReciterPage({
                     </div>
 
                     <div className="flex flex-col items-end gap-1">
-                      <span className="text-2xl font-bold text-primary/80 transition-colors group-hover:text-primary">
+                      <span className="text-xl font-bold text-primary/80 transition-colors group-hover:text-primary sm:text-2xl">
                         {meta.ayahs}
                       </span>
                       <span className="text-xs uppercase tracking-wider text-muted-foreground">

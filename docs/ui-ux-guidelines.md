@@ -46,15 +46,29 @@ tracking, or italics on Arabic. Arabic line-height ≥ 1.6.
 
 Use the semantic roles instead of ad-hoc size classes.
 
-| Role | Classes | Use |
-|---|---|---|
-| `type-display` | `text-2xl md:text-4xl lg:text-5xl` | Home hero only |
-| `type-page` | `text-3xl md:text-4xl` | Route title via `PageHeader` |
-| `type-compact` | `text-2xl md:text-3xl` | Reader, prayer, error pages |
-| `type-section` | `text-2xl` | Section headings |
-| `type-card` | `text-lg` | Card titles |
-| `type-body` | `text-base leading-relaxed` | Prose |
-| `type-meta` | `text-sm text-muted-foreground` | Counts and captions |
+| Role | Mobile | Tablet | Desktop | Use |
+|---|---|---|---|---|
+| `type-page` | `text-2xl` (24px) | `sm:text-3xl` (30px) | `lg:text-4xl` (36px) | Route title via `PageHeader` |
+| `type-compact` | `text-xl` (20px) | `sm:text-2xl` (24px) | 24px | Reader, prayer, error and modal titles |
+| `type-section` | `text-lg` (18px) | `sm:text-xl` (20px) | `md:text-2xl` (24px) | Section headings |
+| `type-subsection` | `text-base` (16px) | `sm:text-lg` (18px) | `md:text-xl` (20px) | Card group headings |
+| `type-card` | `text-base` (16px) | `sm:text-lg` (18px) | 18px | Card titles |
+| `type-card-glyph` | `text-2xl` (24px) | `sm:text-3xl` (30px) | 30px | Surah-name glyphs inside card titles |
+| `type-body` | `text-base leading-relaxed` | 16px | 16px | Prose |
+| `type-meta` | `text-xs` (12px) | `sm:text-sm` (14px) | 14px | Counts and captions |
+| `type-caption` | `text-xs` (12px) | 12px | 12px | Smallest text |
+| `type-metric` | `text-2xl` (24px) | `sm:text-3xl` (30px) | `lg:text-4xl` (36px) | Timers, scores and large numbers |
+
+There is intentionally no `type-display` role; large focal content uses `type-page` or `type-metric`.
+
+Rules:
+- Root font size stays 16px; use standard Tailwind `rem` sizes.
+- Readable UI text must be at least 12px (`text-xs`).
+- Form controls are at least 16px on phones/coarse pointers to avoid iOS zoom.
+- Use role classes instead of one-off size overrides.
+- Every card title uses `type-card`; starred and regular cards share the same card component and title typography.
+- Card surah-name glyphs use `type-card-glyph` so the ligature font matches `type-card` visual height.
+- Quran reader/mushaf pages, Quran page fonts, Ayah image export, and icon sizing keep their dedicated exceptions.
 
 | Spacing role | Value | Use |
 |---|---|---|

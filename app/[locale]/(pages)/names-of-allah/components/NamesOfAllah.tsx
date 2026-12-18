@@ -130,7 +130,7 @@ export default function NamesOfAllah() {
                       {isArabic ? (
                         <div className="flex flex-col gap-2">
                           <h2
-                            className="text-2xl font-bold leading-snug"
+                            className="text-xl font-bold leading-snug sm:text-2xl"
                             dir="rtl"
                             lang="ar"
                           >

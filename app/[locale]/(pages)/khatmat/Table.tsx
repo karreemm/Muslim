@@ -52,7 +52,7 @@ export default function KhatmatTable() {
       render: (item: Khatma) => (
         <div className="flex flex-col items-center gap-1">
           {latestKhatma?.id === item.id && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+            <span className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
               <span className="mt-0.5">{t("khatmat.latest")}</span>
             </span>
@@ -174,7 +174,7 @@ export default function KhatmatTable() {
               title={language === "ar" ? item.nameAr : item.nameEn}
               badge={
                 isLatest ? (
-                  <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+                  <span className="mb-1 inline-flex items-center gap-1 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
                     <span className="mt-0.5">{t("khatmat.latest")}</span>
                   </span>

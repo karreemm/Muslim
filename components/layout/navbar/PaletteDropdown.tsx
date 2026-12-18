@@ -112,7 +112,7 @@ export default function PaletteDropdown({ className = "" }: Props) {
           </div>
 
           <div className="px-3 pt-3 pb-2">
-            <p className="text-[10px] text-muted-foreground mb-2">
+            <p className="text-xs text-muted-foreground mb-2">
               {t("common.presets")}
             </p>
             <div className="flex gap-2 flex-wrap">
@@ -133,7 +133,7 @@ export default function PaletteDropdown({ className = "" }: Props) {
                     {isActive && (
                       <AppIcon
                         icon={IconCheck}
-                        className="absolute inset-0 m-auto text-[8px] text-white"
+                        className="absolute inset-0 m-auto text-xs text-white"
                       />
                     )}
                   </button>
@@ -146,7 +146,7 @@ export default function PaletteDropdown({ className = "" }: Props) {
 
           <div className="px-3 py-3">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {t("common.customColor")}
               </p>
             </div>

@@ -33,7 +33,7 @@ const PlayerIconButton: React.FC<PlayerIconButtonProps> = ({
         {children}
       </button>
       <div
-        className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-popover text-popover-foreground text-[10px] rounded border border-border opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-[300] hidden md:block ${tooltipClassName ?? ""}`}
+        className={`absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-popover text-popover-foreground text-xs rounded border border-border opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-[300] hidden md:block ${tooltipClassName ?? ""}`}
       >
         {tooltip}
       </div>

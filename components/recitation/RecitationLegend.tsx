@@ -46,7 +46,7 @@ function MarkerSample({ mark }: { mark: LegendMark }) {
     >
       <span className={`absolute inset-x-0 bottom-2 h-0 ${style.line}`} />
       <span
-        className={`relative z-10 flex h-4 w-4 -translate-y-2.5 items-center justify-center rounded-full text-[9px] font-bold leading-none ${style.badge}`}
+        className={`relative z-10 flex h-4 w-4 -translate-y-2.5 items-center justify-center rounded-full text-xs font-bold leading-none ${style.badge}`}
       >
         {style.icon}
       </span>
@@ -66,7 +66,7 @@ export function RecitationLegend({
   return (
     <section className="surface-card card-pad">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-bold text-foreground">
+        <h2 className="type-card">
           {t("recitation.legend.title")}
         </h2>
         {showToggle && onToggle ? (

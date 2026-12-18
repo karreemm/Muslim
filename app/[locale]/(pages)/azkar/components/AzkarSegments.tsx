@@ -337,7 +337,7 @@ function QuranSegment({
             onClick={() => setQuranLang("ar")}
             aria-pressed={quranLang === "ar"}
             className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+              "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
               quranLang === "ar"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -350,7 +350,7 @@ function QuranSegment({
             onClick={() => setQuranLang("en")}
             aria-pressed={quranLang === "en"}
             className={cn(
-              "rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+              "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
               quranLang === "en"
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:text-foreground",
@@ -547,7 +547,7 @@ function TextSegment({
         className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-border/50 bg-secondary/20 px-4 py-4"
       >
         {label ? (
-          <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+          <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
             {label}
           </span>
         ) : null}
@@ -579,7 +579,7 @@ function TextSegment({
         className="flex w-full flex-col items-center gap-2"
       >
         {label ? (
-          <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
+          <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
             {label}
           </span>
         ) : null}

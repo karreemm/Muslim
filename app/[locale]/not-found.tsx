@@ -53,7 +53,7 @@ export default function NotFound() {
           >
             <div
               aria-hidden="true"
-              className="text-[8rem] md:text-[10rem] font-black leading-none bg-gradient-to-b from-primary/20 to-primary/5 bg-clip-text text-transparent select-none"
+              className="text-6xl sm:text-7xl md:text-8xl font-black leading-none bg-gradient-to-b from-primary/20 to-primary/5 bg-clip-text text-transparent select-none"
             >
               {t("common.notFoundCode")}
             </div>

@@ -37,7 +37,7 @@ export default function AudioPlayerProgressBar({
     <div className="px-4 pt-2 pb-1 max-w-7xl mx-auto w-full">
       <div dir="ltr" className="flex items-center gap-3">
         {showTimes ? (
-          <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] tabular-nums hidden sm:block">
+          <span className="text-xs font-mono text-muted-foreground min-w-[40px] tabular-nums hidden sm:block">
             {formatTime(currentTime)}
           </span>
         ) : null}
@@ -75,10 +75,10 @@ export default function AudioPlayerProgressBar({
         </div>
         {showTimes ? (
           <>
-            <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-right tabular-nums hidden sm:block">
+            <span className="text-xs font-mono text-muted-foreground min-w-[40px] text-right tabular-nums hidden sm:block">
               {formatTime(duration)}
             </span>
-            <span className="text-[10px] font-mono text-muted-foreground min-w-[40px] text-right tabular-nums sm:hidden">
+            <span className="text-xs font-mono text-muted-foreground min-w-[40px] text-right tabular-nums sm:hidden">
               {formatTime(currentTime)}
             </span>
           </>
