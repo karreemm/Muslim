@@ -7,6 +7,22 @@ export const RECITATION_ASSET_BASE =
 export const RECITATION_ORT_VERSION = "1.30.0";
 
 /**
+ * ONNX Runtime's `.mjs` loader must be served as JavaScript. Hugging Face
+ * serves small text files as text/plain, which browsers reject for dynamic
+ * module import, so external asset bases default to jsDelivr's npm copy of the
+ * exact pinned onnxruntime-web version. Override with
+ * NEXT_PUBLIC_RECITATION_ORT_BASE if you host the runtime yourself.
+ */
+const ortBase = (
+  process.env.NEXT_PUBLIC_RECITATION_ORT_BASE?.trim() ||
+  (/^https?:\/\//i.test(RECITATION_ASSET_BASE.trim())
+    ? `https://cdn.jsdelivr.net/npm/onnxruntime-web@${RECITATION_ORT_VERSION}/dist/`
+    : `/tilawa/v3/runtime/ort/${RECITATION_ORT_VERSION}/`)
+).trim();
+
+export const RECITATION_ORT_BASE = ortBase.endsWith("/") ? ortBase : `${ortBase}/`;
+
+/**
  * Lite on phones/tablets, full on desktop. The tier is never shown in the
  * normal UI; both model sets are self-hosted.
  */

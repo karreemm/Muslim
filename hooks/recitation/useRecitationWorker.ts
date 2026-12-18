@@ -10,7 +10,7 @@ import type {
 } from "@tilawa/core";
 import {
   RECITATION_ASSET_BASE,
-  RECITATION_ORT_VERSION,
+  RECITATION_ORT_BASE,
   RECITATION_TIER,
 } from "@/lib/recitation/constants";
 import type {
@@ -141,7 +141,7 @@ export function useRecitationWorker(
       ensureWorker().postMessage({
         type: "init",
         assetBase: ASSET_BASE,
-        wasmPaths: `${ASSET_BASE}runtime/ort/${RECITATION_ORT_VERSION}/`,
+        wasmPaths: RECITATION_ORT_BASE,
         tier: RECITATION_TIER,
       } satisfies WorkerRequest);
     }).finally(() => {

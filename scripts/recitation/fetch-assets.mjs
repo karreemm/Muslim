@@ -44,9 +44,17 @@ if (!tiers) {
   process.exit(1);
 }
 
-if (ifEnabled && process.env.RECITATION_FETCH_ASSETS !== "1") {
-  console.log("Recitation assets: skipped (set RECITATION_FETCH_ASSETS=1 to fetch).");
-  process.exit(0);
+if (ifEnabled) {
+  const remoteAssetBase = (process.env.NEXT_PUBLIC_RECITATION_ASSET_BASE || "").trim();
+  const usesExternalBase = /^https?:\/\//i.test(remoteAssetBase);
+  if (process.env.RECITATION_FETCH_ASSETS !== "1" || usesExternalBase) {
+    console.log(
+      usesExternalBase
+        ? `Recitation assets: external asset base configured; skipping public copy.`
+        : "Recitation assets: skipped (set RECITATION_FETCH_ASSETS=1 to fetch).",
+    );
+    process.exit(0);
+  }
 }
 
 function sha256(bytes) {
