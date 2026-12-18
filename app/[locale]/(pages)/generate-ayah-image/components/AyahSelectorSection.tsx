@@ -154,13 +154,15 @@ export default function AyahSelectorSection({
   const { t } = useTranslation();
   const isArabic = language === "ar";
 
-  const defaultCollapsed =
-    typeof window !== "undefined" &&
-    window.matchMedia("(max-width: 1023px)").matches;
-
-  const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
+  const [isCollapsed, setIsCollapsed] = useState(false);
   const [snippets, setSnippets] = useState<Record<string, string>>({});
   const [isLoadingSnippets, setIsLoadingSnippets] = useState(true);
+
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      setIsCollapsed(true);
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;

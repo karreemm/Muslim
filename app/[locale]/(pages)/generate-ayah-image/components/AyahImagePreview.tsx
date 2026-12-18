@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { MuslimLogo } from "@/components/icons/MuslimLogo";
+import { MuslimIcon } from "@/components/icons/MuslimLogo";
 import { generateCSSVars } from "@/utils/paletteEngine";
 import QuranPageRenderer from "@/app/[locale]/(pages)/read-quran/components/general/QuranPageRenderer";
 import { useQuranPageFont } from "@/hooks/readQuran/useQuranPageFont";
@@ -276,7 +276,8 @@ export default function AyahImagePreview({
             <div
               className={`mt-12 border-t pt-3`}
               style={{
-                borderColor: "hsl(var(--primary) / 0.35)",
+                borderColor: "hsl(var(--quran-surface-foreground) / 0.25)",
+                color: "hsl(var(--quran-surface-foreground) / 0.4)",
                 fontSize: isExportMode
                   ? "15px"
                   : isMobile
@@ -288,17 +289,17 @@ export default function AyahImagePreview({
                 dir="ltr"
                 className="flex items-center justify-center gap-2 font-semibold"
               >
-                <MuslimLogo
-                  className="text-primary/30"
-                  style={{
-                    fontSize: isExportMode
-                      ? "15px"
+                <MuslimIcon
+                  size={
+                    isExportMode
+                      ? 16
                       : isMobile
-                        ? `${fontSize * 0.65}px`
-                        : `${fontSize * 0.45}px`,
-                  }}
+                        ? fontSize * 0.7
+                        : fontSize * 0.5
+                  }
+                  color="currentColor"
                 />
-                <span dir="ltr" className="text-primary/30 mt-1">
+                <span dir="ltr" className="mt-1">
                   {SITE_URL}
                 </span>
               </div>
