@@ -5,7 +5,6 @@ This project is MIT licensed. The essential third-party notices are below.
 ## Icons
 
 - **Tabler Icons** — `@tabler/icons-react@3.53.0` — MIT — Copyright (c) 2020-2026 Paweł Kuna.
-- **MuslimLogo** — based on the Font Awesome Free 6.7.2 mosque glyph — CC BY 4.0 — Fonticons, Inc. Attribution required.
 
 ## Fonts
 
@@ -22,8 +21,8 @@ redistributed as a standalone font package.
 
 ## Images
 
-- `logo.png`, `bismillah.png`, `app.png`, and the PWA icons are
-  project-generated.
+- `logo.png`, `bismillah.png`, `og-image.png`, and the PWA icons are
+  project-generated. The Muslim APP brand mark is original project artwork.
 - `kaaba.png` comes from Flaticon: **“Kaaba free icon” by rizky maulidhani**,
   from the **Ramadan And Muslim** pack, style **Rizky Maulidhani Color Fill**.
   It is used as a small functional Qibla image, not as the main element of a
@@ -89,6 +88,36 @@ the assets below, which remain the property of their respective owners.
 
 Files generated from this data are covered by the same notice.
 This repository grants no rights to these assets.
+
+## Data and API sources
+
+- **Quran.com API (Quran Foundation)** - `https://api.quran.com/api/v4` -
+  chapters, verses, and translations. `data/searchQuran/quran-index.json` is
+  derived from Quran.com v4 API data for local search/reading. Use is subject to
+  Quran Foundation's API terms and attribution requirements.
+- **AlQuran Cloud / Islamic Network** - `https://api.alquran.cloud/v1` and
+  `https://cdn.islamic.network` - translation editions and audio. Audio is
+  streamed from the provider CDN and is not stored in this repository. Use is
+  subject to the providers' terms.
+- **Aladhan API** - `https://api.aladhan.com/v1` - prayer times and the 99 Names
+  dataset (`data/namesOfAllah/names.json`, from the `asmaAlHusna` endpoint). Use
+  is subject to Aladhan's terms and attribution guidance.
+- **Hadith API** - `https://hadithapi.com/api` - `data/hadith/chapters.json` and
+  book/chapter/hadith data. Use is subject to hadithapi.com terms; the API key
+  is server-only and not committed.
+- **Quran Tafseer API** - `http://api.quran-tafseer.com` - Arabic tafseer
+  proxied server-side and not stored in this repository. Use is subject to the
+  provider's terms.
+- **Live radio streams** - mp3quran.net and qurango.net. Stream URLs only;
+  audio is not stored or redistributed. Each station remains the property of
+  its respective broadcaster/operator.
+- **Reciter metadata** - `data/audio/reciter-registry.json`,
+  `data/audio/mp3quran-index.json`, and
+  `public/data/listenQuran/mp3quran-catalog.json` are derived from EveryAyah,
+  mp3Quran, and radio catalog metadata. No audio is stored in these files.
+- **Daily curated content** - `data/daily/ayah-of-the-day.json`,
+  `hadith-of-the-day.json`, and `zekr-of-the-day.json` are curated from the
+  Quran, hadith, and project-maintained azkar data and carry the same notices.
 
 ## Recitation assets
 

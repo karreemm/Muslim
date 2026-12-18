@@ -90,7 +90,7 @@ Internal API (details in [`api.md`](./api.md)):
 `/api/sadaqa-garya/[slug]` · `/api/csp-report`
 
 External: Quran.com, AlQuran Cloud, EveryAyah, Quran Tafseer, Islamic Network CDN,
-Hadith API, Aladhan, Azkar API, MP3Quran, Qurango, Supabase.
+Hadith API, Aladhan, MP3Quran, Qurango, Supabase.
 
 `data/audio/reciter-registry.json` is the canonical reciter name registry. Provider
 catalogs keep their own ids, styles, and aliases; UI names always resolve through the

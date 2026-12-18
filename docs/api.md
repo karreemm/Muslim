@@ -44,7 +44,6 @@ Rules:
 | Islamic Network | `https://cdn.islamic.network` | Legacy audio host, allowlisted only |
 | Hadith API | `https://hadithapi.com/api` | Books, chapters, hadiths |
 | Aladhan | `https://api.aladhan.com/v1` | Prayer times |
-| Azkar API | `https://raw.githubusercontent.com/nawafalqari/azkar-api` | Azkar data |
 | MP3Quran | `https://live.mp3quran.net` | Live radio |
 | Qurango | `https://qurango.net` | Live radio |
 | Supabase | project REST URL | Sadaqa Jariyah records |
