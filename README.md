@@ -12,14 +12,12 @@
 
 **An open-source Islamic platform for Quran, Hadith, Azkar, Qibla, prayer times, and more — built as a Sadaqah Jariyah.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-CF9D40?style=for-the-badge&logo=google-chrome&logoColor=white)](https://muslim-one.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-CF9D40?style=for-the-badge&logo=google-chrome&logoColor=white)](https://muslim-app.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-CF9D40?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-CF9D40?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-CF9D40?style=for-the-badge)](./LICENSE)
 
 <br />
-
-<img width="78%" src="./public/readme-images/app.png" alt="Muslim app — Quran, Hadith, Azkar and prayer times" />
 
 </div>
 

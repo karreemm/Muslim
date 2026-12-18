@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = "https://muslim-one.vercel.app";
+export const DEFAULT_SITE_URL = "https://muslim-app.com";
 
 /**
  * Single source of truth for the public origin. Set NEXT_PUBLIC_SITE_URL in

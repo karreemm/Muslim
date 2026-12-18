@@ -1,13 +1,60 @@
 const isProduction = process.env.NODE_ENV === "production";
 
+function urlOrigin(raw) {
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol === "https:" || url.protocol === "http:") return url.origin;
+  } catch {
+    // Relative URLs (default /tilawa/v3/) need no CSP entry.
+  }
+  return null;
+}
+
+function recitationAssetOrigin() {
+  return urlOrigin((process.env.NEXT_PUBLIC_RECITATION_ASSET_BASE || "").trim());
+}
+
+function recitationOrtOrigin() {
+  const explicit = urlOrigin((process.env.NEXT_PUBLIC_RECITATION_ORT_BASE || "").trim());
+  if (explicit) return explicit;
+  return recitationAssetOrigin() ? "https://cdn.jsdelivr.net" : null;
+}
+
+const externalRecitationOrigins = Array.from(
+  new Set(
+    [recitationAssetOrigin(), recitationOrtOrigin()].filter(Boolean),
+  ),
+);
+const scriptSources = [
+  "'self'",
+  "'unsafe-inline'",
+  "'wasm-unsafe-eval'",
+  ...(isProduction ? [] : ["'unsafe-eval'"]),
+  ...externalRecitationOrigins,
+].join(" ");
+const connectSources = [
+  "'self'",
+  "https://api.quran.com",
+  "https://api.alquran.cloud",
+  "https://api.aladhan.com",
+  "https://api.bigdatacloud.net",
+  "https://cdn.islamic.network",
+  "https://www.everyayah.com",
+  "https://cdn.mp3quran.net",
+  "https://backup.qurango.net",
+  "https://qurango.net",
+  ...externalRecitationOrigins,
+].join(" ");
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProduction ? "" : " 'unsafe-eval'"}`,
+  `script-src ${scriptSources}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "media-src 'self' blob: https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://backup.qurango.net https://qurango.net",
-  "connect-src 'self' https://api.quran.com https://api.alquran.cloud https://api.aladhan.com https://api.bigdatacloud.net https://raw.githubusercontent.com https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://backup.qurango.net https://qurango.net",
+  `connect-src ${connectSources}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -36,6 +83,22 @@ const nextConfig = {
       // cross-origin isolation. Use the smaller WASM-only entry instead.
       "onnxruntime-web/all": "onnxruntime-web/wasm",
     },
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "muslim-one.vercel.app" }],
+        destination: "https://muslim-app.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.muslim-app.com" }],
+        destination: "https://muslim-app.com/:path*",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

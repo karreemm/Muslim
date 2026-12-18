@@ -17,7 +17,7 @@ session store, queue, or in-app cron.
 |---|---|---|
 | Local | `http://localhost:3000` | `.env.local` |
 | Preview (PR) | Vercel preview URL | **not** production Supabase |
-| Production | `NEXT_PUBLIC_SITE_URL` (currently `https://muslim-one.vercel.app`) | Production Supabase |
+| Production | `NEXT_PUBLIC_SITE_URL` (currently `https://muslim-app.com`) | Production Supabase |
 
 Set `NEXT_PUBLIC_SITE_URL` per environment so canonical URLs, Open Graph,
 JSON-LD, sitemap, robots, share links, and `llms.txt` all use the same origin.
