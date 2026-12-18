@@ -20,6 +20,7 @@ import {
   writeString,
 } from "@/lib/storage";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { trackEvent } from "@/lib/analytics/client";
 
 interface QuranAudioContextType {
   surahNumber: number | null;
@@ -204,6 +205,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsPlaying(true);
       setPlayTrigger((t) => t + 1);
       triggerScrollToAyah(0);
+      trackEvent("quran_audio_play", { mode: "surah", surah: sNumber });
       claim("read");
     },
     [claim, triggerScrollToAyah],
@@ -233,6 +235,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsPlaying(true);
       setPlayAyahTrigger((t) => t + 1);
       triggerScrollToAyah(ayahIndex);
+      trackEvent("quran_audio_play", { mode: "ayah", surah: sNumber });
       claim("read");
     },
     [claim, triggerScrollToAyah],

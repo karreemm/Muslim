@@ -12,6 +12,7 @@ import { RadioStation } from "@/constants/radioStationsData";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { RadioPlayerContextType } from "@/types/radios";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { trackEvent } from "@/lib/analytics/client";
 
 const RadioContext = createContext<RadioPlayerContextType | null>(null);
 
@@ -178,6 +179,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       userStoppedRef.current = false;
 
       claim("radio");
+      trackEvent("radio_play");
 
       if (isChanging) {
         const audio = getAudio();
@@ -207,6 +209,7 @@ export const RadioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setError(null);
     } else {
       claim("radio");
+      trackEvent("radio_play");
       retryCountRef.current = 0;
       userStoppedRef.current = false;
       beginStream(currentStation);

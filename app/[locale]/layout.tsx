@@ -19,6 +19,7 @@ import { AudioSessionProvider } from "@/context/audio/AudioSessionContext";
 import { RadioProvider } from "@/context/features/RadioContext";
 import { Analytics } from "@vercel/analytics/next";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
+import { AnalyticsTracker } from "@/components/analytics/AnalyticsTracker";
 import { WebsiteJsonLd } from "@/components/seo/JsonLd";
 import { createMetadata } from "@/lib/seo";
 import { amiriQuran, kufam } from "@/lib/fonts";
@@ -110,6 +111,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           </UserProfileProvider>
         </LanguageContextProvider>
         <ServiceWorkerRegister />
+        <AnalyticsTracker />
         <Analytics />
       </body>
     </html>

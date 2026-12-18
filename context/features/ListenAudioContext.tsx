@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { trackEvent } from "@/lib/analytics/client";
 
 export interface ListenTrack {
   editionId: string;
@@ -117,6 +118,7 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
       if (!audio) return;
 
       claim("listen");
+      trackEvent("listen_quran_play", { surah: next.surah });
       trackRef.current = next;
 
       const sourceChanged = audio.src !== next.url;

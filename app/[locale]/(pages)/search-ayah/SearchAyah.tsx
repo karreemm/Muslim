@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { IconBook2, IconSearch, IconX } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { localizePath } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics/client";
 
 export default function SearchAyah() {
   const { language } = useLanguage();
@@ -71,6 +72,8 @@ export default function SearchAyah() {
     event.preventDefault();
     const term = keyword.trim();
     if (!term) return;
+
+    trackEvent("search_performed", { wholeWord });
 
     if (term === urlQuery && wholeWord === urlWholeWord) {
       performSearch(1, term, wholeWord);

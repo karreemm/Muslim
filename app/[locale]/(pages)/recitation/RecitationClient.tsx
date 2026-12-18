@@ -56,6 +56,7 @@ import { wordKey } from "@/lib/recitation/matching/status";
 import { scoreRecitation } from "@/lib/recitation/matching/score";
 import type { QuranLayoutWord } from "@/lib/quranLayout/types";
 import { readString, writeString } from "@/lib/storage";
+import { trackEvent } from "@/lib/analytics/client";
 
 const DOWNLOADED_KEY = "recitationDownloaded";
 
@@ -269,6 +270,10 @@ export default function RecitationClient() {
   useEffect(() => {
     if (stage !== "result" || !passage || historySavedRef.current) return;
     historySavedRef.current = true;
+    trackEvent("recitation_session_completed", {
+      mode,
+      surah: surahNumber,
+    });
     addRecitationHistory(
       buildHistoryEntry({
         passage,
@@ -422,11 +427,16 @@ export default function RecitationClient() {
 
   const handleDownload = useCallback(async () => {
     setUiError(null);
+    const hadModel = readString(DOWNLOADED_KEY, "0") === "1";
     try {
       await worker.init();
       setDownloaded(true);
       writeString(DOWNLOADED_KEY, "1");
+      if (!hadModel) {
+        trackEvent("recitation_model_downloaded", { source: "download_button" });
+      }
     } catch {
+      trackEvent("recitation_model_download_failed", { source: "download_button" });
       setUiError(t("recitation.setup.downloadFailed"));
     }
   }, [worker, t]);
@@ -437,7 +447,15 @@ export default function RecitationClient() {
     historySavedRef.current = false;
 
     try {
-      if (worker.status !== "ready") await worker.init();
+      const hadModel = readString(DOWNLOADED_KEY, "0") === "1";
+      if (worker.status !== "ready") {
+        await worker.init();
+        if (!hadModel) {
+          setDownloaded(true);
+          writeString(DOWNLOADED_KEY, "1");
+          trackEvent("recitation_model_downloaded", { source: "session_start" });
+        }
+      }
 
       const loaded = await getRecitationPassage(surahNumber, fromAyah, toAyah);
       setPassage(loaded);
@@ -455,6 +473,10 @@ export default function RecitationClient() {
         throw error;
       }
 
+      trackEvent("recitation_session_started", {
+        mode,
+        surah: surahNumber,
+      });
       setElapsed(0);
       setStage("live");
     } catch (error) {

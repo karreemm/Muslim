@@ -9,6 +9,7 @@ import {
   readLocalDeleteTokens,
   writeLocalDeleteTokens,
 } from "@/lib/sadaqaGarya/localDeleteTokens";
+import { trackEvent } from "@/lib/analytics/client";
 
 export default function useSadaqaGaryaForm() {
   const router = useRouter();
@@ -74,6 +75,7 @@ export default function useSadaqaGaryaForm() {
       }
 
       addDeceasedPerson(result.deceased);
+      trackEvent("sadaqa_created");
 
       await router.push(localizePath(language, `/sadaqa-garya/${result.deceased.slug}`));
     } catch (error) {

@@ -7,6 +7,7 @@ import { useStarredEditions } from "@/hooks/listenQuran/useStarredEditions";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useListenAudio } from "@/context/features/ListenAudioContext";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { trackEvent } from "@/lib/analytics/client";
 import { useRadioPlayer } from "@/hooks/radio";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
@@ -217,6 +218,7 @@ function ListenModePlayer() {
     form.submit();
     document.body.removeChild(form);
     setTimeout(() => iframe.remove(), 10_000);
+    trackEvent("listen_quran_downloaded");
   };
 
   const reciterMenuContent = (
