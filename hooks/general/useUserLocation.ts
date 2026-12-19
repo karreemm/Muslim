@@ -62,13 +62,18 @@ export function clearUserLocationSession(): void {
   setCachedLocation(null);
 }
 
+/** Restores a previously stored location without triggering geolocation again. */
+export function restoreUserLocation(location: UserLocation | null): void {
+  setCachedLocation(location);
+}
+
 export interface UseUserLocationReturn {
   location: UserLocation | null;
   locationStatus: LocationStatus;
   locationError: LocationErrorCode | null;
 
   isResolvingLocationName: boolean;
-  requestLocation: () => void;
+  requestLocation: (options?: { fallbackToIp?: boolean }) => void;
   setManualLocation: (latitude: number, longitude: number) => boolean;
 }
 
@@ -114,25 +119,33 @@ export function useUserLocation(): UseUserLocationReturn {
     };
   }, []);
 
-  const requestLocation = useCallback(() => {
-    if (typeof window === "undefined" || typeof navigator === "undefined") {
-      return;
-    }
+  const requestLocation = useCallback(
+    (options?: { fallbackToIp?: boolean }) => {
+      const fallbackToIp = options?.fallbackToIp !== false;
+      if (typeof window === "undefined" || typeof navigator === "undefined") {
+        return;
+      }
 
-    const requestId = locationRequestIdRef.current + 1;
-    locationRequestIdRef.current = requestId;
-    setLocationStatus("requesting");
-    setLocationError(null);
-    setIsResolvingLocationName(false);
+      const requestId = locationRequestIdRef.current + 1;
+      locationRequestIdRef.current = requestId;
+      setLocationStatus("requesting");
+      setLocationError(null);
+      setIsResolvingLocationName(false);
 
-    const isCurrentRequest = () =>
-      mountedRef.current && requestId === locationRequestIdRef.current;
+      const isCurrentRequest = () =>
+        mountedRef.current && requestId === locationRequestIdRef.current;
 
-    const runIpFallback = (
-      fallbackStatus: LocationStatus,
-      fallbackError: LocationErrorCode,
-    ) => {
-      void reverseGeocode()
+      const runIpFallback = (
+        fallbackStatus: LocationStatus,
+        fallbackError: LocationErrorCode,
+      ) => {
+        if (!fallbackToIp) {
+          setLocationStatus(fallbackStatus);
+          setLocationError(fallbackError);
+          return;
+        }
+
+        void reverseGeocode()
         .then((place) => {
           if (!isCurrentRequest()) return;
 

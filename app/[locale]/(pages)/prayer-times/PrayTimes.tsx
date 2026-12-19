@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import {
@@ -10,8 +10,14 @@ import {
   type PrayerTimings,
   type FormattedDates,
 } from "../../../../hooks/prayerTimes";
-import { useUserLocation } from "@/hooks/general/useUserLocation";
+import {
+  clearUserLocationSession,
+  restoreUserLocation,
+  useUserLocation,
+  type LocationErrorCode,
+} from "@/hooks/general/useUserLocation";
 import PrayerTimesHeader from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader";
+import PrayerLocationModal from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationModal";
 import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
 import PrayerTimesGrid from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesGrid";
 import {
@@ -20,6 +26,14 @@ import {
 } from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesSkeletons";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { findNearestGovernorate } from "@/lib/location";
+import { calculateDistanceBetween, isValidCoordinates } from "@/lib/qibla";
+import {
+  DEFAULT_GOVERNORATE,
+  readPrayerLocationPreference,
+  writePrayerLocationPreference,
+  type Governorate,
+  type PrayerLocationPreference,
+} from "@/lib/services/prayerTimes/prayerTimesStorage";
 import { PageShell } from "@/components/ui/PageShell";
 import { RouteQuote } from "@/components/ui/RouteQuote";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
@@ -31,14 +45,82 @@ const prayerNames = {
 
 const prayerKeys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
 
+const LOCATION_CHANGE_THRESHOLD_KM = 5;
+
+type GeolocationPermissionState =
+  | "granted"
+  | "denied"
+  | "prompt"
+  | "unsupported";
+
+function getGeolocationPermissionState(): Promise<GeolocationPermissionState> {
+  if (
+    typeof navigator === "undefined" ||
+    typeof navigator.permissions?.query !== "function"
+  ) {
+    return Promise.resolve("unsupported");
+  }
+
+  return navigator.permissions
+    .query({ name: "geolocation" })
+    .then((status) => status.state)
+    .catch(() => "unsupported" as const);
+}
+
+function checkStoredGpsChanged(
+  stored: Extract<PrayerLocationPreference, { mode: "gps" }>,
+  onChanged: () => void,
+  isCancelled: () => boolean,
+): void {
+  if (typeof navigator === "undefined" || !navigator.geolocation) return;
+
+  const checkPosition = () => {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        if (isCancelled()) return;
+        const current = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        };
+        if (!isValidCoordinates(current)) return;
+
+        const distanceKm = calculateDistanceBetween(
+          { latitude: stored.latitude, longitude: stored.longitude },
+          current,
+        );
+        if (distanceKm >= LOCATION_CHANGE_THRESHOLD_KM) {
+          onChanged();
+        }
+      },
+      () => {
+        // Keep using the cached location when the silent check fails.
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 8000,
+        maximumAge: 5 * 60 * 1000,
+      },
+    );
+  };
+
+  if (typeof navigator.permissions?.query === "function") {
+    navigator.permissions
+      .query({ name: "geolocation" })
+      .then((status) => {
+        if (status.state === "granted") checkPosition();
+      })
+      .catch(() => {
+        // Permission API unavailable; do not risk a prompt.
+      });
+  }
+}
+
 interface PrayTimesProps {
-  initialTimings?: PrayerTimings | null;
   initialDate?: string;
   initialFormattedDates?: FormattedDates;
 }
 
 const PrayerTimes: React.FC<PrayTimesProps> = ({
-  initialTimings = null,
   initialDate,
   initialFormattedDates,
 }) => {
@@ -52,58 +134,142 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
     requestLocation,
   } = useUserLocation();
 
-  const [selectedGovernorate, setSelectedGovernorate] = useState<{
-    en: string;
-    ar: string;
-  }>(() =>
-    readJSON<{ en: string; ar: string }>(STORAGE_KEYS.selectedGovernorate, {
-      en: "Cairo",
-      ar: "القاهرة",
-    }),
-  );
-  const manualSelectionRef = useRef(false);
-  const [, setLocationCheckDone] = useState(false);
+  const [selectedGovernorate, setSelectedGovernorate] =
+    useState<Governorate>(() =>
+      readJSON<Governorate>(
+        STORAGE_KEYS.selectedGovernorate,
+        DEFAULT_GOVERNORATE,
+      ),
+    );
+  const [locationReady, setLocationReady] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalStep, setModalStep] = useState<"choose" | "locating">("choose");
+  const [modalError, setModalError] = useState<LocationErrorCode | null>(null);
+
+  const startLocating = useCallback(() => {
+    setModalStep("locating");
+    setModalError(null);
+    setModalOpen(true);
+    requestLocation({ fallbackToIp: false });
+  }, [requestLocation]);
 
   useEffect(() => {
-    writeJSON(STORAGE_KEYS.selectedGovernorate, selectedGovernorate);
-  }, [selectedGovernorate]);
+    let cancelled = false;
+    const isCancelled = () => cancelled;
 
-  useEffect(() => {
-    if (
-      typeof navigator === "undefined" ||
-      typeof navigator.permissions?.query !== "function"
-    ) {
-      setLocationCheckDone(true);
+    const stored = readPrayerLocationPreference();
+    if (stored?.mode === "governorate") {
+      clearUserLocationSession();
+      setSelectedGovernorate(stored.governorate);
+      writeJSON(STORAGE_KEYS.selectedGovernorate, stored.governorate);
+      setLocationReady(true);
+      setModalOpen(false);
       return;
     }
 
-    let cancelled = false;
-    navigator.permissions
-      .query({ name: "geolocation" })
-      .then((status) => {
-        if (cancelled) return;
-
-        if (
-          status.state === "granted" &&
-          !manualSelectionRef.current &&
-          !location
-        ) {
-          requestLocation();
-        }
-
-        setLocationCheckDone(true);
-      })
-      .catch(() => {
-        // Permission state is unavailable; the explicit action still works.
-        if (!cancelled) setLocationCheckDone(true);
+    if (stored?.mode === "gps") {
+      restoreUserLocation({
+        latitude: stored.latitude,
+        longitude: stored.longitude,
+        accuracy: stored.accuracy ?? null,
+        source: "gps",
+        ...(stored.name ? { name: stored.name } : {}),
+        ...(stored.city ? { city: stored.city } : {}),
+        ...(stored.country ? { country: stored.country } : {}),
       });
+      setLocationReady(true);
+      setModalOpen(false);
+
+      checkStoredGpsChanged(
+        stored,
+        () => {
+          if (isCancelled()) return;
+          startLocating();
+        },
+        isCancelled,
+      );
+
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    void getGeolocationPermissionState().then((permission) => {
+      if (cancelled) return;
+      if (permission === "granted") {
+        startLocating();
+        return;
+      }
+
+      setModalStep("choose");
+      setModalError(permission === "denied" ? "permission-denied" : null);
+      setModalOpen(true);
+    });
 
     return () => {
       cancelled = true;
     };
-  }, [location, requestLocation]);
+  }, [startLocating]);
 
-  const usingDetectedLocation = !!location && location.source !== "manual";
+  useEffect(() => {
+    if (!modalOpen || modalStep !== "locating") return;
+
+    if (locationStatus === "available" && location) {
+      writePrayerLocationPreference({
+        mode: "gps",
+        latitude: location.latitude,
+        longitude: location.longitude,
+        accuracy: location.accuracy,
+        ...(location.name ? { name: location.name } : {}),
+        ...(location.city ? { city: location.city } : {}),
+        ...(location.country ? { country: location.country } : {}),
+        savedAt: Date.now(),
+      });
+      setModalOpen(false);
+      setModalError(null);
+      setLocationReady(true);
+      return;
+    }
+
+    if (
+      locationStatus === "denied" ||
+      locationStatus === "unavailable" ||
+      locationStatus === "timeout" ||
+      locationStatus === "error"
+    ) {
+      setModalStep("choose");
+      setModalError(locationError ?? "unknown");
+    }
+  }, [location, locationError, locationStatus, modalOpen, modalStep]);
+
+  const handleUseMyLocation = useCallback(() => {
+    setModalStep("locating");
+    setModalError(null);
+    requestLocation({ fallbackToIp: false });
+  }, [requestLocation]);
+
+  const handleConfirmGovernorate = useCallback(() => {
+    const governorate = selectedGovernorate;
+    clearUserLocationSession();
+    writeJSON(STORAGE_KEYS.selectedGovernorate, governorate);
+    writePrayerLocationPreference({
+      mode: "governorate",
+      governorate,
+      savedAt: Date.now(),
+    });
+    setModalOpen(false);
+    setModalError(null);
+    setLocationReady(true);
+  }, [selectedGovernorate]);
+
+  const handleChangeLocation = useCallback(() => {
+    setModalStep("choose");
+    setModalError(null);
+    setModalOpen(true);
+  }, []);
+
+  const usingDetectedLocation =
+    locationReady && !!location && location.source !== "manual";
   const nearestGovernorate = useMemo(
     () => (usingDetectedLocation ? findNearestGovernorate(location) : null),
     [location, usingDetectedLocation],
@@ -111,6 +277,8 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
   const activeGovernorate = nearestGovernorate ?? selectedGovernorate;
 
   const address = useMemo(() => {
+    if (!locationReady) return null;
+
     if (usingDetectedLocation && !nearestGovernorate && location) {
       return {
         latitude: location.latitude,
@@ -127,6 +295,7 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
   }, [
     activeGovernorate,
     location,
+    locationReady,
     nearestGovernorate,
     usingDetectedLocation,
   ]);
@@ -143,8 +312,6 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
     address,
     date,
     language,
-    initialTimings,
-    initialDate,
   });
 
   const { nextPrayer, currentPrayer, isCurrentWindow, timeRemaining, elapsedTime } =
@@ -183,80 +350,85 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
       nearestGovernorate?.[language] ??
       t("prayerTimes.currentLocation"))
     : selectedGovernorate[language];
-  // Server-rendered default (Cairo) times are shown immediately; only show
-  // skeletons when no times are available yet while location resolves.
   const showSkeletons = !prayerTimes;
 
   return (
-    <PageShell
-      className="overflow-x-hidden overflow-y-visible"
-      width="medium"
-      containerClassName="section-stack"
-      decorations={
-        <>
-          <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-accent/5 blur-3xl" />
-        </>
-      }
-    >
-      <RouteQuote quote={ROUTE_QUOTES.prayer} className="mb-6 mt-0" />
+    <>
+      <PageShell
+        className="overflow-x-hidden overflow-y-visible"
+        width="medium"
+        containerClassName="section-stack"
+        decorations={
+          <>
+            <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
+            <div className="absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-accent/5 blur-3xl" />
+          </>
+        }
+      >
+        <RouteQuote quote={ROUTE_QUOTES.prayer} className="mb-6 mt-0" />
 
-      <PrayerTimesHeader
-        title={t("prayerTimes.title")}
+        <PrayerTimesHeader
+          title={t("prayerTimes.title")}
+          language={language}
+          selectedGovernorate={selectedGovernorate}
+          hijriDate={
+            language === "en" ? formattedDates.hijri.en : formattedDates.hijri.ar
+          }
+          gregorianDate={
+            language === "en"
+              ? formattedDates.gregorian.en
+              : formattedDates.gregorian.ar
+          }
+          locationName={locationName}
+          usingDetectedLocation={usingDetectedLocation}
+          resolvingLocationName={isResolvingLocationName && !location?.name}
+          onChangeLocation={handleChangeLocation}
+        />
+
+        {showSkeletons || !prayerTimes ? (
+          <>
+            <NextPrayerCardSkeleton />
+            <PrayerTimesGridSkeleton />
+          </>
+        ) : (
+          <>
+            <NextPrayerCard
+              mode={showCurrentPrayer ? "current" : "next"}
+              prayerLabel={showCurrentPrayer ? currentPrayerLabel : nextPrayerLabel}
+              prayerTime={showCurrentPrayer ? currentPrayerTime : nextPrayerTime}
+              timerValue={showCurrentPrayer ? elapsedTime : timeRemaining}
+              titleText={t(
+                showCurrentPrayer ? "prayerTimes.currentPrayer" : "prayerTimes.nextPrayer",
+              )}
+              timerLabel={t(
+                showCurrentPrayer ? "prayerTimes.startedFrom" : "prayerTimes.remaining",
+              )}
+              subtitleText={t("prayerTimes.timeToPray")}
+            />
+
+            <PrayerTimesGrid
+              language={language}
+              title={t("prayerTimes.today")}
+              prayerNames={prayerNames[language]}
+              prayerKeys={prayerKeys}
+              prayerTimes={prayerTimes}
+              highlightedPrayer={currentPrayer ?? nextPrayer}
+            />
+          </>
+        )}
+      </PageShell>
+
+      <PrayerLocationModal
+        isOpen={modalOpen}
+        step={modalStep}
+        error={modalError}
         language={language}
         selectedGovernorate={selectedGovernorate}
-        onGovernorateChange={(governorate) => {
-          manualSelectionRef.current = true;
-          setSelectedGovernorate(governorate);
-        }}
-        hijriDate={
-          language === "en" ? formattedDates.hijri.en : formattedDates.hijri.ar
-        }
-        gregorianDate={
-          language === "en"
-            ? formattedDates.gregorian.en
-            : formattedDates.gregorian.ar
-        }
-        locationName={locationName}
-        usingDetectedLocation={usingDetectedLocation}
-        resolvingLocationName={isResolvingLocationName && !location?.name}
-        locationStatus={locationStatus}
-        locationError={locationError}
-        onRequestLocation={requestLocation}
+        onGovernorateChange={setSelectedGovernorate}
+        onConfirmGovernorate={handleConfirmGovernorate}
+        onUseMyLocation={handleUseMyLocation}
       />
-
-      {showSkeletons || !prayerTimes ? (
-        <>
-          <NextPrayerCardSkeleton />
-          <PrayerTimesGridSkeleton />
-        </>
-      ) : (
-        <>
-          <NextPrayerCard
-            mode={showCurrentPrayer ? "current" : "next"}
-            prayerLabel={showCurrentPrayer ? currentPrayerLabel : nextPrayerLabel}
-            prayerTime={showCurrentPrayer ? currentPrayerTime : nextPrayerTime}
-            timerValue={showCurrentPrayer ? elapsedTime : timeRemaining}
-            titleText={t(
-              showCurrentPrayer ? "prayerTimes.currentPrayer" : "prayerTimes.nextPrayer",
-            )}
-            timerLabel={t(
-              showCurrentPrayer ? "prayerTimes.startedFrom" : "prayerTimes.remaining",
-            )}
-            subtitleText={t("prayerTimes.timeToPray")}
-          />
-
-          <PrayerTimesGrid
-            language={language}
-            title={t("prayerTimes.today")}
-            prayerNames={prayerNames[language]}
-            prayerKeys={prayerKeys}
-            prayerTimes={prayerTimes}
-            highlightedPrayer={currentPrayer ?? nextPrayer}
-          />
-        </>
-      )}
-    </PageShell>
+    </>
   );
 };
 

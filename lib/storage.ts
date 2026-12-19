@@ -35,6 +35,8 @@ export const STORAGE_KEYS = {
   quranPagesPerView: "quranPagesPerView",
   khatmat: "khatmat:v1",
   savedTafsir: "savedTafsir:v1",
+  prayerLocation: "prayerLocation:v1",
+  prayerTimesCache: "prayerTimesCache:v1",
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

@@ -1,6 +1,10 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { getPrayerTimes } from "@/lib/services/prayerTimes/GetPrayerTimes";
 import type { PrayerTimings } from "@/lib/services/prayerTimes/GetPrayerTimes";
+import {
+  getCachedPrayerTimings,
+  setCachedPrayerTimings,
+} from "@/lib/services/prayerTimes/prayerTimesStorage";
 import { formatTime12h } from "@/lib/dateFormatting";
 
 export type { PrayerTimings } from "@/lib/services/prayerTimes/GetPrayerTimes";
@@ -38,12 +42,23 @@ function formatTimings(timings: PrayerTimings): PrayerTimings {
   };
 }
 
+function buildPrayerTimesCacheKey(address: LocationData, date: string): string {
+  if (
+    typeof address.latitude === "number" &&
+    typeof address.longitude === "number"
+  ) {
+    return `${date}|gps:${address.latitude.toFixed(4)}:${address.longitude.toFixed(4)}`;
+  }
+  const city = address.city?.en ?? address.city?.ar ?? "";
+  const country = address.country?.en ?? address.country?.ar ?? "";
+  return `${date}|city:${city}|${country}`;
+}
+
 export const usePrayerTimes = ({
   address,
   date,
   language,
   initialTimings = null,
-  initialDate,
 }: UsePrayerTimesProps): UsePrayerTimesReturn => {
   const [prayerTimes, setPrayerTimes] = useState<PrayerTimings | null>(() =>
     initialTimings ? formatTimings(initialTimings) : null,
@@ -53,25 +68,33 @@ export const usePrayerTimes = ({
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const loadedDateRef = useRef<string | null>(
-    initialTimings ? (initialDate ?? null) : null,
-  );
 
   useEffect(() => {
-    if (loadedDateRef.current && loadedDateRef.current !== date) {
-      loadedDateRef.current = null;
+    if (!address) {
       setPrayerTimes(null);
       setRawPrayerTimes(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
+    const cacheKey = buildPrayerTimesCacheKey(address, date);
+    const cached = getCachedPrayerTimings(cacheKey);
+    if (cached) {
+      setRawPrayerTimes(cached);
+      setPrayerTimes(formatTimings(cached));
+      setLoading(false);
+      setError(null);
+      return;
     }
 
     let active = true;
+    setPrayerTimes(null);
+    setRawPrayerTimes(null);
+    setLoading(true);
+    setError(null);
 
     const fetchPrayerTimes = async () => {
-      if (!address) return;
-
-      setLoading(true);
-      setError(null);
-
       try {
         const timings = await getPrayerTimes(
           address.city?.[language] ?? "",
@@ -83,7 +106,7 @@ export const usePrayerTimes = ({
 
         if (!active) return;
 
-        loadedDateRef.current = date;
+        setCachedPrayerTimings(cacheKey, timings);
         setRawPrayerTimes(timings);
         setPrayerTimes(formatTimings(timings));
       } catch (err) {

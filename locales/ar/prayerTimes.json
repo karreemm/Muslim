@@ -15,5 +15,11 @@
   "locationUnavailable": "تعذر تحديد موقعك. اختر محافظة من القائمة.",
   "locationTimeout": "انتهت مهلة طلب الموقع. اختر محافظة من القائمة.",
   "locationInsecure": "افتح هذه الصفحة عبر HTTPS لاستخدام موقعك.",
-  "locationInvalid": "تعذر استخدام هذا الموقع. اختر محافظة من القائمة."
+  "locationInvalid": "تعذر استخدام هذا الموقع. اختر محافظة من القائمة.",
+  "locationModalTitle": "حدد موقعك",
+  "locationModalSubtitle": "اسمح بالوصول إلى موقعك للحصول على مواقيت صلاة دقيقة، أو اختر محافظتك.",
+  "locationModalLocating": "جارٍ تحديد موقعك...",
+  "or": "أو",
+  "confirmGovernorate": "تأكيد",
+  "changeLocation": "تغيير الموقع"
 }

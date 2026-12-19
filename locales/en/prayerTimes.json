@@ -15,5 +15,11 @@
   "locationUnavailable": "Your location could not be determined. Choose a governorate from the list.",
   "locationTimeout": "Location request timed out. Choose a governorate from the list.",
   "locationInsecure": "Open this page over HTTPS to use your location.",
-  "locationInvalid": "That location could not be used. Choose a governorate from the list."
+  "locationInvalid": "That location could not be used. Choose a governorate from the list.",
+  "locationModalTitle": "Choose your location",
+  "locationModalSubtitle": "Allow location access for accurate prayer times, or choose your governorate.",
+  "locationModalLocating": "Getting your location...",
+  "or": "Or",
+  "confirmGovernorate": "Confirm",
+  "changeLocation": "Change location"
 }
