@@ -26,10 +26,13 @@ import {
 } from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
+import { TafseerIcon } from "@/components/icons/TafseerIcon";
+import { MyTafseerIcon } from "@/components/icons/MyTafseerIcon";
 
 export type NavDestinationId =
   | "home"
   | "read"
+  | "read-tafsir"
   | "recitation"
   | "names-of-allah"
   | "listen"
@@ -43,6 +46,7 @@ export type NavDestinationId =
   | "tasbih"
   | "sadaqa"
   | "khatmat"
+  | "my-tafsir"
   | "recitation-history"
   | "bookmarks"
   | "favorites"
@@ -100,6 +104,15 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
     labelKey: "navbar.readQuran",
     shortLabelKey: "navbar.read",
     descriptionKey: "navbar.descriptions.readQuran",
+    group: "quran",
+    removable: true,
+  },
+  {
+    id: "read-tafsir",
+    href: "/read-tafsir",
+    icon: TafseerIcon as unknown as TablerIcon,
+    labelKey: "navbar.tafsir",
+    descriptionKey: "navbar.descriptions.tafsir",
     group: "quran",
     removable: true,
   },
@@ -223,6 +236,15 @@ export const NAV_DESTINATIONS: readonly NavDestination[] = [
     icon: KhatmaIcon as unknown as TablerIcon,
     labelKey: "navbar.myKhatmat",
     descriptionKey: "navbar.descriptions.myKhatmat",
+    group: "saved",
+    removable: true,
+  },
+  {
+    id: "my-tafsir",
+    href: "/my-tafsir",
+    icon: MyTafseerIcon as unknown as TablerIcon,
+    labelKey: "navbar.myTafsir",
+    descriptionKey: "navbar.descriptions.myTafsir",
     group: "saved",
     removable: true,
   },

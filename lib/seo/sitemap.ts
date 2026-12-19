@@ -5,6 +5,7 @@ import {
 } from "@/lib/services/azkar/GetAzkar";
 import mp3quranIndex from "@/data/audio/mp3quran-index.json";
 import { getIndexedHadithChapters } from "@/lib/hadith/chapterIndex";
+import { tafsirBooks } from "@/lib/tafsir/books";
 import { locales, type Locale } from "@/lib/i18n";
 import { localizedUrl } from "@/lib/seo";
 
@@ -27,6 +28,7 @@ type RouteEntry = {
 const staticRoutes: RouteEntry[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/read-quran", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/read-tafsir", priority: 0.9, changeFrequency: "weekly" },
   { path: "/read-hadith", priority: 0.9, changeFrequency: "weekly" },
   { path: "/listen-quran", priority: 0.9, changeFrequency: "weekly" },
   { path: "/radios", priority: 0.8, changeFrequency: "weekly" },
@@ -97,6 +99,22 @@ export function getSitemapEntries(
         lastModified,
       ),
     ).flat(),
+    ...tafsirBooks.flatMap((book) => [
+      ...localizedEntries(
+        `/read-tafsir/book/${book.slug}`,
+        0.7,
+        "monthly",
+        lastModified,
+      ),
+      ...Array.from({ length: 114 }, (_, index) =>
+        localizedEntries(
+          `/read-tafsir/book/${book.slug}/surah/${index + 1}`,
+          0.5,
+          "monthly",
+          lastModified,
+        ),
+      ).flat(),
+    ]),
     ...hadithBooks.flatMap((book) => [
       ...localizedEntries(
         `/read-hadith/book/${book.slug}`,

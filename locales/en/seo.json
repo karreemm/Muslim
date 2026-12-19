@@ -12,6 +12,22 @@
     "title": "Read Quran Online by Surah or Juz with Tafsir",
     "description": "Read the Holy Quran online in Uthmani script, by Surah or Juz, with Tafsir, translation and audio. Save ayahs and come back to them anytime."
   },
+  "readTafsir": {
+    "title": "Read Quran Tafsir Online: Books & Ayah Explanations",
+    "description": "Browse Quran tafsir books in Arabic and English, read ayah explanations, and save your favourite tafsir ayahs."
+  },
+  "myTafsir": {
+    "title": "My Tafsir",
+    "description": "The tafsir ayahs you saved for later reading."
+  },
+  "tafsirBook": {
+    "title": "{{name}} — Tafsir Book",
+    "description": "Read {{name}} by {{author}} with surah-by-surah Quran tafsir."
+  },
+  "tafsirSurah": {
+    "title": "Surah {{surah}} — {{book}} Tafsir",
+    "description": "Read the tafsir of Surah {{surah}} from {{book}}."
+  },
   "khatmat": {
     "title": "My Khatmat: Quran Completion Tracker",
     "description": "Track each Quran khatmah, keep your reading position and see how close you are to completing the Holy Quran."

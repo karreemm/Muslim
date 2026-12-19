@@ -1,0 +1,46 @@
+{
+  "title": "التفسير",
+  "subtitle": "اقرأ كتب التفسير ومعاني الآيات",
+  "books": {
+    "noBooks": "لا توجد كتب تفسير متاحة لهذه اللغة.",
+    "searchPlaceholder": "ابحث في كتب التفسير...",
+    "booksFound": "{{count}} كتاب"
+  },
+  "book": {
+    "searchPlaceholder": "ابحث عن سورة...",
+    "surahsFound": "{{count}} سورة"
+  },
+  "reader": {
+    "backToBook": "العودة إلى {{book}}",
+    "ayahLabel": "الآية {{number}}",
+    "previousSurah": "السورة السابقة",
+    "nextSurah": "السورة التالية",
+    "searchPlaceholder": "ابحث عن آية في هذه السورة...",
+    "searchResults": "{{count}} {{unit}} مطابقة",
+    "searchResultsOne": "{{count}} آية مطابقة",
+    "searchResultsTwo": "{{count}} آيتان مطابقتان",
+    "loadError": "تعذر تحميل آيات السورة.",
+    "retry": "إعادة المحاولة",
+    "tafsirLoading": "جارٍ تحميل التفسير...",
+    "tafsirError": "تعذر تحميل التفسير لهذه الآية.",
+    "tafsirEmpty": "لا يوجد تفسير متاح لهذه الآية.",
+    "showTafsir": "عرض التفسير",
+    "hideTafsir": "إخفاء التفسير",
+    "saveToMyTafsir": "حفظ في تفسيراتي",
+    "savedInMyTafsir": "محفوظ في تفسيراتي",
+    "share": "مشاركة"
+  },
+  "myTafsir": {
+    "title": "تفسيراتي",
+    "subtitle": "آيات التفسير التي حفظتها للرجوع إليها",
+    "emptyTitle": "لا يوجد تفسير محفوظ بعد",
+    "emptyDescription": "احفظ أي آية من قارئ التفسير وستظهر هنا.",
+    "book": "كتاب التفسير",
+    "surah": "السورة",
+    "ayah": "الآية",
+    "preview": "التفسير",
+    "removeConfirm": "هل تريد إزالة هذه الآية من تفسيراتي؟",
+    "clearAll": "حذف كل التفسير المحفوظ",
+    "clearAllConfirm": "هل تريد إزالة جميع آيات التفسير المحفوظة من هذا المتصفح؟"
+  }
+}

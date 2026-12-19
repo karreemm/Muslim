@@ -1,0 +1,46 @@
+{
+  "title": "Tafsir",
+  "subtitle": "Read Quran tafsir books and ayah explanations",
+  "books": {
+    "noBooks": "No tafsir books available for this language.",
+    "searchPlaceholder": "Search tafsir books...",
+    "booksFound": "{{count}} books"
+  },
+  "book": {
+    "searchPlaceholder": "Search surahs...",
+    "surahsFound": "{{count}} surahs"
+  },
+  "reader": {
+    "backToBook": "Back to {{book}}",
+    "ayahLabel": "Ayah {{number}}",
+    "previousSurah": "Previous Surah",
+    "nextSurah": "Next Surah",
+    "searchPlaceholder": "Search ayahs in this surah...",
+    "searchResults": "{{count}} matching {{unit}}",
+    "searchResultsOne": "{{count}} matching ayah",
+    "searchResultsTwo": "{{count}} matching ayahs",
+    "loadError": "Failed to load the surah ayahs.",
+    "retry": "Retry",
+    "tafsirLoading": "Loading tafsir...",
+    "tafsirError": "Failed to load tafsir for this ayah.",
+    "tafsirEmpty": "Tafsir is not available for this ayah.",
+    "showTafsir": "Show tafsir",
+    "hideTafsir": "Hide tafsir",
+    "saveToMyTafsir": "Save to My Tafsir",
+    "savedInMyTafsir": "In My Tafsir",
+    "share": "Share"
+  },
+  "myTafsir": {
+    "title": "My Tafsir",
+    "subtitle": "Tafsir ayahs you saved for later reading",
+    "emptyTitle": "No saved tafsir yet",
+    "emptyDescription": "Save any ayah from the Tafsir reader and it will appear here.",
+    "book": "Tafsir Book",
+    "surah": "Surah",
+    "ayah": "Ayah",
+    "preview": "Tafsir",
+    "removeConfirm": "Remove this saved tafsir ayah?",
+    "clearAll": "Clear all saved tafsir",
+    "clearAllConfirm": "Remove all saved tafsir ayahs from this browser?"
+  }
+}

@@ -17,6 +17,7 @@ const readRoutes = [
   NAV_DESTINATION_MAP.read,
   NAV_DESTINATION_MAP["names-of-allah"],
   NAV_DESTINATION_MAP.hadith,
+  NAV_DESTINATION_MAP["read-tafsir"],
   NAV_DESTINATION_MAP.adhkar,
 ] as const;
 
@@ -39,6 +40,7 @@ const savedRoutes = [
   NAV_DESTINATION_MAP.khatmat,
   ...(RECITATION_ENABLED ? [NAV_DESTINATION_MAP["recitation-history"]] : []),
   NAV_DESTINATION_MAP.bookmarks,
+  NAV_DESTINATION_MAP["my-tafsir"],
   NAV_DESTINATION_MAP.favorites,
   NAV_DESTINATION_MAP["my-sadaqat"],
 ] as const;

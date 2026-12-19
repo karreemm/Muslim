@@ -1,0 +1,141 @@
+"use client";
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
+import { trackEvent } from "@/lib/analytics/client";
+
+export interface SavedTafsirItem {
+  bookSlug: string;
+  bookId: number;
+  surahNumber: number;
+  ayahNumber: number;
+  savedAt: number;
+  preview?: string;
+}
+
+interface SavedTafsirContextProps {
+  savedTafsir: SavedTafsirItem[];
+  saveTafsir: (item: SavedTafsirItem) => void;
+  clearSavedTafsir: () => void;
+  removeTafsir: (item: Pick<SavedTafsirItem, "bookSlug" | "surahNumber" | "ayahNumber">) => void;
+  isTafsirSaved: (bookSlug: string, surahNumber: number, ayahNumber: number) => boolean;
+}
+
+const SavedTafsirContext = createContext<SavedTafsirContextProps | undefined>(
+  undefined,
+);
+
+function savedTafsirKey(item: Pick<SavedTafsirItem, "bookSlug" | "surahNumber" | "ayahNumber">) {
+  return `${item.bookSlug}:${item.surahNumber}:${item.ayahNumber}`;
+}
+
+function isSavedTafsirItem(value: unknown): value is SavedTafsirItem {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<SavedTafsirItem>;
+  return (
+    typeof item.bookSlug === "string" &&
+    item.bookSlug.length > 0 &&
+    typeof item.bookId === "number" &&
+    Number.isFinite(item.bookId) &&
+    typeof item.surahNumber === "number" &&
+    Number.isInteger(item.surahNumber) &&
+    item.surahNumber >= 1 &&
+    item.surahNumber <= 114 &&
+    typeof item.ayahNumber === "number" &&
+    Number.isInteger(item.ayahNumber) &&
+    item.ayahNumber >= 1 &&
+    typeof item.savedAt === "number" &&
+    Number.isFinite(item.savedAt)
+  );
+}
+
+export const SavedTafsirProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
+  const [savedTafsir, setSavedTafsir] = useState<SavedTafsirItem[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const saved = readJSON<SavedTafsirItem[]>(STORAGE_KEYS.savedTafsir, []);
+    if (!Array.isArray(saved)) {
+      setIsHydrated(true);
+      return;
+    }
+
+    const unique = new Map<string, SavedTafsirItem>();
+    for (const item of saved) {
+      if (!isSavedTafsirItem(item)) continue;
+      const key = savedTafsirKey(item);
+      unique.delete(key);
+      unique.set(key, item);
+    }
+
+    setSavedTafsir([...unique.values()]);
+    setIsHydrated(true);
+  }, []);
+
+  const saveTafsir = (item: SavedTafsirItem) => {
+    if (!isSavedTafsirItem(item)) return;
+    const key = savedTafsirKey(item);
+    setSavedTafsir((prev) => {
+      const exists = prev.some((entry) => savedTafsirKey(entry) === key);
+      if (exists) return prev;
+      return [...prev, item];
+    });
+    trackEvent("tafsir_ayah_saved");
+  };
+
+  const clearSavedTafsir = () => {
+    setSavedTafsir([]);
+  };
+
+  const removeTafsir = (
+    item: Pick<SavedTafsirItem, "bookSlug" | "surahNumber" | "ayahNumber">,
+  ) => {
+    const key = savedTafsirKey(item);
+    setSavedTafsir((prev) =>
+      prev.filter((entry) => savedTafsirKey(entry) !== key),
+    );
+  };
+
+  const isTafsirSaved = (
+    bookSlug: string,
+    surahNumber: number,
+    ayahNumber: number,
+  ) =>
+    savedTafsir.some(
+      (entry) =>
+        entry.bookSlug === bookSlug &&
+        entry.surahNumber === surahNumber &&
+        entry.ayahNumber === ayahNumber,
+    );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !isHydrated) return;
+    writeJSON(STORAGE_KEYS.savedTafsir, savedTafsir);
+  }, [savedTafsir, isHydrated]);
+
+  return (
+    <SavedTafsirContext.Provider
+      value={{
+        savedTafsir,
+        saveTafsir,
+        clearSavedTafsir,
+        removeTafsir,
+        isTafsirSaved,
+      }}
+    >
+      {children}
+    </SavedTafsirContext.Provider>
+  );
+};
+
+export const useSavedTafsir = () => {
+  const context = useContext(SavedTafsirContext);
+  if (!context) {
+    throw new Error("useSavedTafsir must be used within a SavedTafsirProvider");
+  }
+  return context;
+};

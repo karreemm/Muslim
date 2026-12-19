@@ -16,6 +16,7 @@ export const ANALYTICS_EVENT_NAMES = [
   "tasbeeh_goal_reached",
   "zekr_completed",
   "ayah_saved",
+  "tafsir_ayah_saved",
   "sadaqa_created",
 ] as const;
 
@@ -24,6 +25,8 @@ export type AnalyticsEventName = (typeof ANALYTICS_EVENT_NAMES)[number];
 export const ANALYTICS_FEATURES = [
   { key: "home", label: "Home" },
   { key: "quran", label: "Read Quran" },
+  { key: "read-tafsir", label: "Tafsir" },
+  { key: "my-tafsir", label: "My Tafsir" },
   { key: "listen-quran", label: "Listen Quran" },
   { key: "hadith", label: "Read Hadith" },
   { key: "azkar", label: "Azkar" },
@@ -56,6 +59,8 @@ const FEATURE_LABELS = Object.fromEntries(
 const PATH_FEATURE_MAP: Record<string, AnalyticsFeatureKey> = {
   "": "home",
   "read-quran": "quran",
+  "read-tafsir": "read-tafsir",
+  "my-tafsir": "my-tafsir",
   "listen-quran": "listen-quran",
   "read-hadith": "hadith",
   azkar: "azkar",
@@ -93,6 +98,7 @@ const EVENT_FEATURE_OVERRIDES: Partial<Record<AnalyticsEventName, AnalyticsFeatu
   tasbeeh_goal_reached: "tasbeeh",
   zekr_completed: "azkar",
   ayah_saved: "saved-ayahs",
+  tafsir_ayah_saved: "read-tafsir",
   sadaqa_created: "sadaqa-garya",
 };
 
@@ -123,6 +129,16 @@ export function normalizeAnalyticsPath(raw: string): AnalyticsPathInfo {
     normalized = ["read-quran", segments[1], "[n]"];
   } else if (segments[0] === "read-quran" && segments[1] === "khatma" && segments[2]) {
     normalized = ["read-quran", "khatma", "[id]"];
+  } else if (segments[0] === "read-tafsir") {
+    normalized = ["read-tafsir"];
+    if (segments[1] === "book" && segments[2]) {
+      normalized.push("book", "[slug]");
+      if (segments[3] === "surah" && segments[4]) {
+        normalized.push("surah", "[n]");
+      }
+    }
+  } else if (segments[0] === "my-tafsir") {
+    normalized = ["my-tafsir"];
   } else if (segments[0] === "listen-quran" && segments[1] === "reciter") {
     normalized = ["listen-quran", "reciter"];
     if (segments[2]) normalized.push("[id]");
@@ -185,6 +201,7 @@ const EVENT_LABELS: Record<AnalyticsEventName, string> = {
   tasbeeh_goal_reached: "Tasbeeh goals reached",
   zekr_completed: "Azkar zekr completions",
   ayah_saved: "Ayahs saved",
+  tafsir_ayah_saved: "Tafsir ayahs saved",
   sadaqa_created: "Sadaqa pages created",
 };
 

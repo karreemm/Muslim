@@ -4,6 +4,7 @@
   "hadith": "Hadith",
   "azkar": "Azkar",
   "readQuran": "Quran Kareem",
+  "tafsir": "Tafsir",
   "namesOfAllah": "Names of Allah",
   "namesOfAllahShort": "Names",
   "listenQuran": "Quran Kareem",
@@ -27,6 +28,7 @@
   "moreSubtitle": "All destinations and settings in one place",
   "mySaved": "My saved",
   "myKhatmat": "My Khatmat",
+  "myTafsir": "My Tafsir",
   "recitationHistory": "My Recitations",
   "recitationHistoryShort": "Recitations",
   "bottomBar": "Bottom bar",
@@ -52,6 +54,7 @@
   "descriptions": {
     "home": "Home page",
     "readQuran": "Read the Quran in Uthmani script",
+    "tafsir": "Read Quran tafsir books and ayah explanations",
     "namesOfAllah": "The beautiful names of Allah with their meanings and where they appear in the Quran",
     "listenQuran": "Listen to Quran recitations",
     "recitation": "Recite from memory, on your device",
@@ -68,6 +71,7 @@
     "favourites": "Favourite surahs, hadiths, and azkar",
     "yourSadaqat": "The memorial pages you created",
     "myKhatmat": "Your khatmat and reading positions",
+    "myTafsir": "The tafsir ayahs you saved",
     "recitationHistory": "Your saved recitation results"
   }
 }

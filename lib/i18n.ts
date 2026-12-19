@@ -4,6 +4,7 @@ import enAzkar from "@/locales/en/azkar.json";
 import enQuran from "@/locales/en/quran.json";
 import enListenQuran from "@/locales/en/listenQuran.json";
 import enReadQuran from "@/locales/en/readQuran.json";
+import enTafsir from "@/locales/en/tafsir.json";
 import enHadith from "@/locales/en/hadith.json";
 import enPrayerTimes from "@/locales/en/prayerTimes.json";
 import enQibla from "@/locales/en/qibla.json";
@@ -28,6 +29,7 @@ import arAzkar from "@/locales/ar/azkar.json";
 import arQuran from "@/locales/ar/quran.json";
 import arListenQuran from "@/locales/ar/listenQuran.json";
 import arReadQuran from "@/locales/ar/readQuran.json";
+import arTafsir from "@/locales/ar/tafsir.json";
 import arHadith from "@/locales/ar/hadith.json";
 import arPrayerTimes from "@/locales/ar/prayerTimes.json";
 import arQibla from "@/locales/ar/qibla.json";
@@ -67,6 +69,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     quran: enQuran,
     listenQuran: enListenQuran,
     readQuran: enReadQuran,
+    tafsir: enTafsir,
     hadith: enHadith,
     prayerTimes: enPrayerTimes,
     qibla: enQibla,
@@ -92,6 +95,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     quran: arQuran,
     listenQuran: arListenQuran,
     readQuran: arReadQuran,
+    tafsir: arTafsir,
     hadith: arHadith,
     prayerTimes: arPrayerTimes,
     qibla: arQibla,

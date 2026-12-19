@@ -4,6 +4,7 @@ import LanguageContextProvider from "@/context/general/LanguageContext";
 import ThemeContextProvider from "@/context/general/ThemeContext";
 import PaletteContextProvider from "@/context/general/PaletteContext";
 import { SavedAyahsProvider } from "@/context/features/SavedAyahsContext";
+import { SavedTafsirProvider } from "@/context/features/SavedTafsirContext";
 import { KhatmatProvider } from "@/context/features/KhatmatContext";
 import { FavoriteSurahsProvider } from "@/context/favourites/FavoriteSurahsContext";
 import { FavoriteHadithsProvider } from "@/context/favourites/FavoriteHadithsContext";
@@ -93,8 +94,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                                 <PrayerAzkarReset />
                                 <TasbeehContextProvider>
                                   <KhatmatProvider>
-                                    <PageLayout>{children}</PageLayout>
-                                    <ProfileNamePrompt />
+                                    <SavedTafsirProvider>
+                                      <PageLayout>{children}</PageLayout>
+                                      <ProfileNamePrompt />
+                                    </SavedTafsirProvider>
                                   </KhatmatProvider>
                                 </TasbeehContextProvider>
                               </ZekrCounterProvider>
