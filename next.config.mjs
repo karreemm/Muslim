@@ -37,7 +37,6 @@ const connectSources = [
   "'self'",
   "https://api.quran.com",
   "https://api.alquran.cloud",
-  "https://api.aladhan.com",
   "https://api.bigdatacloud.net",
   "https://cdn.islamic.network",
   "https://www.everyayah.com",

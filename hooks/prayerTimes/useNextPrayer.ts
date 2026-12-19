@@ -26,7 +26,10 @@ const EMPTY_STATE: PrayerWindowState = {
   isCurrentWindow: false,
 };
 
-export const useNextPrayer = (prayerTimes: PrayerTimings | null): UseNextPrayerReturn => {
+export const useNextPrayer = (
+  prayerTimes: PrayerTimings | null,
+  tomorrowFajr?: string | null,
+): UseNextPrayerReturn => {
   const [state, setState] = useState<PrayerWindowState>(EMPTY_STATE);
 
   useEffect(() => {
@@ -36,14 +39,14 @@ export const useNextPrayer = (prayerTimes: PrayerTimings | null): UseNextPrayerR
     }
 
     const update = () => {
-      setState(getPrayerWindowState(prayerTimes));
+      setState(getPrayerWindowState(prayerTimes, new Date(), undefined, tomorrowFajr));
     };
 
     update();
     const interval = setInterval(update, 1000);
 
     return () => clearInterval(interval);
-  }, [prayerTimes]);
+  }, [prayerTimes, tomorrowFajr]);
 
   return {
     nextPrayer: state.nextPrayer,

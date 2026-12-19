@@ -43,10 +43,15 @@ Rules:
 | Quran Tafseer | `http://api.quran-tafseer.com` | Arabic tafseer (HTTP, server-only) |
 | Islamic Network | `https://cdn.islamic.network` | Legacy audio host, allowlisted only |
 | Hadith API | `https://hadithapi.com/api` | Books, chapters, hadiths |
-| Aladhan | `https://api.aladhan.com/v1` | Prayer times |
 | MP3Quran | `https://live.mp3quran.net` | Live radio |
 | Qurango | `https://qurango.net` | Live radio |
 | Supabase | project REST URL | Sadaqa Jariyah records |
+
+Prayer times are calculated locally in
+`lib/services/prayerTimes/calculatePrayerTimes.ts` (Egyptian General Authority of
+Survey method, matching the previous Aladhan method 5 output). Aladhan is only
+used as the source of the static 99 Names dataset and the golden prayer-time test
+fixtures; it is not called at runtime.
 
 Only the origins in `next.config.mjs` (`connect-src`, `media-src`) may be called
 from the browser. New integrations require both a server wrapper and a CSP update.

@@ -25,7 +25,7 @@ export interface PrayerWindowState {
 
 const SECONDS_PER_DAY = 24 * 60 * 60;
 
-/** Parses an Aladhan `HH:MM` value into seconds from midnight. */
+/** Parses an `HH:MM` value into seconds from midnight. */
 export function parsePrayerTimeToSeconds(value: string | undefined): number | null {
   if (!value) return null;
 
@@ -61,6 +61,7 @@ export function getPrayerWindowState(
   prayerTimes: PrayerTimings | null | undefined,
   now: Date = new Date(),
   windowMinutes: number = PRAYER_WINDOW_MINUTES,
+  tomorrowFajr?: string | null,
 ): PrayerWindowState {
   const emptyState: PrayerWindowState = {
     currentPrayer: null,
@@ -103,14 +104,24 @@ export function getPrayerWindowState(
 
   let next: (typeof prayers)[number] | null = null;
   let nextSecondsAway = Number.POSITIVE_INFINITY;
+  const tomorrowFajrSeconds = parsePrayerTimeToSeconds(tomorrowFajr ?? undefined);
 
   for (const prayer of prayers) {
     let secondsAway = prayer.startSeconds - nowSeconds;
-    if (secondsAway <= 0) secondsAway += SECONDS_PER_DAY;
+    let nextStart = prayer.start;
+
+    if (secondsAway <= 0) {
+      if (prayer.key === "Fajr" && tomorrowFajrSeconds !== null) {
+        secondsAway = tomorrowFajrSeconds + SECONDS_PER_DAY - nowSeconds;
+        nextStart = tomorrowFajr ?? prayer.start;
+      } else {
+        secondsAway += SECONDS_PER_DAY;
+      }
+    }
 
     if (secondsAway < nextSecondsAway) {
       nextSecondsAway = secondsAway;
-      next = prayer;
+      next = { ...prayer, start: nextStart };
     }
   }
 

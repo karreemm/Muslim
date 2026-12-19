@@ -1,7 +1,6 @@
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { isValidCoordinates } from "@/lib/qibla";
 import type { LocalizedPlaceName } from "@/lib/services/location/reverseGeocode";
-import type { PrayerTimings } from "./GetPrayerTimes";
 
 export interface Governorate {
   en: string;
@@ -29,15 +28,6 @@ export type PrayerLocationPreference =
       governorate: Governorate;
       savedAt: number;
     };
-
-interface CachedPrayerTimingsEntry {
-  timings: PrayerTimings;
-  savedAt: number;
-}
-
-type PrayerTimingsCache = Record<string, CachedPrayerTimingsEntry>;
-
-const MAX_CACHED_LOCATIONS = 8;
 
 function isPlaceName(value: unknown): value is LocalizedPlaceName {
   if (!value || typeof value !== "object") return false;
@@ -91,45 +81,4 @@ export function writePrayerLocationPreference(
   preference: PrayerLocationPreference,
 ): void {
   writeJSON(STORAGE_KEYS.prayerLocation, preference);
-}
-
-function readTimingsCache(): PrayerTimingsCache {
-  const raw = readJSON<unknown>(STORAGE_KEYS.prayerTimesCache, {});
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-  return raw as PrayerTimingsCache;
-}
-
-export function getCachedPrayerTimings(key: string): PrayerTimings | null {
-  const cache = readTimingsCache();
-  const entry = cache[key];
-  if (!entry || typeof entry !== "object" || !entry.timings) return null;
-  const timings = entry.timings;
-  if (
-    typeof timings.Fajr !== "string" ||
-    typeof timings.Sunrise !== "string" ||
-    typeof timings.Dhuhr !== "string" ||
-    typeof timings.Asr !== "string" ||
-    typeof timings.Maghrib !== "string" ||
-    typeof timings.Isha !== "string"
-  ) {
-    return null;
-  }
-  return timings;
-}
-
-export function setCachedPrayerTimings(
-  key: string,
-  timings: PrayerTimings,
-): void {
-  const cache = readTimingsCache();
-  cache[key] = { timings, savedAt: Date.now() };
-
-  const entries = Object.entries(cache).sort(
-    (a, b) => (b[1]?.savedAt ?? 0) - (a[1]?.savedAt ?? 0),
-  );
-  const pruned: PrayerTimingsCache = {};
-  for (const [entryKey, entry] of entries.slice(0, MAX_CACHED_LOCATIONS)) {
-    pruned[entryKey] = entry;
-  }
-  writeJSON(STORAGE_KEYS.prayerTimesCache, pruned);
 }

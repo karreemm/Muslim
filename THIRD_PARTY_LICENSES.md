@@ -99,9 +99,12 @@ This repository grants no rights to these assets.
   `https://cdn.islamic.network` - translation editions and audio. Audio is
   streamed from the provider CDN and is not stored in this repository. Use is
   subject to the providers' terms.
-- **Aladhan API** - `https://api.aladhan.com/v1` - prayer times and the 99 Names
-  dataset (`data/namesOfAllah/names.json`, from the `asmaAlHusna` endpoint). Use
-  is subject to Aladhan's terms and attribution guidance.
+- **Aladhan API** - `https://api.aladhan.com/v1` - the 99 Names dataset
+  (`data/namesOfAllah/names.json`, from the `asmaAlHusna` endpoint) and the
+  golden prayer-time fixture (`tests/fixtures/prayerTimes.golden.json`, generated
+  once from the timings endpoint). Prayer times are calculated locally at
+  runtime and Aladhan is not called for them. Use is subject to Aladhan's terms
+  and attribution guidance.
 - **Hadith API** - `https://hadithapi.com/api` - `data/hadith/chapters.json` and
   book/chapter/hadith data. Use is subject to hadithapi.com terms; the API key
   is server-only and not committed.

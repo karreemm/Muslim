@@ -8,7 +8,6 @@ import {
   useDateFormatting,
   useNextPrayer,
   type PrayerTimings,
-  type FormattedDates,
 } from "../../../../hooks/prayerTimes";
 import {
   clearUserLocationSession,
@@ -26,6 +25,7 @@ import {
 } from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesSkeletons";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { findNearestGovernorate } from "@/lib/location";
+import { egyptianGovernorates } from "@/constants/egyptianGovernorates";
 import { calculateDistanceBetween, isValidCoordinates } from "@/lib/qibla";
 import {
   DEFAULT_GOVERNORATE,
@@ -115,15 +115,7 @@ function checkStoredGpsChanged(
   }
 }
 
-interface PrayTimesProps {
-  initialDate?: string;
-  initialFormattedDates?: FormattedDates;
-}
-
-const PrayerTimes: React.FC<PrayTimesProps> = ({
-  initialDate,
-  initialFormattedDates,
-}) => {
+const PrayerTimes: React.FC = () => {
   const { language } = useLanguage() as { language: "en" | "ar" };
   const { t } = useTranslation();
   const {
@@ -275,6 +267,22 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
     [location, usingDetectedLocation],
   );
   const activeGovernorate = nearestGovernorate ?? selectedGovernorate;
+  const activeGovernorateMeta = useMemo(
+    () => egyptianGovernorates.find((item) => item.en === activeGovernorate.en),
+    [activeGovernorate],
+  );
+  const deviceTimeZone = useMemo(() => {
+    try {
+      return (
+        Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Cairo"
+      );
+    } catch {
+      return "Africa/Cairo";
+    }
+  }, []);
+  const targetTimeZone = usingDetectedLocation
+    ? deviceTimeZone
+    : "Africa/Cairo";
 
   const address = useMemo(() => {
     if (!locationReady) return null;
@@ -283,31 +291,38 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
       return {
         latitude: location.latitude,
         longitude: location.longitude,
+        timeZone: targetTimeZone,
       };
     }
 
     return {
       city: activeGovernorate,
       country: { en: "Egypt", ar: "مصر" },
-      latitude: nearestGovernorate?.latitude,
-      longitude: nearestGovernorate?.longitude,
+      latitude: nearestGovernorate?.latitude ?? activeGovernorateMeta?.latitude,
+      longitude:
+        nearestGovernorate?.longitude ?? activeGovernorateMeta?.longitude,
+      timeZone: targetTimeZone,
     };
   }, [
     activeGovernorate,
+    activeGovernorateMeta,
     location,
     locationReady,
     nearestGovernorate,
+    targetTimeZone,
     usingDetectedLocation,
   ]);
 
   const { formattedDates, date } = useDateFormatting(
-    initialDate,
-    initialFormattedDates,
+    undefined,
+    undefined,
+    targetTimeZone,
   );
   const {
     prayerTimes,
     rawPrayerTimes,
     error: prayerTimesError,
+    tomorrowFajr,
   } = usePrayerTimes({
     address,
     date,
@@ -315,7 +330,7 @@ const PrayerTimes: React.FC<PrayTimesProps> = ({
   });
 
   const { nextPrayer, currentPrayer, isCurrentWindow, timeRemaining, elapsedTime } =
-    useNextPrayer(rawPrayerTimes);
+    useNextPrayer(rawPrayerTimes, tomorrowFajr);
 
   if (prayerTimesError)
     return (

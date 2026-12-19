@@ -90,7 +90,9 @@ Internal API (details in [`api.md`](./api.md)):
 `/api/sadaqa-garya/[slug]` · `/api/csp-report`
 
 External: Quran.com, AlQuran Cloud, EveryAyah, Quran Tafseer, Islamic Network CDN,
-Hadith API, Aladhan, MP3Quran, Qurango, Supabase.
+Hadith API, MP3Quran, Qurango, Supabase. Prayer times are calculated locally on
+the client; Aladhan is only the source of the static Names of Allah dataset and
+golden test fixtures.
 
 `data/audio/reciter-registry.json` is the canonical reciter name registry. Provider
 catalogs keep their own ids, styles, and aliases; UI names always resolve through the

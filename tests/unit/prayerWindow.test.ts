@@ -67,6 +67,14 @@ describe("prayer window", () => {
     expect(state.remainingSeconds).toBe(6 * 60 * 60);
   });
 
+  it("uses tomorrow's Fajr time after Isha when provided", () => {
+    const state = getPrayerWindowState(timings, at(23, 0), 15, "05:10");
+
+    expect(state.nextPrayer).toBe("Fajr");
+    expect(state.nextPrayerStart).toBe("05:10");
+    expect(state.remainingSeconds).toBe(6 * 60 * 60 + 10 * 60);
+  });
+
   it("returns an empty state when timings are unavailable", () => {
     expect(getPrayerWindowState(null)).toEqual({
       currentPrayer: null,
