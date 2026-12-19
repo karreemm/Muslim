@@ -186,8 +186,8 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                       <div className="rounded-2xl bg-muted/50 border border-border/50 overflow-hidden">
                         {currentTranslation.edition && (
                           <div
-                            dir={language === "ar" ? "rtl" : "ltr"}
-                            className="flex w-full items-center gap-2 border-b border-border/40 bg-muted/95 px-6 py-3 text-sm font-medium text-muted-foreground"
+                            dir="ltr"
+                            className="flex w-full items-center justify-start gap-2 border-b border-border/40 bg-muted/95 px-6 py-3 text-left text-sm font-medium text-muted-foreground"
                           >
                             <div className="w-1.5 h-1.5 rounded-full bg-primary" />
                             {currentTranslation.edition.name}
