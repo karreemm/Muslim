@@ -21,7 +21,7 @@ redistributed as a standalone font package.
 
 ## Images
 
-- `logo.png`, `bismillah.png`, `og-image.png`, and the PWA icons are
+- `logo.png`, `og-image.png`, and the PWA icons are
   project-generated. The Muslim APP brand mark is original project artwork.
 - `kaaba.png` comes from Flaticon: **“Kaaba free icon” by rizky maulidhani**,
   from the **Ramadan And Muslim** pack, style **Rizky Maulidhani Color Fill**.

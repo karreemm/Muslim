@@ -17,6 +17,7 @@ import { SalawatNavIcon } from "@/components/icons/SalawatIcon";
 import { MySadaqatIcon } from "@/components/icons/SadaqahIcons";
 import { SebhaNavIcon } from "@/components/icons/SebhaIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
+import { TafseerIcon } from "@/components/icons/TafseerIcon";
 import { AllahIcon } from "@/components/icons/AllahIcon";
 
 export type HomeFeature = {
@@ -79,6 +80,13 @@ export const featuredFeatures: HomeFeature[] = [
     icon: SalawatNavIcon,
     title: "features.hadith.title",
     desc: "features.hadith.desc",
+    gradient: "from-primary/20 to-primary/5",
+  },
+  {
+    href: "/read-tafsir",
+    icon: TafseerIcon as unknown as TablerIcon,
+    title: "features.tafsir.title",
+    desc: "features.tafsir.desc",
     gradient: "from-primary/20 to-primary/5",
   },
   {

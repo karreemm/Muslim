@@ -1,10 +1,5 @@
 <div align="center">
 
-<img src="./public/readme-images/bismillah.png" alt="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ" width="400" />
-
-<br />
-<br />
-
 <img src="./public/readme-images/logo.png" alt="Muslim" height="56" />
 
 <br />
@@ -39,8 +34,10 @@ aggregate analytics.
 - **Names of Allah** — the beautiful names with their meanings and the verses where they appear in the Quran.
 - **Ayah to image** — pick verses, choose one of 11 palettes, then download or
   share the result.
-- **Hadith** — 7 collections, browsable by book and chapter and searchable in both
+- **Hadith** - 7 collections, browsable by book and chapter and searchable in both
   languages.
+- **Tafsir** - browse Arabic and English tafsir books, read ayah commentary,
+  search within a surah, and save ayahs to My Tafsir.
 - **Azkar & duas** — 127 supplications across 8 categories, with per-zikr counters,
   daily progress, and favourites.
 - **Qibla** — a live, screen-relative compass with a Kaaba destination marker.
