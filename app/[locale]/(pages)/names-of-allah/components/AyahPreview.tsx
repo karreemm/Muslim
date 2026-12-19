@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
-import QuranPageRenderer from "@/app/[locale]/(pages)/read-quran/components/general/QuranPageRenderer";
-import { useContainerFontSize } from "@/hooks/readQuran";
 import GetSurah from "@/lib/services/readQuran/GetSurah";
-import type { QuranVerse, QuranWord } from "@/lib/quranLayout/types";
+import type { QuranVerse } from "@/lib/quranLayout/types";
 import { useTranslation } from "@/hooks/general/useTranslation";
 
 const surahCache = new Map<number, QuranVerse[]>();
@@ -122,8 +120,6 @@ export default function AyahPreview({
   nameAr,
 }: AyahPreviewProps) {
   const { t } = useTranslation();
-  const contentRef = useRef<HTMLDivElement>(null);
-  const { fontSize, lineHeight } = useContainerFontSize(contentRef);
   const [verses, setVerses] = useState<QuranVerse[] | null>(
     () => surahCache.get(surahNumber) ?? null,
   );
@@ -168,10 +164,6 @@ export default function AyahPreview({
     [verse, nameAr],
   );
 
-  const pageNumber = verse?.words.find(
-    (word: QuranWord) => word.page_number,
-  )?.page_number;
-
   if (error) {
     return (
       <p className="py-4 text-center text-sm text-muted-foreground">
@@ -180,26 +172,31 @@ export default function AyahPreview({
     );
   }
 
-  if (!verse || !pageNumber) {
+  if (!verse) {
     return null;
   }
 
+  const words = verse.words.filter((word) => word.char_type_name !== "end");
+
   return (
-    <div className="mt-4 flex justify-center duration-300 animate-in fade-in">
-      <div ref={contentRef} className="w-full max-w-[800px]">
-        <QuranPageRenderer
-          verses={[verse]}
-          pageNumber={Number(pageNumber)}
-          fontSize={fontSize}
-          lineHeight={lineHeight}
-          highlightedWordKeys={highlightedWordKeys}
-          forceTopSurahHeaderNumber={surahNumber}
-          centerPartialLines
-          fitLinesToWidth
-          wideHeaderSpacing
-          readOnly
-          showPageNumber={false}
-        />
+    <div className="mt-4 duration-300 animate-in fade-in">
+      <div dir="rtl" className="rounded-2xl bg-secondary/20 px-4 py-4">
+        <p className="quran-text text-lg leading-loose text-foreground sm:text-xl">
+          {words.map((word, index) => (
+            <Fragment key={word.id}>
+              {index > 0 ? " " : null}
+              <span
+                className={
+                  highlightedWordKeys.has(word.logical_word_key)
+                    ? "font-bold text-primary"
+                    : undefined
+                }
+              >
+                {word.text_uthmani}
+              </span>
+            </Fragment>
+          ))}
+        </p>
       </div>
     </div>
   );

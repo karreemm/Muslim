@@ -1,16 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  IconArrowLeft,
-  IconArrowRight,
-  IconChevronDown,
-  IconStars,
-} from "@tabler/icons-react";
+import { IconChevronDown } from "@tabler/icons-react";
 
 import namesFile from "@/data/namesOfAllah/names.json";
 import { AppIcon } from "@/components/icons/AppIcon";
-import IconQuranStand from "@/components/icons/IconQuranStand";
 import SearchNavbar from "@/components/search/SearchNavbar";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
@@ -38,9 +32,6 @@ export default function NamesOfAllah() {
 
   const [query, setQuery] = useState("");
   const [openCard, setOpenCard] = useState<number | null>(null);
-  const [expandedDescription, setExpandedDescription] = useState<Set<number>>(
-    () => new Set(),
-  );
   const [activeRef, setActiveRef] = useState<{
     card: number;
     surah: number;
@@ -68,15 +59,6 @@ export default function NamesOfAllah() {
   const toggleCard = (number: number) => {
     setOpenCard((current) => (current === number ? null : number));
     setActiveRef(null);
-  };
-
-  const toggleDescription = (number: number) => {
-    setExpandedDescription((current) => {
-      const next = new Set(current);
-      if (next.has(number)) next.delete(number);
-      else next.add(number);
-      return next;
-    });
   };
 
   return (
@@ -109,8 +91,6 @@ export default function NamesOfAllah() {
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
             {filteredNames.map((name) => {
               const refsOpen = openCard === name.number;
-              const isDescriptionOpen = expandedDescription.has(name.number);
-              const descriptionId = `allah-name-description-${name.number}`;
               const selected = activeRef?.card === name.number ? activeRef : null;
               const refsId = `allah-name-refs-${name.number}`;
 
@@ -127,8 +107,8 @@ export default function NamesOfAllah() {
                     </NumberBadge>
 
                     <div className="min-w-0 flex-1">
-                      {isArabic ? (
-                        <div className="flex flex-col gap-2">
+                      <div className="flex flex-col gap-2">
+                        {isArabic ? (
                           <h2
                             className="text-xl font-bold leading-snug sm:text-2xl"
                             dir="rtl"
@@ -136,12 +116,7 @@ export default function NamesOfAllah() {
                           >
                             {name.nameAr}
                           </h2>
-                          <p className="text-sm leading-relaxed text-muted-foreground">
-                            {name.descriptionAr}
-                          </p>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col gap-2">
+                        ) : (
                           <span className="flex flex-wrap items-baseline gap-2">
                             <span className="text-xl font-bold leading-snug text-foreground">
                               ({name.transliteration})
@@ -154,42 +129,16 @@ export default function NamesOfAllah() {
                               {name.nameAr}
                             </span>
                           </span>
+                        )}
+                        {!isArabic ? (
                           <span className="block font-medium text-primary">
                             {name.nameEn}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => toggleDescription(name.number)}
-                            aria-expanded={isDescriptionOpen}
-                            aria-controls={descriptionId}
-                            className="inline-flex w-fit items-center gap-1 rounded-lg text-xs font-semibold text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                          >
-                            {t(
-                              isDescriptionOpen
-                                ? "namesOfAllah.hideExplanation"
-                                : "namesOfAllah.showExplanation",
-                            )}
-                            <AppIcon
-                              icon={IconChevronDown}
-                              className={`text-xs transition-transform duration-200 ${
-                                isDescriptionOpen ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
-                          <div
-                            id={descriptionId}
-                            className={`grid transition-all duration-300 ease-out ${
-                              isDescriptionOpen
-                                ? "grid-rows-[1fr] opacity-100"
-                                : "grid-rows-[0fr] opacity-0"
-                            }`}
-                          >
-                            <p className="min-h-0 overflow-hidden text-sm leading-relaxed text-muted-foreground">
-                              {name.descriptionEn}
-                            </p>
-                          </div>
-                        </div>
-                      )}
+                        ) : null}
+                        <p className="text-sm leading-relaxed text-muted-foreground">
+                          {isArabic ? name.descriptionAr : name.descriptionEn}
+                        </p>
+                      </div>
 
                       {name.quranRefs.length > 0 ? (
                         <button
@@ -199,10 +148,6 @@ export default function NamesOfAllah() {
                           aria-controls={refsId}
                           className="mt-2 inline-flex w-fit items-center gap-1 rounded-lg text-xs font-semibold text-primary transition-colors hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          <AppIcon
-                            icon={IconQuranStand as unknown as typeof IconStars}
-                            className="text-sm"
-                          />
                           {t(
                             refsOpen
                               ? "namesOfAllah.hideReferences"
