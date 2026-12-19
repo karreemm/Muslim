@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { QuranTextContent } from "@/components/seo/QuranTextContent";
 import { isLocale } from "@/lib/i18n";
 import { localizedUrl } from "@/lib/seo";
 import JuzClient from "./JuzClient";
@@ -42,7 +41,6 @@ export default async function Page({
         ]}
       />
       <JuzClient />
-      <QuranTextContent locale={locale} juzNumber={juzNumber} />
     </>
   );
 }

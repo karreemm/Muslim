@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { surahNames } from "@/constants/quranData";
-import { QuranTextContent } from "@/components/seo/QuranTextContent";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { isLocale, localizePath, translate } from "@/lib/i18n";
@@ -69,7 +68,6 @@ export default async function Page({
       >
         <SurahClient />
       </Suspense>
-      <QuranTextContent locale={locale} surahNumber={surah.number} />
     </>
   );
 }

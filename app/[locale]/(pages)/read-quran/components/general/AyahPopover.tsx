@@ -11,7 +11,6 @@ import { useAyahPopover } from "@/hooks/readQuran/useAyahPopover";
 import { useAyahPopoverPosition } from "@/hooks/readQuran/Useayahpopoverposition";
 import { useSavedAyahs } from "@/context/features/SavedAyahsContext";
 import {
-  IconQuestionMark,
   IconBookmarkFilled,
   IconCircleCheckFilled,
   IconHeadphones,
@@ -21,8 +20,10 @@ import {
   IconPhoto,
   IconRepeat,
   IconX,
+  type Icon as TablerIcon,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { TafseerIcon } from "@/components/icons/TafseerIcon";
 import { KhatmaIcon } from "@/components/icons/KhatmaIcon";
 import Link from "@/components/i18n/LocalizedLink";
 import { RECITATION_ENABLED } from "@/lib/recitation/constants";
@@ -274,7 +275,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
               hover:bg-secondary text-foreground hover:text-primary"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
-                <AppIcon icon={IconQuestionMark} className="text-xs" />
+                <AppIcon icon={TafseerIcon as unknown as TablerIcon} className="text-xs" />
               </div>
               <span className="flex-1 text-start font-medium text-xs leading-tight whitespace-normal break-words">
                 {t("readQuran.popover.viewTafseer")}

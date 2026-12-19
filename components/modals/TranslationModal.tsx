@@ -183,15 +183,20 @@ export const TranslationModal: React.FC<TranslationModalProps> = memo(
                         <p className="text-muted-foreground">{error}</p>
                       </div>
                     ) : currentTranslation ? (
-                      <div className="space-y-4">
-                        <div className="bg-muted/50 rounded-2xl px-6 border border-border/50 relative max-h-52 overflow-y-auto">
-                          <div className="absolute top-0 left-0 w-full h-1" />
-                          {currentTranslation.edition && (
-                            <div className="sticky rounded-t-2xl top-0 z-10 -mx-6 px-6 py-3 mb-4 bg-muted/95 backdrop-blur-sm border-b border-border/40 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                              <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                              {currentTranslation.edition.name}
-                            </div>
-                          )}
+                      <div className="rounded-2xl bg-muted/50 border border-border/50 overflow-hidden">
+                        {currentTranslation.edition && (
+                          <div
+                            dir={language === "ar" ? "rtl" : "ltr"}
+                            className="flex w-full items-center gap-2 border-b border-border/40 bg-muted/95 px-6 py-3 text-sm font-medium text-muted-foreground"
+                          >
+                            <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                            {currentTranslation.edition.name}
+                          </div>
+                        )}
+                        <div
+                          dir={language === "ar" ? "rtl" : "ltr"}
+                          className="max-h-52 overflow-y-auto px-6 py-4"
+                        >
                           <p className="text-sm leading-relaxed text-foreground font-medium sm:text-base">
                             {currentTranslation.text}
                           </p>

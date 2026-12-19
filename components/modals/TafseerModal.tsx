@@ -11,8 +11,9 @@ import {
   TafseerBook,
   AyahTafseer,
 } from "@/lib/services/readQuran/GetTafseer";
-import { IconQuestionMark, IconLoader2, IconX } from "@tabler/icons-react";
+import { IconLoader2, IconX, type Icon as TablerIcon } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { TafseerIcon } from "@/components/icons/TafseerIcon";
 
 interface TafseerModalProps {
   isOpen: boolean;
@@ -135,7 +136,7 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                         {t("readQuran.tafseer.title")}
                       </Dialog.Title>
                       <div className="flex items-center gap-2 text-primary-foreground/90 text-sm sm:text-base bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-sm">
-                        <AppIcon icon={IconQuestionMark} className="text-xs" />
+                        <AppIcon icon={TafseerIcon as unknown as TablerIcon} className="text-xs" />
                         <span>
                           {t("readQuran.modalAyahTitle", {
                             surah: (language === "ar" ? surahNameAr : surahNameEn) ?? "",
@@ -194,15 +195,18 @@ const TafseerModalComponent: React.FC<TafseerModalProps> = memo(
                         <p className="text-muted-foreground">{error}</p>
                       </div>
                     ) : currentTafseer ? (
-                      <div className="space-y-4">
-                        <div className="bg-muted/50 rounded-2xl px-6 border border-border/50 relative max-h-52 overflow-y-auto">
-                          <div className="absolute top-0 left-0 w-full h-1" />
-
-                          <div className="sticky top-0 z-10 -mx-6 px-6 py-3 mb-4 bg-muted/95 backdrop-blur-sm border-b border-border/40 flex items-center gap-2 text-sm font-semibold text-primary rounded-t-2xl">
-                            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            {currentTafseer.tafseer_name}
-                          </div>
-
+                      <div className="rounded-2xl bg-muted/50 border border-border/50 overflow-hidden">
+                        <div
+                          dir={language === "ar" ? "rtl" : "ltr"}
+                          className="flex w-full items-center gap-2 border-b border-border/40 bg-muted/95 px-6 py-3 text-sm font-semibold text-primary"
+                        >
+                          <div className="w-2 h-2 rounded-full bg-primary" />
+                          {currentTafseer.tafseer_name}
+                        </div>
+                        <div
+                          dir={language === "ar" ? "rtl" : "ltr"}
+                          className="max-h-52 overflow-y-auto px-6 py-4"
+                        >
                           <p
                             className="text-sm leading-[1.9] text-foreground text-justify font-medium sm:text-base"
                             style={{

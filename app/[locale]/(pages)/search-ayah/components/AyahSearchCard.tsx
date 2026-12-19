@@ -21,9 +21,10 @@ import {
   IconHeadphones,
   IconLanguage,
   IconPhoto,
-  IconQuestionMark,
+  type Icon as TablerIcon,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { TafseerIcon } from "@/components/icons/TafseerIcon";
 
 interface AyahSearchCardProps {
   ayah: SearchAyah;
@@ -211,7 +212,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
                 className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
                   border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
               >
-                <AppIcon icon={IconQuestionMark} />
+                <AppIcon icon={TafseerIcon as unknown as TablerIcon} />
                 <span className="hidden sm:inline">{t("searchAyah.tafseer")}</span>
               </button>
 
