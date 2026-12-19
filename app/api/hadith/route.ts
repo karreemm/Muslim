@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { fetchUpstreamHadith, HadithUpstreamError } from "@/lib/hadith/serverApi";
+import { HADITH_REVALIDATE_SECONDS } from "@/lib/hadith/constants";
 import { logger } from "@/lib/logger";
 
 export const runtime = "nodejs";
@@ -50,8 +51,15 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Invalid mode" }, { status: 400 });
     }
 
-    const data = await fetchUpstreamHadith(params);
-    return NextResponse.json(data, { status: 200 });
+    const data = await fetchUpstreamHadith(params, {
+      revalidate: HADITH_REVALIDATE_SECONDS,
+    });
+    return NextResponse.json(data, {
+      status: 200,
+      headers: {
+        "Cache-Control": `public, s-maxage=${HADITH_REVALIDATE_SECONDS}, stale-while-revalidate=604800`,
+      },
+    });
   } catch (error) {
     if (error instanceof HadithUpstreamError) {
       logger.error("Hadith upstream request failed:", {

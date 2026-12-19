@@ -89,7 +89,8 @@ export async function GET(req: Request) {
       status: 200,
       headers: {
         "Content-Type": "audio/mpeg",
-        "Cache-Control": "public, max-age=86400",
+        "Cache-Control":
+          "public, max-age=86400, s-maxage=31536000, stale-while-revalidate=604800",
         "X-Content-Type-Options": "nosniff",
       },
     });

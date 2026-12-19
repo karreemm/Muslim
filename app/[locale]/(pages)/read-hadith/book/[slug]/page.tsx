@@ -5,7 +5,9 @@ import { isLocale } from "@/lib/i18n";
 import type { HadithChapter } from "@/types/hadith";
 import BookClient from "./BookClient";
 
-export const revalidate = 86400;
+// Must be a literal for Next.js segment config; keep in sync with
+// HADITH_REVALIDATE_SECONDS.
+export const revalidate = 31536000;
 
 export function generateStaticParams() {
   return hadithBooks.map((book) => ({ slug: book.slug }));

@@ -16,7 +16,7 @@ export interface AyahTafseer {
 
 export const getTafseerList = async (): Promise<TafseerBook[]> => {
   try {
-    const response = await fetch("/api/tafseer");
+    const response = await fetch("/api/tafseer", { cache: "force-cache" });
     if (!response.ok) {
       throw new Error("Failed to fetch tafseer list");
     }
@@ -36,14 +36,14 @@ export const getAyahTafseer = async (
   try {
     const response = await fetch(
       `/api/tafseer?tafseerId=${tafseerId}&surahNumber=${surahNumber}&ayahNumber=${ayahNumber}`,
+      { cache: "force-cache" },
     );
     if (!response.ok) {
-      throw new Error("Failed to fetch ayah tafseer");
+      return null;
     }
     const data = await response.json();
     return data;
-  } catch (error) {
-    console.error("Error fetching ayah tafseer:", error);
+  } catch {
     return null;
   }
 };

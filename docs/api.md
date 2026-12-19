@@ -16,7 +16,7 @@ server-side except Quran/hadith/radio reads proxied through these routes.
 |---|---|---|---|
 | `/api/hadith` | GET | `HADITH_API_KEY` | Hadith proxy: `mode=books\|chapters\|hadiths` |
 | `/api/search-quran` | GET | query ≥ 2 letters, ≤ 200 chars | Local Quran index search |
-| `/api/tafseer` | GET | numeric bounds | Tafseer proxy, 1-day cache |
+| `/api/tafseer` | GET | numeric bounds | Tafseer proxy, 1-year cache |
 | `/api/proxy` | GET | reciter allowlist + ayah bounds | Reciter audio via EveryAyah |
 | `/api/download-audio` | POST | host allowlist, ≤ 300 URLs | Surah download |
 | `/api/sadaqa-garya` | GET, POST | create 8/min/IP | Owned memorials / create |

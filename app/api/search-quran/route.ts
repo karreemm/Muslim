@@ -36,7 +36,11 @@ export async function GET(request: Request) {
       return NextResponse.json(results, { status: 404 });
     }
 
-    return NextResponse.json(results);
+    return NextResponse.json(results, {
+      headers: {
+        "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
+      },
+    });
   } catch (error) {
     logger.error("Search error:", error);
     return NextResponse.json({ error: "Failed to search Quran" }, { status: 500 });

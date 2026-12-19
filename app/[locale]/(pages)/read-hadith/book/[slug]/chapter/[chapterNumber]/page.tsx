@@ -1,12 +1,15 @@
 import { notFound } from "next/navigation";
 import { hadithBooks } from "@/constants/hadithData";
+import { HADITH_REVALIDATE_SECONDS } from "@/lib/hadith/constants";
 import { getIndexedHadithChapter } from "@/lib/hadith/chapterIndex";
 import { fetchUpstreamHadith } from "@/lib/hadith/serverApi";
 import { isLocale } from "@/lib/i18n";
 import type { Hadith, PaginatedResponse } from "@/types/hadith";
 import ChapterClient from "./ChapterClient";
 
-export const revalidate = 86400;
+// Must be a literal for Next.js segment config; keep in sync with
+// HADITH_REVALIDATE_SECONDS.
+export const revalidate = 31536000;
 
 export function generateStaticParams() {
   return [];
@@ -32,7 +35,7 @@ export default async function Page({
       paginate: 10,
       page: 1,
     },
-    { revalidate: 86400 },
+    { revalidate: HADITH_REVALIDATE_SECONDS },
   )) as PaginatedResponse<Hadith>;
 
   if (!data.hadiths || !Array.isArray(data.hadiths.data)) {

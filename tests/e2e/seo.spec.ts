@@ -255,6 +255,9 @@ test("robots.txt allows noindex pages and points to the sitemap", async ({
   const robotsText = await robots.text();
   expect(robotsText).toContain("Sitemap:");
   expect(robotsText).toContain("Disallow: /api/");
+  expect(robotsText).toContain("Disallow: /ar/listen-quran/reciter/*/*");
+  expect(robotsText).toContain("Disallow: /en/listen-quran/reciter/*/*");
+  expect(robotsText).toContain("User-Agent: meta-externalagent");
   expect(robotsText).not.toContain("/*/sadaqat");
   expect(robotsText).not.toContain("/*/saved-ayahs");
   expect(robotsText).not.toContain("/*/favourites");

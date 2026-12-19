@@ -96,9 +96,13 @@ function getSessionId(): string {
   return next;
 }
 
+const BOT_UA_PATTERN =
+  /bot|crawler|spider|crawl|slurp|bingpreview|facebookexternalhit|headless|lighthouse|pagespeed|python-requests|curl\/|wget\/|go-http-client|node-fetch|axios\//i;
+
 function isTrackingAllowed(): boolean {
   if (typeof window === "undefined" || typeof navigator === "undefined") return false;
   if (process.env.NODE_ENV !== "production") return false;
+  if (BOT_UA_PATTERN.test(navigator.userAgent || "")) return false;
 
   const nav = navigator as Navigator & {
     globalPrivacyControl?: boolean;

@@ -187,14 +187,19 @@ describe("site URL helper", () => {
 });
 
 describe("robots", () => {
-  it("points to the sitemap and only blocks API routes", () => {
+  it("points to the sitemap and blocks API and reciter-surah combinations", () => {
     const result = robots();
     const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
+    const wildcardRule = rules.find((rule) => rule.userAgent === "*");
 
     expect(result.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
-    expect(rules[0].disallow).toEqual(["/api/"]);
-    expect(rules[0].disallow).not.toContain("/*/sadaqat");
-    expect(rules[0].disallow).not.toContain("/*/recitation");
+    expect(wildcardRule?.disallow).toEqual([
+      "/api/",
+      "/ar/listen-quran/reciter/*/*",
+      "/en/listen-quran/reciter/*/*",
+    ]);
+    expect(wildcardRule?.disallow).not.toContain("/*/sadaqat");
+    expect(wildcardRule?.disallow).not.toContain("/*/recitation");
   });
 });
 
