@@ -107,11 +107,19 @@ export default function HeroSection({
             }`}
           >
             <div
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary shadow-sm sm:h-8 sm:w-8 sm:text-base"
+              className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 p-0 text-sm font-bold leading-none text-primary shadow-sm sm:h-8 sm:w-8 sm:text-base"
               aria-hidden={Boolean(avatarLetter)}
             >
               {avatarLetter ? (
-                avatarLetter
+                <span
+                  className={`block leading-none ${
+                    language === "ar"
+                      ? "translate-y-[0.11em]"
+                      : "translate-y-[0.02em]"
+                  }`}
+                >
+                  {avatarLetter}
+                </span>
               ) : (
                 <IconUser className="h-4 w-4" aria-hidden="true" />
               )}

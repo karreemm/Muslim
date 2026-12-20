@@ -12,7 +12,7 @@ import {
   IconDeviceMobileCheck,
   IconDotsVertical,
   IconDownload,
-  IconShare2,
+  IconShare,
   IconSquarePlus,
   IconToggleRight,
 } from "@tabler/icons-react";
@@ -44,7 +44,7 @@ const INSTALL_STEPS: Record<InstallOS, InstallStep[]> = {
   ],
   ios: [
     { labelKey: "home.installFlow.iosStep1", icon: IconBrandSafari },
-    { labelKey: "home.installFlow.iosStep2", icon: IconShare2 },
+    { labelKey: "home.installFlow.iosStep2", icon: IconShare },
     { labelKey: "home.installFlow.iosStep3", icon: IconSquarePlus },
     { labelKey: "home.installFlow.iosStep4", icon: IconToggleRight },
     { labelKey: "home.installFlow.iosStep5", icon: IconDeviceMobile },

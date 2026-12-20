@@ -39,7 +39,11 @@ export default function MorePage() {
   const inBar = new Set(items);
   const otherDestinations = ENABLED_NAV_DESTINATIONS.filter(
     (destination) => destination.group !== "saved" && !inBar.has(destination.id),
-  );
+  ).sort((a, b) => {
+    if (a.id === "recitation") return -1;
+    if (b.id === "recitation") return 1;
+    return 0;
+  });
   const savedDestinations = ENABLED_NAV_DESTINATIONS.filter(
     (destination) => destination.group === "saved" && !inBar.has(destination.id),
   );
@@ -146,7 +150,9 @@ export default function MorePage() {
           <Link
             key={destination.id}
             href={destination.href}
-            className="surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
+            className={`surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary ${
+              destination.fullWidth ? "col-span-3" : ""
+            }`}
           >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
               <AppIcon

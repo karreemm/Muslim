@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
+import { IconExternalLink, IconShare, IconTrash } from "@tabler/icons-react";
 
 import DataTable from "@/components/general/DataTable";
 import { MobileRecordCard } from "@/components/general/MobileRecordCard";
@@ -110,7 +110,7 @@ export default function SavedTafsirTable() {
       onClick: handleNavigate,
     },
     {
-      icon: <IconShare2 className="h-4 w-4" />,
+      icon: <IconShare className="h-4 w-4" />,
       label: t("common.share"),
       variant: "ghost" as const,
       onClick: () => {},

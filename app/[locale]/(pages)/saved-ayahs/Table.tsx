@@ -17,7 +17,7 @@ import { SITE_URL } from "@/lib/site";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { showAppLoader } from "@/lib/loading";
-import { IconExternalLink, IconShare2, IconTrash } from "@tabler/icons-react";
+import { IconExternalLink, IconShare, IconTrash } from "@tabler/icons-react";
 
 export default function SavedAyahsTable() {
   const { savedAyahs, removeAyah, clearSavedAyahs } = useSavedAyahs();
@@ -111,7 +111,7 @@ export default function SavedAyahsTable() {
       onClick: handleNavigate,
     },
     {
-      icon: <IconShare2 className="w-4 h-4" />,
+      icon: <IconShare className="w-4 h-4" />,
       label: t("common.share"),
       variant: "ghost" as const,
       onClick: () => {},
