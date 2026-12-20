@@ -14,7 +14,7 @@ import {
   IconCopy,
   IconLink,
   IconMail,
-  IconShare2,
+  IconShare,
   IconX,
 } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -23,9 +23,10 @@ interface ShareModalProps {
   url: string;
   size?: string;
   title?: string;
+  className?: string;
 }
 
-export default function ShareModal({ url, size, title }: ShareModalProps) {
+export default function ShareModal({ url, size, title, className }: ShareModalProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const [copied, setCopied] = useState<boolean>(false);
@@ -99,12 +100,15 @@ export default function ShareModal({ url, size, title }: ShareModalProps) {
     <>
       <button
         onClick={() => setIsShareOpen(true)}
-        className={`flex items-center justify-center group text-${iconSize} transition-all duration-200 hover:scale-110 active:scale-95`}
-        aria-label="Share"
+        className={
+          className ??
+          `flex items-center justify-center group text-${iconSize} text-primary transition-all duration-200 hover:scale-110 hover:text-primary/80 active:scale-95`
+        }
+        aria-label={t("common.share")}
       >
         <AppIcon
-          icon={IconShare2}
-          className="text-primary hover:text-primary/80 transition-all duration-200"
+          icon={IconShare}
+          className="text-current transition-all duration-200"
         />
       </button>
 

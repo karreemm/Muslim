@@ -5,8 +5,10 @@ import { useQuranPageFont } from "@/hooks/readQuran/useQuranPageFont";
 import type { RouteQuote } from "@/constants/routeQuotes";
 import { cn } from "./cn";
 
+export type PageQuoteData = Pick<RouteQuote, "text" | "codeV2" | "page">;
+
 export type PageQuoteProps = {
-  quote: RouteQuote;
+  quote: PageQuoteData;
   className?: string;
 };
 

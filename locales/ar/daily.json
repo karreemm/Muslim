@@ -1,0 +1,18 @@
+{
+  "ayahTitle": "آية اليوم",
+  "zekrTitle": "ذكر اليوم",
+  "hadithTitle": "حديث اليوم",
+  "open": "فتح",
+  "saveAyah": "حفظ الآية",
+  "savedAyah": "الآية محفوظة",
+  "addFavourite": "أضف إلى المفضلة",
+  "removeFavourite": "إزالة من المفضلة",
+  "hide": "إخفاء حتى الغد",
+  "undoCountdown": "تراجع ({{seconds}} ث)",
+  "quranLanguage": "لغة القرآن",
+  "quranAr": "AR",
+  "quranEn": "EN",
+  "surahPrefix": "سورة",
+  "hadithReference": "{{book}} {{number}}",
+  "prophetSaid": "قال رسول الله صلى الله عليه وسلم"
+}

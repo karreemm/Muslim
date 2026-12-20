@@ -1,0 +1,18 @@
+{
+  "ayahTitle": "Ayah of the Day",
+  "zekrTitle": "Zekr of the Day",
+  "hadithTitle": "Hadith of the Day",
+  "open": "Open",
+  "saveAyah": "Save ayah",
+  "savedAyah": "Ayah saved",
+  "addFavourite": "Add to favourites",
+  "removeFavourite": "Remove from favourites",
+  "hide": "Hide until tomorrow",
+  "undoCountdown": "Undo ({{seconds}}s)",
+  "quranLanguage": "Quran language",
+  "quranAr": "AR",
+  "quranEn": "EN",
+  "surahPrefix": "Surah",
+  "hadithReference": "{{book}} {{number}}",
+  "prophetSaid": "The Messenger of Allah ﷺ said"
+}
