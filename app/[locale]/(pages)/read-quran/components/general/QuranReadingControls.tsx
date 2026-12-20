@@ -10,6 +10,8 @@ import { AppIcon } from "@/components/icons/AppIcon";
 import IconPageDouble from "@/components/icons/IconPageDouble";
 import IconPageSingle from "@/components/icons/IconPageSingle";
 import type { QuranPagesPerView } from "@/hooks/readQuran/useQuranPagesPerView";
+import type { QuranReaderMode } from "@/lib/quranLayout/pageMetadata";
+import QuranPageContextBar from "./QuranPageContextBar";
 
 type NeighborNav = {
   href: string;
@@ -32,6 +34,11 @@ interface QuranReadingControlsProps {
   onPagesPerViewChange?: (value: QuranPagesPerView) => void;
   onePageLabel?: string;
   twoPagesLabel?: string;
+  mode?: QuranReaderMode;
+  pageNumbers?: number[];
+  currentPage?: number | null;
+  surahNumber?: number;
+  juzNumber?: number;
 }
 
 export default function QuranReadingControls({
@@ -49,6 +56,11 @@ export default function QuranReadingControls({
   onPagesPerViewChange,
   onePageLabel = "",
   twoPagesLabel = "",
+  mode,
+  pageNumbers,
+  currentPage,
+  surahNumber,
+  juzNumber,
 }: QuranReadingControlsProps) {
   const mainNavbarOffset = useMainNavbarOffset();
   const controlsRef = useRef<HTMLDivElement>(null);
@@ -221,6 +233,18 @@ export default function QuranReadingControls({
               )}
             </div>
           </div>
+
+          {mode && pageNumbers && pageNumbers.length > 0 ? (
+            <QuranPageContextBar
+              language={language}
+              mode={mode}
+              pageNumbers={pageNumbers}
+              currentPage={currentPage}
+              pagesPerView={pagesPerView}
+              surahNumber={surahNumber}
+              juzNumber={juzNumber}
+            />
+          ) : null}
         </div>
       </div>
     </>

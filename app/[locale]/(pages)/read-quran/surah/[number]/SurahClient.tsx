@@ -105,6 +105,10 @@ export default function SurahPage() {
             }
             onePageLabel={t("readQuran.onePage")}
             twoPagesLabel={t("readQuran.twoPages")}
+            mode="surah"
+            pageNumbers={pageNumbers}
+            currentPage={currentPage ?? pageNumbers[0]}
+            surahNumber={navigation.currentNumber}
             previous={
               navigation.hasPrev && prevSurah
                 ? {

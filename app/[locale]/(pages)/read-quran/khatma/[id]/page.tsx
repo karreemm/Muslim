@@ -240,6 +240,9 @@ export default function KhatmaReaderPage() {
           }
           onePageLabel={t("readQuran.onePage")}
           twoPagesLabel={t("readQuran.twoPages")}
+          mode="khatma"
+          pageNumbers={pageNumbers}
+          currentPage={currentPage ?? resumePage ?? 1}
           playVariant="primary"
         />
 

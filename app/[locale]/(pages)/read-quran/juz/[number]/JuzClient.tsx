@@ -116,6 +116,10 @@ export default function JuzPage() {
           }
           onePageLabel={t("readQuran.onePage")}
           twoPagesLabel={t("readQuran.twoPages")}
+          mode="juz"
+          pageNumbers={pageNumbers}
+          currentPage={currentPage ?? pageNumbers[0]}
+          juzNumber={navigation.currentNumber}
           previous={
             navigation.hasPrev && prevJuz
               ? {
