@@ -9,6 +9,7 @@ import { useQuranViewportAnchor } from "@/hooks/readQuran/useQuranViewportAnchor
 import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
 import { useQuranLineProgress } from "@/hooks/readQuran/useQuranLineProgress";
 import { useQuranSeek } from "@/hooks/readQuran/useQuranSeek";
+import { useAyahIntroHighlight } from "@/hooks/readQuran/useAyahIntroHighlight";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
@@ -43,12 +44,11 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
     onLineProgressChange,
   }) => {
     const { index, loading: indexLoading } = useQuranLayoutIndex();
-    const { sortedPageNumbers, highlightedPage, queryTarget, seekTarget } =
-      useQuranPages({
-        pageNumbers,
-        highlightedSurahNumber: surahNumber,
-        highlightedAyahNumber,
-      });
+    const { sortedPageNumbers, queryTarget, seekTarget } = useQuranPages({
+      pageNumbers,
+      highlightedSurahNumber: surahNumber,
+      highlightedAyahNumber,
+    });
     const effectiveSeekTarget =
       seekTarget?.key.startsWith("audio:")
         ? seekTarget
@@ -65,6 +65,14 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       hold: isQuerySeek,
       smooth: effectiveSeekTarget?.smooth === true,
       alignToTop: effectiveSeekTarget?.alignToTop === true,
+    });
+    const queryFocusKey =
+      highlightedAyahNumber > 0 && queryTarget
+        ? `${surahNumber}:${highlightedAyahNumber}:${queryTarget.page}`
+        : null;
+    const { active: introFocusActive } = useAyahIntroHighlight({
+      resetKey: queryFocusKey,
+      ready: seekSettled,
     });
     const {
       surahNumber: audioSurahNumber,
@@ -209,10 +217,11 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
               lineHeight={lineHeight}
               pageNumber={pageNumber}
               filter={pageFilter}
-              highlightedSurahNumber={surahNumber}
-              highlightedAyahNumber={
-                pageNumber === highlightedPage ? highlightedAyahNumber : 0
-              }
+              highlightedSurahNumber={0}
+              highlightedAyahNumber={0}
+              focusSurahNumber={introFocusActive ? surahNumber : 0}
+              focusAyahNumber={introFocusActive ? highlightedAyahNumber : 0}
+              muteNonFocusAyahs={introFocusActive}
               playingSurahNumber={
                 pageNumber === activeAudioPage ? audioSurahNumber ?? 0 : 0
               }
