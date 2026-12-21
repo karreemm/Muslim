@@ -7,6 +7,7 @@ import DataTable from "@/components/general/DataTable";
 import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { KhatmaNameModal } from "@/components/khatmat/KhatmaNameModal";
+import KhatmaActivityHeatmap from "@/components/khatmat/KhatmaActivityHeatmap";
 import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { IconButton } from "@/components/ui/IconButton";
@@ -24,8 +25,13 @@ export default function KhatmatTable() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const router = useRouter();
-  const { khatmas, latestKhatma, isHydrated, renameKhatma, removeKhatma } =
-    useKhatmat();
+  const {
+    khatmas,
+    latestKhatma,
+    isHydrated,
+    updateKhatma,
+    removeKhatma,
+  } = useKhatmat();
 
   const [editTarget, setEditTarget] = useState<Khatma | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Khatma | null>(null);
@@ -156,6 +162,8 @@ export default function KhatmatTable() {
     <PageShell>
       <PageHeader title={t("khatmat.title")} subtitle={t("khatmat.subtitle")} />
 
+      <KhatmaActivityHeatmap khatmas={khatmas} />
+
       <DataTable
         columns={columns}
         data={displayKhatmas}
@@ -257,9 +265,18 @@ export default function KhatmatTable() {
         defaultNameEn={editDefaults.nameEn}
         initialNameAr={editTarget?.nameAr}
         initialNameEn={editTarget?.nameEn}
+        initialWird={
+          editTarget
+            ? {
+                enabled: editTarget.wird?.enabled ?? false,
+                unit: editTarget.wird?.unit ?? "rub",
+                amount: editTarget.wird?.amount ?? 1,
+              }
+            : null
+        }
         onClose={() => setEditTarget(null)}
-        onConfirm={(names) => {
-          if (editTarget) renameKhatma(editTarget.id, names);
+        onConfirm={(result) => {
+          if (editTarget) updateKhatma(editTarget.id, result);
           setEditTarget(null);
         }}
       />

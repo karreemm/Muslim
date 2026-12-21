@@ -4,6 +4,7 @@ import type {
   KhatmaAnchor,
   KhatmaPagesPerView,
 } from "@/types/khatma";
+import { compareAyahPositions } from "@/lib/wird/wird";
 
 export const QURAN_TOTAL_PAGES = 604;
 
@@ -43,7 +44,6 @@ export function advanceKhatmaPage(
     return {
       ...khatma,
       page: nextPage,
-      anchor: undefined,
       percent: Math.max(khatma.percent, nextPercent),
       updatedAt: now,
     };
@@ -76,11 +76,15 @@ export function saveKhatmaAyah(
 ): Khatma {
   const anchorPage = rowStartPage(anchor.page, pagesPerView);
   if (anchorPage < khatma.page) return khatma;
+  if (khatma.anchor && compareAyahPositions(khatma.anchor, anchor) > 0) {
+    return khatma;
+  }
 
   const nextPercent = Math.max(khatma.percent, clampPercent(percent));
   const sameAnchor =
     khatma.anchor?.surahNumber === anchor.surahNumber &&
-    khatma.anchor.ayahNumber === anchor.ayahNumber;
+    khatma.anchor.ayahNumber === anchor.ayahNumber &&
+    khatma.anchor?.page === anchor.page;
 
   if (
     sameAnchor &&

@@ -37,7 +37,7 @@ describe("rowStartPage", () => {
 });
 
 describe("advanceKhatmaPage", () => {
-  it("advances to a later page and clears the ayah anchor", () => {
+  it("advances to a later page and keeps the exact ayah anchor", () => {
     const khatma = makeKhatma({
       anchor: { page: 5, surahNumber: 2, ayahNumber: 10 },
     });
@@ -46,8 +46,28 @@ describe("advanceKhatmaPage", () => {
 
     expect(next.page).toBe(9);
     expect(next.percent).toBe(20);
-    expect(next.anchor).toBeUndefined();
+    expect(next.anchor).toEqual({
+      page: 5,
+      surahNumber: 2,
+      ayahNumber: 10,
+    });
     expect(next.updatedAt).toBe(100);
+  });
+
+  it("does not regress to an earlier ayah", () => {
+    const khatma = makeKhatma({
+      page: 5,
+      anchor: { page: 5, surahNumber: 2, ayahNumber: 20 },
+    });
+    expect(
+      saveKhatmaAyah(
+        khatma,
+        { page: 5, surahNumber: 2, ayahNumber: 10 },
+        50,
+        1,
+        100,
+      ),
+    ).toBe(khatma);
   });
 
   it("keeps the row start in two-page mode", () => {

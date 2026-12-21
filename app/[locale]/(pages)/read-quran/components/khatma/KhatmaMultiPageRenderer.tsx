@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef } from "react";
 
 import QuranPageRenderer from "../general/QuranPageRenderer";
 import { QuranPageSlot } from "@/components/quran/QuranPageSlot";
@@ -32,7 +32,9 @@ interface KhatmaMultiPageRendererProps {
   resumePending: boolean;
   resumeHold?: boolean;
   resumeStrict?: boolean;
-  resumeRowStart: number | null;
+  focusAyah?: { surahNumber: number; ayahNumber: number } | null;
+  destinationAyah?: { surahNumber: number; ayahNumber: number } | null;
+  muteNonFocusAyahs?: boolean;
   onActivePageChange?: (pageNumber: number) => void;
   onLineProgressChange?: (progress: number | null) => void;
   onResumeSettled?: () => void;
@@ -51,7 +53,9 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
     resumePending,
     resumeHold = true,
     resumeStrict = false,
-    resumeRowStart,
+    focusAyah,
+    destinationAyah,
+    muteNonFocusAyahs = false,
     onActivePageChange,
     onLineProgressChange,
     onResumeSettled,
@@ -90,31 +94,6 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
       settledKeyRef.current = resumeKey;
       onResumeSettled?.();
     }, [resumeSettled, resumeKey, onResumeSettled]);
-
-    const [highlightActive, setHighlightActive] = useState(true);
-    useEffect(() => {
-      if (!resumeSettled || !highlightActive) return;
-
-      const clearHighlight = () => setHighlightActive(false);
-      window.addEventListener("scroll", clearHighlight, {
-        once: true,
-        passive: true,
-      });
-      window.addEventListener("wheel", clearHighlight, {
-        once: true,
-        passive: true,
-      });
-      window.addEventListener("touchstart", clearHighlight, {
-        once: true,
-        passive: true,
-      });
-
-      return () => {
-        window.removeEventListener("scroll", clearHighlight);
-        window.removeEventListener("wheel", clearHighlight);
-        window.removeEventListener("touchstart", clearHighlight);
-      };
-    }, [resumeSettled, highlightActive]);
 
     const {
       surahNumber: audioSurahNumber,
@@ -202,16 +181,6 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
       onProgressChange: onLineProgressChange,
     });
 
-    const isResumeTarget = (pageNumber: number) => {
-      if (!highlightActive || resumeRowStart === null) return false;
-      if (useTwoColumns) {
-        return (
-          pageNumber === resumeRowStart || pageNumber === resumeRowStart + 1
-        );
-      }
-      return pageNumber === resumeRowStart;
-    };
-
     return (
       <div
         ref={containerRef}
@@ -247,7 +216,11 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
               onSaveToKhatma={onSaveToKhatma}
               khatmaSavedAyah={savedAyah}
               khatmaListenQueue={listenQueue}
-              isResumeTarget={isResumeTarget(pageNumber)}
+              focusSurahNumber={focusAyah?.surahNumber ?? 0}
+              focusAyahNumber={focusAyah?.ayahNumber ?? 0}
+              destinationSurahNumber={destinationAyah?.surahNumber ?? 0}
+              destinationAyahNumber={destinationAyah?.ayahNumber ?? 0}
+              muteNonFocusAyahs={muteNonFocusAyahs}
             />
           </QuranPageSlot>
         ))}

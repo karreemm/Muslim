@@ -11,6 +11,7 @@ export {
   useQuranPagesPerView,
   type QuranPagesPerView,
 } from "./useQuranPagesPerView";
+export { useQuranReadingPosition } from "./useQuranReadingPosition";
 export { useQuranReaderLayout } from "./useQuranReaderLayout";
 export type {
   QuranWord,

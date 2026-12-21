@@ -6,22 +6,40 @@ import { useParams, useRouter } from "next/navigation";
 import KhatmaMultiPageRenderer from "../../components/khatma/KhatmaMultiPageRenderer";
 import QuranReadingControls from "../../components/general/QuranReadingControls";
 import ReadingProgressBar from "@/components/layout/navbar/ReadingProgressBar";
+import WirdCompletionToast from "@/components/khatmat/WirdCompletionToast";
+import WirdInfoBar from "@/components/khatmat/WirdInfoBar";
 import { PageShell } from "@/components/ui/PageShell";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useKhatmat } from "@/context/features/KhatmatContext";
+import { useLocalDateKey } from "@/hooks/general/useLocalDateKey";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import useMediaQuery from "@/hooks/general/useMediaQuery";
 import { useContainerFontSize } from "@/hooks/readQuran/useContainerFontSize";
+import { useAyahIntroHighlight } from "@/hooks/readQuran/useAyahIntroHighlight";
 import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useQuranPagesPerView } from "@/hooks/readQuran/useQuranPagesPerView";
+import { useQuranReadingPosition } from "@/hooks/readQuran/useQuranReadingPosition";
 import type { QuranSeekLocation } from "@/hooks/readQuran/useQuranSeek";
-import {
-  QURAN_TOTAL_PAGES,
-  rowStartPage,
-} from "@/lib/khatmat";
+import { QURAN_TOTAL_PAGES, rowStartPage } from "@/lib/khatmat";
 import { localizePath } from "@/lib/i18n";
+import {
+  getPageStartPosition,
+  getWirdDayStatus,
+  getWirdResumePosition,
+  normalizeAyahPosition,
+} from "@/lib/wird/wird";
+import type { AyahPosition } from "@/types/khatma";
 
 const KHATMA_LISTEN_QUEUE = Array.from({ length: 114 }, (_, index) => index + 1);
+
+function positionTargetKey(
+  position: AyahPosition | null,
+  fallbackPage: number,
+): string {
+  return position
+    ? `${position.surahNumber}:${position.ayahNumber}:${position.page}`
+    : `page:${fallbackPage}`;
+}
 
 export default function KhatmaReaderPage() {
   const params = useParams<{ id: string | string[] }>();
@@ -29,7 +47,16 @@ export default function KhatmaReaderPage() {
   const router = useRouter();
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const { getKhatma, isHydrated, advanceTo, saveAyah } = useKhatmat();
+  const todayKey = useLocalDateKey();
+  const {
+    getKhatma,
+    isHydrated,
+    advanceTo,
+    saveAyah,
+    recordReadingPosition,
+    ensureWirdDay,
+    completeWirdDay,
+  } = useKhatmat();
   const { index } = useQuranLayoutIndex();
   const { pagesPerView, setPagesPerView } = useQuranPagesPerView();
   const isDesktop = useMediaQuery("(min-width: 1024px)");
@@ -37,6 +64,36 @@ export default function KhatmaReaderPage() {
   const { fontSize, lineHeight } = useContainerFontSize(quranContentRef);
 
   const khatma = id ? getKhatma(id) : undefined;
+  const khatmaId = khatma?.id;
+  const wirdEnabled = Boolean(khatma?.wird?.enabled);
+
+  const todayWird = useMemo(
+    () =>
+      khatma && todayKey ? getWirdDayStatus(khatma, todayKey) : null,
+    [khatma, todayKey],
+  );
+
+  const hasTodayWirdRecord = Boolean(
+    todayKey && khatma?.wird?.days?.[todayKey],
+  );
+
+  useEffect(() => {
+    if (
+      !khatmaId ||
+      !todayKey ||
+      !khatma?.wird?.enabled ||
+      hasTodayWirdRecord
+    ) {
+      return;
+    }
+    ensureWirdDay(khatmaId, todayKey);
+  }, [
+    ensureWirdDay,
+    hasTodayWirdRecord,
+    khatmaId,
+    khatma?.wird?.enabled,
+    todayKey,
+  ]);
 
   const [currentPage, setCurrentPage] = useState<number | null>(null);
   const [lineProgress, setLineProgress] = useState<number | null>(null);
@@ -47,12 +104,14 @@ export default function KhatmaReaderPage() {
   const [layoutSwitchActive, setLayoutSwitchActive] = useState(false);
   const [resumeHold, setResumeHold] = useState(true);
   const [resumeStrict, setResumeStrict] = useState(false);
+  const [toastOpen, setToastOpen] = useState(false);
 
   const currentPageRef = useRef<number | null>(null);
   const lineProgressRef = useRef<number | null>(null);
-  const capturedKhatmaIdRef = useRef<string | null>(null);
+  const capturedTargetKeyRef = useRef<string | null>(null);
   const layoutSwitchTargetRef = useRef<number | null>(null);
   const layoutSeekSequenceRef = useRef(0);
+  const toastShownKeyRef = useRef<string | null>(null);
 
   const effectivePagesPerView = isDesktop ? pagesPerView : 1;
   const pageFontSize =
@@ -66,18 +125,58 @@ export default function KhatmaReaderPage() {
     }
   }, [isHydrated, id, khatma, language, router]);
 
+  const targetPosition = useMemo<AyahPosition | null>(() => {
+    if (!khatma) return null;
+    if (khatma.wird?.enabled) {
+      if (!todayKey) return null;
+      const day = todayWird;
+      if (!day) return normalizeAyahPosition(khatma.anchor);
+      if (!day.completed) {
+        return getWirdResumePosition(khatma, day) ?? day.start;
+      }
+      return normalizeAyahPosition(khatma.anchor) ?? day.end;
+    }
+    return normalizeAyahPosition(khatma.anchor);
+  }, [khatma, todayKey, todayWird]);
+
+  const captureKey = khatma
+    ? khatma.wird?.enabled
+      ? [
+          khatma.id,
+          todayKey ?? "",
+          todayWird?.start.surahNumber ?? "",
+          todayWird?.start.ayahNumber ?? "",
+          todayWird?.end.surahNumber ?? "",
+          todayWird?.end.ayahNumber ?? "",
+        ].join(":")
+      : `${khatma.id}:plain`
+    : null;
+  const {
+    active: introActive,
+    dismiss: dismissIntroHighlight,
+  } = useAyahIntroHighlight({
+    resetKey: khatma ? captureKey : null,
+    ready: resumeSettled,
+  });
+
   useEffect(() => {
-    if (!khatma || capturedKhatmaIdRef.current === khatma.id) return;
-    capturedKhatmaIdRef.current = khatma.id;
+    if (!khatma) return;
+    if (khatma.wird?.enabled && !todayKey) return;
+    const key = captureKey ?? "";
+    if (!key || capturedTargetKeyRef.current === key) return;
+    capturedTargetKeyRef.current = key;
     setResumeHold(true);
     setResumeStrict(false);
 
-    if (khatma.anchor) {
+    if (targetPosition) {
       setResumeTarget({
-        page: khatma.anchor.page,
-        surahNumber: khatma.anchor.surahNumber,
-        ayahNumber: khatma.anchor.ayahNumber,
-        key: `khatma:${khatma.id}:${khatma.anchor.surahNumber}:${khatma.anchor.ayahNumber}`,
+        page: targetPosition.page,
+        surahNumber: targetPosition.surahNumber,
+        ayahNumber: targetPosition.ayahNumber,
+        key: `khatma:${key}:${positionTargetKey(
+          targetPosition,
+          khatma.page,
+        )}`,
       });
       return;
     }
@@ -86,7 +185,7 @@ export default function KhatmaReaderPage() {
       page: khatma.page,
       key: `khatma:${khatma.id}:page:${khatma.page}`,
     });
-  }, [khatma]);
+  }, [captureKey, khatma, targetPosition, todayKey]);
 
   const pageNumbers = useMemo(() => {
     const pageCount = index?.pageCount ?? QURAN_TOTAL_PAGES;
@@ -94,13 +193,6 @@ export default function KhatmaReaderPage() {
   }, [index?.pageCount]);
 
   const resumePage = resumeTarget?.page ?? null;
-  const resumeRowStart = useMemo(() => {
-    if (resumePage === null) return null;
-    return effectivePagesPerView === 2
-      ? rowStartPage(resumePage, 2)
-      : resumePage;
-  }, [resumePage, effectivePagesPerView]);
-
   const resumePending = !isHydrated || !index || !resumeTarget;
 
   useEffect(() => {
@@ -160,8 +252,6 @@ export default function KhatmaReaderPage() {
 
   const handlePagesPerViewChange = useCallback(
     (value: 1 | 2) => {
-      // The active-page tracker can lag behind a programmatic seek, so use the
-      // furthest known position (last seek target or tracked page).
       const page = Math.max(
         resumeTarget?.page ?? 0,
         currentPageRef.current ?? 0,
@@ -175,13 +265,20 @@ export default function KhatmaReaderPage() {
       setResumeSettled(false);
       setResumeHold(false);
       setResumeStrict(true);
+      dismissIntroHighlight();
       setResumeTarget({
         page: target,
         key: `layout:${target}:${layoutSeekSequenceRef.current}`,
       });
       setPagesPerView(value);
     },
-    [khatma?.page, resumePage, resumeTarget?.page, setPagesPerView],
+    [
+      dismissIntroHighlight,
+      khatma?.page,
+      resumePage,
+      resumeTarget?.page,
+      setPagesPerView,
+    ],
   );
 
   const handleSaveToKhatma = useCallback(
@@ -195,10 +292,59 @@ export default function KhatmaReaderPage() {
         { page, surahNumber, ayahNumber },
         lineProgressRef.current ?? khatma.percent,
         effectivePagesPerView,
+        todayKey ?? undefined,
       );
     },
-    [khatma, index, saveAyah, effectivePagesPerView],
+    [khatma, index, saveAyah, effectivePagesPerView, todayKey],
   );
+
+  const handlePositionChange = useCallback(
+    (position: AyahPosition) => {
+      if (!khatmaId || !todayKey) return;
+      recordReadingPosition(khatmaId, position, todayKey);
+    },
+    [khatmaId, recordReadingPosition, todayKey],
+  );
+
+  const handleEndPassed = useCallback(() => {
+    if (!khatmaId || !todayKey) return;
+    const key = `${khatmaId}:${todayKey}`;
+    if (toastShownKeyRef.current === key) return;
+    toastShownKeyRef.current = key;
+    completeWirdDay(khatmaId, todayKey);
+    setToastOpen(true);
+  }, [completeWirdDay, khatmaId, todayKey]);
+
+  const activeDestination = todayWird && !todayWird.completed
+    ? todayWird.end
+    : null;
+
+  const { getLastPosition } = useQuranReadingPosition({
+    enabled: Boolean(khatma) && resumeSettled && !layoutSwitchActive,
+    endPosition: activeDestination,
+    onPositionChange: handlePositionChange,
+    onEndPassed: handleEndPassed,
+  });
+
+  const plainAnchor = khatma
+    ? (normalizeAyahPosition(khatma.anchor) ??
+      getPageStartPosition(khatma.page))
+    : null;
+  const focusPosition = khatma?.wird?.enabled
+    ? targetPosition
+    : plainAnchor;
+  const focusAyah = focusPosition
+    ? {
+        surahNumber: focusPosition.surahNumber,
+        ayahNumber: focusPosition.ayahNumber,
+      }
+    : null;
+  const destinationAyah = activeDestination
+    ? {
+        surahNumber: activeDestination.surahNumber,
+        ayahNumber: activeDestination.ayahNumber,
+      }
+    : null;
 
   const savedAyah = khatma?.anchor
     ? {
@@ -212,6 +358,26 @@ export default function KhatmaReaderPage() {
       ? khatma.nameAr
       : khatma.nameEn
     : t("khatmat.title");
+
+  const handleToastBackHome = useCallback(() => {
+    const position = getLastPosition();
+    if (khatmaId && todayKey && position) {
+      recordReadingPosition(khatmaId, position, todayKey);
+    }
+    setToastOpen(false);
+    router.push(localizePath(language, "/"));
+  }, [
+    getLastPosition,
+    khatmaId,
+    language,
+    recordReadingPosition,
+    router,
+    todayKey,
+  ]);
+
+  const handleToastContinue = useCallback(() => {
+    setToastOpen(false);
+  }, []);
 
   return (
     <>
@@ -244,6 +410,9 @@ export default function KhatmaReaderPage() {
           pageNumbers={pageNumbers}
           currentPage={currentPage ?? resumePage ?? 1}
           playVariant="primary"
+          wirdRow={
+            wirdEnabled ? <WirdInfoBar status={todayWird} /> : undefined
+          }
         />
 
         <div
@@ -264,7 +433,9 @@ export default function KhatmaReaderPage() {
               resumePending={resumePending}
               resumeHold={resumeHold}
               resumeStrict={resumeStrict}
-              resumeRowStart={resumeRowStart}
+              focusAyah={introActive ? focusAyah : null}
+              destinationAyah={destinationAyah}
+              muteNonFocusAyahs={introActive && Boolean(focusAyah)}
               onActivePageChange={handleActivePageChange}
               onLineProgressChange={handleLineProgressChange}
               onResumeSettled={handleResumeSettled}
@@ -279,6 +450,12 @@ export default function KhatmaReaderPage() {
           )}
         </div>
       </PageShell>
+
+      <WirdCompletionToast
+        open={toastOpen}
+        onBackHome={handleToastBackHome}
+        onContinueReading={handleToastContinue}
+      />
     </>
   );
 }

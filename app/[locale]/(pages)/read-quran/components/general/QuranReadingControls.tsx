@@ -39,6 +39,7 @@ interface QuranReadingControlsProps {
   currentPage?: number | null;
   surahNumber?: number;
   juzNumber?: number;
+  wirdRow?: React.ReactNode;
 }
 
 export default function QuranReadingControls({
@@ -61,6 +62,7 @@ export default function QuranReadingControls({
   currentPage,
   surahNumber,
   juzNumber,
+  wirdRow,
 }: QuranReadingControlsProps) {
   const mainNavbarOffset = useMainNavbarOffset();
   const controlsRef = useRef<HTMLDivElement>(null);
@@ -233,6 +235,8 @@ export default function QuranReadingControls({
               )}
             </div>
           </div>
+
+          {wirdRow}
 
           {mode && pageNumbers && pageNumbers.length > 0 ? (
             <QuranPageContextBar

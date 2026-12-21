@@ -61,6 +61,12 @@ interface QuranPageRendererProps {
   khatmaSavedAyah?: { surahNumber: number; ayahNumber: number } | null;
   khatmaListenQueue?: number[];
   isResumeTarget?: boolean;
+  /** Intro/deep-link ayah emphasis (primary focus + muted rest). */
+  focusSurahNumber?: number;
+  focusAyahNumber?: number;
+  destinationSurahNumber?: number;
+  destinationAyahNumber?: number;
+  muteNonFocusAyahs?: boolean;
   /** Logical word keys that should be emphasised inside the page. */
   highlightedWordKeys?: ReadonlySet<string>;
   /** Centre lines that lost words to a page filter (single-ayah previews). */
@@ -351,6 +357,11 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     khatmaSavedAyah,
     khatmaListenQueue,
     isResumeTarget = false,
+    focusSurahNumber = 0,
+    focusAyahNumber = 0,
+    destinationSurahNumber = 0,
+    destinationAyahNumber = 0,
+    muteNonFocusAyahs = false,
     highlightedWordKeys,
     centerPartialLines = false,
     fitLinesToWidth = false,
@@ -619,14 +630,42 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
       );
     };
 
+    const getAyahHighlightState = (verseKey: string) => {
+      const [wordSurah, wordAyah] = verseKey.split(":");
+      const surahNumber = Number(wordSurah);
+      const ayahNumber = Number(wordAyah);
+      const isFocus =
+        focusSurahNumber > 0 &&
+        focusAyahNumber > 0 &&
+        surahNumber === focusSurahNumber &&
+        ayahNumber === focusAyahNumber;
+      const isDestination =
+        destinationSurahNumber > 0 &&
+        destinationAyahNumber > 0 &&
+        surahNumber === destinationSurahNumber &&
+        ayahNumber === destinationAyahNumber;
+      return { isFocus, isDestination };
+    };
+
     const getWordStateClass = (verseKey: string) => {
       const isHighlighted = isVerseHighlighted(verseKey);
-      const isHovered = hoveredVerseKey === verseKey || selectedVerseKey === verseKey;
+      const { isFocus, isDestination } = getAyahHighlightState(verseKey);
+      const isMuted = muteNonFocusAyahs && !isFocus && !isDestination;
+      const isHovered =
+        hoveredVerseKey === verseKey || selectedVerseKey === verseKey;
       return [
         "rounded transition-all duration-200",
-        isHighlighted ? "text-primary" : "",
+        isHighlighted || isFocus || isDestination
+          ? "text-primary"
+          : isMuted
+            ? "text-muted-foreground/45"
+            : "",
         allowAyahInteraction ? "cursor-pointer" : "",
-        !isHighlighted && allowAyahInteraction && isHovered
+        !isHighlighted &&
+        !isFocus &&
+        !isDestination &&
+        allowAyahInteraction &&
+        isHovered
           ? "text-primary"
           : allowAyahInteraction
             ? "hover:text-primary"

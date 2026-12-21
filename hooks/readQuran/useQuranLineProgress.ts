@@ -1,6 +1,8 @@
 "use client";
 
-import { RefObject, useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, type RefObject } from "react";
+
+import { getReaderViewport } from "@/lib/quranLayout/readerViewport";
 
 interface UseQuranLineProgressOptions {
   containerRef: RefObject<HTMLElement | null>;
@@ -44,11 +46,12 @@ export function useQuranLineProgress({
     const lineElements =
       document.querySelectorAll<HTMLElement>("[data-quran-line]");
     let target: HTMLElement | null = null;
+    const viewport = getReaderViewport();
     for (let index = lineElements.length - 1; index >= 0; index -= 1) {
       const element = lineElements[index];
       const rect = element.getBoundingClientRect();
-      if (rect.bottom <= 0) continue;
-      if (rect.top >= window.innerHeight) continue;
+      if (rect.bottom <= viewport.top) continue;
+      if (rect.top >= viewport.bottom) continue;
       target = element;
       break;
     }
