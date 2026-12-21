@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import {
   IconBookmark,
@@ -15,6 +15,7 @@ import { AppIcon } from "@/components/icons/AppIcon";
 import ShareModal from "@/components/modals/ShareModal";
 import { QuranBasmalaLine } from "@/components/quran/QuranBasmalaLine";
 import { PageQuote } from "@/components/ui/PageQuote";
+import { ContentDivider } from "@/components/ui/ContentDivider";
 import { useSavedAyahs } from "@/context/features/SavedAyahsContext";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -36,15 +37,6 @@ export default function DailyAyahCard({ ayah, onHide }: DailyAyahCardProps) {
   const { t } = useTranslation();
   const { savedAyahs, saveAyah, removeAyah } = useSavedAyahs();
   const isArabic = language === "ar";
-  const [quranState, setQuranState] = useState<{
-    id: number;
-    lang: "ar" | "en";
-  }>({ id: ayah.id, lang: "ar" });
-  const quranLang = quranState.id === ayah.id ? quranState.lang : "ar";
-
-  const setQuranLang = (lang: "ar" | "en") => {
-    setQuranState({ id: ayah.id, lang });
-  };
 
   const isSaved = savedAyahs.some(
     (item) =>
@@ -94,7 +86,7 @@ export default function DailyAyahCard({ ayah, onHide }: DailyAyahCardProps) {
     requestAnimationFrame(() => router.push(href));
   };
 
-  const showArabic = isArabic || quranLang === "ar";
+  const englishTranslation = ayah.translation_en?.trim() ?? "";
 
   return (
     <DailyCardLayout
@@ -154,66 +146,34 @@ export default function DailyAyahCard({ ayah, onHide }: DailyAyahCardProps) {
       }
     >
       <div className="flex flex-col gap-3">
-        <div className="w-full text-center text-2xl leading-none text-primary sm:text-3xl">
+        <div className="w-full pb-3 text-center text-2xl leading-none text-primary sm:pb-5 sm:text-3xl">
           <QuranBasmalaLine />
         </div>
 
-        {!isArabic ? (
-          <div
-            data-quran-lang-toggle=""
-            role="group"
-            aria-label={t("daily.quranLanguage")}
-            dir="ltr"
-            className="inline-flex w-fit items-center gap-0.5 self-center rounded-full border border-border/60 bg-secondary/40 p-0.5"
-          >
-            <button
-              type="button"
-              onClick={() => setQuranLang("ar")}
-              aria-pressed={quranLang === "ar"}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
-                quranLang === "ar"
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t("daily.quranAr")}
-            </button>
-            <button
-              type="button"
-              onClick={() => setQuranLang("en")}
-              aria-pressed={quranLang === "en"}
-              className={`rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
-                quranLang === "en"
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {t("daily.quranEn")}
-            </button>
-          </div>
-        ) : null}
-
-        {showArabic ? (
-          quote.codeV2.length > 0 ? (
-            <PageQuote quote={quote} className="mb-0" />
-          ) : (
-            <p
-              dir="rtl"
-              lang="ar"
-              className="quran-text text-center text-xl text-foreground sm:text-2xl"
-            >
-              {ayah.text_ar}
-            </p>
-          )
+        {quote.codeV2.length > 0 ? (
+          <PageQuote quote={quote} className="mb-0" />
         ) : (
           <p
-            dir="ltr"
-            lang="en"
-            className="text-center font-sans text-base leading-relaxed text-foreground sm:text-lg"
+            dir="rtl"
+            lang="ar"
+            className="quran-text text-center text-xl text-foreground sm:text-2xl"
           >
-            {ayah.translation_en}
+            {ayah.text_ar}
           </p>
         )}
+
+        {!isArabic && englishTranslation ? (
+          <>
+            <ContentDivider />
+            <p
+              dir="ltr"
+              lang="en"
+              className="text-center font-sans text-base leading-relaxed text-foreground sm:text-lg"
+            >
+              {englishTranslation}
+            </p>
+          </>
+        ) : null}
       </div>
     </DailyCardLayout>
   );

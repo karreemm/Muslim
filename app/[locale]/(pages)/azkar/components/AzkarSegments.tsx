@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 import { QuranBasmalaLine } from "@/components/quran/QuranBasmalaLine";
+import { ContentDivider } from "@/components/ui/ContentDivider";
 import { cn } from "@/components/ui/cn";
 import { surahNames } from "@/constants/quranData";
 import { quranPageFontPath } from "@/lib/quranLayout/config";
@@ -294,8 +295,6 @@ function QuranSegment({
   itemNumber: number;
   countersEnabled: boolean;
 }) {
-  const [quranLang, setQuranLang] = useState<"ar" | "en">("ar");
-  const contentIsArabic = isArabic || quranLang === "ar";
   const surah = surahNames.find((item) => item.number === segment.surah);
   const surahName = surah ? (isArabic ? surah.ar : surah.en) : "";
   const format = (value: number) => formatNumber(value, isArabic);
@@ -310,84 +309,50 @@ function QuranSegment({
           : `Surah ${surahName} | Ayah ${segment.ayahStart}`
       : "";
 
-  const blocks: AzkarQuranPageBlock[] = contentIsArabic
-    ? segment.pageBlocks && segment.pageBlocks.length > 0
+  const blocks: AzkarQuranPageBlock[] =
+    segment.pageBlocks && segment.pageBlocks.length > 0
       ? segment.pageBlocks
-      : []
-    : [];
+      : [];
   const fallbackText = segment.ar?.trim()
     ? segment.ar
     : segment.ayahs.join(" ");
+  const englishText = isArabic ? "" : segment.en?.trim() || segment.text.trim();
 
   return (
     <div
       data-segment-type="quran"
       className="flex w-full flex-col items-center gap-2"
     >
-      {!isArabic ? (
-        <div
-          data-quran-lang-toggle=""
-          role="group"
-          aria-label="Quran language"
-          dir="ltr"
-          className="inline-flex items-center gap-0.5 rounded-full border border-border/60 bg-secondary/40 p-0.5"
-        >
-          <button
-            type="button"
-            onClick={() => setQuranLang("ar")}
-            aria-pressed={quranLang === "ar"}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
-              quranLang === "ar"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            AR
-          </button>
-          <button
-            type="button"
-            onClick={() => setQuranLang("en")}
-            aria-pressed={quranLang === "en"}
-            className={cn(
-              "rounded-full px-2.5 py-1 text-xs font-semibold transition-colors",
-              quranLang === "en"
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            EN
-          </button>
-        </div>
-      ) : null}
       {segment.basmala ? (
         <div className="mb-4 w-full text-3xl leading-none md:mb-6 md:text-4xl">
           <QuranBasmalaLine />
         </div>
       ) : null}
-      {contentIsArabic ? (
-        blocks.length > 0 ? (
-          <MushafPassage blocks={blocks} fallbackText={fallbackText} />
-        ) : (
-          <p
-            dir="rtl"
-            className="quran-text w-full text-xl text-foreground md:text-2xl"
-            style={{
-              textAlign: "justify",
-              textAlignLast: "center",
-              lineHeight: 2,
-            }}
-          >
-            {fallbackText}
-          </p>
-        )
-      ) : segment.text.trim() || segment.labelEn ? (
+      {blocks.length > 0 ? (
+        <MushafPassage blocks={blocks} fallbackText={fallbackText} />
+      ) : (
         <p
-          dir="ltr"
-          className="text-center font-sans text-base font-medium leading-loose text-foreground lg:text-lg"
+          dir="rtl"
+          className="quran-text w-full text-xl text-foreground md:text-2xl"
+          style={{
+            textAlign: "justify",
+            textAlignLast: "center",
+            lineHeight: 2,
+          }}
         >
-          {segment.text.trim() || segment.labelEn}
+          {fallbackText}
         </p>
+      )}
+      {englishText ? (
+        <>
+          <ContentDivider className="my-1" />
+          <p
+            dir="ltr"
+            className="text-center font-sans text-base font-medium leading-loose text-foreground lg:text-lg"
+          >
+            {englishText}
+          </p>
+        </>
       ) : null}
       {referenceLabel ? (
         <p

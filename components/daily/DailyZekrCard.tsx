@@ -12,6 +12,7 @@ import DailyCardLayout, {
   dailyActionIconClass,
 } from "@/components/daily/DailyCardLayout";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { ContentDivider } from "@/components/ui/ContentDivider";
 import ShareModal from "@/components/modals/ShareModal";
 import { useFavoriteAzkar } from "@/context/favourites/FavoriteAzkarContext";
 import { useLanguage } from "@/context/general/LanguageContext";
@@ -144,12 +145,15 @@ export default function DailyZekrCard({
         />
 
         {!isArabic && item.translationEn ? (
-          <p
-            data-item-translation-en=""
-            className="border-t border-border/30 pt-4 text-center font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
-          >
-            {item.translationEn}
-          </p>
+          <>
+            <ContentDivider />
+            <p
+              data-item-translation-en=""
+              className="text-center font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
+            >
+              {item.translationEn}
+            </p>
+          </>
         ) : null}
 
         {item.description ? (

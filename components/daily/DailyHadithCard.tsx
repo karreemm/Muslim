@@ -11,6 +11,7 @@ import {
 import DailyCardLayout, {
   dailyActionIconClass,
 } from "@/components/daily/DailyCardLayout";
+import { ContentDivider } from "@/components/ui/ContentDivider";
 import { AppIcon } from "@/components/icons/AppIcon";
 import ShareModal from "@/components/modals/ShareModal";
 import { hadithBooks } from "@/constants/hadithData";
@@ -172,7 +173,8 @@ export default function DailyHadithCard({
         </p>
 
         {!isArabic && hadith.text_en ? (
-          <div className="border-t border-border/40 pt-4">
+          <>
+            <ContentDivider />
             <p
               dir="ltr"
               lang="en"
@@ -180,7 +182,7 @@ export default function DailyHadithCard({
             >
               {hadith.text_en}
             </p>
-          </div>
+          </>
         ) : null}
       </div>
     </DailyCardLayout>
