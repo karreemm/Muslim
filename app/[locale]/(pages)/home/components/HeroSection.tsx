@@ -2,10 +2,18 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { IconCalendarSmile, IconUser } from "@tabler/icons-react";
+import {
+  IconCalendarSmile,
+  IconUser,
+} from "@tabler/icons-react";
 
-import { KhatmaNameModal } from "@/components/khatmat/KhatmaNameModal";
+import {
+  KhatmaNameModal,
+  type KhatmaModalResult,
+} from "@/components/khatmat/KhatmaNameModal";
+import { formatAyahRef } from "@/components/khatmat/WirdInfoBar";
 import { MuslimLogo } from "@/components/icons/MuslimLogo";
+import HomePrayerStatus from "./HomePrayerStatus";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useUserProfile } from "@/context/general/UserProfileContext";
 import { useKhatmat } from "@/context/features/KhatmatContext";
@@ -13,6 +21,7 @@ import { useDateFormatting, type FormattedDates } from "@/hooks/prayerTimes";
 import { defaultKhatmaNames } from "@/lib/khatmat";
 import { localizePath } from "@/lib/i18n";
 import { showAppLoader } from "@/lib/loading";
+import { getWirdDayStatus } from "@/lib/wird/wird";
 import type { ArrowIcon, TranslateFn } from "../types";
 
 type HeroSectionProps = {
@@ -30,8 +39,11 @@ export default function HeroSection({
   const router = useRouter();
   const { language } = useLanguage();
   const { profile } = useUserProfile();
-  const { formattedDates } = useDateFormatting(initialDate, initialFormattedDates);
-  const { khatmas, latestKhatma, createKhatma } = useKhatmat();
+  const { formattedDates, date } = useDateFormatting(
+    initialDate,
+    initialFormattedDates,
+  );
+  const { khatmas, createKhatma } = useKhatmat();
   const [startOpen, setStartOpen] = useState(false);
   const greetingRef = useRef<HTMLHeadingElement>(null);
   const [greetingWrapped, setGreetingWrapped] = useState(false);
@@ -44,14 +56,32 @@ export default function HeroSection({
     () => defaultKhatmaNames(nextOrdinal),
     [nextOrdinal],
   );
+  const isArabic = language === "ar";
+  const todayWirds = useMemo(() => {
+    if (!date) return [];
+    return khatmas
+      .map((khatma) => ({
+        khatma,
+        status: getWirdDayStatus(khatma, date),
+      }))
+      .filter(
+        (
+          item,
+        ): item is {
+          khatma: (typeof khatmas)[number];
+          status: NonNullable<ReturnType<typeof getWirdDayStatus>>;
+        } => Boolean(item.status && item.khatma.wird?.enabled),
+      )
+      .sort((a, b) => Number(a.status.completed) - Number(b.status.completed));
+  }, [date, khatmas]);
 
   const openKhatma = (id: string) => {
     showAppLoader();
     router.push(localizePath(language, `/read-quran/khatma/${id}`));
   };
 
-  const handleStart = (names: { nameAr: string; nameEn: string }) => {
-    const khatma = createKhatma(names);
+  const handleStart = (result: KhatmaModalResult) => {
+    const khatma = createKhatma(result);
     setStartOpen(false);
     openKhatma(khatma.id);
   };
@@ -145,25 +175,66 @@ export default function HeroSection({
             </p>
           </div>
 
-          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-            {latestKhatma ? (
-              <button
-                type="button"
-                onClick={() => openKhatma(latestKhatma.id)}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:translate-y-0 sm:w-auto"
-              >
-                <span>{t("khatmat.continueLatest")}</span>
-              </button>
-            ) : null}
+          <HomePrayerStatus />
 
+          {todayWirds.length > 0 ? (
+            <div className="mt-5 flex flex-col gap-2">
+              {todayWirds.map(({ khatma, status }) => {
+                const khatmaName = isArabic ? khatma.nameAr : khatma.nameEn;
+                const percent = status.completed
+                  ? 100
+                  : status.progressPercent;
+                return (
+                  <button
+                    key={khatma.id}
+                    type="button"
+                    onClick={() => openKhatma(khatma.id)}
+                    className="surface-card group flex w-full items-center gap-3 p-3 text-start transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover:shadow-primary/10 active:translate-y-0"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2">
+                        <span className="truncate text-sm font-semibold text-foreground">
+                          {khatmaName}
+                        </span>
+                        <span
+                          className={`shrink-0 text-xs font-semibold ${
+                            status.completed
+                              ? "text-primary"
+                              : "text-muted-foreground"
+                          }`}
+                        >
+                          {status.completed
+                            ? t("khatmat.todayWirdCompleted")
+                            : `${percent}%`}
+                        </span>
+                      </span>
+                      {!status.completed ? (
+                        <span className="mt-0.5 block text-xs text-muted-foreground">
+                          {t("khatmat.todayWird")}:{" "}
+                          {t("khatmat.wirdRange", {
+                            start: formatAyahRef(status.start, isArabic),
+                            end: formatAyahRef(status.end, isArabic),
+                          })}
+                        </span>
+                      ) : null}
+                      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-muted">
+                        <span
+                          className="block h-full rounded-full bg-primary transition-all duration-500"
+                          style={{ width: `${percent}%` }}
+                        />
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
             <button
               type="button"
               onClick={() => setStartOpen(true)}
-              className={`group inline-flex w-full items-center justify-center gap-2 rounded-2xl px-7 py-4 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 sm:w-auto ${
-                latestKhatma
-                  ? "border border-border bg-background/80 text-foreground backdrop-blur-sm hover:border-primary/30 hover:bg-secondary/50"
-                  : "bg-primary text-primary-foreground hover:shadow-lg hover:shadow-primary/25"
-              }`}
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:translate-y-0 sm:w-auto"
             >
               <span>{t("khatmat.startNew")}</span>
             </button>

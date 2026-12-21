@@ -12,6 +12,7 @@ export {
 export type { CalculablePrayer, PrayerWindowState } from "./prayerWindow";
 
 export type {
+  LocationData,
   PrayerTimings,
   UsePrayerTimesReturn,
   UsePrayerTimesProps,
