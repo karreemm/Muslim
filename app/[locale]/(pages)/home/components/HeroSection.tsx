@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   IconCalendarSmile,
+  IconPlus,
   IconUser,
 } from "@tabler/icons-react";
 
@@ -12,7 +13,9 @@ import {
   type KhatmaModalResult,
 } from "@/components/khatmat/KhatmaNameModal";
 import { formatAyahRef } from "@/components/khatmat/WirdInfoBar";
+import { AppIcon } from "@/components/icons/AppIcon";
 import { MuslimLogo } from "@/components/icons/MuslimLogo";
+import { Button } from "@/components/ui/Button";
 import HomePrayerStatus from "./HomePrayerStatus";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useUserProfile } from "@/context/general/UserProfileContext";
@@ -230,14 +233,15 @@ export default function HeroSection({
             </div>
           ) : null}
 
-          <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <button
-              type="button"
+          <div className="mt-6 flex items-center">
+            <Button
+              variant="outline"
+              size="sm"
               onClick={() => setStartOpen(true)}
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25 active:translate-y-0 sm:w-auto"
             >
+              <AppIcon icon={IconPlus} className="text-sm" />
               <span>{t("khatmat.startNew")}</span>
-            </button>
+            </Button>
           </div>
         </div>
       </section>
