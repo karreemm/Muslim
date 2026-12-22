@@ -1,180 +1,147 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-
 import { useLanguage } from "@/context/general/LanguageContext";
-import { egyptianGovernorates } from "@/constants/egyptianGovernorates";
-import {
-  useNextPrayer,
-  usePrayerTimes,
-  type LocationData,
-} from "@/hooks/prayerTimes";
+import { useUserProfile } from "@/context/general/UserProfileContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { findNearestGovernorate } from "@/lib/location";
 import {
-  DEFAULT_GOVERNORATE,
-  readPrayerLocationPreference,
-  type Governorate,
-} from "@/lib/services/prayerTimes/prayerTimesStorage";
-import { getDateKeyInTimeZone } from "@/lib/services/prayerTimes/calculatePrayerTimes";
-import { STORAGE_KEYS, readJSON } from "@/lib/storage";
+  useDateFormatting,
+  usePrayerLocationSetup,
+  usePrayerSummary,
+  usePrayerTimes,
+} from "@/hooks/prayerTimes";
+import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
+import PrayerLocationModal from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationModal";
+import { cn } from "@/components/ui/cn";
+import {
+  PRAYER_KEYS,
+  PRAYER_LABELS,
+  formatPrayerTime,
+} from "@/lib/prayerDisplay";
 
-const PRAYER_KEYS = [
-  "Fajr",
-  "Sunrise",
-  "Dhuhr",
-  "Asr",
-  "Maghrib",
-  "Isha",
-] as const;
+function HomePrayerStatusContent() {
+  const { language } = useLanguage();
+  const { t } = useTranslation();
+  const {
+    address,
+    selectedGovernorate,
+    setSelectedGovernorate,
+    location,
+    nearestGovernorate,
+    usingDetectedLocation,
+    resolvingLocationName,
+    targetTimeZone,
+    modalOpen,
+    modalStep,
+    modalError,
+    handleChangeLocation,
+    handleConfirmGovernorate,
+    handleUseMyLocation,
+  } = usePrayerLocationSetup();
 
-const PRAYER_NAMES = {
-  en: ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"],
-  ar: ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"],
-};
-
-function getDeviceTimeZone(): string {
-  try {
-    return Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Cairo";
-  } catch {
-    return "Africa/Cairo";
-  }
-}
-
-function resolveSavedLocation(): LocationData | null {
-  const preference = readPrayerLocationPreference();
-  const deviceTimeZone = getDeviceTimeZone();
-
-  if (preference?.mode === "gps") {
-    const nearest = findNearestGovernorate({
-      latitude: preference.latitude,
-      longitude: preference.longitude,
-    });
-    return {
-      latitude: nearest?.latitude ?? preference.latitude,
-      longitude: nearest?.longitude ?? preference.longitude,
-      timeZone: deviceTimeZone,
-    };
-  }
-
-  let governorate: Governorate = DEFAULT_GOVERNORATE;
-  if (preference?.mode === "governorate") {
-    governorate = preference.governorate;
-  } else {
-    const stored = readJSON<Governorate>(
-      STORAGE_KEYS.selectedGovernorate,
-      DEFAULT_GOVERNORATE,
-    );
-    if (stored && typeof stored.en === "string" && typeof stored.ar === "string") {
-      governorate = stored;
-    }
-  }
-
-  const meta = egyptianGovernorates.find(
-    (item) => item.en === governorate.en,
+  const { date: todayKey } = useDateFormatting(
+    undefined,
+    undefined,
+    targetTimeZone,
   );
-  if (!meta) return null;
+  const { rawPrayerTimes, tomorrowFajr } = usePrayerTimes({
+    address,
+    date: todayKey,
+    language,
+  });
+  const summary = usePrayerSummary({
+    rawPrayerTimes,
+    tomorrowFajr,
+    language,
+  });
 
-  return {
-    city: governorate,
-    country: { en: "Egypt", ar: "مصر" },
-    latitude: meta.latitude,
-    longitude: meta.longitude,
-    timeZone: "Africa/Cairo",
-  };
+  const locationModal = (
+    <PrayerLocationModal
+      isOpen={modalOpen}
+      step={modalStep}
+      error={modalError}
+      language={language}
+      selectedGovernorate={selectedGovernorate}
+      onGovernorateChange={setSelectedGovernorate}
+      onConfirmGovernorate={handleConfirmGovernorate}
+      onUseMyLocation={handleUseMyLocation}
+    />
+  );
+
+  if (!address || !todayKey || !rawPrayerTimes || !summary) {
+    return locationModal;
+  }
+
+  const detectedLocationName =
+    location?.name?.[language] ?? location?.city?.[language] ?? null;
+  const locationName = usingDetectedLocation
+    ? (detectedLocationName ??
+      nearestGovernorate?.[language] ??
+      t("prayerTimes.currentLocation"))
+    : selectedGovernorate[language];
+  const displayLocationName = resolvingLocationName
+    ? t("prayerTimes.locating")
+    : locationName;
+
+  return (
+    <>
+      {locationModal}
+
+      <div
+        data-home-prayer-status=""
+        className="surface-card mt-4 p-3 sm:p-4"
+      >
+        <NextPrayerCard
+          mode={summary.mode}
+          prayerLabel={summary.prayerLabel}
+          prayerTime={summary.prayerTime}
+          timerValue={summary.timerValue}
+          titleText={t(
+            summary.mode === "current"
+              ? "prayerTimes.currentPrayer"
+              : "prayerTimes.nextPrayer",
+          )}
+          timerLabel={t(summary.timerLabelKey)}
+          locationName={displayLocationName}
+          onChangeLocation={handleChangeLocation}
+          className="rounded-2xl border-0 p-4 sm:p-5"
+        />
+
+        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
+          {PRAYER_KEYS.map((key) => {
+            const time = formatPrayerTime(rawPrayerTimes[key], language);
+            const label = PRAYER_LABELS[language][key];
+            const active = key === summary.activePrayer;
+            const mobileHidden = active || key === "Sunrise";
+
+            return (
+              <div
+                key={key}
+                data-prayer-key={key}
+                className={cn(
+                  "flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-center sm:py-2.5",
+                  mobileHidden ? "hidden sm:flex" : "flex",
+                )}
+              >
+                <span className="text-xs font-semibold leading-none text-muted-foreground">
+                  {label}
+                </span>
+                <span
+                  dir="ltr"
+                  className="text-xs font-bold leading-none tabular-nums text-foreground sm:text-sm"
+                >
+                  {time}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
 }
 
 export default function HomePrayerStatus() {
-  const { language } = useLanguage();
-  const isArabic = language === "ar";
-  const { t } = useTranslation();
-  const [address, setAddress] = useState<LocationData | null>(null);
-  const [date, setDate] = useState("");
-
-  useEffect(() => {
-    const resolved = resolveSavedLocation();
-    if (!resolved) return;
-    setAddress(resolved);
-
-    const timeZone = resolved.timeZone || "Africa/Cairo";
-    const syncDate = () => {
-      setDate(getDateKeyInTimeZone(timeZone));
-    };
-    syncDate();
-
-    const interval = window.setInterval(syncDate, 30_000);
-    const handleVisibility = () => {
-      if (document.visibilityState === "visible") syncDate();
-    };
-    window.addEventListener("focus", syncDate);
-    document.addEventListener("visibilitychange", handleVisibility);
-
-    return () => {
-      window.clearInterval(interval);
-      window.removeEventListener("focus", syncDate);
-      document.removeEventListener("visibilitychange", handleVisibility);
-    };
-  }, []);
-
-  const { prayerTimes, rawPrayerTimes, tomorrowFajr } = usePrayerTimes({
-    address,
-    date,
-    language,
-  });
-  const {
-    nextPrayer,
-    currentPrayer,
-    isCurrentWindow,
-    timeRemaining,
-    elapsedTime,
-  } = useNextPrayer(rawPrayerTimes, tomorrowFajr);
-
-  const prayerNames = PRAYER_NAMES[isArabic ? "ar" : "en"];
-
-  const summary = useMemo(() => {
-    if (!prayerTimes) return null;
-
-    const showCurrent = isCurrentWindow && currentPrayer !== null;
-    const activePrayer = showCurrent ? currentPrayer : nextPrayer;
-    if (!activePrayer) return null;
-    const index = PRAYER_KEYS.indexOf(activePrayer);
-    if (index < 0) return null;
-
-    return {
-      label: prayerNames[index],
-      timerLabel: t(
-        showCurrent ? "prayerTimes.startedFrom" : "prayerTimes.remaining",
-      ),
-      timerValue: showCurrent ? elapsedTime : timeRemaining,
-    };
-  }, [
-    currentPrayer,
-    elapsedTime,
-    isCurrentWindow,
-    nextPrayer,
-    prayerNames,
-    prayerTimes,
-    t,
-    timeRemaining,
-  ]);
-
-  if (!summary) return null;
-
-  return (
-    <div
-      data-home-prayer-status=""
-      className="surface-card mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3"
-    >
-      <span className="text-lg font-bold text-foreground sm:text-xl">
-        {summary.label}
-      </span>
-
-      <div className="inline-flex items-center gap-2 text-xs font-medium text-primary sm:text-sm">
-        <span>{summary.timerLabel}:</span>
-        <span dir="ltr" className="font-bold tabular-nums">
-          {summary.timerValue}
-        </span>
-      </div>
-    </div>
-  );
+  const { isHydrated, needsPrompt } = useUserProfile();
+  if (!isHydrated || needsPrompt) return null;
+  return <HomePrayerStatusContent />;
 }

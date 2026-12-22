@@ -25,8 +25,10 @@ aggregate analytics.
 
 ## Features
 
-- **Khatma** — start a continuous Quran khatma, resume from your last page or a
-  saved ayah, and track your completion progress.
+- **Khatma** - start a continuous Quran khatma, resume from your last page or a
+  saved ayah, track your completion progress, and optionally enable a daily wird
+  (Rub, Juz, Hizb, or Pages) with daily targets, completion tracking, and an
+  activity heatmap.
 - **Quran** — all 114 surahs and 30 juz in the Uthmani script, with tafseer, saved
   ayahs, favourites, copy/share, and 45 per-ayah reciters with repeat (hifz) mode.
 - **Listen** — 241 full-surah reciters and 296 editions.

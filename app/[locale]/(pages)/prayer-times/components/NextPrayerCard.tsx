@@ -1,13 +1,22 @@
 "use client";
 
+import { Fragment } from "react";
+
+import { IconMapPin } from "@tabler/icons-react";
+
+import { AppIcon } from "@/components/icons/AppIcon";
+import { cn } from "@/components/ui/cn";
+
 interface NextPrayerCardProps {
-  mode: "current" | "next";
+  mode?: "current" | "next";
   prayerLabel?: string;
   prayerTime: string;
   timerValue: string;
   titleText: string;
   timerLabel: string;
-  subtitleText?: string;
+  locationName?: string;
+  onChangeLocation?: () => void;
+  className?: string;
 }
 
 export default function NextPrayerCard({
@@ -17,43 +26,68 @@ export default function NextPrayerCard({
   timerValue,
   titleText,
   timerLabel,
-  subtitleText,
+  locationName,
+  onChangeLocation,
+  className,
 }: NextPrayerCardProps) {
   return (
-    <div className="relative z-10 rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/20 via-primary/10 to-background p-6 lg:p-8 shadow-2xl shadow-primary/10 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22hsl(var(--primary))%22%20fill-opacity%3D%220.03%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-50" />
+    <div
+      data-next-prayer-card=""
+      data-mode={mode}
+      className={cn(
+        "relative overflow-hidden rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/15 via-primary/5 to-background p-5 sm:p-6",
+        className,
+      )}
+    >
+      <div className="relative flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-muted-foreground sm:text-sm">
+            {titleText}
+          </span>
 
-      <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <p className="text-sm font-semibold text-primary uppercase tracking-wider">
-              {titleText}
-            </p>
-          </div>
-          <h2 className="type-metric text-foreground">
-            {prayerLabel || "--"}
-          </h2>
-          {mode === "next" && subtitleText ? (
-            <p className="text-muted-foreground text-sm">{subtitleText}</p>
+          {locationName && onChangeLocation ? (
+            <button
+              type="button"
+              onClick={onChangeLocation}
+              className="inline-flex max-w-[65%] items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              <AppIcon icon={IconMapPin} className="shrink-0 text-sm" />
+              <span className="truncate">{locationName}</span>
+            </button>
           ) : null}
         </div>
 
-        <div className="flex flex-col items-center gap-4 bg-background/40 backdrop-blur-sm rounded-2xl p-6 border border-border/50">
-          <div className="flex items-center gap-3">
-            <p
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+              {prayerLabel || "--"}
+            </h2>
+            <span
               dir="ltr"
-              className="type-metric text-primary"
+              className="text-2xl font-bold tabular-nums text-primary sm:text-3xl"
             >
               {prayerTime}
-            </p>
-          </div>
-          <div className="flex items-center gap-2 text-sm font-medium bg-primary/10 text-primary px-4 py-2 rounded-full">
-            <span>{timerLabel}:</span>
-            <span dir="ltr" className="tabular-nums font-bold">
-              {timerValue}
             </span>
           </div>
+
+          <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground sm:text-sm">
+            <span>{timerLabel}</span>
+            <span
+              dir="ltr"
+              className="inline-flex items-center gap-2 font-bold tabular-nums text-primary"
+              style={{ unicodeBidi: "isolate" }}
+            >
+              {timerValue
+                .split(/\s*:\s*/)
+                .filter(Boolean)
+                .map((part, index) => (
+                  <Fragment key={`${part}-${index}`}>
+                    {index > 0 ? <span aria-hidden="true">:</span> : null}
+                    <span>{part}</span>
+                  </Fragment>
+                ))}
+            </span>
+          </p>
         </div>
       </div>
     </div>
