@@ -20,6 +20,7 @@ interface RecitationSetupProps {
   progress: LoadProgress | null;
   downloaded: boolean;
   preparingPassage: boolean;
+  offlineProgress?: { completed: number; total: number } | null;
   error: string | null;
   onSurahChange: (surah: number, ayah?: number) => void;
   onModeChange: (mode: "full" | "range") => void;
@@ -75,6 +76,7 @@ export function RecitationSetup({
   progress,
   downloaded,
   preparingPassage,
+  offlineProgress = null,
   error,
   onSurahChange,
   onModeChange,
@@ -91,19 +93,32 @@ export function RecitationSetup({
   const [overall, setOverall] = useState(0);
 
   const busy =
-    workerStatus === "loading" || workerStatus === "ending" || preparingPassage;
+    workerStatus === "loading" ||
+    workerStatus === "ending" ||
+    preparingPassage ||
+    Boolean(offlineProgress);
 
   useEffect(() => {
     if (!busy) {
       setOverall(0);
       return;
     }
+    if (offlineProgress) return;
 
     const target = overallProgress(progress, preparingPassage, workerStatus);
     setOverall((current) => Math.max(current, target));
-  }, [busy, preparingPassage, progress, workerStatus]);
+  }, [busy, offlineProgress, preparingPassage, progress, workerStatus]);
 
-  const progressPercent = Math.max(4, Math.round(overall * 100));
+  const offlinePercent =
+    offlineProgress && offlineProgress.total > 0
+      ? Math.round((offlineProgress.completed / offlineProgress.total) * 100)
+      : 0;
+  const progressPercent = offlineProgress
+    ? Math.max(4, offlinePercent)
+    : Math.max(4, Math.round(overall * 100));
+  const progressText = offlineProgress
+    ? t("recitation.setup.preparingOffline")
+    : progressLabel(progress, preparingPassage, t);
 
   return (
     <div className="flex flex-col gap-5">
@@ -124,7 +139,7 @@ export function RecitationSetup({
         {busy ? (
           <div className="space-y-2" aria-live="polite">
             <div className="flex items-center justify-between gap-3 text-xs font-medium text-muted-foreground">
-              <span>{progressLabel(progress, preparingPassage, t)}</span>
+              <span>{progressText}</span>
               <span>{progressPercent}%</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-muted">

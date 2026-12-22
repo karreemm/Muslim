@@ -30,6 +30,7 @@
     "offline": "Connect to the internet once to download the recitation data.",
     "start": "Start recitation",
     "preparingPassage": "Preparing the passage…",
+    "preparingOffline": "Preparing offline data…",
     "cantStart": "The recitation could not start."
   },
   "live": {

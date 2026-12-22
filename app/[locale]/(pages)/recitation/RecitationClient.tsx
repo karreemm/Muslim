@@ -30,6 +30,10 @@ import { useRecitationFollow } from "@/hooks/recitation/useRecitationFollow";
 import { useRecitationWorker } from "@/hooks/recitation/useRecitationWorker";
 import { surahNames } from "@/constants/quranData";
 import { RECITATION_GUIDE_KEY } from "@/lib/recitation/constants";
+import {
+  cacheRecitationOfflineData,
+  checkRecitationOfflineReady,
+} from "@/lib/recitation/offline";
 import { ayahCountUnit } from "@/lib/recitation/format";
 import {
   buildLayoutWordBindings,
@@ -186,6 +190,10 @@ export default function RecitationClient() {
   const [guideOpen, setGuideOpen] = useState(true);
   const [helpOpen, setHelpOpen] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
+  const [offlineProgress, setOfflineProgress] = useState<{
+    completed: number;
+    total: number;
+  } | null>(null);
   const [preparingPassage, setPreparingPassage] = useState(false);
   const [uiError, setUiError] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -320,14 +328,38 @@ export default function RecitationClient() {
   }, []);
 
   useEffect(() => {
-    setDownloaded(readString(DOWNLOADED_KEY, "0") === "1");
+    const stored = readString(DOWNLOADED_KEY, "0") === "1";
+    setDownloaded(stored);
     setGuideOpen(readString(RECITATION_GUIDE_KEY, "1") !== "0");
+
+    let cancelled = false;
+    void checkRecitationOfflineReady()
+      .then((ready) => {
+        if (cancelled) return;
+        if (ready !== stored) {
+          setDownloaded(ready);
+          writeString(DOWNLOADED_KEY, ready ? "1" : "0");
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
     if (worker.status !== "ready") return;
-    setDownloaded(true);
-    writeString(DOWNLOADED_KEY, "1");
+    let cancelled = false;
+    void checkRecitationOfflineReady()
+      .then((ready) => {
+        if (cancelled || !ready) return;
+        setDownloaded(true);
+        writeString(DOWNLOADED_KEY, "1");
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, [worker.status]);
 
   useEffect(() => {
@@ -430,6 +462,10 @@ export default function RecitationClient() {
     const hadModel = readString(DOWNLOADED_KEY, "0") === "1";
     try {
       await worker.init();
+      setOfflineProgress({ completed: 0, total: 0 });
+      await cacheRecitationOfflineData((progress) => {
+        setOfflineProgress(progress);
+      });
       setDownloaded(true);
       writeString(DOWNLOADED_KEY, "1");
       if (!hadModel) {
@@ -438,6 +474,8 @@ export default function RecitationClient() {
     } catch {
       trackEvent("recitation_model_download_failed", { source: "download_button" });
       setUiError(t("recitation.setup.downloadFailed"));
+    } finally {
+      setOfflineProgress(null);
     }
   }, [worker, t]);
 
@@ -639,6 +677,7 @@ export default function RecitationClient() {
             progress={worker.progress}
             downloaded={downloaded}
             preparingPassage={preparingPassage}
+            offlineProgress={offlineProgress}
             error={
               uiError ??
               (worker.status === "error"
