@@ -1,14 +1,15 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { searchAyahLocally } from "./localSearchClient";
 
-import type { SearchAyah, SearchResponse } from "@/types/searchAyah";
+import type { SearchResponse } from "@/types/searchAyah";
 
 const ITEMS_PER_PAGE = 20;
 
-export function useSearchAyah(initialKeyword = "", initialWholeWord = false) {
+export function useSearchAyah(_initialKeyword = "", initialWholeWord = false) {
   const { t } = useTranslation();
 
-  const [keyword, setKeyword] = useState(initialKeyword.trim());
+  const [keyword, setKeyword] = useState("");
   const [searchedKeyword, setSearchedKeyword] = useState("");
   const [results, setResults] = useState<SearchResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -42,35 +43,13 @@ export function useSearchAyah(initialKeyword = "", initialWholeWord = false) {
       }
 
       try {
-        const params = new URLSearchParams({
-          q: term,
+        const data = await searchAyahLocally({
+          keyword: term,
           surah: "all",
-          page: String(page),
-          limit: String(ITEMS_PER_PAGE),
-          wholeWord: String(useWholeWord),
+          page,
+          limit: ITEMS_PER_PAGE,
+          wholeWord: useWholeWord,
         });
-
-        const res = await fetch(`/api/search-quran?${params}`, {
-          signal: AbortSignal.timeout(15_000),
-        });
-
-        if (res.status === 404) {
-          setResults({ count: 0, totalPages: 0, matches: [] });
-          return;
-        }
-
-        if (res.status === 400) {
-          throw new Error("SHORT_QUERY");
-        }
-
-        if (!res.ok) {
-          const payload = await res.json().catch(() => null);
-          throw new Error(
-            payload?.error ?? t("common.searchFailed", { status: res.statusText }),
-          );
-        }
-
-        const data: SearchResponse = await res.json();
         setResults(data);
         setError("");
       } catch (err) {
@@ -78,16 +57,8 @@ export function useSearchAyah(initialKeyword = "", initialWholeWord = false) {
 
         if (message === "SHORT_QUERY" || message.includes("short")) {
           setError(t("common.searchShort"));
-        } else if (
-          message.toLowerCase().includes("timeout") ||
-          err instanceof DOMException
-        ) {
+        } else if (message === "TIMEOUT") {
           setError(t("common.searchTimeout"));
-        } else if (
-          message.includes("Failed to fetch") ||
-          message.includes("NetworkError")
-        ) {
-          setError(t("common.networkError"));
         } else {
           setError(t("common.searchError"));
         }
