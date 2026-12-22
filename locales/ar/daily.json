@@ -8,7 +8,7 @@
   "addFavourite": "أضف إلى المفضلة",
   "removeFavourite": "إزالة من المفضلة",
   "hide": "إخفاء حتى الغد",
-  "undoCountdown": "تراجع ({{seconds}} ث)",
+  "undoCountdown": "إلغاء ... ({{seconds}} ث)",
   "surahPrefix": "سورة",
   "hadithReference": "{{book}} {{number}}",
   "prophetSaid": "قال رسول الله صلى الله عليه وسلم"
