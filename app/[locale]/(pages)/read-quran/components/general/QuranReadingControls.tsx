@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "@/components/i18n/LocalizedLink";
 
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
+import { useTranslation } from "@/hooks/general/useTranslation";
+import { useOffline } from "@/context/features/OfflineContext";
 import { hidePopover, showPopover } from "@/utils/helpers";
 import { IconArrowLeft, IconArrowRight, IconPlayerPlay } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -64,6 +66,8 @@ export default function QuranReadingControls({
   juzNumber,
   wirdRow,
 }: QuranReadingControlsProps) {
+  const { t } = useTranslation();
+  const { isOnline } = useOffline();
   const mainNavbarOffset = useMainNavbarOffset();
   const controlsRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -165,7 +169,8 @@ export default function QuranReadingControls({
               {onPlay ? (
                 <button
                   onClick={onPlay}
-                  disabled={playDisabled}
+                  disabled={playDisabled || !isOnline}
+                  title={!isOnline ? t("offline.needsInternet") : undefined}
                   className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
                 >
                   <AppIcon icon={IconPlayerPlay} className="text-base sm:text-lg" />

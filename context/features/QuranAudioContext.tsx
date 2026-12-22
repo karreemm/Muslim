@@ -189,6 +189,9 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const playSurah = useCallback(
     (sNumber: number, rId?: string, queue: number[] = []) => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return;
+      }
       setSurahNumber(sNumber);
       setSurahQueue(queue);
       if (rId) {
@@ -219,6 +222,9 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       queue: number[] = [],
       stopAfterAyah = false,
     ) => {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return;
+      }
       setSurahNumber(sNumber);
       setSurahQueue(queue);
       if (rId) {

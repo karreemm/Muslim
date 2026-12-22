@@ -9,6 +9,8 @@ import Link from "@/components/i18n/LocalizedLink";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { stripLocaleFromPathname } from "@/lib/i18n";
+import { useOffline } from "@/context/features/OfflineContext";
+import { isOnlineOnlyNavId } from "@/lib/offline/features";
 import { isDestinationActive, type NavDestination } from "@/constants/navigation";
 
 interface KhatmaMenuProps {
@@ -19,6 +21,7 @@ interface KhatmaMenuProps {
 export default function KhatmaMenu({ routes }: KhatmaMenuProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { isOnline } = useOffline();
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
   const isArabic = language === "ar";
@@ -110,17 +113,28 @@ export default function KhatmaMenu({ routes }: KhatmaMenuProps) {
           <div className="py-1">
             {routes.map((route) => {
               const active = isDestinationActive(route, activePath);
+              const disabled = !isOnline && isOnlineOnlyNavId(route.id);
               return (
                 <Link
                   key={route.id}
                   href={route.href}
                   role="menuitem"
-                  onClick={() => setIsOpen(false)}
+                  onClick={(event) => {
+                    if (disabled) {
+                      event.preventDefault();
+                      return;
+                    }
+                    setIsOpen(false);
+                  }}
+                  aria-disabled={disabled || undefined}
+                  title={disabled ? t("offline.needsInternet") : undefined}
                   aria-current={active ? "page" : undefined}
                   className={`group flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-200 ${
-                    active
-                      ? "bg-primary/10 font-semibold text-primary"
-                      : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
+                    disabled
+                      ? "cursor-not-allowed opacity-45"
+                      : active
+                        ? "bg-primary/10 font-semibold text-primary"
+                        : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
                   } ${isArabic ? "hover:pr-5" : "hover:pl-5"}`}
                 >
                   <div

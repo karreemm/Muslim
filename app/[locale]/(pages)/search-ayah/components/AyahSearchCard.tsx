@@ -13,6 +13,7 @@ import { reciters } from "@/constants/recitersData";
 import { useTheme } from "@/context/general/ThemeContext";
 import { highlightText } from "./highlightText";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
+import { useOffline } from "@/context/features/OfflineContext";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import { useNavigateToAyahImage } from "@/hooks/generateAyahImage";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
@@ -35,6 +36,7 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
   ({ ayah, highlightKeyword }) => {
     const { language } = useLanguage();
     const { t } = useTranslation();
+    const { isOnline } = useOffline();
     const router = useRouter();
     const { theme } = useTheme();
     const navigateToAyahImage = useNavigateToAyahImage();
@@ -180,8 +182,10 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
 
               <button
                 onClick={handleListenClick}
+                disabled={!isOnline}
+                title={!isOnline ? t("offline.needsInternet") : undefined}
                 aria-label={t("searchAyah.listen")}
-                className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 sm:px-4 ${
+                className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 ${
                   isCurrentAyahPlaying
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
                     : "bg-secondary/50 text-foreground hover:bg-primary hover:text-primary-foreground border border-border/30 hover:border-primary/30"
@@ -208,9 +212,11 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
 
               <button
                 onClick={() => setShowTafseerModal(true)}
+                disabled={!isOnline}
+                title={!isOnline ? t("offline.needsInternet") : undefined}
                 aria-label={t("searchAyah.tafseer")}
                 className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
-                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
+                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
               >
                 <AppIcon icon={TafseerIcon as unknown as TablerIcon} />
                 <span className="hidden sm:inline">{t("searchAyah.tafseer")}</span>
@@ -218,9 +224,11 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
 
               <button
                 onClick={() => setShowTranslationModal(true)}
+                disabled={!isOnline}
+                title={!isOnline ? t("offline.needsInternet") : undefined}
                 aria-label={t("searchAyah.translation")}
                 className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm bg-secondary/50 text-foreground 
-                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 sm:px-4"
+                  border border-border/30 hover:border-primary/30 hover:bg-primary hover:text-primary-foreground transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
               >
                 <AppIcon icon={IconLanguage} />
                 <span className="hidden sm:inline">{t("searchAyah.translation")}</span>

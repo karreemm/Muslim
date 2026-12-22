@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import OnlineOnly from "@/components/offline/OnlineOnly";
 import { createMetadata } from "@/lib/seo";
 import { isLocale, translate } from "@/lib/i18n";
 
@@ -19,5 +20,5 @@ export async function generateMetadata({
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <OnlineOnly>{children}</OnlineOnly>;
 }

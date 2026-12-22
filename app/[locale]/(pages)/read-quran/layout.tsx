@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import QuranOfflineGate from "@/components/offline/QuranOfflineGate";
 import { createMetadata } from "@/lib/seo";
 import { QURAN_SURAH_NAMES_FONT_PATH } from "@/lib/quranLayout/config";
 import { isLocale, translate } from "@/lib/i18n";
@@ -29,7 +30,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         type="font/woff2"
         crossOrigin="anonymous"
       />
-      <div data-quran-reader>{children}</div>
+      <div data-quran-reader>
+        <QuranOfflineGate>{children}</QuranOfflineGate>
+      </div>
     </>
   );
 }

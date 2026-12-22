@@ -6,7 +6,9 @@ import { usePathname } from "next/navigation";
 import { AppIcon } from "@/components/icons/AppIcon";
 import Link from "@/components/i18n/LocalizedLink";
 import { useBottomNav } from "@/context/navigation/BottomNavContext";
+import { useOffline } from "@/context/features/OfflineContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import { isOnlineOnlyNavId } from "@/lib/offline/features";
 import {
   MORE_DESTINATION,
   getDestination,
@@ -23,6 +25,7 @@ import {
 
 export default function BottomNav() {
   const { t } = useTranslation();
+  const { isOnline } = useOffline();
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
   const { items } = useBottomNav();
@@ -67,16 +70,24 @@ export default function BottomNav() {
         {destinations.map((destination) => {
           const active = isDestinationActive(destination, activePath);
           const label = t(destination.shortLabelKey ?? destination.labelKey);
+          const disabled = !isOnline && isOnlineOnlyNavId(destination.id);
 
           return (
             <li key={destination.id}>
               <Link
                 href={destination.href}
                 aria-current={active ? "page" : undefined}
+                aria-disabled={disabled || undefined}
+                title={disabled ? t("offline.needsInternet") : undefined}
+                onClick={(event) => {
+                  if (disabled) event.preventDefault();
+                }}
                 className={`relative flex min-h-16 flex-col items-center justify-center gap-1 px-1 py-1.5 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset ${
-                  active
-                    ? "text-primary"
-                    : "text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
+                  disabled
+                    ? "cursor-not-allowed opacity-45"
+                    : active
+                      ? "text-primary"
+                      : "text-muted-foreground hover:bg-secondary/40 hover:text-foreground"
                 }`}
               >
                 <span

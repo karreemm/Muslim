@@ -16,16 +16,19 @@ import Link from "@/components/i18n/LocalizedLink";
 import { PageShell } from "@/components/ui/PageShell";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useBottomNav } from "@/context/navigation/BottomNavContext";
+import { useOffline } from "@/context/features/OfflineContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useMediaQuery } from "@/hooks/general/useMediaQuery";
 import { localizePath } from "@/lib/i18n";
 import { ENABLED_NAV_DESTINATIONS } from "@/constants/navigation";
+import { isOnlineOnlyNavId } from "@/lib/offline/features";
 import { BarEditor } from "@/components/layout/navigation/BarEditor";
 import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
 
 export default function MorePage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const { isOnline } = useOffline();
   const router = useRouter();
   const { items } = useBottomNav();
   const isArabic = language === "ar";
@@ -146,46 +149,68 @@ export default function MorePage() {
       </form>
 
       <div className="grid grid-cols-3 gap-3">
-        {otherDestinations.map((destination) => (
-          <Link
-            key={destination.id}
-            href={destination.href}
-            className={`surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary ${
-              destination.fullWidth ? "col-span-3" : ""
-            }`}
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              <AppIcon
-                icon={destination.icon}
-                stroke={destination.id === "recitation" ? 1.75 : undefined}
-                className="text-lg"
-              />
-            </span>
-            <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
-              {t(destination.labelKey)}
-            </span>
-          </Link>
-        ))}
+        {otherDestinations.map((destination) => {
+          const disabled = !isOnline && isOnlineOnlyNavId(destination.id);
+          return (
+            <Link
+              key={destination.id}
+              href={destination.href}
+              onClick={(event) => {
+                if (disabled) event.preventDefault();
+              }}
+              aria-disabled={disabled || undefined}
+              title={disabled ? t("offline.needsInternet") : undefined}
+              className={`surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all ${
+                disabled
+                  ? "cursor-not-allowed opacity-45"
+                  : "hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
+              } ${destination.fullWidth ? "col-span-3" : ""}`}
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <AppIcon
+                  icon={destination.icon}
+                  stroke={destination.id === "recitation" ? 1.75 : undefined}
+                  className="text-lg"
+                />
+              </span>
+              <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
+                {t(destination.labelKey)}
+              </span>
+            </Link>
+          );
+        })}
       </div>
 
       {savedDestinations.length > 0 ? (
         <>
           <div className="my-6 h-px w-full bg-border/60" role="separator" />
           <div className="grid grid-cols-3 gap-3">
-            {savedDestinations.map((destination) => (
-              <Link
-                key={destination.id}
-                href={destination.href}
-                className="surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <AppIcon icon={destination.icon} className="text-lg" />
-                </span>
-                <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
-                  {t(destination.labelKey)}
-                </span>
-              </Link>
-            ))}
+            {savedDestinations.map((destination) => {
+              const disabled = !isOnline && isOnlineOnlyNavId(destination.id);
+              return (
+                <Link
+                  key={destination.id}
+                  href={destination.href}
+                  onClick={(event) => {
+                    if (disabled) event.preventDefault();
+                  }}
+                  aria-disabled={disabled || undefined}
+                  title={disabled ? t("offline.needsInternet") : undefined}
+                  className={`surface-card group flex min-h-[96px] flex-col items-center justify-center gap-2 p-3 text-center transition-all ${
+                    disabled
+                      ? "cursor-not-allowed opacity-45"
+                      : "hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary"
+                  }`}
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <AppIcon icon={destination.icon} className="text-lg" />
+                  </span>
+                  <span className="text-xs font-semibold leading-tight text-foreground group-hover:text-primary sm:text-sm">
+                    {t(destination.labelKey)}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </>
       ) : null}

@@ -9,6 +9,8 @@ import Link from "@/components/i18n/LocalizedLink";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { stripLocaleFromPathname } from "@/lib/i18n";
+import { useOffline } from "@/context/features/OfflineContext";
+import { isOnlineOnlyNavId } from "@/lib/offline/features";
 import {
   isDestinationActive,
   type NavDestination,
@@ -30,6 +32,7 @@ export default function NavMenu({
 }: NavMenuProps) {
   const { t } = useTranslation();
   const { language } = useLanguage();
+  const { isOnline } = useOffline();
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
   const isArabic = language === "ar";
@@ -167,22 +170,35 @@ export default function NavMenu({
             {routes.map((route) => {
               const active = isDestinationActive(route, activePath);
               const fullWidth = columns === 2 && !!route.fullWidth;
+              const disabled = !isOnline && isOnlineOnlyNavId(route.id);
 
               return (
                 <Fragment key={route.id}>
                   <Link
                     href={route.href}
                     data-nav-menu-item=""
-                    onClick={() => close()}
+                    onClick={(event) => {
+                      if (disabled) {
+                        event.preventDefault();
+                        return;
+                      }
+                      close();
+                    }}
+                    aria-disabled={disabled || undefined}
+                    title={
+                      disabled ? t("offline.needsInternet") : undefined
+                    }
                     aria-current={active ? "page" : undefined}
                     className={`group flex items-center gap-3 px-4 text-sm transition-all duration-200 ${
                       fullWidth
                         ? "col-span-2 justify-center py-3.5"
                         : "py-2.5"
                     } ${
-                      active
-                        ? "bg-primary/10 font-semibold text-primary"
-                        : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
+                      disabled
+                        ? "cursor-not-allowed opacity-45"
+                        : active
+                          ? "bg-primary/10 font-semibold text-primary"
+                          : "text-popover-foreground hover:bg-secondary/50 hover:text-primary"
                     } ${
                       fullWidth
                         ? ""

@@ -5,6 +5,7 @@ import { memo, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 import { useLanguage } from "../../../../../../context/general/LanguageContext";
+import { useOffline } from "@/context/features/OfflineContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useAyahAudio } from "@/hooks/readQuran/useAyahAudio";
 import { useAyahPopover } from "@/hooks/readQuran/useAyahPopover";
@@ -68,6 +69,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
   }) => {
     const { language } = useLanguage();
     const { t } = useTranslation();
+    const { isOnline } = useOffline();
     const { savedAyahs } = useSavedAyahs();
 
     const isAlreadySaved = savedAyahs.some(
@@ -210,9 +212,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
 
             <button
               onClick={handleListenClick}
-              disabled={isLoadingAudio}
+              disabled={isLoadingAudio || !isOnline}
+              title={!isOnline ? t("offline.needsInternet") : undefined}
               className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
-              hover:bg-secondary text-foreground hover:text-primary disabled:opacity-50"
+              hover:bg-secondary text-foreground hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
                 <AppIcon
@@ -258,8 +261,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
 
             <button
               onClick={onStartHifz}
+              disabled={!isOnline}
+              title={!isOnline ? t("offline.needsInternet") : undefined}
               className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
-              hover:bg-secondary text-foreground hover:text-primary"
+              hover:bg-secondary text-foreground hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
                 <AppIcon icon={IconRepeat} className="text-xs" />
@@ -271,8 +276,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
 
             <button
               onClick={onOpenTafseer}
+              disabled={!isOnline}
+              title={!isOnline ? t("offline.needsInternet") : undefined}
               className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
-              hover:bg-secondary text-foreground hover:text-primary"
+              hover:bg-secondary text-foreground hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
                 <AppIcon icon={TafseerIcon as unknown as TablerIcon} className="text-xs" />
@@ -284,8 +291,10 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
 
             <button
               onClick={onOpenTranslation}
+              disabled={!isOnline}
+              title={!isOnline ? t("offline.needsInternet") : undefined}
               className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
-              hover:bg-secondary text-foreground hover:text-primary"
+              hover:bg-secondary text-foreground hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-secondary/50">
                 <AppIcon icon={IconLanguage} className="text-xs" />
