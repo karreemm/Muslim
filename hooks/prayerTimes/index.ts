@@ -2,6 +2,7 @@ export { usePrayerTimes } from "./usePrayerTimes";
 export { useDateFormatting } from "./useDateFormatting";
 export { useNextPrayer } from "./useNextPrayer";
 export { usePrayerSummary } from "./usePrayerSummary";
+export { usePrayerTimesStack } from "./usePrayerTimesStack";
 export { usePrayerLocationSetup } from "./usePrayerLocationSetup";
 export type { PrayerSummary } from "./usePrayerSummary";
 export type {

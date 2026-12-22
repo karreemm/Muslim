@@ -8,6 +8,7 @@ import {
   usePrayerLocationSetup,
   usePrayerSummary,
   usePrayerTimes,
+  usePrayerTimesStack,
 } from "@/hooks/prayerTimes";
 import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
 import PrayerLocationModal from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationModal";
@@ -16,6 +17,7 @@ import {
   PRAYER_KEYS,
   PRAYER_LABELS,
   formatPrayerTime,
+  splitPrayerTime,
 } from "@/lib/prayerDisplay";
 
 function HomePrayerStatusContent() {
@@ -53,6 +55,14 @@ function HomePrayerStatusContent() {
     tomorrowFajr,
     language,
   });
+  const prayerTimes = PRAYER_KEYS.map((key) =>
+    formatPrayerTime(rawPrayerTimes?.[key], language),
+  );
+  const { containerRef, probeRef, probeText, stacked } = usePrayerTimesStack(
+    prayerTimes,
+    "text-xs font-bold leading-tight tabular-nums sm:text-sm",
+    language,
+  );
 
   const locationModal = (
     <PrayerLocationModal
@@ -106,9 +116,20 @@ function HomePrayerStatusContent() {
           className="rounded-2xl border-0 p-4 sm:p-5"
         />
 
-        <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
-          {PRAYER_KEYS.map((key) => {
-            const time = formatPrayerTime(rawPrayerTimes[key], language);
+        <div
+          ref={containerRef}
+          className="relative mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6"
+        >
+          <span
+            ref={probeRef}
+            aria-hidden="true"
+            className="pointer-events-none invisible absolute left-0 top-0 whitespace-nowrap text-xs font-bold leading-tight tabular-nums sm:text-sm"
+          >
+            {probeText}
+          </span>
+          {PRAYER_KEYS.map((key, index) => {
+            const time = prayerTimes[index] ?? "--:--";
+            const { time: clockTime, period } = splitPrayerTime(time);
             const label = PRAYER_LABELS[language][key];
             const active = key === summary.activePrayer;
             const mobileHidden = active || key === "Sunrise";
@@ -125,12 +146,22 @@ function HomePrayerStatusContent() {
                 <span className="text-xs font-semibold leading-none text-muted-foreground">
                   {label}
                 </span>
-                <span
-                  dir="ltr"
-                  className="text-xs font-bold leading-none tabular-nums text-foreground sm:text-sm"
-                >
-                  {time}
-                </span>
+                {stacked ? (
+                  <span
+                    dir="ltr"
+                    className="flex flex-col items-center text-xs font-bold leading-tight tabular-nums text-foreground sm:text-sm"
+                  >
+                    <span>{clockTime}</span>
+                    {period ? <span>{period}</span> : null}
+                  </span>
+                ) : (
+                  <span
+                    dir="ltr"
+                    className="whitespace-nowrap text-xs font-bold leading-none tabular-nums text-foreground sm:text-sm"
+                  >
+                    {time}
+                  </span>
+                )}
               </div>
             );
           })}

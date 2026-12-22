@@ -77,6 +77,26 @@ export function formatPrayerTime(
   );
 }
 
+/**
+ * Splits a formatted 12-hour time into its clock value and meridiem
+ * (`11:54`, `AM` or `١١:٥٤`, `ص`) so prayer rows can stack the meridiem
+ * consistently on a second line.
+ */
+export function splitPrayerTime(formatted: string): {
+  time: string;
+  period: string;
+} {
+  const trimmed = formatted.trim();
+  const lastSpace = trimmed.lastIndexOf(" ");
+  if (lastSpace === -1) {
+    return { time: trimmed, period: "" };
+  }
+  return {
+    time: trimmed.slice(0, lastSpace),
+    period: trimmed.slice(lastSpace + 1),
+  };
+}
+
 const ARABIC_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
 /** Converts Western digits in a duration (`HH:MM:SS`) to Arabic-Indic. */

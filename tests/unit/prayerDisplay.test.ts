@@ -6,6 +6,7 @@ import {
   formatPrayerDateLabels,
   formatPrayerTime,
   formatPrayerTimer,
+  splitPrayerTime,
 } from "@/lib/prayerDisplay";
 
 describe("prayer display helpers", () => {
@@ -15,6 +16,17 @@ describe("prayer display helpers", () => {
     expect(formatPrayerTime("05:14", "ar")).toBe("٥:١٤ ص");
     expect(formatPrayerTime("16:59", "ar")).toBe("٤:٥٩ م");
     expect(formatPrayerTime(undefined, "en")).toBe("--:--");
+  });
+
+  it("splits the meridiem from formatted prayer times", () => {
+    expect(splitPrayerTime("11:54 AM")).toEqual({ time: "11:54", period: "AM" });
+    expect(splitPrayerTime("4:59 PM")).toEqual({ time: "4:59", period: "PM" });
+    expect(splitPrayerTime("--:--")).toEqual({ time: "--:--", period: "" });
+    const arabic = formatPrayerTime("16:59", "ar");
+    const parts = splitPrayerTime(arabic);
+    expect(parts.period).toBeTruthy();
+    expect(parts.time).not.toContain(" ");
+    expect(arabic).toBe(`${parts.time} ${parts.period}`);
   });
 
   it("formats localized countdown timers", () => {
