@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
 
+import {
+  QURAN_OFFLINE_CACHE,
+  RECITATION_OFFLINE_CACHE,
+  SEARCH_INDEX_CACHE,
+  SEARCH_INDEX_URL,
+} from "@/lib/offline/constants";
+import { RECITATION_ORT_BASE } from "@/lib/recitation/constants";
+
 export const dynamic = "force-static";
 
 export function GET() {
@@ -14,46 +22,139 @@ const CACHE_VERSION = ${JSON.stringify(cacheVersion)};
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const ASSET_CACHE = CACHE_VERSION + "-assets";
 const DATA_CACHE = CACHE_VERSION + "-data";
+const ROUTE_CACHE = CACHE_VERSION + "-routes";
+const QURAN_CACHE = ${JSON.stringify(QURAN_OFFLINE_CACHE)};
+const RECITATION_CACHE = ${JSON.stringify(RECITATION_OFFLINE_CACHE)};
+const RECITATION_ORT_BASE = ${JSON.stringify(RECITATION_ORT_BASE)};
+const RECITATION_ORT_URL_BASE = new URL(RECITATION_ORT_BASE, self.location.origin).href;
+const SEARCH_CACHE = ${JSON.stringify(SEARCH_INDEX_CACHE)};
+const SEARCH_URL = ${JSON.stringify(SEARCH_INDEX_URL)};
 const PRECACHE_URLS = [
   "/offline.html",
   "/favicon.ico",
+  "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/fonts/surah-names/sura_names.woff2?v=1"
 ];
+const KEPT_CACHES = [
+  SHELL_CACHE,
+  ASSET_CACHE,
+  DATA_CACHE,
+  ROUTE_CACHE,
+  QURAN_CACHE,
+  RECITATION_CACHE,
+  SEARCH_CACHE
+];
+
+function buildPrecacheRoutes() {
+  const locales = ["ar", "en"];
+  const baseRoutes = [
+    "",
+    "/read-quran",
+    "/prayer-times",
+    "/search-ayah",
+    "/khatmat",
+    "/azkar",
+    "/names-of-allah",
+    "/tasbeeh",
+    "/qibla",
+    "/favourites",
+    "/saved-ayahs",
+    "/my-tafsir",
+    "/recitation",
+    "/recitation/history",
+    "/listen-quran",
+    "/radios",
+    "/read-hadith",
+    "/read-tafsir",
+    "/sadaqat",
+    "/sadaqa-garya"
+  ];
+  const routes = [];
+  for (const locale of locales) {
+    for (const route of baseRoutes) {
+      routes.push("/" + locale + route);
+    }
+    for (let surah = 1; surah <= 114; surah += 1) {
+      routes.push("/" + locale + "/read-quran/surah/" + surah);
+    }
+    for (let juz = 1; juz <= 30; juz += 1) {
+      routes.push("/" + locale + "/read-quran/juz/" + juz);
+    }
+  }
+  return routes;
+}
+
+async function addAllSettled(cacheName, urls, batchSize) {
+  if (!urls.length) return;
+  const cache = await caches.open(cacheName);
+  for (let index = 0; index < urls.length; index += batchSize) {
+    const batch = urls.slice(index, index + batchSize);
+    await Promise.allSettled(batch.map((url) => cache.add(url)));
+  }
+}
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .catch(() => undefined)
-      .then(() => self.skipWaiting()),
+    (async () => {
+      await addAllSettled(SHELL_CACHE, PRECACHE_URLS, 6);
+      await addAllSettled(ROUTE_CACHE, buildPrecacheRoutes(), 10);
+      await addAllSettled(SEARCH_CACHE, [SEARCH_URL], 1);
+      await addAllSettled(
+        ASSET_CACHE,
+        ["/recitation/audio-capture.worklet.js"],
+        1
+      );
+      try {
+        const response = await fetch("/offline-assets.json", {
+          cache: "no-store"
+        });
+        if (response.ok) {
+          const assets = await response.json();
+          if (Array.isArray(assets)) {
+            await addAllSettled(ASSET_CACHE, assets, 12);
+          }
+        }
+      } catch (error) {
+        // Asset manifest is optional in local/dev environments.
+      }
+    })().catch(() => undefined).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => !key.startsWith(CACHE_VERSION))
-            .map((key) => caches.delete(key)),
-        ),
-      )
-      .then(() => self.clients.claim()),
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter(
+            (key) =>
+              key.startsWith("muslim-") && !KEPT_CACHES.includes(key)
+          )
+          .map((key) => caches.delete(key))
+      );
+      await self.clients.claim();
+    })()
   );
 });
 
 function isCacheableAsset(pathname) {
   return (
     pathname.startsWith("/_next/static/") ||
-    pathname.startsWith("/fonts/") ||
     pathname.startsWith("/icons/") ||
     pathname.startsWith("/images/") ||
-    pathname === "/favicon.ico"
+    pathname === "/favicon.ico" ||
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/offline.html" ||
+    pathname === "/recitation/audio-capture.worklet.js"
+  );
+}
+
+function isQuranAsset(pathname) {
+  return (
+    pathname.startsWith("/layout/") || pathname.startsWith("/fonts/")
   );
 }
 
@@ -62,7 +163,23 @@ async function cacheFirst(request, cacheName) {
   const cached = await cache.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  if (response.ok) cache.put(request, response.clone());
+  if (response.ok) await cache.put(request, response.clone());
+  return response;
+}
+
+async function quranAssetFirst(request) {
+  const quranCache = await caches.open(QURAN_CACHE);
+  const offlineMatch = await quranCache.match(request);
+  if (offlineMatch) return offlineMatch;
+  if (request.cache === "no-store") return fetch(request);
+  const recitationCache = await caches.open(RECITATION_CACHE);
+  const recitationMatch = await recitationCache.match(request);
+  if (recitationMatch) return recitationMatch;
+  const dataCache = await caches.open(DATA_CACHE);
+  const cached = await dataCache.match(request);
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response.ok) await dataCache.put(request, response.clone());
   return response;
 }
 
@@ -70,12 +187,17 @@ async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
     const response = await fetch(request);
-    if (response.ok) cache.put(request, response.clone());
+    if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {
-    const cached = await cache.match(request);
-    if (cached) return cached;
+    const exact = await cache.match(request, { ignoreVary: true });
+    if (exact) return exact;
     if (request.mode === "navigate") {
+      const routeFallback = await cache.match(request, {
+        ignoreVary: true,
+        ignoreSearch: true
+      });
+      if (routeFallback) return routeFallback;
       const offline = await caches.match("/offline.html");
       if (offline) return offline;
     }
@@ -103,21 +225,52 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+
+  // Recitation runtime assets (ORT wasm/js), including a configured external
+  // asset base, are cached once and then served offline.
+  if (url.href.startsWith(RECITATION_ORT_URL_BASE)) {
+    event.respondWith(cacheFirst(request, RECITATION_CACHE));
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
-  // Never cache API responses (some are authenticated or user-specific),
-  // recitation model assets, or Next.js RSC/segment payloads.
+  // Never cache authenticated APIs, recitation models/reference (the Tilawa
+  // SDK stores those itself), or auth/admin routes.
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/tilawa/") ||
-    request.headers.get("RSC") === "1" ||
-    url.searchParams.has("_rsc")
+    url.pathname.startsWith("/_next/data/")
   ) {
     return;
   }
 
+  // Turbopack's worker bootstrap URL carries its config in the URL fragment.
+  // Let the browser handle it so the fragment (and its bootstrap params) stays
+  // intact; a cached response URL loses the fragment and breaks worker startup.
+  if (url.pathname.includes("/turbopack-worker-")) {
+    return;
+  }
+
+  if (url.pathname === SEARCH_URL) {
+    event.respondWith(cacheFirst(request, SEARCH_CACHE));
+    return;
+  }
+
   if (request.mode === "navigate") {
-    event.respondWith(networkFirst(request, SHELL_CACHE));
+    event.respondWith(networkFirst(request, ROUTE_CACHE));
+    return;
+  }
+
+  const isRsc =
+    request.headers.get("RSC") === "1" || url.searchParams.has("_rsc");
+  if (isRsc) {
+    event.respondWith(networkFirst(request, ROUTE_CACHE));
+    return;
+  }
+
+  if (isQuranAsset(url.pathname)) {
+    event.respondWith(quranAssetFirst(request));
     return;
   }
 
@@ -126,12 +279,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/layout/")) {
-    event.respondWith(cacheFirst(request, DATA_CACHE));
-    return;
-  }
-
-  if (url.pathname.startsWith("/data/listenQuran/")) {
+  if (url.pathname.startsWith("/data/")) {
     event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
   }
 });

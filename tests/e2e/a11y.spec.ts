@@ -91,9 +91,9 @@ test("language controls can be used with the keyboard", async ({ page }) => {
   await trigger.focus();
   await page.keyboard.press("Enter");
 
-  const languageTab = page.getByRole("tab", { name: /language/i });
-  await expect(languageTab).toBeVisible();
-  await languageTab.focus();
+  const preferencesTab = page.getByRole("tab", { name: /preferences/i });
+  await expect(preferencesTab).toBeVisible();
+  await preferencesTab.focus();
   await page.keyboard.press("Enter");
 
   const arabic = page.getByRole("radio", { name: /arabic/i });

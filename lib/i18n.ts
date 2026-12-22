@@ -23,6 +23,7 @@ import enSeo from "@/locales/en/seo.json";
 import enRecitation from "@/locales/en/recitation.json";
 import enProfile from "@/locales/en/profile.json";
 import enDaily from "@/locales/en/daily.json";
+import enOffline from "@/locales/en/offline.json";
 
 import arNavbar from "@/locales/ar/navbar.json";
 import arHome from "@/locales/ar/home.json";
@@ -49,6 +50,7 @@ import arSeo from "@/locales/ar/seo.json";
 import arRecitation from "@/locales/ar/recitation.json";
 import arProfile from "@/locales/ar/profile.json";
 import arDaily from "@/locales/ar/daily.json";
+import arOffline from "@/locales/ar/offline.json";
 
 export const locales = ["ar", "en"] as const;
 
@@ -90,6 +92,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     recitation: enRecitation,
     profile: enProfile,
     daily: enDaily,
+    offline: enOffline,
   },
   ar: {
     navbar: arNavbar,
@@ -117,6 +120,7 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     recitation: arRecitation,
     profile: arProfile,
     daily: arDaily,
+    offline: arOffline,
   },
 };
 

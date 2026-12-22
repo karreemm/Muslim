@@ -36,7 +36,7 @@ export function Modal({
   showCloseButton = true,
 }: ModalProps) {
   return (
-    <Dialog open={open} onClose={onClose} className="fixed inset-0 z-50">
+    <Dialog open={open} onClose={onClose} className="fixed inset-0 z-[1100]">
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" aria-hidden="true" />
       <div className="fixed inset-0 flex items-center justify-center p-4">
         <DialogPanel

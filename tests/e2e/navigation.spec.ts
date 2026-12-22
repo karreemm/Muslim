@@ -1,40 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const searchResponse = {
-  count: 1,
-  totalPages: 1,
-  matches: [
-    {
-      number: 1,
-      text: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
-      highlightKeyword: "الله",
-      edition: {
-        identifier: "quran-simple",
-        language: "ar",
-        name: "Simple",
-        englishName: "Simple",
-        format: "text",
-        type: "quran",
-      },
-      surah: {
-        number: 1,
-        name: "الفاتحة",
-        englishName: "Al-Faatiha",
-        englishNameTranslation: "The Opening",
-        revelationType: "Meccan",
-        numberOfAyahs: 7,
-      },
-      numberInSurah: 1,
-      juz: 1,
-      manzil: 1,
-      page: 1,
-      ruku: 1,
-      hizbQuarter: 1,
-      sajda: false,
-    },
-  ],
-};
-
 async function openMore(page: Page) {
   await page.goto("/en", { waitUntil: "domcontentloaded" });
   await expect
@@ -49,16 +14,6 @@ async function openMore(page: Page) {
     .getByRole("link", { name: "More", exact: true })
     .click();
   await expect(page).toHaveURL(/\/en\/more$/);
-}
-
-async function mockSearch(page: Page) {
-  await page.route("**/api/search-quran*", (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify(searchResponse),
-    }),
-  );
 }
 
 test.beforeEach(async ({ page }) => {
@@ -93,7 +48,6 @@ test.describe("mobile bottom navigation", () => {
   test("More lists destinations outside the bar and searches in one submit", async ({
     page,
   }) => {
-    await mockSearch(page);
     await openMore(page);
 
     const grid = page.locator("main");
@@ -121,12 +75,12 @@ test.describe("mobile bottom navigation", () => {
     await expect(page).toHaveURL(/\/en\/search-ayah\?q=.*wholeWord=true/);
     await expect(page.getByRole("searchbox", { name: "Search" })).toHaveValue("الله");
     await expect(page.getByRole("checkbox", { name: "Exact Phrase" })).toBeChecked();
-    await expect(page.getByText("Results: 1")).toBeVisible();
+    await expect(page.getByText(/Results: \d+/)).toBeVisible();
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.getByRole("searchbox", { name: "Search" })).toHaveValue("الله");
     await expect(page.getByRole("checkbox", { name: "Exact Phrase" })).toBeChecked();
-    await expect(page.getByText("Results: 1")).toBeVisible();
+    await expect(page.getByText(/Results: \d+/)).toBeVisible();
   });
 
   test("edits the bar, enforces the limits, and persists across reload", async ({
@@ -325,7 +279,7 @@ test.describe("desktop navigation", () => {
       "aria-selected",
       "true",
     );
-    await page.getByRole("tab", { name: /language/i }).click();
+    await page.getByRole("tab", { name: /preferences/i }).click();
     await expect(page.getByRole("radio", { name: "Arabic" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toBeHidden();

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Navbar from "./navbar/Navbar";
 import Footer from "./footer/Footer";
 import BottomNav from "./navigation/BottomNav";
+import OfflineDownloadBanner from "@/components/offline/OfflineDownloadBanner";
 import { BottomNavProvider } from "@/context/navigation/BottomNavContext";
 import { usePathname } from "next/navigation";
 import { stripLocaleFromPathname } from "@/lib/i18n";
@@ -30,6 +31,7 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <BottomNav />
+        <OfflineDownloadBanner />
         <AudioPlayer />
         {!hideFooter && <Footer />}
       </div>

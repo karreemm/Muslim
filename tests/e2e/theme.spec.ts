@@ -34,7 +34,7 @@ test.describe("theme color scheme", () => {
     await page.goto("/en", { waitUntil: "networkidle" });
 
     await page.getByRole("button", { name: /settings/i }).click();
-    await page.getByRole("tab", { name: /language/i }).click();
+    await page.getByRole("tab", { name: /preferences/i }).click();
     await page.getByRole("radio", { name: "Arabic" }).click();
     await page.waitForURL(/\/ar/);
 
@@ -79,7 +79,7 @@ test.describe("theme color scheme", () => {
 
     await page.goto("/en", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /settings/i }).click();
-    await page.getByRole("tab", { name: /language/i }).click();
+    await page.getByRole("tab", { name: /preferences/i }).click();
     await page.getByRole("radio", { name: "Arabic" }).click();
     await page.waitForURL(/\/ar/);
     await page.waitForTimeout(1000);

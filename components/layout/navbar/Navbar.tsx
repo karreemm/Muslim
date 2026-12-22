@@ -9,7 +9,11 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { NAV_DESTINATION_MAP } from "@/constants/navigation";
 import { RECITATION_ENABLED } from "@/lib/recitation/constants";
 import { IconSettings } from "@tabler/icons-react";
-import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
+import {
+  SettingsDialog,
+} from "@/components/layout/navigation/SettingsMenu";
+import type { SettingsTab } from "@/components/layout/navigation/SettingsContent";
+import { OPEN_OFFLINE_SETTINGS_EVENT } from "@/lib/offline/settings";
 import KhatmaMenu from "./KhatmaMenu";
 import NavMenu from "./NavDropdown";
 
@@ -49,6 +53,7 @@ export default function Navbar() {
   const { t } = useTranslation();
   const [isNavVisible, setIsNavVisible] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>("profile");
   const lastScrollY = useRef(0);
 
   useEffect(() => {
@@ -66,10 +71,21 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const openOffline = () => {
+      setSettingsTab("downloads");
+      setSettingsOpen(true);
+    };
+    window.addEventListener(OPEN_OFFLINE_SETTINGS_EVENT, openOffline);
+    return () =>
+      window.removeEventListener(OPEN_OFFLINE_SETTINGS_EVENT, openOffline);
+  }, []);
+
   return (
-    <div className="hidden w-full justify-center lg:flex">
-      <nav
-        className={`w-full z-50 fixed top-0 left-0 right-0 px-4 py-3
+    <>
+      <div className="hidden w-full justify-center lg:flex">
+        <nav
+          className={`w-full z-50 fixed top-0 left-0 right-0 px-4 py-3
           bg-background sm:bg-background/80 text-foreground sm:backdrop-blur-xl
           shadow-lg shadow-primary/5 border-b border-border/40
           transition-transform duration-300 ease-out
@@ -98,7 +114,10 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setSettingsOpen(true)}
+              onClick={() => {
+                setSettingsTab("profile");
+                setSettingsOpen(true);
+              }}
               aria-label={t("common.settings")}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-foreground/70 transition-all duration-200 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
             >
@@ -112,12 +131,14 @@ export default function Navbar() {
         </div>
       </nav>
 
-      <div className="hidden h-[64px] w-full lg:block" aria-hidden="true" />
+        <div className="hidden h-[64px] w-full lg:block" aria-hidden="true" />
+      </div>
 
       <SettingsDialog
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
+        initialTab={settingsTab}
       />
-    </div>
+    </>
   );
 }

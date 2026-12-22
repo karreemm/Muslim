@@ -2,14 +2,19 @@
 
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { SettingsContent } from "./SettingsContent";
+import {
+  SettingsContent,
+  type SettingsTab,
+} from "./SettingsContent";
 
 export function SettingsDialog({
   open,
   onClose,
+  initialTab,
 }: {
   open: boolean;
   onClose: () => void;
+  initialTab?: SettingsTab;
 }) {
   const { t } = useTranslation();
 
@@ -20,7 +25,11 @@ export function SettingsDialog({
       title={t("common.settings")}
       closeLabel={t("common.close")}
     >
-      <SettingsContent open={open} onClose={onClose} />
+      <SettingsContent
+        open={open}
+        onClose={onClose}
+        initialTab={initialTab}
+      />
     </BottomSheet>
   );
 }

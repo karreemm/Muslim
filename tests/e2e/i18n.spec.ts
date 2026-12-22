@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 async function openLanguageSettings(page: Page) {
   await page.getByRole("button", { name: /settings/i }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("tab", { name: /language/i }).click();
+  await page.getByRole("tab", { name: /preferences/i }).click();
 }
 
 const paths = [

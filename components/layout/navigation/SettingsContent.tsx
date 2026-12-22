@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   IconCheck,
-  IconLanguage,
+  IconCloudOff,
   IconMoon,
   IconPalette,
   IconSun,
@@ -12,6 +12,7 @@ import {
 
 import { AppIcon } from "@/components/icons/AppIcon";
 import { Button } from "@/components/ui/Button";
+import OfflineSettingsPanel from "./OfflineSettingsPanel";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { usePalette } from "@/context/general/PaletteContext";
 import { useTheme } from "@/context/general/ThemeContext";
@@ -21,11 +22,12 @@ import { PALETTE_PRESETS, type PaletteMode } from "@/utils/paletteEngine";
 
 const PRESET_KEYS = Object.keys(PALETTE_PRESETS) as Exclude<PaletteMode, "custom">[];
 
-type SettingsTab = "profile" | "appearance" | "language";
+export type SettingsTab = "profile" | "preferences" | "downloads";
 
 type SettingsContentProps = {
   open?: boolean;
   onClose?: () => void;
+  initialTab?: SettingsTab;
 };
 
 const TABS: Array<{
@@ -33,12 +35,16 @@ const TABS: Array<{
   labelKey: string;
   icon: typeof IconUser;
 }> = [
-  { id: "profile", labelKey: "common.profile", icon: IconUser },
-  { id: "appearance", labelKey: "common.appearance", icon: IconPalette },
-  { id: "language", labelKey: "common.language", icon: IconLanguage },
+  { id: "profile", labelKey: "offline.tabProfile", icon: IconUser },
+  { id: "preferences", labelKey: "offline.tabPreferences", icon: IconPalette },
+  { id: "downloads", labelKey: "offline.tabDownloads", icon: IconCloudOff },
 ];
 
-export function SettingsContent({ open, onClose }: SettingsContentProps) {
+export function SettingsContent({
+  open,
+  onClose,
+  initialTab,
+}: SettingsContentProps) {
   const { theme, setTheme } = useTheme();
   const { palette, hue, setPalette } = usePalette();
   const { language, setLanguage, isHydrated } = useLanguage();
@@ -56,10 +62,10 @@ export function SettingsContent({ open, onClose }: SettingsContentProps) {
 
   useEffect(() => {
     if (open !== false) {
-      setActiveTab("profile");
+      setActiveTab(initialTab ?? "profile");
       setSaved(false);
     }
-  }, [open]);
+  }, [open, initialTab]);
 
   useEffect(() => {
     setNameEn(profile.nameEn);
@@ -209,17 +215,18 @@ export function SettingsContent({ open, onClose }: SettingsContentProps) {
         </section>
       ) : null}
 
-      {activeTab === "appearance" ? (
+      {activeTab === "preferences" ? (
         <div
-          id="settings-panel-appearance"
+          id="settings-panel-preferences"
           role="tabpanel"
-          aria-labelledby="settings-tab-appearance"
+          aria-labelledby="settings-tab-preferences"
           className="space-y-6"
         >
-          <section className="border-t border-border pt-5 first:border-t-0 first:pt-0">
+          <section>
             <h3 className="mb-3 text-sm font-semibold text-foreground">
-              {t("common.theme")}
+              {t("common.appearance")}
             </h3>
+
             <div
               role="radiogroup"
               aria-label={t("common.theme")}
@@ -253,12 +260,10 @@ export function SettingsContent({ open, onClose }: SettingsContentProps) {
                 );
               })}
             </div>
-          </section>
 
-          <section className="border-t border-border pt-5">
-            <h3 className="mb-3 text-sm font-semibold text-foreground">
+            <div className="mb-2 mt-5 text-xs font-medium text-muted-foreground">
               {t("common.palette")}
-            </h3>
+            </div>
             <div className="flex flex-wrap gap-2">
               {PRESET_KEYS.map((key) => {
                 const preset = PALETTE_PRESETS[key];
@@ -310,50 +315,57 @@ export function SettingsContent({ open, onClose }: SettingsContentProps) {
               </div>
             </div>
           </section>
+
+          <section className="border-t border-border pt-5">
+            <h3 className="mb-3 text-sm font-semibold text-foreground">
+              {t("common.language")}
+            </h3>
+            <div
+              role="radiogroup"
+              aria-label={t("common.language")}
+              className="grid grid-cols-2 gap-3"
+            >
+              {(["ar", "en"] as const).map((locale) => {
+                const active = language === locale;
+                return (
+                  <label
+                    key={locale}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-sm font-medium transition-colors focus-within:ring-2 focus-within:ring-ring ${
+                      active
+                        ? "border-primary/30 bg-primary/10 text-primary"
+                        : "border-border bg-background text-foreground hover:bg-secondary/40"
+                    } ${!isHydrated ? "cursor-wait opacity-60" : ""}`}
+                  >
+                    <input
+                      type="radio"
+                      name="settings-language"
+                      value={locale}
+                      disabled={!isHydrated}
+                      checked={active}
+                      onChange={() => chooseLanguage(locale)}
+                      className="h-4 w-4 shrink-0 cursor-pointer accent-primary disabled:cursor-wait"
+                    />
+                    <span className="flex items-center gap-1">
+                      {t(locale === "ar" ? "common.arabic" : "common.english")}
+                      <span className="text-muted-foreground">
+                        ({locale === "ar" ? "ع" : "EN"})
+                      </span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </section>
         </div>
       ) : null}
 
-      {activeTab === "language" ? (
+      {activeTab === "downloads" ? (
         <section
-          id="settings-panel-language"
+          id="settings-panel-downloads"
           role="tabpanel"
-          aria-labelledby="settings-tab-language"
+          aria-labelledby="settings-tab-downloads"
         >
-          <div
-            role="radiogroup"
-            aria-label={t("common.language")}
-            className="grid grid-cols-2 gap-3"
-          >
-            {(["ar", "en"] as const).map((locale) => {
-              const active = language === locale;
-              return (
-                <label
-                  key={locale}
-                  className={`flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-sm font-medium transition-colors focus-within:ring-2 focus-within:ring-ring ${
-                    active
-                      ? "border-primary/30 bg-primary/10 text-primary"
-                      : "border-border bg-background text-foreground hover:bg-secondary/40"
-                  } ${!isHydrated ? "cursor-wait opacity-60" : ""}`}
-                >
-                  <input
-                    type="radio"
-                    name="settings-language"
-                    value={locale}
-                    disabled={!isHydrated}
-                    checked={active}
-                    onChange={() => chooseLanguage(locale)}
-                    className="h-4 w-4 shrink-0 cursor-pointer accent-primary disabled:cursor-wait"
-                  />
-                  <span className="flex items-center gap-1">
-                    {t(locale === "ar" ? "common.arabic" : "common.english")}
-                    <span className="text-muted-foreground">
-                      ({locale === "ar" ? "ع" : "EN"})
-                    </span>
-                  </span>
-                </label>
-              );
-            })}
-          </div>
+          <OfflineSettingsPanel />
         </section>
       ) : null}
     </div>

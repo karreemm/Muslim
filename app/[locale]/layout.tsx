@@ -29,6 +29,7 @@ import ThemeLoadingOverlay from "@/components/layout/ThemeLoadingOverlay";
 import { ThemeColorSync } from "@/components/general/ThemeColorSync";
 import { UserProfileProvider } from "@/context/general/UserProfileContext";
 import ProfileNamePrompt from "@/components/profile/ProfileNamePrompt";
+import { OfflineProvider } from "@/context/features/OfflineContext";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -77,6 +78,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className={`font bg-background dark:bg-background`}>
         <WebsiteJsonLd locale={language} />
         <LanguageContextProvider initialLocale={language}>
+          <OfflineProvider>
           <UserProfileProvider>
           <ThemeLoadingOverlay />
           <ThemeContextProvider>
@@ -112,6 +114,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             </PaletteContextProvider>
           </ThemeContextProvider>
           </UserProfileProvider>
+          </OfflineProvider>
         </LanguageContextProvider>
         <ServiceWorkerRegister />
         <AnalyticsTracker />
