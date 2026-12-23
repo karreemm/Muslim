@@ -274,16 +274,16 @@ test.describe("deep-linked ayah seek", () => {
     // the top; it only has to stay inside the reading viewport.
     await expectInReadingViewport(page, "ayah-2-2");
 
-    // Scrolling away and using "jump to current ayah" must bring it back.
+    // Disabling follow lock lets the user scroll away; re-enabling it returns
+    // the reader to the current playing ayah.
+    await page
+      .getByRole("button", { name: "إيقاف متابعة الآية الحالية" })
+      .click();
     await page.evaluate(() =>
       window.scrollTo(0, document.documentElement.scrollHeight),
     );
     await page.waitForTimeout(300);
-    const jumpButton = page
-      .locator('[title="انتقال للآية"], [aria-label="انتقال للآية"]')
-      .last();
-    await expect(jumpButton).toBeVisible();
-    await jumpButton.click();
+    await page.getByRole("button", { name: "متابعة الآية الحالية" }).click();
     await expectTopAligned(page, "ayah-2-2");
 
     const states = await page.evaluate(

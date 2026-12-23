@@ -28,6 +28,8 @@ interface QuranAudioContextType {
   isPlaying: boolean;
   activeAyahIndex: number;
   isPlayerVisible: boolean;
+  isListeningFocusLocked: boolean;
+  toggleListeningFocusLocked: () => void;
   surahQueue: number[];
   currentAyahTime: number;
   currentAyahDuration: number;
@@ -85,6 +87,8 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [activeAyahIndex, setActiveAyahIndex] = useState<number>(0);
   const [isPlayerVisible, setIsPlayerVisible] = useState<boolean>(false);
+  const [isListeningFocusLocked, setIsListeningFocusLocked] =
+    useState<boolean>(true);
   const [surahQueue, setSurahQueue] = useState<number[]>([]);
   const [currentAyahTime, setCurrentAyahTime] = useState<number>(0);
   const [currentAyahDuration, setCurrentAyahDuration] = useState<number>(0);
@@ -120,6 +124,10 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     writeNumber(STORAGE_KEYS.audioPlaybackRate, playbackRate);
   }, [playbackRate]);
 
+  useEffect(() => {
+    if (!isPlayerVisible) setIsListeningFocusLocked(true);
+  }, [isPlayerVisible]);
+
   const triggerScrollToAyah = useCallback(
     (ayahIndex?: number, smooth = false, alignToTop = false) => {
       setScrollToAyahIndex(ayahIndex ?? null);
@@ -132,6 +140,10 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const clearStopAfterAyah = useCallback(() => {
     setStopAfterAyahIndex(null);
+  }, []);
+
+  const toggleListeningFocusLocked = useCallback(() => {
+    setIsListeningFocusLocked((current) => !current);
   }, []);
 
   const startRepeatMode = useCallback((config: RepeatConfig) => {
@@ -157,6 +169,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
         setRequestedAyahIndex(ayahNumber - 1);
         setStopAfterAyahIndex(null);
         setIsPlayerVisible(true);
+        setIsListeningFocusLocked(true);
         setIsPlaying(true);
         setPlayAyahTrigger((t) => t + 1);
       }
@@ -205,6 +218,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setRepeatConfig(null);
       setHifzRequest(null);
       setIsPlayerVisible(true);
+      setIsListeningFocusLocked(true);
       setIsPlaying(true);
       setPlayTrigger((t) => t + 1);
       triggerScrollToAyah(0);
@@ -238,6 +252,7 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setRepeatConfig(null);
       setHifzRequest(null);
       setIsPlayerVisible(true);
+      setIsListeningFocusLocked(true);
       setIsPlaying(true);
       setPlayAyahTrigger((t) => t + 1);
       triggerScrollToAyah(ayahIndex);
@@ -255,6 +270,8 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
         isPlaying,
         activeAyahIndex,
         isPlayerVisible,
+        isListeningFocusLocked,
+        toggleListeningFocusLocked,
         surahQueue,
         currentAyahTime,
         currentAyahDuration,

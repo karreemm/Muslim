@@ -6,6 +6,7 @@ export { useAyahInteraction } from "./useAyahInteraction";
 export { useAyahAudio } from "./useAyahAudio";
 export { useAyahPopover } from "./useAyahPopover";
 export { useQuranPages } from "./useQuranPages";
+export { useListeningFocusLock } from "./useListeningFocusLock";
 export { useContainerFontSize } from "./useContainerFontSize";
 export {
   useQuranPagesPerView,

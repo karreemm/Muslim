@@ -9,6 +9,7 @@ import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { useQuranLayoutIndex } from "@/hooks/readQuran/useQuranLayoutIndex";
 import { useQuranLineProgress } from "@/hooks/readQuran/useQuranLineProgress";
+import { useListeningFocusLock } from "@/hooks/readQuran/useListeningFocusLock";
 import { useQuranPages } from "@/hooks/readQuran/useQuranPages";
 import {
   useQuranSeek,
@@ -69,6 +70,7 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
       highlightedSurahNumber: 0,
       highlightedAyahNumber: 0,
     });
+    const listeningFocus = useListeningFocusLock(sortedPageNumbers);
 
     const audioTarget =
       seekTarget?.key.startsWith("audio:") === true ? seekTarget : null;
@@ -95,16 +97,13 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
       onResumeSettled?.();
     }, [resumeSettled, resumeKey, onResumeSettled]);
 
-    const {
-      surahNumber: audioSurahNumber,
-      activeAyahIndex,
-      isPlayerVisible,
-      requestHifzFromAyah,
-    } = useQuranAudio();
-    const activeAudioAyah = isPlayerVisible ? activeAyahIndex + 1 : 0;
+    const { requestHifzFromAyah } = useQuranAudio();
+    const activeAudioAyah = listeningFocus.focusActive
+      ? listeningFocus.activeAyahNumber
+      : 0;
     const activeAudioPage =
-      isPlayerVisible && audioSurahNumber
-        ? index?.verseToPages[`${audioSurahNumber}:${activeAudioAyah}`]?.[0]
+      listeningFocus.focusActive && listeningFocus.activePage !== null
+        ? listeningFocus.activePage
         : undefined;
 
     const pageMetaMap = useMemo(
@@ -207,20 +206,37 @@ const KhatmaMultiPageRenderer: React.FC<KhatmaMultiPageRendererProps> = memo(
               highlightedSurahNumber={0}
               highlightedAyahNumber={0}
               playingSurahNumber={
-                pageNumber === activeAudioPage ? audioSurahNumber ?? 0 : 0
+                listeningFocus.focusActive &&
+                pageNumber === activeAudioPage
+                  ? listeningFocus.activeSurahNumber
+                  : 0
               }
               playingAyahNumber={
-                pageNumber === activeAudioPage ? activeAudioAyah : 0
+                listeningFocus.focusActive &&
+                pageNumber === activeAudioPage
+                  ? activeAudioAyah
+                  : 0
               }
               onRequestHifz={requestHifzFromAyah}
               onSaveToKhatma={onSaveToKhatma}
               khatmaSavedAyah={savedAyah}
               khatmaListenQueue={listenQueue}
-              focusSurahNumber={focusAyah?.surahNumber ?? 0}
-              focusAyahNumber={focusAyah?.ayahNumber ?? 0}
+              focusSurahNumber={
+                listeningFocus.focusActive
+                  ? listeningFocus.activeSurahNumber
+                  : (focusAyah?.surahNumber ?? 0)
+              }
+              focusAyahNumber={
+                listeningFocus.focusActive
+                  ? listeningFocus.activeAyahNumber
+                  : (focusAyah?.ayahNumber ?? 0)
+              }
               destinationSurahNumber={destinationAyah?.surahNumber ?? 0}
               destinationAyahNumber={destinationAyah?.ayahNumber ?? 0}
-              muteNonFocusAyahs={muteNonFocusAyahs}
+              muteNonFocusAyahs={
+                listeningFocus.focusActive ? true : muteNonFocusAyahs
+              }
+              muteDestinationAyahs={listeningFocus.focusActive}
             />
           </QuranPageSlot>
         ))}

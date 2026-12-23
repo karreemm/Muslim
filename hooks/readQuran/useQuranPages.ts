@@ -29,6 +29,7 @@ export const useQuranPages = ({
     activeAyahIndex,
     surahNumber: audioSurahNumber,
     isPlayerVisible,
+    isListeningFocusLocked,
     scrollToAyahTrigger,
     scrollToAyahIndex,
     scrollToAyahSmooth,
@@ -36,6 +37,8 @@ export const useQuranPages = ({
   } = useQuranAudio();
   const [seekTarget, setSeekTarget] = useState<QuranSeekTarget | null>(null);
   const lastTriggerRef = useRef(scrollToAyahTrigger);
+  const lastFollowKeyRef = useRef<string | null>(null);
+  const followSequenceRef = useRef(0);
 
   const sortedPageNumbers = useMemo(
     () => Array.from(new Set(pageNumbers)).sort((a, b) => a - b),
@@ -106,6 +109,45 @@ export const useQuranPages = ({
     audioSurahNumber,
     index,
     isPlayerVisible,
+  ]);
+
+  const followAudio =
+    isPlayerVisible &&
+    isListeningFocusLocked &&
+    audioPage !== null &&
+    sortedPageNumbers.includes(audioPage);
+
+  useEffect(() => {
+    if (
+      !followAudio ||
+      !audioSurahNumber ||
+      audioPage === null ||
+      activeAyahIndex === undefined
+    ) {
+      lastFollowKeyRef.current = null;
+      setSeekTarget((current) =>
+        current?.key.startsWith("audio:follow:") ? null : current,
+      );
+      return;
+    }
+
+    const key = `${audioSurahNumber}:${activeAyahIndex + 1}:${audioPage}`;
+    if (lastFollowKeyRef.current === key) return;
+    lastFollowKeyRef.current = key;
+    followSequenceRef.current += 1;
+    setSeekTarget({
+      page: audioPage,
+      surahNumber: audioSurahNumber,
+      ayahNumber: activeAyahIndex + 1,
+      key: `audio:follow:${key}:${followSequenceRef.current}`,
+      smooth: true,
+      alignToTop: true,
+    });
+  }, [
+    activeAyahIndex,
+    audioPage,
+    audioSurahNumber,
+    followAudio,
   ]);
 
   return {

@@ -6,8 +6,16 @@ import Link from "@/components/i18n/LocalizedLink";
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useOffline } from "@/context/features/OfflineContext";
+import { useQuranAudio } from "@/context/features/QuranAudioContext";
+import { useListeningFocusLock } from "@/hooks/readQuran";
 import { hidePopover, showPopover } from "@/utils/helpers";
-import { IconArrowLeft, IconArrowRight, IconPlayerPlay } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconLock,
+  IconLockOpen,
+  IconPlayerPlay,
+} from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import IconPageDouble from "@/components/icons/IconPageDouble";
 import IconPageSingle from "@/components/icons/IconPageSingle";
@@ -68,6 +76,11 @@ export default function QuranReadingControls({
 }: QuranReadingControlsProps) {
   const { t } = useTranslation();
   const { isOnline } = useOffline();
+  const { toggleListeningFocusLocked } = useQuranAudio();
+  const { isListeningActive, isListeningFocusLocked } = useListeningFocusLock(
+    pageNumbers ?? [],
+    { lockScroll: false },
+  );
   const mainNavbarOffset = useMainNavbarOffset();
   const controlsRef = useRef<HTMLDivElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -164,17 +177,46 @@ export default function QuranReadingControls({
               )}
             </div>
 
-            <div className="flex justify-center items-center gap-3">
+            <div className="flex justify-center items-center gap-2 sm:gap-3">
               <h1 className="type-page text-center">{title}</h1>
               {onPlay ? (
                 <button
                   onClick={onPlay}
                   disabled={playDisabled || !isOnline}
+                  aria-label={playLabel}
                   title={!isOnline ? t("offline.needsInternet") : undefined}
                   className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
                 >
                   <AppIcon icon={IconPlayerPlay} className="text-base sm:text-lg" />
                   <span className="hidden lg:inline-block">{playLabel}</span>
+                </button>
+              ) : null}
+
+              {isListeningActive ? (
+                <button
+                  type="button"
+                  onClick={toggleListeningFocusLocked}
+                  aria-pressed={isListeningFocusLocked}
+                  aria-label={t(
+                    isListeningFocusLocked
+                      ? "readQuran.stopFollowingCurrentAyah"
+                      : "readQuran.followCurrentAyah",
+                  )}
+                  title={t(
+                    isListeningFocusLocked
+                      ? "readQuran.stopFollowingCurrentAyah"
+                      : "readQuran.followCurrentAyah",
+                  )}
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    isListeningFocusLocked
+                      ? "border-primary/40 bg-primary/10 text-primary"
+                      : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"
+                  }`}
+                >
+                  <AppIcon
+                    icon={isListeningFocusLocked ? IconLock : IconLockOpen}
+                    className="text-base"
+                  />
                 </button>
               ) : null}
 

@@ -67,6 +67,8 @@ interface QuranPageRendererProps {
   destinationSurahNumber?: number;
   destinationAyahNumber?: number;
   muteNonFocusAyahs?: boolean;
+  /** Treat the destination ayah as muted while another focus is active. */
+  muteDestinationAyahs?: boolean;
   /** Logical word keys that should be emphasised inside the page. */
   highlightedWordKeys?: ReadonlySet<string>;
   /** Centre lines that lost words to a page filter (single-ayah previews). */
@@ -362,6 +364,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     destinationSurahNumber = 0,
     destinationAyahNumber = 0,
     muteNonFocusAyahs = false,
+    muteDestinationAyahs = false,
     highlightedWordKeys,
     centerPartialLines = false,
     fitLinesToWidth = false,
@@ -650,12 +653,14 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
     const getWordStateClass = (verseKey: string) => {
       const isHighlighted = isVerseHighlighted(verseKey);
       const { isFocus, isDestination } = getAyahHighlightState(verseKey);
-      const isMuted = muteNonFocusAyahs && !isFocus && !isDestination;
+      const destinationActive = isDestination && !muteDestinationAyahs;
+      const isMuted =
+        muteNonFocusAyahs && !isFocus && !destinationActive;
       const isHovered =
         hoveredVerseKey === verseKey || selectedVerseKey === verseKey;
       return [
         "rounded transition-all duration-200",
-        isHighlighted || isFocus || isDestination
+        isHighlighted || isFocus || destinationActive
           ? "text-primary"
           : isMuted
             ? "text-muted-foreground/45"
@@ -663,7 +668,7 @@ const QuranPageRenderer: React.FC<QuranPageRendererProps> = memo(
         allowAyahInteraction ? "cursor-pointer" : "",
         !isHighlighted &&
         !isFocus &&
-        !isDestination &&
+        !destinationActive &&
         allowAyahInteraction &&
         isHovered
           ? "text-primary"

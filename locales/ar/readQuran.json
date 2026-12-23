@@ -33,6 +33,8 @@
   "surahWithName": "سورة {{name}}",
   "listen": "استماع",
   "listenSurah": "استماع للسورة",
+  "followCurrentAyah": "متابعة الآية الحالية",
+  "stopFollowingCurrentAyah": "إيقاف متابعة الآية الحالية",
   "onePage": "صفحة واحدة",
   "twoPages": "صفحتان",
   "surahAlt": "سُورَةُ {{name}}",

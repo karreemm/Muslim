@@ -34,6 +34,8 @@
   "surahWithName": "Surah {{name}}",
   "listen": "Listen",
   "listenSurah": "Listen to Surah",
+  "followCurrentAyah": "Follow current ayah",
+  "stopFollowingCurrentAyah": "Stop following current ayah",
   "onePage": "Single page",
   "twoPages": "Two pages",
   "surahAlt": "Surah {{name}}",

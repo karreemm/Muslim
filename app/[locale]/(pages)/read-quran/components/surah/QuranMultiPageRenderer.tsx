@@ -10,6 +10,7 @@ import { useActiveQuranPage } from "@/hooks/readQuran/useActiveQuranPage";
 import { useQuranLineProgress } from "@/hooks/readQuran/useQuranLineProgress";
 import { useQuranSeek } from "@/hooks/readQuran/useQuranSeek";
 import { useAyahIntroHighlight } from "@/hooks/readQuran/useAyahIntroHighlight";
+import { useListeningFocusLock } from "@/hooks/readQuran/useListeningFocusLock";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useQuranFontPrefetch } from "@/hooks/readQuran/useQuranPageFont";
 import { prefetchQuranPage } from "@/lib/quranLayout/client";
@@ -49,6 +50,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       highlightedSurahNumber: surahNumber,
       highlightedAyahNumber,
     });
+    const listeningFocus = useListeningFocusLock(sortedPageNumbers);
     const effectiveSeekTarget =
       seekTarget?.key.startsWith("audio:")
         ? seekTarget
@@ -74,16 +76,15 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       resetKey: queryFocusKey,
       ready: seekSettled,
     });
-    const {
-      surahNumber: audioSurahNumber,
-      activeAyahIndex: audioAyahIndex,
-      isPlayerVisible,
-      requestHifzFromAyah,
-    } = useQuranAudio();
-    const activeAudioAyah = isPlayerVisible ? audioAyahIndex + 1 : 0;
+    const queryFocusActive =
+      introFocusActive && !listeningFocus.isListeningActive;
+    const { requestHifzFromAyah } = useQuranAudio();
+    const activeAudioAyah = listeningFocus.focusActive
+      ? listeningFocus.activeAyahNumber
+      : 0;
     const activeAudioPage =
-      isPlayerVisible && audioSurahNumber
-        ? index?.verseToPages[`${audioSurahNumber}:${activeAudioAyah}`]?.[0]
+      listeningFocus.focusActive && listeningFocus.activePage !== null
+        ? listeningFocus.activePage
         : undefined;
 
     const pageMetaMap = useMemo(() => {
@@ -219,14 +220,34 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
               filter={pageFilter}
               highlightedSurahNumber={0}
               highlightedAyahNumber={0}
-              focusSurahNumber={introFocusActive ? surahNumber : 0}
-              focusAyahNumber={introFocusActive ? highlightedAyahNumber : 0}
-              muteNonFocusAyahs={introFocusActive}
+              focusSurahNumber={
+                listeningFocus.focusActive
+                  ? listeningFocus.activeSurahNumber
+                  : queryFocusActive
+                    ? surahNumber
+                    : 0
+              }
+              focusAyahNumber={
+                listeningFocus.focusActive
+                  ? listeningFocus.activeAyahNumber
+                  : queryFocusActive
+                    ? highlightedAyahNumber
+                    : 0
+              }
+              muteNonFocusAyahs={
+                listeningFocus.focusActive || queryFocusActive
+              }
               playingSurahNumber={
-                pageNumber === activeAudioPage ? audioSurahNumber ?? 0 : 0
+                listeningFocus.focusActive &&
+                pageNumber === activeAudioPage
+                  ? listeningFocus.activeSurahNumber
+                  : 0
               }
               playingAyahNumber={
-                pageNumber === activeAudioPage ? activeAudioAyah : 0
+                listeningFocus.focusActive &&
+                pageNumber === activeAudioPage
+                  ? activeAudioAyah
+                  : 0
               }
               onRequestHifz={requestHifzFromAyah}
               prependSurahHeaders={
