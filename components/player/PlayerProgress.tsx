@@ -15,7 +15,6 @@ interface PlayerProgressProps {
   onPointerUp?: () => void;
   onTouchStart?: () => void;
   onTouchEnd?: () => void;
-  onJumpToAyah?: () => void;
   /** Hide the current/duration labels (used by the radio's decorative bar). */
   showTimes?: boolean;
   /** Render a non-interactive bar (used by the radio's decorative bar). */
@@ -37,7 +36,6 @@ export default function PlayerProgress({
   onPointerUp = () => {},
   onTouchStart = () => {},
   onTouchEnd = () => {},
-  onJumpToAyah = () => {},
   showTimes = true,
   disabled = false,
 }: PlayerProgressProps) {
@@ -57,7 +55,6 @@ export default function PlayerProgress({
       onPointerUp={onPointerUp}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      onJumpToAyah={onJumpToAyah}
       showTimes={showTimes}
       disabled={disabled}
     />

@@ -12,7 +12,6 @@ import {
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import {
   IconAlertTriangle,
-  IconArrowUp,
   IconCheck,
   IconDownload,
   IconMicrophone,
@@ -23,7 +22,6 @@ import { AppIcon } from "@/components/icons/AppIcon";
 interface AudioPlayerMobileSheetProps {
   language: string;
   isListenPage: boolean;
-  isReadQuranPage: boolean;
   reciterId: string;
   showMobileSheet: boolean;
   setShowMobileSheet: (value: boolean) => void;
@@ -42,7 +40,6 @@ interface AudioPlayerMobileSheetProps {
   currentAyahIndex: number;
   totalAyahs: number;
   downloadStatus: "idle" | "downloading" | "success" | "error";
-  onJumpToAyah: () => void;
   onDownload: () => void;
   skipMode: "verse" | "15sec";
   setSkipMode: (mode: "verse" | "15sec") => void;
@@ -57,7 +54,6 @@ interface AudioPlayerMobileSheetProps {
 export default function AudioPlayerMobileSheet({
   language,
   isListenPage,
-  isReadQuranPage,
   reciterId,
   showMobileSheet,
   setShowMobileSheet,
@@ -76,7 +72,6 @@ export default function AudioPlayerMobileSheet({
   currentAyahIndex,
   totalAyahs,
   downloadStatus,
-  onJumpToAyah,
   onDownload,
   skipMode,
   setSkipMode,
@@ -182,24 +177,6 @@ export default function AudioPlayerMobileSheet({
         ) : (
           <div>
             <div className="mb-6 grid grid-cols-2 gap-2">
-              {isReadQuranPage ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onJumpToAyah();
-                    closeSheet();
-                  }}
-                  className="flex items-center gap-3 rounded-xl bg-muted/50 p-3 text-start transition-colors hover:bg-muted active:scale-[0.98]"
-                >
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-background text-foreground shadow-sm">
-                    <AppIcon icon={IconArrowUp} className="text-xs" />
-                  </div>
-                  <span className="text-xs font-medium text-foreground">
-                    {t("listenQuran.player.jumpToAyah")}
-                  </span>
-                </button>
-              ) : null}
-
               <button
                 type="button"
                 onClick={() => setShowRepeatSheet(true)}

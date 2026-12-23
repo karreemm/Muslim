@@ -13,7 +13,6 @@ interface AudioPlayerProgressBarProps {
   onPointerUp: () => void;
   onTouchStart: () => void;
   onTouchEnd: () => void;
-  onJumpToAyah: () => void;
   showTimes?: boolean;
   disabled?: boolean;
 }
@@ -29,7 +28,6 @@ export default function AudioPlayerProgressBar({
   onPointerUp,
   onTouchStart,
   onTouchEnd,
-  onJumpToAyah,
   showTimes = true,
   disabled = false,
 }: AudioPlayerProgressBarProps) {
@@ -58,14 +56,12 @@ export default function AudioPlayerProgressBar({
             }}
             onMouseUp={() => {
               onPointerUp();
-              onJumpToAyah();
             }}
             onTouchStart={() => {
               onTouchStart();
             }}
             onTouchEnd={() => {
               onTouchEnd();
-              onJumpToAyah();
             }}
             className={`w-full h-1.5 sm:h-2 rounded-full appearance-none bg-muted accent-primary ${styles.audioSlider} transition-all ${disabled ? "cursor-default" : "cursor-pointer"}`}
             style={{

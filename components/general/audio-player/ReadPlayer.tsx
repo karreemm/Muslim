@@ -40,7 +40,6 @@ import { toArabicNumber } from "@/utils/helpers";
 import type { Icon as TablerIcon } from "@tabler/icons-react";
 import {
   IconAlertTriangle,
-  IconArrowUp,
   IconCheck,
   IconDotsVertical,
   IconDownload,
@@ -161,18 +160,12 @@ const ReadAudioPlayer = () => {
 
   if (!isPlayerVisible || !surahNumber || !reciterId) return null;
 
-  const surahPathMatch = pathname.match(/\/read-quran\/surah\/(\d+)/);
-  const showJumpToAyah = surahPathMatch
-    ? Number(surahPathMatch[1]) === surahNumber
-    : false;
-
   return (
     <AudioPlayerInner
       surahNumber={surahNumber}
       reciterId={reciterId}
       language={language}
       isListenPage={isListenPage}
-      isReadQuranPage={showJumpToAyah}
       showReciterDropdown={showReciterDropdown}
       setShowReciterDropdown={setShowReciterDropdown}
       showMobileSheet={showMobileSheet}
@@ -239,7 +232,6 @@ interface InnerProps {
   reciterId: string;
   language: string;
   isListenPage: boolean;
-  isReadQuranPage: boolean;
   showReciterDropdown: boolean;
   setShowReciterDropdown: (v: boolean) => void;
   showMobileSheet: boolean;
@@ -320,7 +312,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   reciterId,
   language,
   isListenPage,
-  isReadQuranPage,
   showReciterDropdown,
   setShowReciterDropdown,
   showMobileSheet,
@@ -789,7 +780,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
             onPointerUp={handleSliderSeekEnd}
             onTouchStart={handleSliderMouseDown}
             onTouchEnd={handleSliderSeekEnd}
-            onJumpToAyah={() => {}}
           />
         }
         desktopTransport={
@@ -930,16 +920,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
 
             <div className="w-px h-5 bg-border mx-1" />
 
-            {isReadQuranPage && (
-              <PlayerIconButton
-                onClick={() => triggerScrollToAyah(undefined, true, true)}
-                tooltip={t("listenQuran.player.jumpToAyah")}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary transition-all duration-200 hover:scale-110"
-              >
-                <AppIcon icon={IconArrowUp} className="text-sm" />
-              </PlayerIconButton>
-            )}
-
             <AudioPlayerReciterDropdown
               language={language}
               reciterId={reciterId}
@@ -1051,7 +1031,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
       <AudioPlayerMobileSheet
         language={language}
         isListenPage={isListenPage}
-        isReadQuranPage={isReadQuranPage}
         reciterId={reciterId}
         showMobileSheet={showMobileSheet}
         setShowMobileSheet={setShowMobileSheet}
@@ -1070,7 +1049,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         currentAyahIndex={currentAyahIndex}
         totalAyahs={totalAyahs}
         downloadStatus={downloadStatus}
-        onJumpToAyah={() => triggerScrollToAyah(undefined, true, true)}
         onDownload={handleDownload}
         skipMode={skipMode}
         setSkipMode={setSkipMode}
