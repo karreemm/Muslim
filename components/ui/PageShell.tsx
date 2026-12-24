@@ -33,7 +33,7 @@ export function PageShell({
     <div
       data-page-shell=""
       className={cn(
-        "relative w-full min-h-screen bg-background pb-[calc(2rem+var(--bottom-nav-height))] sm:pb-[calc(2.5rem+var(--bottom-nav-height))] lg:pb-24 text-foreground",
+        "relative w-full min-h-screen bg-background pb-[calc(2rem+var(--bottom-nav-height)+var(--audio-player-height,0px))] sm:pb-[calc(2.5rem+var(--bottom-nav-height)+var(--audio-player-height,0px))] lg:pb-[calc(6rem+var(--audio-player-height,0px))] text-foreground",
         className,
       )}
     >

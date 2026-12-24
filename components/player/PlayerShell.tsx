@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import PlayerInfo from "./PlayerInfo";
 import PlayerMobileControls, {
   type PlayerMobileControlsProps,
@@ -43,8 +45,35 @@ export default function PlayerShell({
   mobileMenuOpen,
   floatingMenu,
 }: PlayerShellProps) {
+  const shellRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = shellRef.current;
+    if (!element) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.style.setProperty(
+        "--audio-player-height",
+        `${element.getBoundingClientRect().height}px`,
+      );
+    };
+    update();
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(update)
+        : null;
+    observer?.observe(element);
+    window.addEventListener("resize", update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", update);
+      root.style.removeProperty("--audio-player-height");
+    };
+  }, []);
+
   return (
     <div
+      ref={shellRef}
       data-audio-player=""
       className="fixed inset-x-0 bottom-[var(--bottom-nav-height)] z-[200] border-t border-border/50 bg-background/90 shadow-player backdrop-blur-2xl"
     >
