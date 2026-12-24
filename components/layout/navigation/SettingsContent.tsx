@@ -119,12 +119,12 @@ export function SettingsContent({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-5">
       <div
         ref={tabListRef}
         role="tablist"
         aria-label={t("common.settings")}
-        className="relative grid w-full grid-cols-3 surface-card border-border/50 bg-muted/50 p-1.5 backdrop-blur-sm"
+        className="relative grid w-full shrink-0 grid-cols-3 surface-card border-border/50 bg-muted/50 p-1.5 backdrop-blur-sm"
       >
         <div
           className="pointer-events-none absolute top-1.5 bottom-1.5 bg-primary rounded-xl shadow-lg shadow-primary/25 transition-all duration-300 ease-out"
@@ -162,12 +162,16 @@ export function SettingsContent({
         })}
       </div>
 
-      {activeTab === "profile" ? (
-        <section
-          id="settings-panel-profile"
-          role="tabpanel"
-          aria-labelledby="settings-tab-profile"
-        >
+      <div
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1"
+        data-settings-tab-scroll=""
+      >
+        {activeTab === "profile" ? (
+          <section
+            id="settings-panel-profile"
+            role="tabpanel"
+            aria-labelledby="settings-tab-profile"
+          >
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <label className="block">
               <span className="mb-1.5 block text-sm font-medium text-foreground">
@@ -213,15 +217,15 @@ export function SettingsContent({
             </div>
           </form>
         </section>
-      ) : null}
+        ) : null}
 
-      {activeTab === "preferences" ? (
-        <div
-          id="settings-panel-preferences"
-          role="tabpanel"
-          aria-labelledby="settings-tab-preferences"
-          className="space-y-6"
-        >
+        {activeTab === "preferences" ? (
+          <div
+            id="settings-panel-preferences"
+            role="tabpanel"
+            aria-labelledby="settings-tab-preferences"
+            className="space-y-6"
+          >
           <section>
             <h3 className="mb-3 text-sm font-semibold text-foreground">
               {t("common.appearance")}
@@ -357,17 +361,18 @@ export function SettingsContent({
             </div>
           </section>
         </div>
-      ) : null}
+        ) : null}
 
-      {activeTab === "downloads" ? (
-        <section
-          id="settings-panel-downloads"
-          role="tabpanel"
-          aria-labelledby="settings-tab-downloads"
-        >
-          <OfflineSettingsPanel />
-        </section>
-      ) : null}
+        {activeTab === "downloads" ? (
+          <section
+            id="settings-panel-downloads"
+            role="tabpanel"
+            aria-labelledby="settings-tab-downloads"
+          >
+            <OfflineSettingsPanel />
+          </section>
+        ) : null}
+      </div>
     </div>
   );
 }

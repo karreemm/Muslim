@@ -16,6 +16,8 @@ type BottomSheetProps = {
   children: React.ReactNode;
   closeLabel: string;
   panelClassName?: string;
+  /** When false, the panel keeps a fixed frame and children own scrolling. */
+  panelScroll?: boolean;
   /** Optional back action for nested sheet views. */
   onBack?: () => void;
   backLabel?: string;
@@ -34,6 +36,7 @@ export function BottomSheet({
   children,
   closeLabel,
   panelClassName,
+  panelScroll = true,
   onBack,
   backLabel,
 }: BottomSheetProps) {
@@ -157,7 +160,10 @@ export function BottomSheet({
             transition: isDragging ? "none" : "transform 200ms ease-out",
           }}
           className={cn(
-            "relative w-full overflow-y-auto overscroll-contain border border-border bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-foreground shadow-2xl sm:max-h-[92dvh] sm:max-w-lg sm:rounded-2xl sm:pb-6",
+            "relative w-full border border-border bg-card p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-foreground shadow-2xl sm:max-h-[92dvh] sm:max-w-lg sm:rounded-2xl sm:pb-6",
+            panelScroll
+              ? "overflow-y-auto overscroll-contain"
+              : "flex flex-col overflow-hidden",
             isExpanded ? "rounded-none" : "max-h-[92dvh] rounded-t-3xl",
             panelClassName,
           )}
@@ -168,12 +174,12 @@ export function BottomSheet({
             onPointerMove={moveSheetDrag}
             onPointerUp={endSheetDrag}
             onPointerCancel={endSheetDrag}
-            className="mx-auto -mt-2 mb-2 flex h-7 w-full cursor-grab touch-none items-center justify-center active:cursor-grabbing sm:hidden"
+            className="mx-auto -mt-2 mb-2 flex h-7 w-full shrink-0 cursor-grab touch-none items-center justify-center active:cursor-grabbing sm:hidden"
           >
             <span className="h-1.5 w-10 rounded-full bg-border" />
           </div>
 
-          <div className="flex min-w-0 items-start gap-2">
+          <div className="flex min-w-0 shrink-0 items-start gap-2">
             <div className="min-w-0">
               <DialogTitle className="text-lg font-semibold text-foreground">
                 {title}
@@ -208,7 +214,15 @@ export function BottomSheet({
             </button>
           </div>
 
-          <div className="mt-5">{children}</div>
+          <div
+            className={
+              panelScroll
+                ? "mt-5"
+                : "mt-5 flex min-h-0 flex-1 flex-col overflow-hidden"
+            }
+          >
+            {children}
+          </div>
         </DialogPanel>
       </div>
     </Dialog>

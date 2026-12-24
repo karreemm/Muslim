@@ -24,6 +24,7 @@ export function SettingsDialog({
       onClose={onClose}
       title={t("common.settings")}
       closeLabel={t("common.close")}
+      panelScroll={false}
     >
       <SettingsContent
         open={open}
