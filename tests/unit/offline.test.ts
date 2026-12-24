@@ -24,6 +24,6 @@ describe("offline quran manifest", () => {
     expect(formatOfflineBytes(null, "en")).toBe("");
     expect(formatOfflineBytes(1024 * 1024 * 5, "en")).toBe("5 MB");
     expect(formatOfflineBytes(1024 * 1024 * 1024, "en")).toBe("1 GB");
-    expect(formatOfflineBytes(1024 * 1024 * 5, "ar")).toContain("٥");
+    expect(formatOfflineBytes(1024 * 1024 * 5, "ar")).toBe("5 MB");
   });
 });

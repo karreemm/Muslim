@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import {
+  AUDIO_OFFLINE_CACHE,
   QURAN_OFFLINE_CACHE,
   RECITATION_OFFLINE_CACHE,
   SEARCH_INDEX_CACHE,
@@ -24,6 +25,7 @@ const ASSET_CACHE = CACHE_VERSION + "-assets";
 const DATA_CACHE = CACHE_VERSION + "-data";
 const ROUTE_CACHE = CACHE_VERSION + "-routes";
 const QURAN_CACHE = ${JSON.stringify(QURAN_OFFLINE_CACHE)};
+const AUDIO_CACHE = ${JSON.stringify(AUDIO_OFFLINE_CACHE)};
 const RECITATION_CACHE = ${JSON.stringify(RECITATION_OFFLINE_CACHE)};
 const RECITATION_ORT_BASE = ${JSON.stringify(RECITATION_ORT_BASE)};
 const RECITATION_ORT_URL_BASE = new URL(RECITATION_ORT_BASE, self.location.origin).href;
@@ -43,6 +45,7 @@ const KEPT_CACHES = [
   DATA_CACHE,
   ROUTE_CACHE,
   QURAN_CACHE,
+  AUDIO_CACHE,
   RECITATION_CACHE,
   SEARCH_CACHE
 ];
@@ -167,6 +170,80 @@ async function cacheFirst(request, cacheName) {
   return response;
 }
 
+function isOfflineAudioUrl(url) {
+  const host = url.hostname.toLowerCase();
+  return (
+    host === "everyayah.com" ||
+    host === "www.everyayah.com" ||
+    host === "cdn.islamic.network" ||
+    host === "download.quranicaudio.com" ||
+    host === "mp3quran.net" ||
+    host.endsWith(".mp3quran.net")
+  );
+}
+
+async function audioCacheFirst(request) {
+  const cache = await caches.open(AUDIO_CACHE);
+  const cached = await cache.match(request);
+  if (!cached) return fetch(request);
+
+  const rangeHeader = request.headers.get("range");
+  if (!rangeHeader) return cached;
+
+  const rangeValue = rangeHeader.trim().replace(/^bytes=/i, "");
+  const parts = rangeValue.split("-");
+  if (parts.length !== 2) return cached;
+  const startRaw = parts[0].trim();
+  const endRaw = parts[1].trim();
+  if (!startRaw && !endRaw) return cached;
+  if (startRaw === "0" && !endRaw) return cached;
+
+  const total = Number(cached.headers.get("content-length")) || 0;
+  if (!total) return cached;
+
+  const start =
+    startRaw === ""
+      ? Math.max(0, total - Number(endRaw))
+      : Number(startRaw);
+  const end =
+    endRaw === "" ? total - 1 : Math.min(Number(endRaw), total - 1);
+  if (
+    !Number.isFinite(start) ||
+    !Number.isFinite(end) ||
+    start < 0 ||
+    start > end
+  ) {
+    return new Response(null, {
+      status: 416,
+      headers: {
+        "Content-Range": "bytes */" + total,
+        "Access-Control-Allow-Origin": "*"
+      }
+    });
+  }
+
+  try {
+    const blob = await cached.clone().blob();
+    const actualEnd = Math.min(end, blob.size - 1);
+    const actualStart = Math.min(start, blob.size - 1);
+    const slice = blob.slice(actualStart, actualEnd + 1);
+    return new Response(slice, {
+      status: 206,
+      statusText: "Partial Content",
+      headers: {
+        "Content-Type": cached.headers.get("content-type") || "audio/mpeg",
+        "Content-Length": String(slice.size),
+        "Content-Range":
+          "bytes " + actualStart + "-" + actualEnd + "/" + blob.size,
+        "Accept-Ranges": "bytes",
+        "Access-Control-Allow-Origin": "*"
+      }
+    });
+  } catch (error) {
+    return cached;
+  }
+}
+
 async function quranAssetFirst(request) {
   const quranCache = await caches.open(QURAN_CACHE);
   const offlineMatch = await quranCache.match(request);
@@ -226,6 +303,14 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
+  // Downloaded audio lives in its own Cache Storage cache and is served
+  // cache-first for both read-mode per-ayah MP3s and full-surah listens. A
+  // missing cached entry falls through to the normal network fetch.
+  if (isOfflineAudioUrl(url)) {
+    event.respondWith(audioCacheFirst(request));
+    return;
+  }
+
   // Recitation runtime assets (ORT wasm/js), including a configured external
   // asset base, are cached once and then served offline.
   if (url.href.startsWith(RECITATION_ORT_URL_BASE)) {
@@ -280,7 +365,14 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.pathname.startsWith("/data/")) {
-    event.respondWith(staleWhileRevalidate(request, DATA_CACHE));
+    event.respondWith(
+      (async () => {
+        const audioCache = await caches.open(AUDIO_CACHE);
+        const audioCached = await audioCache.match(request);
+        if (audioCached) return audioCached;
+        return staleWhileRevalidate(request, DATA_CACHE);
+      })()
+    );
   }
 });
 `;

@@ -12,8 +12,10 @@ export const QURAN_ESTIMATE_MB = 120;
 
 export const QURAN_OFFLINE_CACHE = `muslim-quran-offline-l${QURAN_LAYOUT_VERSION}-f${QURAN_FONT_VERSION}`;
 export const RECITATION_OFFLINE_CACHE = "muslim-recitation-offline-v1";
+export const AUDIO_OFFLINE_CACHE = "muslim-audio-offline-v1";
 export const SEARCH_INDEX_CACHE = "muslim-search-index-v1";
 export const SEARCH_INDEX_URL = "/data/search-quran/quran-index.json";
+export const OFFLINE_NAV_FLAG = "muslim-offline-nav-pending";
 
 export function getQuranOfflineUrls(): string[] {
   const urls: string[] = [
@@ -36,14 +38,13 @@ export function cachedPathForUrl(url: string): string {
 
 export function formatOfflineBytes(
   bytes: number | null | undefined,
-  language: string,
+  _language: string,
 ): string {
   if (bytes === null || bytes === undefined || !Number.isFinite(bytes)) {
     return "";
   }
-  const locale = language === "ar" ? "ar-EG" : "en-US";
   const format = (value: number) =>
-    new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value);
+    new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value);
   const gb = 1024 ** 3;
   const mb = 1024 ** 2;
   if (bytes >= gb) return `${format(bytes / gb)} GB`;

@@ -30,6 +30,7 @@ import { ThemeColorSync } from "@/components/general/ThemeColorSync";
 import { UserProfileProvider } from "@/context/general/UserProfileContext";
 import ProfileNamePrompt from "@/components/profile/ProfileNamePrompt";
 import { OfflineProvider } from "@/context/features/OfflineContext";
+import { OfflineAudioProvider } from "@/context/features/OfflineAudioContext";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -79,6 +80,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
         <WebsiteJsonLd locale={language} />
         <LanguageContextProvider initialLocale={language}>
           <OfflineProvider>
+          <OfflineAudioProvider>
           <UserProfileProvider>
           <ThemeLoadingOverlay />
           <ThemeContextProvider>
@@ -114,6 +116,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             </PaletteContextProvider>
           </ThemeContextProvider>
           </UserProfileProvider>
+          </OfflineAudioProvider>
           </OfflineProvider>
         </LanguageContextProvider>
         <ServiceWorkerRegister />
