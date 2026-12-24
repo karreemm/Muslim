@@ -81,9 +81,10 @@ export function useAudioPlayer(
   const seekingRef = useRef<boolean>(false);
   const startingPlaybackRef = useRef<boolean>(false);
   const sliderValueRef = useRef<number>(0);
-  // Tracks the user's play intent even while the element is still loading and
-  // `isPlaying` has not committed yet.
-  const playIntentRef = useRef<boolean>(false);
+  // `Listen to Surah` and other player entry points request playback on mount;
+  // keep that initial intent so the first `canplay` starts the audio. A manual
+  // pause before load still clears the intent and suppresses autoplay.
+  const playIntentRef = useRef<boolean>(true);
 
   const currentRepeatCountRef = useRef<number>(0);
   const repeatConfigRef = useRef<RepeatConfig | null>(repeatConfig);
@@ -511,7 +512,17 @@ export function useAudioPlayer(
         }
 
         const timeLeft = activePlayer.duration - activePlayer.currentTime;
-        if (timeLeft <= 0.3 && !transitionTriggeredRef.current && !seekingRef.current) {
+        // Only transition early when another ayah follows. On the last ayah,
+        // wait for the real ended event so playback never stops short.
+        if (
+          Number.isFinite(activePlayer.duration) &&
+          activePlayer.duration > 0 &&
+          surah &&
+          currentAyahIndex < surah.ayahs.length - 1 &&
+          timeLeft <= 0.3 &&
+          !transitionTriggeredRef.current &&
+          !seekingRef.current
+        ) {
           handleAyahComplete();
         }
       };
@@ -673,6 +684,22 @@ export function useAudioPlayer(
   const play = () => {
     const activePlayer = isUsingPrimary ? audioPlayer.current : nextAudioPlayer.current;
     if (activePlayer) {
+      const atEnd =
+        activePlayer.ended ||
+        (Number.isFinite(activePlayer.duration) &&
+          activePlayer.duration > 0 &&
+          activePlayer.currentTime >= activePlayer.duration - 0.05);
+      if (atEnd) {
+        try {
+          activePlayer.currentTime = 0;
+        } catch {}
+        setCurrentTime(cumulativeDurations[currentAyahIndex] || 0);
+        setCurrentAyahElapsedTime(0);
+        transitionTriggeredRef.current = false;
+        isTransitioningRef.current = false;
+        seekingRef.current = false;
+        setShouldAutoPlay(true);
+      }
       transitionTriggeredRef.current = false;
       playIntentRef.current = true;
       setUserInteracted(true);

@@ -23,6 +23,8 @@ interface AudioPlayerMobileSheetProps {
   language: string;
   isListenPage: boolean;
   reciterId: string;
+  availableReciterIds?: readonly string[];
+  offlineAudioAction?: React.ReactNode;
   showMobileSheet: boolean;
   setShowMobileSheet: (value: boolean) => void;
   showReciterSheet: boolean;
@@ -55,6 +57,8 @@ export default function AudioPlayerMobileSheet({
   language,
   isListenPage,
   reciterId,
+  availableReciterIds,
+  offlineAudioAction,
   showMobileSheet,
   setShowMobileSheet,
   showReciterSheet,
@@ -166,6 +170,7 @@ export default function AudioPlayerMobileSheet({
           <ReciterPickerList
             language={language}
             reciterId={reciterId}
+            availableIds={availableReciterIds}
             variant="sheet"
             maxHeightClass="max-h-[55dvh]"
             onSelect={(id) => {
@@ -230,6 +235,8 @@ export default function AudioPlayerMobileSheet({
                   {t("listenQuran.player.download")}
                 </span>
               </button>
+
+              {offlineAudioAction}
 
               <button
                 type="button"

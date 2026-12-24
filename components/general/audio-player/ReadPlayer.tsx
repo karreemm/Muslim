@@ -6,6 +6,8 @@ import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalo
 import { useStarredEditions } from "@/hooks/listenQuran/useStarredEditions";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useListenAudio } from "@/context/features/ListenAudioContext";
+import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
 import { trackEvent } from "@/lib/analytics/client";
 import { useRadioPlayer } from "@/hooks/radio";
@@ -28,6 +30,7 @@ import PlayerIconButton from "@/components/general/PlayerIconButton";
 import AudioPlayerProgressBar from "@/components/general/audio-player/AudioPlayerProgressBar";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import AudioPlayerMobileSheet from "@/components/general/audio-player/AudioPlayerMobileSheet";
+import OfflineAudioButton from "@/components/general/audio-player/OfflineAudioButton";
 import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
 import { useMediaQuery } from "@/hooks/general/useMediaQuery";
 import {
@@ -371,6 +374,11 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
   setSkipMode,
 }) => {
   const { t } = useTranslation();
+  const { isOnline } = useOffline();
+  const offlineAudio = useOfflineAudio();
+  const availableReciterIds = isOnline
+    ? undefined
+    : offlineAudio.getReadReciterIds(surahNumber);
   const router = useRouter();
   const displayNumber = (value: number) =>
     language === "ar" ? toArabicNumber(value) : String(value);
@@ -900,6 +908,12 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
               )}
             </div>
 
+            <OfflineAudioButton
+              mode="ayah"
+              sourceId={reciterId}
+              surahNumber={surahNumber}
+            />
+
             <PlayerIconButton
               onClick={handleDownload}
               disabled={downloadStatus === "downloading" || downloadStatus === "success"}
@@ -924,6 +938,7 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
               language={language}
               reciterId={reciterId}
               isListenPage={isListenPage}
+              availableReciterIds={availableReciterIds}
               showReciterDropdown={showReciterDropdown}
               setShowReciterDropdown={setShowReciterDropdown}
               onReciterChange={setReciterId}
@@ -1032,6 +1047,15 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
         language={language}
         isListenPage={isListenPage}
         reciterId={reciterId}
+        availableReciterIds={availableReciterIds}
+        offlineAudioAction={
+          <OfflineAudioButton
+            mode="ayah"
+            sourceId={reciterId}
+            surahNumber={surahNumber}
+            variant="tile"
+          />
+        }
         showMobileSheet={showMobileSheet}
         setShowMobileSheet={setShowMobileSheet}
         showReciterSheet={showReciterSheet}

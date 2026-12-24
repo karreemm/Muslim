@@ -15,6 +15,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 interface ReciterPickerListProps {
   language: string;
   reciterId: string;
+  availableIds?: readonly string[];
   onSelect: (reciterId: string) => void;
   variant?: "popover" | "sheet";
   maxHeightClass?: string;
@@ -24,6 +25,7 @@ interface ReciterPickerListProps {
 export default function ReciterPickerList({
   language,
   reciterId,
+  availableIds,
   onSelect,
   variant = "popover",
   maxHeightClass = "max-h-64",
@@ -36,9 +38,13 @@ export default function ReciterPickerList({
   const [canScroll, setCanScroll] = useState(false);
 
   const filtered = useMemo(() => {
+    const available = availableIds ? new Set(availableIds) : null;
+    const base = available
+      ? reciters.filter((reciter) => available.has(reciter.id))
+      : reciters;
     const matches = !query.trim()
-      ? reciters
-      : reciters.filter((reciter) => {
+      ? base
+      : base.filter((reciter) => {
           const canonical = getReciterByEveryAyahId(reciter.id);
           return matchesSearchTokens(
             `${getReciterSearchText(canonical)} ${reciter.NameEn} ${reciter.NameAr}`,
@@ -52,7 +58,7 @@ export default function ReciterPickerList({
         language,
       ),
     );
-  }, [query, isArabic, language]);
+  }, [availableIds, query, isArabic, language]);
 
   useEffect(() => {
     const element = listRef.current;

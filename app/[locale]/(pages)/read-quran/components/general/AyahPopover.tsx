@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 
 import { useLanguage } from "../../../../../../context/general/LanguageContext";
 import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useAyahAudio } from "@/hooks/readQuran/useAyahAudio";
 import { useAyahPopover } from "@/hooks/readQuran/useAyahPopover";
@@ -70,6 +71,7 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
     const { language } = useLanguage();
     const { t } = useTranslation();
     const { isOnline } = useOffline();
+    const { hasReadSurahAudio } = useOfflineAudio();
     const { savedAyahs } = useSavedAyahs();
 
     const isAlreadySaved = savedAyahs.some(
@@ -123,6 +125,8 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
     };
 
     if (!isOpen) return null;
+
+    const listenUnavailable = !isOnline && !hasReadSurahAudio(surahNumber);
 
     return createPortal(
       <div
@@ -212,8 +216,8 @@ export const AyahPopover: React.FC<AyahPopoverProps> = memo(
 
             <button
               onClick={handleListenClick}
-              disabled={isLoadingAudio || !isOnline}
-              title={!isOnline ? t("offline.needsInternet") : undefined}
+              disabled={isLoadingAudio || listenUnavailable}
+              title={listenUnavailable ? t("offline.needsInternet") : undefined}
               className="w-full px-1.5 py-2 flex items-center gap-1.5 rounded-lg transition-all duration-200
               hover:bg-secondary text-foreground hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >

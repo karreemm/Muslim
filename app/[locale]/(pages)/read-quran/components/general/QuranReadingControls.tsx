@@ -6,6 +6,7 @@ import Link from "@/components/i18n/LocalizedLink";
 import { useMainNavbarOffset } from "@/hooks/general/useMainNavbarOffset";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useListeningFocusLock } from "@/hooks/readQuran";
 import { hidePopover, showPopover } from "@/utils/helpers";
@@ -76,6 +77,7 @@ export default function QuranReadingControls({
 }: QuranReadingControlsProps) {
   const { t } = useTranslation();
   const { isOnline } = useOffline();
+  const { hasReadSurahAudio } = useOfflineAudio();
   const { toggleListeningFocusLocked } = useQuranAudio();
   const { isListeningActive, isListeningFocusLocked } = useListeningFocusLock(
     pageNumbers ?? [],
@@ -131,6 +133,11 @@ export default function QuranReadingControls({
     playVariant === "accent"
       ? "bg-accent text-accent-foreground shadow-accent/25 hover:shadow-accent/30"
       : "bg-primary text-primary-foreground shadow-primary/25 hover:shadow-primary/30";
+  const offlinePlayAvailable =
+    mode === "surah" &&
+    surahNumber !== undefined &&
+    hasReadSurahAudio(surahNumber);
+  const playUnavailable = !isOnline && !offlinePlayAvailable;
 
   return (
     <>
@@ -182,9 +189,9 @@ export default function QuranReadingControls({
               {onPlay ? (
                 <button
                   onClick={onPlay}
-                  disabled={playDisabled || !isOnline}
+                  disabled={playDisabled || playUnavailable}
                   aria-label={playLabel}
-                  title={!isOnline ? t("offline.needsInternet") : undefined}
+                  title={playUnavailable ? t("offline.needsInternet") : undefined}
                   className={`group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 ${playButtonClass}`}
                 >
                   <AppIcon icon={IconPlayerPlay} className="text-base sm:text-lg" />

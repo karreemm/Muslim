@@ -6,6 +6,7 @@ import React, {
   useState,
   useCallback,
   useEffect,
+  useRef,
 } from "react";
 import {
   RepeatConfig,
@@ -20,6 +21,8 @@ import {
   writeString,
 } from "@/lib/storage";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { trackEvent } from "@/lib/analytics/client";
 
 interface QuranAudioContextType {
@@ -79,6 +82,71 @@ interface QuranAudioContextType {
 
 const QuranAudioContext = createContext<QuranAudioContextType | null>(null);
 
+const READ_SESSION_KEY = "muslim-read-player-session-v1";
+const READ_SESSION_MAX_AGE_MS = 1000 * 60 * 60 * 24;
+
+interface ReadSessionSnapshot {
+  surahNumber: number;
+  reciterId: string;
+  activeAyahIndex: number;
+  surahQueue: number[];
+  wasPlaying: boolean;
+  savedAt: number;
+}
+
+function readReadSession(): ReadSessionSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(READ_SESSION_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return null;
+    const saved = parsed as Partial<ReadSessionSnapshot>;
+    if (
+      typeof saved.surahNumber !== "number" ||
+      typeof saved.reciterId !== "string" ||
+      typeof saved.activeAyahIndex !== "number" ||
+      typeof saved.savedAt !== "number" ||
+      Date.now() - saved.savedAt > READ_SESSION_MAX_AGE_MS ||
+      !saved.wasPlaying
+    ) {
+      return null;
+    }
+    return {
+      surahNumber: saved.surahNumber,
+      reciterId: saved.reciterId,
+      activeAyahIndex: Math.max(0, Math.floor(saved.activeAyahIndex)),
+      surahQueue: Array.isArray(saved.surahQueue)
+        ? saved.surahQueue.filter(
+            (item): item is number => typeof item === "number",
+          )
+        : [],
+      wasPlaying: Boolean(saved.wasPlaying),
+      savedAt: saved.savedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeReadSession(snapshot: ReadSessionSnapshot): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(READ_SESSION_KEY, JSON.stringify(snapshot));
+  } catch {
+    // Ignore unavailable session storage.
+  }
+}
+
+function clearReadSession(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(READ_SESSION_KEY);
+  } catch {
+    // Ignore unavailable session storage.
+  }
+}
+
 export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
@@ -111,6 +179,8 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
   const [playbackRate, setPlaybackRateState] = useState<PlaybackSpeed>(1);
   const setPlaybackRate = (rate: number) => setPlaybackRateState(rate as PlaybackSpeed);
   const { claim } = useAudioSession();
+  const { isOnline } = useOffline();
+  const { resolveReadReciter, hasReadSurahAudio } = useOfflineAudio();
 
   useEffect(() => {
     const saved = readNumber(STORAGE_KEYS.audioPlaybackRate, 1);
@@ -200,16 +270,106 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, []);
 
+  const readSessionRef = useRef<ReadSessionSnapshot | null>(null);
+  const lastReadSessionSaveRef = useRef(0);
+  const wasPlayerVisibleRef = useRef(false);
+
+  useEffect(() => {
+    if (!isPlayerVisible || surahNumber === null) {
+      if (wasPlayerVisibleRef.current) {
+        readSessionRef.current = null;
+        clearReadSession();
+      }
+      wasPlayerVisibleRef.current = false;
+      return;
+    }
+    wasPlayerVisibleRef.current = true;
+    readSessionRef.current = {
+      surahNumber,
+      reciterId,
+      activeAyahIndex,
+      surahQueue,
+      wasPlaying: isPlaying,
+      savedAt: Date.now(),
+    };
+    const now = Date.now();
+    if (now - lastReadSessionSaveRef.current > 800) {
+      lastReadSessionSaveRef.current = now;
+      writeReadSession(readSessionRef.current);
+    }
+  }, [
+    activeAyahIndex,
+    isPlayerVisible,
+    isPlaying,
+    reciterId,
+    surahNumber,
+    surahQueue,
+  ]);
+
+  useEffect(() => {
+    const handleLeave = () => {
+      if (readSessionRef.current) {
+        writeReadSession({
+          ...readSessionRef.current,
+          savedAt: Date.now(),
+        });
+      }
+    };
+    const handleVisibility = () => {
+      if (document.visibilityState === "hidden") handleLeave();
+    };
+    window.addEventListener("pagehide", handleLeave);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.removeEventListener("pagehide", handleLeave);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
+  // Restore the active read player after offline/full-document route changes.
+  useEffect(() => {
+    const saved = readReadSession();
+    if (!saved) {
+      clearReadSession();
+      return;
+    }
+    setSurahNumber(saved.surahNumber);
+    setReciterId(saved.reciterId);
+    setSurahQueue(saved.surahQueue);
+    setActiveAyahIndex(saved.activeAyahIndex);
+    setRequestedAyahIndex(saved.activeAyahIndex);
+    setStopAfterAyahIndex(null);
+    setIsRepeatModeActive(false);
+    setRepeatConfig(null);
+    setHifzRequest(null);
+    setIsPlayerVisible(true);
+    setIsListeningFocusLocked(true);
+    setIsPlaying(true);
+    setPlayAyahTrigger((t) => t + 1);
+    triggerScrollToAyah(saved.activeAyahIndex);
+  }, [triggerScrollToAyah]);
+
   const playSurah = useCallback(
     (sNumber: number, rId?: string, queue: number[] = []) => {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        return;
+      let reciterToUse = rId ?? reciterId;
+      if (!isOnline) {
+        const resolved = resolveReadReciter(sNumber, reciterToUse);
+        if (!resolved) return;
+        if (
+          queue.length > 0 &&
+          !queue.every((surah) => hasReadSurahAudio(surah, resolved))
+        ) {
+          return;
+        }
+        reciterToUse = resolved;
       }
       setSurahNumber(sNumber);
       setSurahQueue(queue);
       if (rId) {
-        setReciterId(rId);
-        writeString(STORAGE_KEYS.preferredReciter, rId);
+        setReciterId(reciterToUse);
+        writeString(STORAGE_KEYS.preferredReciter, reciterToUse);
+      } else if (!isOnline && reciterToUse !== reciterId) {
+        setReciterId(reciterToUse);
       }
       setActiveAyahIndex(0);
       setRequestedAyahIndex(null);
@@ -225,7 +385,14 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       trackEvent("quran_audio_play", { mode: "surah", surah: sNumber });
       claim("read");
     },
-    [claim, triggerScrollToAyah],
+    [
+      claim,
+      hasReadSurahAudio,
+      isOnline,
+      reciterId,
+      resolveReadReciter,
+      triggerScrollToAyah,
+    ],
   );
 
   const playSurahAyah = useCallback(
@@ -236,14 +403,19 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       queue: number[] = [],
       stopAfterAyah = false,
     ) => {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        return;
+      let reciterToUse = rId ?? reciterId;
+      if (!isOnline) {
+        const resolved = resolveReadReciter(sNumber, reciterToUse);
+        if (!resolved) return;
+        reciterToUse = resolved;
       }
       setSurahNumber(sNumber);
       setSurahQueue(queue);
       if (rId) {
-        setReciterId(rId);
-        writeString(STORAGE_KEYS.preferredReciter, rId);
+        setReciterId(reciterToUse);
+        writeString(STORAGE_KEYS.preferredReciter, reciterToUse);
+      } else if (!isOnline && reciterToUse !== reciterId) {
+        setReciterId(reciterToUse);
       }
       setActiveAyahIndex(ayahIndex);
       setRequestedAyahIndex(ayahIndex);
@@ -259,7 +431,13 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       trackEvent("quran_audio_play", { mode: "ayah", surah: sNumber });
       claim("read");
     },
-    [claim, triggerScrollToAyah],
+    [
+      claim,
+      isOnline,
+      reciterId,
+      resolveReadReciter,
+      triggerScrollToAyah,
+    ],
   );
 
   return (

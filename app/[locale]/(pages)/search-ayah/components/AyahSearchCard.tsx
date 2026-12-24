@@ -14,6 +14,7 @@ import { useTheme } from "@/context/general/ThemeContext";
 import { highlightText } from "./highlightText";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import { useNavigateToAyahImage } from "@/hooks/generateAyahImage";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
@@ -37,6 +38,8 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
     const { language } = useLanguage();
     const { t } = useTranslation();
     const { isOnline } = useOffline();
+    const { hasReadSurahAudio, getReadReciterIds, resolveReadReciter } =
+      useOfflineAudio();
     const router = useRouter();
     const { theme } = useTheme();
     const navigateToAyahImage = useNavigateToAyahImage();
@@ -63,14 +66,32 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
       surahNumber === ayah.surah.number &&
       activeAyahIndex === ayah.numberInSurah - 1;
 
+    const listenUnavailable =
+      !isOnline && !hasReadSurahAudio(ayah.surah.number);
+    const offlineAvailableReciters = isOnline
+      ? undefined
+      : getReadReciterIds(ayah.surah.number);
+
     const handleListenClick = useCallback(() => {
-      setReciterId(selectedReciter);
-      writeString(STORAGE_KEYS.preferredReciter, selectedReciter);
-      playSurahAyah(ayah.surah.number, ayah.numberInSurah - 1, selectedReciter, [], true);
+      const effectiveReciter = isOnline
+        ? selectedReciter
+        : resolveReadReciter(ayah.surah.number, selectedReciter);
+      if (!effectiveReciter) return;
+      setReciterId(effectiveReciter);
+      writeString(STORAGE_KEYS.preferredReciter, effectiveReciter);
+      playSurahAyah(
+        ayah.surah.number,
+        ayah.numberInSurah - 1,
+        effectiveReciter,
+        [],
+        true,
+      );
     }, [
       ayah.numberInSurah,
       ayah.surah.number,
+      isOnline,
       playSurahAyah,
+      resolveReadReciter,
       selectedReciter,
       setReciterId,
     ]);
@@ -118,7 +139,13 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
       return () => document.removeEventListener("mousedown", handler);
     }, []);
 
-    const selectedReciterData = reciters.find((r) => r.id === selectedReciter);
+    const resolvedSelectedReciter = isOnline
+      ? selectedReciter
+      : (resolveReadReciter(ayah.surah.number, selectedReciter) ??
+        selectedReciter);
+    const selectedReciterData = reciters.find(
+      (r) => r.id === resolvedSelectedReciter,
+    );
     const reciterName = selectedReciterData
       ? isArabic
         ? selectedReciterData.NameAr
@@ -182,8 +209,8 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
 
               <button
                 onClick={handleListenClick}
-                disabled={!isOnline}
-                title={!isOnline ? t("offline.needsInternet") : undefined}
+                disabled={listenUnavailable}
+                title={listenUnavailable ? t("offline.needsInternet") : undefined}
                 aria-label={t("searchAyah.listen")}
                 className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 sm:px-4 ${
                   isCurrentAyahPlaying
@@ -247,7 +274,8 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
               <div className={`relative ${isArabic ? "lg:mr-auto" : "lg:ml-auto"}`}>
                 <AudioPlayerReciterDropdown
                   language={language}
-                  reciterId={selectedReciter}
+                  reciterId={resolvedSelectedReciter}
+                  availableReciterIds={offlineAvailableReciters}
                   showReciterDropdown={showReciterMenu}
                   setShowReciterDropdown={setShowReciterMenu}
                   onReciterChange={handleReciterChange}

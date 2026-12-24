@@ -13,6 +13,7 @@ interface AudioPlayerReciterDropdownProps {
   language: string;
   reciterId: string;
   isListenPage?: boolean;
+  availableReciterIds?: readonly string[];
   showReciterDropdown: boolean;
   setShowReciterDropdown: (value: boolean) => void;
   onReciterChange: (value: string) => void;
@@ -27,6 +28,7 @@ export default function AudioPlayerReciterDropdown({
   language,
   reciterId,
   isListenPage = false,
+  availableReciterIds,
   showReciterDropdown,
   setShowReciterDropdown,
   onReciterChange,
@@ -89,6 +91,7 @@ export default function AudioPlayerReciterDropdown({
           <ReciterPickerList
             language={language}
             reciterId={reciterId}
+            availableIds={availableReciterIds}
             autoFocus
             onSelect={(id) => {
               onReciterChange(id);
@@ -108,6 +111,7 @@ export default function AudioPlayerReciterDropdown({
         <ReciterPickerList
           language={language}
           reciterId={reciterId}
+          availableIds={availableReciterIds}
           variant="sheet"
           autoFocus
           onSelect={(id) => {

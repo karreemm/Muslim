@@ -6,6 +6,8 @@ import { useMp3QuranCatalog } from "@/lib/services/listenQuran/useMp3QuranCatalo
 import { useStarredEditions } from "@/hooks/listenQuran/useStarredEditions";
 import { useQuranAudio } from "@/context/features/QuranAudioContext";
 import { useListenAudio } from "@/context/features/ListenAudioContext";
+import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
 import { trackEvent } from "@/lib/analytics/client";
 import { useRadioPlayer } from "@/hooks/radio";
@@ -17,7 +19,12 @@ import { localizePath } from "@/lib/i18n";
 import {
   editionReciterName,
   editionSearchText,
+  type Mp3QuranEdition,
 } from "@/lib/services/listenQuran/mp3quran";
+import {
+  listenTrackFromEntry,
+  type OfflineAudioEntry,
+} from "@/lib/offline/audio";
 import { matchesSearchTokens } from "@/utils/helpers";
 import { compareReciterNames } from "@/lib/reciters/registry";
 
@@ -33,6 +40,7 @@ import PlayerIconButton from "@/components/general/PlayerIconButton";
 import AudioPlayerProgressBar from "@/components/general/audio-player/AudioPlayerProgressBar";
 import AudioPlayerReciterDropdown from "@/components/general/audio-player/AudioPlayerReciterDropdown";
 import AudioPlayerMobileSheet from "@/components/general/audio-player/AudioPlayerMobileSheet";
+import OfflineAudioButton from "@/components/general/audio-player/OfflineAudioButton";
 import RepeatModePanel from "@/components/general/audio-player/RepeatModePanel";
 import { useMediaQuery } from "@/hooks/general/useMediaQuery";
 import {
@@ -101,6 +109,8 @@ function ListenModePlayer() {
     stop,
     playTrack,
   } = useListenAudio();
+  const { isOnline } = useOffline();
+  const offlineAudio = useOfflineAudio();
   const { catalog } = useMp3QuranCatalog();
   const { starredIds, toggleStar } = useStarredEditions();
   const [showReciterMenu, setShowReciterMenu] = useState(false);
@@ -148,11 +158,46 @@ function ListenModePlayer() {
     setPlaybackRate(speeds[(index + 1) % speeds.length]);
   };
 
-  const reciterEditions = (() => {
+  type ReciterChoice =
+    | { kind: "catalog"; edition: Mp3QuranEdition }
+    | { kind: "offline"; entry: OfflineAudioEntry };
+
+  const reciterChoices = (() => {
+    if (!isOnline) {
+      const entries = offlineAudio
+        .getListenEntries(track.surah)
+        .filter((entry) =>
+          matchesSearchTokens(
+            [
+              entry.reciterNameAr,
+              entry.reciterNameEn,
+              entry.rewayaAr ?? "",
+              entry.rewayaEn ?? "",
+              entry.styleAr ?? "",
+              entry.styleEn ?? "",
+            ].join(" "),
+            reciterQuery,
+          ),
+        )
+        .sort((a, b) => {
+          const aName = isArabic ? a.reciterNameAr : a.reciterNameEn;
+          const bName = isArabic ? b.reciterNameAr : b.reciterNameEn;
+          return (
+            compareReciterNames(aName, bName, language) ||
+            a.sourceId.localeCompare(b.sourceId)
+          );
+        });
+      return entries.map<ReciterChoice>((entry) => ({
+        kind: "offline",
+        entry,
+      }));
+    }
     if (!catalog) return [];
     const starred = new Map(starredIds.map((id, index) => [id, index]));
     return catalog.editions
-      .filter((edition) => matchesSearchTokens(editionSearchText(edition), reciterQuery))
+      .filter((edition) =>
+        matchesSearchTokens(editionSearchText(edition), reciterQuery),
+      )
       .sort((a, b) => {
         const aStar = starred.get(a.id);
         const bStar = starred.get(b.id);
@@ -165,10 +210,18 @@ function ListenModePlayer() {
             language,
           ) || a.id.localeCompare(b.id)
         );
-      });
+      })
+      .map<ReciterChoice>((edition) => ({ kind: "catalog", edition }));
   })();
 
-  const selectEdition = (edition: (typeof reciterEditions)[number]) => {
+  const selectReciterChoice = (choice: ReciterChoice) => {
+    if (choice.kind === "offline") {
+      const cached = listenTrackFromEntry(choice.entry);
+      if (cached) playTrack(cached, isPlaying);
+      setShowReciterMenu(false);
+      return;
+    }
+    const edition = choice.edition;
     const meta = surahNames[track.surah - 1];
     if (!meta) return;
     playTrack(
@@ -246,31 +299,51 @@ function ListenModePlayer() {
       </div>
 
       <div className="scroll-fade-bottom max-h-72 overflow-y-auto p-1">
-        {reciterEditions.map((edition) => {
-          const starred = starredIds.includes(edition.id);
+        {reciterChoices.map((choice) => {
+          const choiceId =
+            choice.kind === "catalog"
+              ? choice.edition.id
+              : choice.entry.sourceId;
+          const choiceName =
+            choice.kind === "catalog"
+              ? editionReciterName(choice.edition, language)
+              : isArabic
+                ? choice.entry.reciterNameAr
+                : choice.entry.reciterNameEn;
+          const choiceRewaya =
+            choice.kind === "catalog"
+              ? isArabic
+                ? choice.edition.rewayaAr
+                : choice.edition.rewayaEn
+              : (isArabic ? choice.entry.rewayaAr : choice.entry.rewayaEn) ?? "";
+          const choiceStyle =
+            choice.kind === "catalog"
+              ? isArabic
+                ? choice.edition.styleAr
+                : choice.edition.styleEn
+              : (isArabic ? choice.entry.styleAr : choice.entry.styleEn) ?? "";
+          const starred = starredIds.includes(choiceId);
           return (
             <div
-              key={edition.id}
+              key={choiceId}
               className="flex items-center gap-1 rounded-lg px-2 py-1.5 hover:bg-muted"
             >
               <button
                 type="button"
-                onClick={() => selectEdition(edition)}
+                onClick={() => selectReciterChoice(choice)}
                 className="min-w-0 flex-1 text-start"
               >
                 <span className="block truncate text-sm text-foreground">
-                  {editionReciterName(edition, language)}
+                  {choiceName}
                 </span>
                 <span className="block truncate text-xs text-muted-foreground">
-                  {isArabic ? edition.rewayaAr : edition.rewayaEn}{" "}
-                  <span className="font-semibold">
-                    ({isArabic ? edition.styleAr : edition.styleEn})
-                  </span>
+                  {choiceRewaya}{" "}
+                  <span className="font-semibold">({choiceStyle})</span>
                 </span>
               </button>
               <button
                 type="button"
-                onClick={() => toggleStar(edition.id)}
+                onClick={() => toggleStar(choiceId)}
                 aria-label={
                   starred
                     ? t("listenQuran.catalog.unstar")
@@ -288,7 +361,7 @@ function ListenModePlayer() {
           );
         })}
 
-        {reciterEditions.length === 0 ? (
+        {reciterChoices.length === 0 ? (
           <p className="px-3 py-4 text-center text-sm text-muted-foreground">
             {t("listenQuran.player.noReciters")}
           </p>
@@ -374,6 +447,26 @@ function ListenModePlayer() {
           >
             {playbackRate}×
           </button>
+
+          <OfflineAudioButton
+            mode="surah"
+            sourceId={track.editionId}
+            surahNumber={track.surah}
+            track={{
+              editionId: track.editionId,
+              surah: track.surah,
+              url: track.url,
+              reciterNameAr: track.reciterNameAr,
+              reciterNameEn: track.reciterNameEn,
+              rewayaAr: track.rewayaAr,
+              rewayaEn: track.rewayaEn,
+              styleAr: track.styleAr,
+              styleEn: track.styleEn,
+              surahNameAr: track.surahNameAr,
+              surahNameEn: track.surahNameEn,
+              durationSeconds: track.durationSeconds,
+            }}
+          />
 
           <PlayerIconButton
             onClick={handleDownload}
@@ -475,6 +568,27 @@ function ListenModePlayer() {
                 <AppIcon icon={IconDownload} className="text-base text-muted-foreground" />
                 <span className="truncate">{t("listenQuran.catalog.download")}</span>
               </button>
+
+              <OfflineAudioButton
+                mode="surah"
+                sourceId={track.editionId}
+                surahNumber={track.surah}
+                track={{
+                  editionId: track.editionId,
+                  surah: track.surah,
+                  url: track.url,
+                  reciterNameAr: track.reciterNameAr,
+                  reciterNameEn: track.reciterNameEn,
+                  rewayaAr: track.rewayaAr,
+                  rewayaEn: track.rewayaEn,
+                  styleAr: track.styleAr,
+                  styleEn: track.styleEn,
+                  surahNameAr: track.surahNameAr,
+                  surahNameEn: track.surahNameEn,
+                  durationSeconds: track.durationSeconds,
+                }}
+                variant="tile"
+              />
 
               <button
                 type="button"
