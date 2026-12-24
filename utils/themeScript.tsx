@@ -1,6 +1,7 @@
 "use client";
 
 import { STORAGE_KEYS } from "@/lib/storage";
+import { OFFLINE_NAV_FLAG } from "@/lib/offline/constants";
 import {
   DEFAULT_PALETTE,
   DEFAULT_PALETTE_HUE,
@@ -19,6 +20,17 @@ export const ThemeScript = () => {
 (function() {
   try {
     var root = document.documentElement;
+
+    // Offline route changes are full document loads. Skip the app loading
+    // cover for those so navigating does not flash a loading screen.
+    try {
+      if (window.sessionStorage.getItem('${OFFLINE_NAV_FLAG}') === '1') {
+        window.sessionStorage.removeItem('${OFFLINE_NAV_FLAG}');
+        root.dataset.offlineNav = '1';
+        root.dataset.offline = '1';
+      }
+    } catch (offlineNavError) {}
+    if (navigator.onLine === false) root.dataset.offline = '1';
 
     // ── Dark / Light ──────────────────────────────
     var stored = localStorage.getItem('${STORAGE_KEYS.theme}');

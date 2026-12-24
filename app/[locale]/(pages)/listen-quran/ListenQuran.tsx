@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/i18n/LocalizedLink";
+import OfflineListenLibrary from "@/components/offline/OfflineListenLibrary";
+import { useOffline } from "@/context/features/OfflineContext";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { PageShell } from "@/components/ui/PageShell";
@@ -18,6 +20,7 @@ import {
   DEFAULT_STYLE_KEY,
   editionReciterName,
   editionSearchText,
+  findEdition,
   type Mp3QuranCatalog,
   type Mp3QuranEdition,
 } from "@/lib/services/listenQuran/mp3quran";
@@ -34,13 +37,14 @@ function localizedName(edition: Mp3QuranEdition, language: string) {
   return editionReciterName(edition, language);
 }
 
-export default function ListenQuranPage({
+function ListenQuranCatalog({
   initialCatalog,
 }: {
   initialCatalog?: Mp3QuranCatalog | null;
 }) {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const { isOnline } = useOffline();
   const router = useRouter();
   const isArabic = language === "ar";
 
@@ -52,7 +56,7 @@ export default function ListenQuranPage({
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !isOnline) return;
     const surah = Number.parseInt(
       new URLSearchParams(window.location.search).get("surah") ?? "",
       10,
@@ -62,7 +66,7 @@ export default function ListenQuranPage({
         localizePath(language, `/listen-quran/reciter/${DEFAULT_EDITION_ID}/${surah}`),
       );
     }
-  }, [language, router]);
+  }, [isOnline, language, router]);
 
   useEffect(() => {
     setPage(1);
@@ -94,20 +98,26 @@ export default function ListenQuranPage({
   const rewayaOptions = catalog?.rewayat ?? [];
   const styleOptions = catalog?.styles ?? [];
 
+  // Starred reciters always come from the full catalog, regardless of the
+  // active rewaya/style filter or search query.
   const starred = useMemo(() => {
     if (!catalog) return [];
-    const byId = new Map(catalog.editions.map((edition) => [edition.id, edition]));
-    return starredIds
-      .map((id) => byId.get(id))
-      .filter((edition): edition is Mp3QuranEdition => Boolean(edition))
-      .sort(
-        (a, b) =>
-          compareReciterNames(
-            editionReciterName(a, language),
-            editionReciterName(b, language),
-            language,
-          ) || a.id.localeCompare(b.id),
-      );
+    const seen = new Set<string>();
+    const editions: Mp3QuranEdition[] = [];
+    for (const id of starredIds) {
+      const edition = findEdition(catalog, id);
+      if (!edition || seen.has(edition.id)) continue;
+      seen.add(edition.id);
+      editions.push(edition);
+    }
+    return editions.sort(
+      (a, b) =>
+        compareReciterNames(
+          editionReciterName(a, language),
+          editionReciterName(b, language),
+          language,
+        ) || a.id.localeCompare(b.id),
+    );
   }, [catalog, starredIds, language]);
 
   const selectedRewaya = rewayaOptions.find((rewaya) => rewaya.id === rewayaId);
@@ -237,6 +247,26 @@ export default function ListenQuranPage({
           </section>
         </div>
       </PageShell>
+    </>
+  );
+}
+
+export default function ListenQuranPage({
+  initialCatalog,
+}: {
+  initialCatalog?: Mp3QuranCatalog | null;
+}) {
+  // Both views are rendered and swapped with CSS before paint using the
+  // html[data-offline] attribute, so offline navigation never flashes the
+  // online catalog first.
+  return (
+    <>
+      <div data-listen-online="">
+        <ListenQuranCatalog initialCatalog={initialCatalog} />
+      </div>
+      <div data-listen-offline="">
+        <OfflineListenLibrary />
+      </div>
     </>
   );
 }

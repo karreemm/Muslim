@@ -8,6 +8,7 @@
  */
 :root {
   --bottom-nav-height: 0px;
+  --audio-player-height: 0px;
   --main-navbar-height: 0px;
   --page-top: calc(env(safe-area-inset-top, 0px) + 1rem);
 }
@@ -991,6 +992,31 @@ input[type="number"] {
   visibility: visible;
   pointer-events: auto;
   animation: app-loader-fallback 200ms ease 4s forwards;
+}
+
+/* Offline route transitions are full document loads from the SW route cache;
+   keep the cover hidden so navigation feels like an in-app transition. */
+html[data-offline-nav] #app-loader,
+html[data-offline-nav] #app-loader[data-visible="true"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Listen Quran switches between its online catalog and offline library before
+   first paint so cached offline route loads never flash the online view. */
+[data-listen-offline] {
+  display: none;
+}
+
+html[data-offline] [data-listen-online] {
+  display: none !important;
+}
+
+html[data-offline] [data-listen-offline] {
+  display: block !important;
 }
 
 /* An explicit hold must win over the safety fallback on a slow seek. */

@@ -7,8 +7,9 @@ import { AppIcon } from "@/components/icons/AppIcon";
 import Link from "@/components/i18n/LocalizedLink";
 import { useBottomNav } from "@/context/navigation/BottomNavContext";
 import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { isOnlineOnlyNavId } from "@/lib/offline/features";
+import { isNavDisabledOffline } from "@/lib/offline/features";
 import {
   MORE_DESTINATION,
   getDestination,
@@ -26,6 +27,10 @@ import {
 export default function BottomNav() {
   const { t } = useTranslation();
   const { isOnline } = useOffline();
+  const { entries: offlineAudioEntries } = useOfflineAudio();
+  const hasOfflineListenAudio = offlineAudioEntries.some(
+    (entry) => entry.mode === "surah",
+  );
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
   const { items } = useBottomNav();
@@ -70,7 +75,9 @@ export default function BottomNav() {
         {destinations.map((destination) => {
           const active = isDestinationActive(destination, activePath);
           const label = t(destination.shortLabelKey ?? destination.labelKey);
-          const disabled = !isOnline && isOnlineOnlyNavId(destination.id);
+          const disabled =
+            !isOnline &&
+            isNavDisabledOffline(destination.id, hasOfflineListenAudio);
 
           return (
             <li key={destination.id}>

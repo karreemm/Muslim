@@ -27,6 +27,14 @@ export default function ThemeLoadingOverlay() {
   const [shownAt, setShownAt] = useState(() => Date.now());
   const [held, setHeld] = useState(() => isAppLoaderHeld());
 
+  useEffect(() => {
+    const root = document.documentElement;
+    if (root.dataset.offlineNav === "1") {
+      setVisible(false);
+      delete root.dataset.offlineNav;
+    }
+  }, []);
+
   // A hold always wins, even if a pending hide timer already flipped the
   // auto-visibility state.
   const isVisible = visible || held;

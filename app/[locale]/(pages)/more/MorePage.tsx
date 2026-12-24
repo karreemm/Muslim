@@ -17,11 +17,12 @@ import { PageShell } from "@/components/ui/PageShell";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useBottomNav } from "@/context/navigation/BottomNavContext";
 import { useOffline } from "@/context/features/OfflineContext";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useMediaQuery } from "@/hooks/general/useMediaQuery";
 import { localizePath } from "@/lib/i18n";
 import { ENABLED_NAV_DESTINATIONS } from "@/constants/navigation";
-import { isOnlineOnlyNavId } from "@/lib/offline/features";
+import { isNavDisabledOffline } from "@/lib/offline/features";
 import { BarEditor } from "@/components/layout/navigation/BarEditor";
 import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
 
@@ -29,6 +30,10 @@ export default function MorePage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const { isOnline } = useOffline();
+  const { entries: offlineAudioEntries } = useOfflineAudio();
+  const hasOfflineListenAudio = offlineAudioEntries.some(
+    (entry) => entry.mode === "surah",
+  );
   const router = useRouter();
   const { items } = useBottomNav();
   const isArabic = language === "ar";
@@ -150,7 +155,9 @@ export default function MorePage() {
 
       <div className="grid grid-cols-3 gap-3">
         {otherDestinations.map((destination) => {
-          const disabled = !isOnline && isOnlineOnlyNavId(destination.id);
+          const disabled =
+            !isOnline &&
+            isNavDisabledOffline(destination.id, hasOfflineListenAudio);
           return (
             <Link
               key={destination.id}
@@ -186,7 +193,9 @@ export default function MorePage() {
           <div className="my-6 h-px w-full bg-border/60" role="separator" />
           <div className="grid grid-cols-3 gap-3">
             {savedDestinations.map((destination) => {
-              const disabled = !isOnline && isOnlineOnlyNavId(destination.id);
+              const disabled =
+                !isOnline &&
+                isNavDisabledOffline(destination.id, hasOfflineListenAudio);
               return (
                 <Link
                   key={destination.id}

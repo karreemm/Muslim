@@ -11,6 +11,7 @@ import React, {
 } from "react";
 
 import {
+  OFFLINE_NAV_FLAG,
   QURAN_OFFLINE_CACHE,
   SEARCH_INDEX_CACHE,
   SEARCH_INDEX_URL,
@@ -178,6 +179,16 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (typeof document === "undefined") return;
+    const root = document.documentElement;
+    if (isOnline) {
+      if (navigator.onLine !== false) delete root.dataset.offline;
+    } else {
+      root.dataset.offline = "1";
+    }
+  }, [isOnline]);
+
+  useEffect(() => {
     const handleOffline = () => {
       connectionCheckRef.current += 1;
       setIsOnline(false);
@@ -296,6 +307,11 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       }
       event.preventDefault();
       event.stopPropagation();
+      try {
+        window.sessionStorage.setItem(OFFLINE_NAV_FLAG, "1");
+      } catch {
+        // Ignore unavailable session storage.
+      }
       window.location.assign(url.href);
     };
     document.addEventListener("click", handleClick, true);

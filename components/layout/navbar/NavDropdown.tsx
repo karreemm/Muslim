@@ -10,7 +10,8 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { stripLocaleFromPathname } from "@/lib/i18n";
 import { useOffline } from "@/context/features/OfflineContext";
-import { isOnlineOnlyNavId } from "@/lib/offline/features";
+import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
+import { isNavDisabledOffline } from "@/lib/offline/features";
 import {
   isDestinationActive,
   type NavDestination,
@@ -33,6 +34,10 @@ export default function NavMenu({
   const { t } = useTranslation();
   const { language } = useLanguage();
   const { isOnline } = useOffline();
+  const { entries: offlineAudioEntries } = useOfflineAudio();
+  const hasOfflineListenAudio = offlineAudioEntries.some(
+    (entry) => entry.mode === "surah",
+  );
   const pathname = usePathname();
   const activePath = stripLocaleFromPathname(pathname);
   const isArabic = language === "ar";
@@ -170,7 +175,9 @@ export default function NavMenu({
             {routes.map((route) => {
               const active = isDestinationActive(route, activePath);
               const fullWidth = columns === 2 && !!route.fullWidth;
-              const disabled = !isOnline && isOnlineOnlyNavId(route.id);
+              const disabled =
+                !isOnline &&
+                isNavDisabledOffline(route.id, hasOfflineListenAudio);
 
               return (
                 <Fragment key={route.id}>
