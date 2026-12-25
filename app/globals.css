@@ -937,17 +937,6 @@ input[type="number"] {
   line-height: 2.2;
 }
 
-@font-face {
-  font-family: "surahnames";
-  src: var(
-    --surah-names-font-src,
-    url("/fonts/surah-names/sura_names.woff2?v=1") format("woff2")
-  );
-  font-weight: normal;
-  font-style: normal;
-  font-display: block;
-}
-
 .surah-name-glyph {
   font-family: "surahnames", "Amiri Quran", serif;
   font-weight: normal;

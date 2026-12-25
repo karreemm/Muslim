@@ -9,6 +9,7 @@ import {
   QURAN_LAYOUT_INDEX_PATH,
   QURAN_LAYOUT_VERSION,
   quranPagePath,
+  quranSurahNamesFontFaceCss,
 } from "@/lib/quranLayout/config";
 
 const layoutDir = path.resolve(
@@ -96,11 +97,18 @@ describe("local Quran layout", () => {
     );
   });
 
+  it("emits a literal surah-name font-face rule without CSS variables", () => {
+    const css = quranSurahNamesFontFaceCss();
+    expect(css).toContain('font-family: "surahnames"');
+    expect(css).toContain(
+      `url('/fonts/surah-names/sura_names.woff2?v=1') format('woff2')`,
+    );
+    expect(css).not.toContain("var(");
+  });
+
   it("stamps the generated content-addressed version", () => {
     expect(index.version).toBe(QURAN_LAYOUT_VERSION);
-    expect(
-      pages.every((page) => page.version === QURAN_LAYOUT_VERSION),
-    ).toBe(true);
+    expect(pages.every((page) => page.version === QURAN_LAYOUT_VERSION)).toBe(true);
   });
 
   it("maps every logical word to exactly one consecutive glyph run", () => {
@@ -117,10 +125,7 @@ describe("local Quran layout", () => {
           expect(key).toMatch(/^\d+:\d+:\d+$/);
 
           let next = indexPosition + 1;
-          while (
-            next < line.words.length &&
-            line.words[next].logical_word_key === key
-          ) {
+          while (next < line.words.length && line.words[next].logical_word_key === key) {
             words.push(line.words[next]);
             next += 1;
           }
@@ -153,13 +158,8 @@ describe("local Quran layout", () => {
   it("stores line progress metadata for every surah and juz", () => {
     let surahLines = 0;
     for (const surah of index.surahs) {
-      expect(surah.pageLineCounts).toHaveLength(
-        surah.endPage - surah.startPage + 1,
-      );
-      const total = surah.pageLineCounts.reduce(
-        (sum, count) => sum + count,
-        0,
-      );
+      expect(surah.pageLineCounts).toHaveLength(surah.endPage - surah.startPage + 1);
+      const total = surah.pageLineCounts.reduce((sum, count) => sum + count, 0);
       expect(total).toBe(surah.lineCount);
       surahLines += total;
     }
@@ -172,12 +172,10 @@ describe("local Quran layout", () => {
     expect(index.juzs.find((juz) => juz.number === 30)?.lineCount).toBe(271);
 
     for (const juz of index.juzs) {
-      expect(juz.pageLineCounts).toHaveLength(
-        juz.endPage - juz.startPage + 1,
+      expect(juz.pageLineCounts).toHaveLength(juz.endPage - juz.startPage + 1);
+      expect(juz.pageLineCounts.reduce((sum, count) => sum + count, 0)).toBe(
+        juz.lineCount,
       );
-      expect(
-        juz.pageLineCounts.reduce((sum, count) => sum + count, 0),
-      ).toBe(juz.lineCount);
     }
   });
 
@@ -186,7 +184,9 @@ describe("local Quran layout", () => {
       page.lines.flatMap((line) => line.words.map((word) => word.id)),
     );
     expect(ids).toHaveLength(83668);
-    expect(ids).toEqual(Array.from({ length: 83668 }, (_, indexPosition) => indexPosition + 1));
+    expect(ids).toEqual(
+      Array.from({ length: 83668 }, (_, indexPosition) => indexPosition + 1),
+    );
   });
 
   it("keeps page 177's line 12 starting with وهم", () => {
@@ -220,9 +220,9 @@ describe("local Quran layout", () => {
       const after = words.find((word) => word.text_uthmani === "بَعْدَ");
       expect(after).toBeDefined();
       const indexPosition = words.indexOf(after!);
-      expect(words.slice(indexPosition, indexPosition + 2).map((word) => word.text_uthmani)).toEqual(
-        expected,
-      );
+      expect(
+        words.slice(indexPosition, indexPosition + 2).map((word) => word.text_uthmani),
+      ).toEqual(expected);
     }
   });
 

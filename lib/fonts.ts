@@ -3,7 +3,6 @@ import { Amiri_Quran, Kufam } from "next/font/google";
 export const kufam = Kufam({
   subsets: ["arabic", "latin"],
   weight: "variable",
-  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-kufam",
   preload: true,
@@ -15,6 +14,6 @@ export const amiriQuran = Amiri_Quran({
   weight: "400",
   display: "swap",
   variable: "--font-amiri-quran",
-  preload: true,
+  preload: false,
   adjustFontFallback: true,
 });

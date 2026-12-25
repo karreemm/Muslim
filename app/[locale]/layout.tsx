@@ -30,7 +30,7 @@ import { UserProfileProvider } from "@/context/general/UserProfileContext";
 import ProfileNamePrompt from "@/components/profile/ProfileNamePrompt";
 import { OfflineProvider } from "@/context/features/OfflineContext";
 import { OfflineAudioProvider } from "@/context/features/OfflineAudioContext";
-import { quranSurahNamesFontSource } from "@/lib/quranLayout/config";
+import { quranSurahNamesFontFaceCss } from "@/lib/quranLayout/config";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -75,49 +75,49 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     >
       <head>
         <ThemeScript />
-        <style>{`:root { --surah-names-font-src: ${quranSurahNamesFontSource()}; }`}</style>
+        <style>{quranSurahNamesFontFaceCss()}</style>
       </head>
       <body className={`font bg-background dark:bg-background`}>
         <WebsiteJsonLd locale={language} />
         <LanguageContextProvider initialLocale={language}>
           <OfflineProvider>
-          <OfflineAudioProvider>
-          <UserProfileProvider>
-          <ThemeLoadingOverlay />
-          <ThemeContextProvider>
-            <PaletteContextProvider>
-              <ThemeColorSync />
-              <AudioSessionProvider>
-                <QuranAudioProvider>
-                  <ListenAudioProvider>
-                    <RadioProvider>
-                      <SavedAyahsProvider>
-                        <FavoriteSurahsProvider>
-                          <FavoriteHadithsProvider>
-                            <FavoriteAzkarProvider>
-                              <ZekrCounterProvider>
-                                <PrayerAzkarReset />
-                                <TasbeehContextProvider>
-                                  <KhatmatProvider>
-                                    <SavedTafsirProvider>
-                                      <PageLayout>{children}</PageLayout>
-                                      <ProfileNamePrompt />
-                                    </SavedTafsirProvider>
-                                  </KhatmatProvider>
-                                </TasbeehContextProvider>
-                              </ZekrCounterProvider>
-                            </FavoriteAzkarProvider>
-                          </FavoriteHadithsProvider>
-                        </FavoriteSurahsProvider>
-                      </SavedAyahsProvider>
-                    </RadioProvider>
-                  </ListenAudioProvider>
-                </QuranAudioProvider>
-              </AudioSessionProvider>
-            </PaletteContextProvider>
-          </ThemeContextProvider>
-          </UserProfileProvider>
-          </OfflineAudioProvider>
+            <OfflineAudioProvider>
+              <UserProfileProvider>
+                <ThemeLoadingOverlay />
+                <ThemeContextProvider>
+                  <PaletteContextProvider>
+                    <ThemeColorSync />
+                    <AudioSessionProvider>
+                      <QuranAudioProvider>
+                        <ListenAudioProvider>
+                          <RadioProvider>
+                            <SavedAyahsProvider>
+                              <FavoriteSurahsProvider>
+                                <FavoriteHadithsProvider>
+                                  <FavoriteAzkarProvider>
+                                    <ZekrCounterProvider>
+                                      <PrayerAzkarReset />
+                                      <TasbeehContextProvider>
+                                        <KhatmatProvider>
+                                          <SavedTafsirProvider>
+                                            <PageLayout>{children}</PageLayout>
+                                            <ProfileNamePrompt />
+                                          </SavedTafsirProvider>
+                                        </KhatmatProvider>
+                                      </TasbeehContextProvider>
+                                    </ZekrCounterProvider>
+                                  </FavoriteAzkarProvider>
+                                </FavoriteHadithsProvider>
+                              </FavoriteSurahsProvider>
+                            </SavedAyahsProvider>
+                          </RadioProvider>
+                        </ListenAudioProvider>
+                      </QuranAudioProvider>
+                    </AudioSessionProvider>
+                  </PaletteContextProvider>
+                </ThemeContextProvider>
+              </UserProfileProvider>
+            </OfflineAudioProvider>
           </OfflineProvider>
         </LanguageContextProvider>
         <ServiceWorkerRegister />

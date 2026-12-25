@@ -2,11 +2,7 @@
 
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
-import {
-  IconExternalLink,
-  IconHeart,
-  IconHeartFilled,
-} from "@tabler/icons-react";
+import { IconExternalLink, IconHeart, IconHeartFilled } from "@tabler/icons-react";
 
 import DailyCardLayout, {
   dailyActionIconClass,
@@ -32,15 +28,11 @@ interface DailyZekrCardProps {
   onHide?: () => void;
 }
 
-export default function DailyZekrCard({
-  zekrRef,
-  onHide,
-}: DailyZekrCardProps) {
+export default function DailyZekrCard({ zekrRef, onHide }: DailyZekrCardProps) {
   const router = useRouter();
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const { favoriteAzkar, addFavoriteAzkar, removeFavoriteAzkar } =
-    useFavoriteAzkar();
+  const { favoriteAzkar, addFavoriteAzkar, removeFavoriteAzkar } = useFavoriteAzkar();
   const isArabic = language === "ar";
 
   const resolved = useMemo(
@@ -53,8 +45,7 @@ export default function DailyZekrCard({
       language,
       getDailySharePath("zekr", formatDailyZekrId(zekrRef)),
     );
-    const origin =
-      typeof window !== "undefined" ? window.location.origin : SITE_URL;
+    const origin = typeof window !== "undefined" ? window.location.origin : SITE_URL;
     return `${origin}${path}`;
   }, [zekrRef, language]);
 
@@ -65,9 +56,7 @@ export default function DailyZekrCard({
   const isFav = favoriteAzkar.some(
     (fav) => fav.number === item.number && fav.categoryId === categoryId,
   );
-  const hasQuranSegment = item.segments.some(
-    (segment) => segment.type === "quran",
-  );
+  const hasQuranSegment = item.segments.some((segment) => segment.type === "quran");
 
   const toggleFavorite = () => {
     if (isFav) {
@@ -79,10 +68,7 @@ export default function DailyZekrCard({
 
   const openZekr = () => {
     router.push(
-      localizePath(
-        language,
-        `/azkar/category/${categoryId}?zekr=${item.number}`,
-      ),
+      localizePath(language, `/azkar/category/${categoryId}?zekr=${item.number}`),
     );
   };
 
@@ -109,22 +95,15 @@ export default function DailyZekrCard({
           <button
             type="button"
             onClick={toggleFavorite}
-            aria-label={
-              isFav ? t("daily.removeFavourite") : t("daily.addFavourite")
-            }
-            title={
-              isFav ? t("daily.removeFavourite") : t("daily.addFavourite")
-            }
+            aria-label={isFav ? t("daily.removeFavourite") : t("daily.addFavourite")}
+            title={isFav ? t("daily.removeFavourite") : t("daily.addFavourite")}
             className={
               isFav
                 ? "inline-flex h-9 w-9 items-center justify-center rounded-xl border border-destructive/30 bg-destructive/10 text-destructive transition-all duration-200 hover:bg-destructive hover:text-destructive-foreground active:scale-95"
                 : dailyActionIconClass
             }
           >
-            <AppIcon
-              icon={isFav ? IconHeartFilled : IconHeart}
-              className="text-lg"
-            />
+            <AppIcon icon={isFav ? IconHeartFilled : IconHeart} className="text-lg" />
           </button>
           <ShareModal
             size="xl"
@@ -142,6 +121,7 @@ export default function DailyZekrCard({
           categoryId={categoryId}
           itemNumber={item.number}
           itemTotalCount={item.totalCount}
+          showCounters={false}
         />
 
         {!isArabic && item.translationEn ? (
@@ -172,9 +152,7 @@ export default function DailyZekrCard({
         ) : null}
 
         {item.reference && !hasQuranSegment ? (
-          <p className="text-center text-xs text-muted-foreground">
-            {item.reference}
-          </p>
+          <p className="text-center text-xs text-muted-foreground">{item.reference}</p>
         ) : null}
       </div>
     </DailyCardLayout>

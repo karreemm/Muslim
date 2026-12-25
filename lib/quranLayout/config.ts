@@ -13,9 +13,7 @@ export const QURAN_LAYOUT_INDEX_PATH = assetUrl(
 export const QURAN_FONT_VERSION = 1;
 
 export function quranPagePath(pageNumber: number) {
-  return assetUrl(
-    `${QURAN_LAYOUT_BASE}/pages/${pageNumber}.json${QURAN_LAYOUT_QUERY}`,
-  );
+  return assetUrl(`${QURAN_LAYOUT_BASE}/pages/${pageNumber}.json${QURAN_LAYOUT_QUERY}`);
 }
 
 export function quranPageFontPath(pageNumber: number) {
@@ -35,4 +33,8 @@ export function quranSurahNamesFontSource(): string {
     QURAN_SURAH_NAMES_FONT_PATH,
     localAssetUrl(QURAN_SURAH_NAMES_FONT_PATH),
   );
+}
+
+export function quranSurahNamesFontFaceCss(): string {
+  return `@font-face { font-family: "surahnames"; src: ${quranSurahNamesFontSource()}; font-weight: normal; font-style: normal; font-display: block; }`;
 }

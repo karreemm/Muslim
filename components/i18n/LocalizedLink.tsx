@@ -11,7 +11,11 @@ type LocalizedLinkProps = ComponentProps<typeof NextLink>;
  * A `next/link` wrapper that keeps root-relative URLs inside the active locale.
  * External, hash, mailto, and tel links are left untouched.
  */
-export default function LocalizedLink({ href, ...props }: LocalizedLinkProps) {
+export default function LocalizedLink({
+  href,
+  prefetch = false,
+  ...props
+}: LocalizedLinkProps) {
   const { language } = useLanguage();
 
   let localizedHref: LocalizedLinkProps["href"] = href;
@@ -25,5 +29,5 @@ export default function LocalizedLink({ href, ...props }: LocalizedLinkProps) {
     };
   }
 
-  return <NextLink href={localizedHref} {...props} />;
+  return <NextLink href={localizedHref} prefetch={prefetch} {...props} />;
 }

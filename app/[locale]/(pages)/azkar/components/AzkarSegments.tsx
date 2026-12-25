@@ -5,10 +5,7 @@ import { QuranBasmalaLine } from "@/components/quran/QuranBasmalaLine";
 import { ContentDivider } from "@/components/ui/ContentDivider";
 import { cn } from "@/components/ui/cn";
 import { surahNames } from "@/constants/quranData";
-import {
-  quranPageFontPath,
-  quranPageFontSource,
-} from "@/lib/quranLayout/config";
+import { quranPageFontPath, quranPageFontSource } from "@/lib/quranLayout/config";
 import type {
   AzkarQuranPageBlock,
   AzkarQuranToken,
@@ -75,10 +72,7 @@ function useQuranPageFonts(pages: number[]) {
           }
           try {
             const loadedFonts = await document.fonts.load(`1em ${fontName}`);
-            if (
-              loadedFonts.length > 0 ||
-              document.fonts.check(`1em ${fontName}`)
-            ) {
+            if (loadedFonts.length > 0 || document.fonts.check(`1em ${fontName}`)) {
               loaded.add(page);
             }
           } catch {
@@ -164,61 +158,57 @@ function MushafPassage({
           paddingInline: "1.2em",
         }}
       >
-        {allReady ? (
-          groups.map((group, groupIndex) => {
-            const isFirst = groupIndex === 0;
-            const isLast = groupIndex === groups.length - 1;
-            return (
-              <Fragment key={groupIndex}>
-                {groupIndex > 0 ? " " : null}
-                <span className="relative inline-block whitespace-nowrap align-baseline">
-                  {isFirst ? (
-                    <span
-                      aria-hidden
-                      className={bracketClass}
-                      style={openingBracketStyle}
-                    >
-                      ﴿&nbsp;
-                    </span>
-                  ) : null}
-                  {group.map((token, tokenIndex) => (
-                    <span
-                      key={tokenIndex}
-                      data-quran-token={token.kind}
-                      className={cn(
-                        "inline-block",
-                        token.kind === "ayah-end"
-                          ? "align-middle"
-                          : "align-baseline",
-                      )}
-                      style={{
-                        fontFamily: loadedPages.has(token.page)
-                          ? `'p${token.page}-font'`
-                          : undefined,
-                        ...(token.kind === "ayah-end"
-                          ? { marginInlineStart: "0.12em" }
-                          : {}),
-                      }}
-                    >
-                      {token.codeV2}
-                    </span>
-                  ))}
-                  {isLast ? (
-                    <span
-                      aria-hidden
-                      className={bracketClass}
-                      style={closingBracketStyle}
-                    >
-                      &nbsp;﴾
-                    </span>
-                  ) : null}
-                </span>
-              </Fragment>
-            );
-          })
-        ) : (
-          fallbackText
-        )}
+        {allReady
+          ? groups.map((group, groupIndex) => {
+              const isFirst = groupIndex === 0;
+              const isLast = groupIndex === groups.length - 1;
+              return (
+                <Fragment key={groupIndex}>
+                  {groupIndex > 0 ? " " : null}
+                  <span className="relative inline-block whitespace-nowrap align-baseline">
+                    {isFirst ? (
+                      <span
+                        aria-hidden
+                        className={bracketClass}
+                        style={openingBracketStyle}
+                      >
+                        ﴿&nbsp;
+                      </span>
+                    ) : null}
+                    {group.map((token, tokenIndex) => (
+                      <span
+                        key={tokenIndex}
+                        data-quran-token={token.kind}
+                        className={cn(
+                          "inline-block",
+                          token.kind === "ayah-end" ? "align-middle" : "align-baseline",
+                        )}
+                        style={{
+                          fontFamily: loadedPages.has(token.page)
+                            ? `'p${token.page}-font'`
+                            : undefined,
+                          ...(token.kind === "ayah-end"
+                            ? { marginInlineStart: "0.12em" }
+                            : {}),
+                        }}
+                      >
+                        {token.codeV2}
+                      </span>
+                    ))}
+                    {isLast ? (
+                      <span
+                        aria-hidden
+                        className={bracketClass}
+                        style={closingBracketStyle}
+                      >
+                        &nbsp;﴾
+                      </span>
+                    ) : null}
+                  </span>
+                </Fragment>
+              );
+            })
+          : fallbackText}
       </p>
       <span className="sr-only">{fallbackText}</span>
     </>
@@ -243,9 +233,7 @@ const COUNTER_CATEGORY_IDS = new Set([
 function segmentHasCounter(segment: AzkarSegment) {
   return (
     segment.recite &&
-    (segment.type === "zekr" ||
-      segment.type === "quran" ||
-      segment.type === "variant")
+    (segment.type === "zekr" || segment.type === "quran" || segment.type === "variant")
   );
 }
 
@@ -313,19 +301,12 @@ function QuranSegment({
       : "";
 
   const blocks: AzkarQuranPageBlock[] =
-    segment.pageBlocks && segment.pageBlocks.length > 0
-      ? segment.pageBlocks
-      : [];
-  const fallbackText = segment.ar?.trim()
-    ? segment.ar
-    : segment.ayahs.join(" ");
+    segment.pageBlocks && segment.pageBlocks.length > 0 ? segment.pageBlocks : [];
+  const fallbackText = segment.ar?.trim() ? segment.ar : segment.ayahs.join(" ");
   const englishText = isArabic ? "" : segment.en?.trim() || segment.text.trim();
 
   return (
-    <div
-      data-segment-type="quran"
-      className="flex w-full flex-col items-center gap-2"
-    >
+    <div data-segment-type="quran" className="flex w-full flex-col items-center gap-2">
       {segment.basmala ? (
         <div className="mb-4 w-full text-3xl leading-none md:mb-6 md:text-4xl">
           <QuranBasmalaLine />
@@ -482,10 +463,7 @@ function TextSegment({
 
   if (segment.type === "note") {
     return (
-      <div
-        data-segment-type="note"
-        className="flex w-full flex-col items-center gap-1.5"
-      >
+      <div data-segment-type="note" className="flex w-full flex-col items-center gap-1.5">
         <p
           dir={dir}
           className={cn(
@@ -542,10 +520,7 @@ function TextSegment({
   if (segment.type === "zekr") {
     const label = whenLabel(segment.when, segment.whenNote, isArabic);
     return (
-      <div
-        data-segment-type="zekr"
-        className="flex w-full flex-col items-center gap-2"
-      >
+      <div data-segment-type="zekr" className="flex w-full flex-col items-center gap-2">
         {label ? (
           <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
             {label}
@@ -608,15 +583,17 @@ export default function AzkarSegments({
   categoryId,
   itemNumber,
   itemTotalCount,
+  showCounters = true,
 }: {
   segments: AzkarSegment[];
   language: string;
   categoryId: string;
   itemNumber: number;
   itemTotalCount: number;
+  showCounters?: boolean;
 }) {
   const isArabic = language === "ar";
-  const countersEnabled = COUNTER_CATEGORY_IDS.has(categoryId);
+  const countersEnabled = showCounters && COUNTER_CATEGORY_IDS.has(categoryId);
   const hasCounterSegment = segments.some(segmentHasCounter);
   let fallbackMainIndex = -1;
   if (!hasCounterSegment) {
@@ -640,8 +617,7 @@ export default function AzkarSegments({
         if (segment.type === "quran") {
           const previousSegment = segments[index - 1];
           const showSurahDivider =
-            previousSegment?.type === "quran" &&
-            previousSegment.surah !== segment.surah;
+            previousSegment?.type === "quran" && previousSegment.surah !== segment.surah;
           return (
             <Fragment key={`${segment.id}-${index}`}>
               {showSurahDivider ? <SurahDivider /> : null}
