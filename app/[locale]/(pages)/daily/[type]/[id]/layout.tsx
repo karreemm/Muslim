@@ -23,6 +23,7 @@ export async function generateMetadata({
     title: translate(locale, item.titleKey),
     description: item.description,
     path: item.path,
+    noIndex: true,
   });
 }
 

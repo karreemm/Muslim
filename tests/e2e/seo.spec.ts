@@ -246,6 +246,15 @@ test("search-ayah is indexable, but ?q= results are noindex", async ({ request }
   expect(resultHtml).toContain('content="noindex');
 });
 
+test("daily detail pages are noindex", async ({ request }) => {
+  for (const path of ["/en/daily/ayah/1", "/ar/daily/hadith/1"]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBeTruthy();
+    const html = await response.text();
+    expect(html).toContain('content="noindex, nofollow"');
+  }
+});
+
 test("robots.txt allows noindex pages and points to the sitemap", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.ok()).toBeTruthy();
