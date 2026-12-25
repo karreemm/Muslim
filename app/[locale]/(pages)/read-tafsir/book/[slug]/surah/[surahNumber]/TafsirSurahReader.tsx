@@ -11,6 +11,7 @@ import { useSavedTafsir } from "@/context/features/SavedTafsirContext";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { surahNames } from "@/constants/quranData";
+import { TAFSEER_AYAHS_PER_PAGE } from "@/lib/tafsir/constants";
 import { localizePath } from "@/lib/i18n";
 import { ayahCountUnit } from "@/lib/recitation/format";
 import { SITE_URL } from "@/lib/site";
@@ -32,8 +33,6 @@ import {
 } from "@/utils/helpers";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react";
 import TafsirAyahCard, { type TafsirAyahState } from "./TafsirAyahCard";
-
-const AYAHS_PER_PAGE = 10;
 
 const tafsirCache = new Map<string, AyahTafseer>();
 const tafsirRequests = new Map<string, Promise<AyahTafseer | null>>();
@@ -74,6 +73,9 @@ interface TafsirSurahReaderProps {
   bookId: number;
   bookLanguage: "ar" | "en";
   surahNumber: number;
+  /** First server-rendered page; avoids refetching it on the client. */
+  initialVerses?: QuranVerse[];
+  initialTafsir?: Record<number, AyahTafseer>;
 }
 
 export default function TafsirSurahReader({
@@ -81,6 +83,8 @@ export default function TafsirSurahReader({
   bookId,
   bookLanguage,
   surahNumber,
+  initialVerses,
+  initialTafsir,
 }: TafsirSurahReaderProps) {
   const { language } = useLanguage() as { language: "ar" | "en" };
   const { t } = useTranslation();
@@ -96,36 +100,51 @@ export default function TafsirSurahReader({
       : surahMeta.en
     : String(surahNumber);
   const ayahCount = surahMeta?.ayahs ?? 0;
-  const totalPages = Math.max(1, Math.ceil(ayahCount / AYAHS_PER_PAGE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(ayahCount / TAFSEER_AYAHS_PER_PAGE),
+  );
+  const seedVerses = useMemo(() => initialVerses ?? [], [initialVerses]);
+  const seedTafsir = useMemo(() => initialTafsir ?? {}, [initialTafsir]);
 
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-  const [verses, setVerses] = useState<QuranVerse[] | null>(null);
+  const [verses, setVerses] = useState<QuranVerse[] | null>(
+    seedVerses.length > 0 ? seedVerses : null,
+  );
+  const [allVersesLoaded, setAllVersesLoaded] = useState(
+    seedVerses.length >= ayahCount,
+  );
   const [versesError, setVersesError] = useState(false);
-  const [tafsirState, setTafsirState] = useState<Record<number, TafsirAyahState>>({});
-  const [expandedAyah, setExpandedAyah] = useState<number | null>(null);
+  const [tafsirState, setTafsirState] = useState<
+    Record<number, TafsirAyahState>
+  >(() => {
+    const initial: Record<number, TafsirAyahState> = {};
+    for (const [rawAyah, data] of Object.entries(seedTafsir)) {
+      const ayahNumber = Number(rawAyah);
+      if (!Number.isInteger(ayahNumber)) continue;
+      tafsirCache.set(cacheKey(bookId, surahNumber, ayahNumber), data);
+      initial[ayahNumber] = { status: "ready", data };
+    }
+    return initial;
+  });
+  const [expandedAyah, setExpandedAyah] = useState<number | null>(() => {
+    const firstKey = seedVerses[0]?.verse_key;
+    const parsed = firstKey
+      ? Number.parseInt(firstKey.split(":")[1] ?? "", 10)
+      : NaN;
+    return Number.isInteger(parsed) ? parsed : null;
+  });
 
-  const loadVerses = useCallback(() => {
-    let active = true;
-    setVerses(null);
+  const retryVerses = useCallback(() => {
     setVersesError(false);
-
     getSurahVerses(surahNumber)
       .then((loaded) => {
-        if (active) setVerses(loaded);
+        setVerses(loaded);
+        setAllVersesLoaded(true);
       })
-      .catch(() => {
-        if (active) setVersesError(true);
-      });
-
-    return () => {
-      active = false;
-    };
+      .catch(() => setVersesError(true));
   }, [surahNumber]);
-
-  useEffect(() => {
-    return loadVerses();
-  }, [loadVerses]);
 
   useEffect(() => {
     const applyHash = () => {
@@ -137,7 +156,7 @@ export default function TafsirSurahReader({
         target >= 1 &&
         target <= ayahCount
       ) {
-        setPage(Math.min(totalPages, Math.ceil(target / AYAHS_PER_PAGE)));
+        setPage(Math.min(totalPages, Math.ceil(target / TAFSEER_AYAHS_PER_PAGE)));
       }
     };
 
@@ -147,8 +166,8 @@ export default function TafsirSurahReader({
   }, [ayahCount, totalPages]);
 
   const pageAyahs = useMemo(() => {
-    const start = (page - 1) * AYAHS_PER_PAGE + 1;
-    const end = Math.min(page * AYAHS_PER_PAGE, ayahCount);
+    const start = (page - 1) * TAFSEER_AYAHS_PER_PAGE + 1;
+    const end = Math.min(page * TAFSEER_AYAHS_PER_PAGE, ayahCount);
     return Array.from({ length: Math.max(0, end - start + 1) }, (_, index) => start + index);
   }, [ayahCount, page]);
 
@@ -162,8 +181,38 @@ export default function TafsirSurahReader({
     removeDiacritics(trimmedQuery).length < 3;
   const searchActive = trimmedQuery.length > 0 && !isQueryTooShort;
 
+  // Only page 1 is server-rendered. Load the full surah verses on demand when
+  // the reader opens a later page or searches across the surah.
+  useEffect(() => {
+    if (allVersesLoaded) return;
+    const needsFullVerses =
+      seedVerses.length === 0 || page > 1 || searchActive;
+    if (!needsFullVerses) return;
+
+    let active = true;
+    setVersesError(false);
+    getSurahVerses(surahNumber)
+      .then((loaded) => {
+        if (!active) return;
+        setVerses(loaded);
+        setAllVersesLoaded(true);
+      })
+      .catch(() => {
+        if (active) setVersesError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    allVersesLoaded,
+    page,
+    searchActive,
+    seedVerses.length,
+    surahNumber,
+  ]);
+
   const matchingAyahNumbers = useMemo(() => {
-    if (!searchActive) return null;
+    if (!searchActive || !allVersesLoaded) return null;
 
     if (isNumericQuery) {
       const target = Number.parseInt(numericQuery, 10);
@@ -186,18 +235,18 @@ export default function TafsirSurahReader({
     }
 
     return matches.sort((a, b) => a - b);
-  }, [ayahCount, isNumericQuery, normalizedQuery, numericQuery, searchActive, verses]);
+  }, [allVersesLoaded, ayahCount, isNumericQuery, normalizedQuery, numericQuery, searchActive, verses]);
 
   const searchPages = searchActive
-    ? Math.max(1, Math.ceil((matchingAyahNumbers?.length ?? 0) / AYAHS_PER_PAGE))
+    ? Math.max(1, Math.ceil((matchingAyahNumbers?.length ?? 0) / TAFSEER_AYAHS_PER_PAGE))
     : totalPages;
 
   const visibleAyahs = useMemo(() => {
     if (searchActive) {
       const matches = matchingAyahNumbers ?? [];
       return matches.slice(
-        (page - 1) * AYAHS_PER_PAGE,
-        page * AYAHS_PER_PAGE,
+        (page - 1) * TAFSEER_AYAHS_PER_PAGE,
+        page * TAFSEER_AYAHS_PER_PAGE,
       );
     }
     return pageAyahs;
@@ -426,7 +475,7 @@ export default function TafsirSurahReader({
           <p className="text-sm text-destructive">{t("tafsir.reader.loadError")}</p>
           <button
             type="button"
-            onClick={loadVerses}
+            onClick={retryVerses}
             className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
           >
             {t("tafsir.reader.retry")}

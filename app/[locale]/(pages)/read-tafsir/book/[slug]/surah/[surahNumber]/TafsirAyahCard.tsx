@@ -123,47 +123,46 @@ export default function TafsirAyahCard({
           />
         </button>
 
-        {expanded ? (
-          <div
-            id={`ayah-tafsir-${ayahNumber}`}
-            dir={bookLanguage === "ar" ? "rtl" : "ltr"}
-            className="mt-3"
-          >
-            {state.status === "loading" ? (
-              <div className="space-y-2" aria-label={t("tafsir.reader.tafsirLoading")}>
-                <div className="h-3 w-full animate-pulse rounded bg-muted" />
-                <div className="h-3 w-11/12 animate-pulse rounded bg-muted" />
-                <div className="h-3 w-4/5 animate-pulse rounded bg-muted" />
-              </div>
-            ) : state.status === "error" ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
-                <span>{t("tafsir.reader.tafsirError")}</span>
-                <button
-                  type="button"
-                  onClick={onRetry}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-destructive/10 px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-destructive/20"
-                >
-                  <AppIcon icon={IconRefresh} className="text-xs" />
-                  {t("tafsir.reader.retry")}
-                </button>
-              </div>
-            ) : tafsirText ? (
-              <p
-                className="text-sm leading-[1.9] text-foreground sm:text-base"
-                style={{
-                  textAlign: bookLanguage === "ar" ? "justify" : "left",
-                  wordSpacing: bookLanguage === "ar" ? "0.05em" : "normal",
-                }}
+        <div
+          id={`ayah-tafsir-${ayahNumber}`}
+          hidden={!expanded}
+          dir={bookLanguage === "ar" ? "rtl" : "ltr"}
+          className="mt-3"
+        >
+          {state.status === "loading" ? (
+            <div className="space-y-2" aria-label={t("tafsir.reader.tafsirLoading")}>
+              <div className="h-3 w-full animate-pulse rounded bg-muted" />
+              <div className="h-3 w-11/12 animate-pulse rounded bg-muted" />
+              <div className="h-3 w-4/5 animate-pulse rounded bg-muted" />
+            </div>
+          ) : state.status === "error" ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              <span>{t("tafsir.reader.tafsirError")}</span>
+              <button
+                type="button"
+                onClick={onRetry}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-destructive/10 px-2.5 py-1.5 text-xs font-semibold transition-colors hover:bg-destructive/20"
               >
-                {tafsirText}
-              </p>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                {t("tafsir.reader.tafsirEmpty")}
-              </p>
-            )}
-          </div>
-        ) : null}
+                <AppIcon icon={IconRefresh} className="text-xs" />
+                {t("tafsir.reader.retry")}
+              </button>
+            </div>
+          ) : tafsirText ? (
+            <p
+              className="text-sm leading-[1.9] text-foreground sm:text-base"
+              style={{
+                textAlign: bookLanguage === "ar" ? "justify" : "left",
+                wordSpacing: bookLanguage === "ar" ? "0.05em" : "normal",
+              }}
+            >
+              {tafsirText}
+            </p>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {t("tafsir.reader.tafsirEmpty")}
+            </p>
+          )}
+        </div>
       </div>
     </article>
   );

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { surahNames } from "@/constants/quranData";
 import { isLocale } from "@/lib/i18n";
 import { getTafsirBookBySlug } from "@/lib/tafsir/books";
+import { getTafsirFirstPage } from "@/lib/services/readQuran/tafsirServer";
 import TafsirSurahReader from "./TafsirSurahReader";
 
 // Must be a literal for Next.js segment config; keep in sync with
@@ -33,12 +34,18 @@ export default async function Page({
     notFound();
   }
 
+  // No try/catch here on purpose: if the tafsir source fails, the render
+  // throws and the on-demand ISR cache does not store an empty page.
+  const firstPage = await getTafsirFirstPage(book.id, number);
+
   return (
     <TafsirSurahReader
       bookSlug={book.slug}
       bookId={book.id}
       bookLanguage={book.language}
       surahNumber={number}
+      initialVerses={firstPage.verses}
+      initialTafsir={firstPage.tafsir}
     />
   );
 }
