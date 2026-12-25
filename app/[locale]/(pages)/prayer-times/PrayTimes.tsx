@@ -104,6 +104,7 @@ export default function PrayerTimes() {
     <>
       <PageShell
         width="medium"
+        className="min-h-0"
         containerClassName="flex flex-col gap-4 sm:gap-5"
       >
         <PrayerTimesHeader

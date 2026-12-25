@@ -282,6 +282,7 @@ test.describe("deep-linked ayah seek", () => {
     await page.evaluate(() =>
       window.scrollTo(0, document.documentElement.scrollHeight),
     );
+    await page.mouse.move(20, 300);
     await page.waitForTimeout(300);
     await page.getByRole("button", { name: "متابعة الآية الحالية" }).click();
     await expectTopAligned(page, "ayah-2-2");

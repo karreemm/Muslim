@@ -59,6 +59,11 @@ export default function Navbar() {
   const lastScrollY = useRef(0);
 
   useEffect(() => {
+    const syncVisibility = () => {
+      const currentY = window.scrollY;
+      setIsNavVisible(currentY < 10);
+      lastScrollY.current = currentY;
+    };
     const handleScroll = () => {
       const currentY = window.scrollY;
       if (currentY < lastScrollY.current || currentY < 10) {
@@ -69,6 +74,8 @@ export default function Navbar() {
       lastScrollY.current = currentY;
     };
 
+    // A scroll can happen before hydration attaches the listener.
+    syncVisibility();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);

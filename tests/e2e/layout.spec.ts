@@ -301,6 +301,14 @@ function footerGap() {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+    localStorage.setItem(
+      "prayerLocation:v1",
+      JSON.stringify({
+        mode: "governorate",
+        governorate: { en: "Cairo", ar: "القاهرة" },
+        savedAt: 1,
+      }),
+    );
   });
 });
 

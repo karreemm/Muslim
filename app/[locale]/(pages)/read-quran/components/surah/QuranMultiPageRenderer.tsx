@@ -29,8 +29,7 @@ interface QuranMultiPageRendererProps {
   onLineProgressChange?: (progress: number | null) => void;
 }
 
-const SCROLL_MARGIN_TOP =
-  "calc(64px + var(--quran-reading-controls-height, 0px) + 1rem)";
+const SCROLL_MARGIN_TOP = "calc(64px + var(--quran-reading-controls-height, 0px) + 1rem)";
 
 const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
   ({
@@ -51,19 +50,36 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       highlightedAyahNumber,
     });
     const listeningFocus = useListeningFocusLock(sortedPageNumbers);
-    const effectiveSeekTarget =
-      seekTarget?.key.startsWith("audio:")
-        ? seekTarget
-        : queryTarget ?? seekTarget;
+    const { requestHifzFromAyah, isPlayerVisible } = useQuranAudio();
+    const isAudioSeek = seekTarget?.key.startsWith("audio:") ?? false;
+    const querySeekKey = queryTarget?.key ?? null;
+    const suppressedQueryKeyRef = useRef<string | null>(null);
+
+    // Once playback drives the reader, an initial ?ayah= deep link must not
+    // start holding the cover or seeking again when follow-lock is released.
+    useEffect(() => {
+      if (querySeekKey && (isPlayerVisible || isAudioSeek)) {
+        suppressedQueryKeyRef.current = querySeekKey;
+      }
+    }, [isAudioSeek, isPlayerVisible, querySeekKey]);
+
+    const querySuppressed =
+      querySeekKey !== null && suppressedQueryKeyRef.current === querySeekKey;
+    const queryFallbackActive = !isPlayerVisible && !isAudioSeek && !querySuppressed;
+    const effectiveSeekTarget = isAudioSeek
+      ? seekTarget
+      : queryFallbackActive
+        ? (queryTarget ?? seekTarget)
+        : null;
     // Only deep links from saved ayahs (or other ?ayah= links) should cover
     // the reader. Audio-player seeks still align silently. Base this on the
     // query itself so the cover is held from the first render, before the
     // layout index finishes loading.
-    const isAudioSeek = seekTarget?.key.startsWith("audio:") ?? false;
-    const isQuerySeek = highlightedAyahNumber > 0 && !isAudioSeek;
+    const isQuerySeek = highlightedAyahNumber > 0 && !isAudioSeek && queryFallbackActive;
     const seekSettled = useQuranSeek({
       target: effectiveSeekTarget,
-      pending: highlightedAyahNumber > 0 && indexLoading && !isAudioSeek,
+      pending:
+        highlightedAyahNumber > 0 && indexLoading && !isAudioSeek && queryFallbackActive,
       hold: isQuerySeek,
       smooth: effectiveSeekTarget?.smooth === true,
       alignToTop: effectiveSeekTarget?.alignToTop === true,
@@ -76,9 +92,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
       resetKey: queryFocusKey,
       ready: seekSettled,
     });
-    const queryFocusActive =
-      introFocusActive && !listeningFocus.isListeningActive;
-    const { requestHifzFromAyah } = useQuranAudio();
+    const queryFocusActive = introFocusActive && !listeningFocus.isListeningActive;
     const activeAudioAyah = listeningFocus.focusActive
       ? listeningFocus.activeAyahNumber
       : 0;
@@ -183,9 +197,7 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
 
     useActiveQuranPage(sortedPageNumbers, onActivePageChange);
 
-    const surahProgress = index?.surahs.find(
-      (surah) => surah.number === surahNumber,
-    );
+    const surahProgress = index?.surahs.find((surah) => surah.number === surahNumber);
     useQuranLineProgress({
       containerRef,
       startPage: surahProgress?.startPage,
@@ -234,18 +246,14 @@ const QuranMultiPageRenderer: React.FC<QuranMultiPageRendererProps> = memo(
                     ? highlightedAyahNumber
                     : 0
               }
-              muteNonFocusAyahs={
-                listeningFocus.focusActive || queryFocusActive
-              }
+              muteNonFocusAyahs={listeningFocus.focusActive || queryFocusActive}
               playingSurahNumber={
-                listeningFocus.focusActive &&
-                pageNumber === activeAudioPage
+                listeningFocus.focusActive && pageNumber === activeAudioPage
                   ? listeningFocus.activeSurahNumber
                   : 0
               }
               playingAyahNumber={
-                listeningFocus.focusActive &&
-                pageNumber === activeAudioPage
+                listeningFocus.focusActive && pageNumber === activeAudioPage
                   ? activeAudioAyah
                   : 0
               }
