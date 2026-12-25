@@ -1,3 +1,4 @@
+import vm from "node:vm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET as getServiceWorker } from "@/app/sw.js/route";
@@ -158,6 +159,165 @@ describe("service worker cache policy", () => {
     expect(installBlock).not.toContain("ASSET_CACHE");
     expect(source).toContain('const PRECACHE_URLS = ["/offline.html"];');
     expect(source).not.toContain("buildPrecacheRoutes");
+  });
+});
+
+describe("route cache migration", () => {
+  it("keeps the previous route cache usable offline until the new route cache is fully primed", async () => {
+    const source = await getServiceWorker().text();
+    const origin = "https://app.test";
+    const store = new Map<string, Map<string, Response>>();
+    const keyFor = (request: string | { url: string }) => {
+      const raw = typeof request === "string" ? request : request.url;
+      const url = new URL(raw, origin);
+      return `${url.pathname}${url.search}`;
+    };
+    const getCache = (name: string) => {
+      if (!store.has(name)) store.set(name, new Map());
+      const entries = store.get(name)!;
+      return {
+        async match(
+          request: string | { url: string },
+          options: { ignoreSearch?: boolean } = {},
+        ) {
+          const key = keyFor(request);
+          if (entries.has(key)) return entries.get(key)!.clone();
+          if (options.ignoreSearch) {
+            const path = key.split("?")[0];
+            for (const [entryKey, response] of entries) {
+              if (entryKey.split("?")[0] === path) return response.clone();
+            }
+          }
+          return undefined;
+        },
+        async put(request: string | { url: string }, response: Response) {
+          entries.set(keyFor(request), response.clone());
+        },
+        async keys() {
+          return [...entries.keys()].map((key) => ({
+            url: `${origin}${key}`,
+          }));
+        },
+      };
+    };
+    const cachesMock = {
+      async open(name: string) {
+        return getCache(name);
+      },
+      async keys() {
+        return [...store.keys()];
+      },
+      async delete(name: string) {
+        return store.delete(name);
+      },
+      async has(name: string) {
+        return store.has(name);
+      },
+      async match(
+        request: string | { url: string },
+        options: { ignoreSearch?: boolean } = {},
+      ) {
+        for (const name of store.keys()) {
+          const match = await getCache(name).match(request, options);
+          if (match) return match;
+        }
+        return undefined;
+      },
+    };
+
+    let fetchImpl: (input: string | { url: string }) => Promise<Response> = async () => {
+      throw new Error("offline");
+    };
+    const listeners = new Map<string, ((event: unknown) => void)[]>();
+    const self = {
+      location: { origin },
+      addEventListener(type: string, handler: (event: unknown) => void) {
+        listeners.set(type, [...(listeners.get(type) ?? []), handler]);
+      },
+      skipWaiting: vi.fn(async () => undefined),
+      clients: { claim: vi.fn(async () => undefined) },
+    };
+    vm.runInNewContext(source, {
+      self,
+      caches: cachesMock,
+      fetch: (input: string | { url: string }) => fetchImpl(input),
+      URL,
+      Response,
+      Headers,
+      console,
+    });
+
+    async function emit(type: string, event: Record<string, unknown>) {
+      let wait: Promise<unknown> | undefined;
+      let response: Promise<Response> | undefined;
+      const fullEvent = {
+        ...event,
+        waitUntil(promise: Promise<unknown>) {
+          wait = promise;
+        },
+        respondWith(promise: Promise<Response>) {
+          response = promise;
+        },
+      };
+      for (const handler of listeners.get(type) ?? []) handler(fullEvent);
+      if (wait) await wait;
+      return response ? await response : undefined;
+    }
+
+    const route = "/en/read-quran/surah/1";
+    const oldCache = getCache("muslim-v2-old-routes");
+    await oldCache.put(route, new Response("old-html", { status: 200 }));
+
+    // Activation must not delete the old route cache before the replacement
+    // has been primed.
+    await emit("activate", {});
+    expect(store.has("muslim-v2-old-routes")).toBe(true);
+
+    // Priming fails (offline): the old route cache stays and still answers
+    // offline navigations.
+    await emit("message", {
+      data: {
+        type: "PRIME_OFFLINE_APP",
+        routes: [route],
+        includeRecitationAssets: false,
+      },
+    });
+    expect(store.has("muslim-v2-old-routes")).toBe(true);
+    const offlineResponse = await emit("fetch", {
+      request: {
+        method: "GET",
+        url: `${origin}${route}`,
+        mode: "navigate",
+        headers: new Headers(),
+      },
+    });
+    expect(await offlineResponse!.text()).toBe("old-html");
+
+    // Once priming succeeds, the old route cache is pruned and the new one
+    // serves the fresh HTML.
+    fetchImpl = async (input) => {
+      const path = keyFor(input);
+      if (path === route) {
+        return new Response("<html><body>new-html</body></html>", {
+          status: 200,
+        });
+      }
+      return new Response("not found", { status: 404 });
+    };
+    await emit("message", {
+      data: {
+        type: "PRIME_OFFLINE_APP",
+        routes: [route],
+        includeRecitationAssets: false,
+      },
+    });
+    expect(store.has("muslim-v2-old-routes")).toBe(false);
+    const newCacheName = [...store.keys()].find(
+      (key) => key.endsWith("-routes") && key !== "muslim-v2-old-routes",
+    );
+    expect(newCacheName).toBeTruthy();
+    const fresh = await getCache(newCacheName!).match(route);
+    expect(await fresh!.text()).toContain("new-html");
   });
 });
 

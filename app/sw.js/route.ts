@@ -123,6 +123,22 @@ async function addRecitationAssetUrls(urls) {
  * Existing entries are skipped, so repeated calls and new deployments reuse
  * unchanged hashed assets and previously fetched shell files.
  */
+let primeChain = Promise.resolve();
+
+async function prunePreviousRouteCaches() {
+  const keys = await caches.keys();
+  await Promise.all(
+    keys
+      .filter(
+        (key) =>
+          key.startsWith("muslim-") &&
+          key.endsWith("-routes") &&
+          key !== ROUTE_CACHE
+      )
+      .map((key) => caches.delete(key))
+  );
+}
+
 async function primeOfflineApp(routes, includeRecitationAssets) {
   const safeRoutes = [...new Set(routes.filter(isSafeRoute))];
   const routeCache = await caches.open(ROUTE_CACHE);
@@ -148,16 +164,28 @@ async function primeOfflineApp(routes, includeRecitationAssets) {
     await addRecitationAssetUrls(assetUrls);
   }
 
+  let assetsComplete = true;
   await runBatches([...assetUrls], 8, async (url) => {
     try {
       await ensureCached(ASSET_CACHE, url);
     } catch (error) {
       // A single missing optional asset should not abort the prime.
+      assetsComplete = false;
     }
   });
-}
 
-let primeChain = Promise.resolve();
+  const routesComplete = (
+    await Promise.all(
+      safeRoutes.map(async (route) => Boolean(await routeCache.match(route)))
+    )
+  ).every(Boolean);
+
+  // Keep the previous deployment's route cache as an offline fallback until
+  // every route and referenced asset for this plan is safely cached.
+  if (routesComplete && assetsComplete) {
+    await prunePreviousRouteCaches();
+  }
+}
 
 function enqueuePrime(routes, includeRecitationAssets) {
   primeChain = primeChain
@@ -199,7 +227,11 @@ self.addEventListener("activate", (event) => {
         keys
           .filter(
             (key) =>
-              key.startsWith("muslim-") && !KEPT_CACHES.includes(key)
+              key.startsWith("muslim-") &&
+              !KEPT_CACHES.includes(key) &&
+              // Previous deployments' route caches stay as an offline fallback
+              // until the new route cache has been fully primed.
+              !key.endsWith("-routes")
           )
           .map((key) => caches.delete(key))
       );
@@ -325,6 +357,22 @@ async function quranAssetFirst(request) {
   return response;
 }
 
+async function matchRouteFromAnyCache(request, ignoreSearch) {
+  const keys = await caches.keys();
+  for (const key of keys) {
+    if (!key.startsWith("muslim-") || !key.endsWith("-routes")) continue;
+    const cache = await caches.open(key);
+    const match = await cache.match(
+      request,
+      ignoreSearch
+        ? { ignoreVary: true, ignoreSearch: true }
+        : { ignoreVary: true }
+    );
+    if (match) return match;
+  }
+  return null;
+}
+
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
@@ -332,14 +380,18 @@ async function networkFirst(request, cacheName) {
     if (response.ok) await cache.put(request, response.clone());
     return response;
   } catch (error) {
-    const exact = await cache.match(request, { ignoreVary: true });
-    if (exact) return exact;
+    let fallback = await cache.match(request, { ignoreVary: true });
+    if (fallback) return fallback;
+    fallback = await matchRouteFromAnyCache(request, false);
+    if (fallback) return fallback;
     if (request.mode === "navigate") {
-      const routeFallback = await cache.match(request, {
+      fallback = await cache.match(request, {
         ignoreVary: true,
         ignoreSearch: true
       });
-      if (routeFallback) return routeFallback;
+      if (fallback) return fallback;
+      fallback = await matchRouteFromAnyCache(request, true);
+      if (fallback) return fallback;
       const offline = await caches.match("/offline.html");
       if (offline) return offline;
     }
