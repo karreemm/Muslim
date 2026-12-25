@@ -148,10 +148,7 @@ export default function BookChaptersPage({
         )}
 
         {/* Complete chapter index in server HTML so paginated chapters stay crawlable. */}
-        <details
-          className="mt-10 rounded-2xl border border-border/60 bg-card/60 p-5"
-          data-all-chapters=""
-        >
+        <details className="surface-card mt-10 p-5" data-all-chapters="">
           <summary className="cursor-pointer select-none text-base font-semibold text-foreground transition-colors hover:text-primary">
             {t("hadith.book.allChapters")}
           </summary>

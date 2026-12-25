@@ -27,6 +27,9 @@ const paths = [
   "/saved-ayahs",
   "/favourites",
   "/sadaqat",
+  "/about",
+  "/privacy",
+  "/sources",
   "/more",
 ];
 
@@ -34,7 +37,10 @@ const routes = ["ar", "en"].flatMap((locale) => paths.map((path) => `/${locale}$
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+    localStorage.setItem(
+      "userProfile:v1",
+      JSON.stringify({ nameEn: "", nameAr: "", prompted: true }),
+    );
   });
 });
 

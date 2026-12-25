@@ -1,21 +1,16 @@
 "use client";
 
-import { useLanguage } from "../../../context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MuslimLogo } from "@/components/icons/MuslimLogo";
-import {
-  IconArrowUp,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconCode,
-} from "@tabler/icons-react";
+import LocalizedLink from "@/components/i18n/LocalizedLink";
+import { IconArrowUp } from "@tabler/icons-react";
 import { CircleDecoration, GeometricPattern } from "@/utils/decorations";
 
+const footerLinkClass = "text-muted-foreground transition-colors hover:text-primary";
+
 export default function Footer() {
-  const { language } = useLanguage();
   const { t } = useTranslation();
-  const isEnglish = language === "en";
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -43,7 +38,7 @@ export default function Footer() {
           </h2>
 
           <div className="relative max-w-2xl">
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed px-8 ">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed px-8">
               {t("footer.description")}
             </p>
           </div>
@@ -51,55 +46,36 @@ export default function Footer() {
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent mb-8" />
 
+        <nav
+          aria-label={t("footer.title")}
+          className="mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium"
+        >
+          <LocalizedLink href="/about" className={footerLinkClass}>
+            {t("footer.about")}
+          </LocalizedLink>
+          <LocalizedLink href="/sources" className={footerLinkClass}>
+            {t("footer.sources")}
+          </LocalizedLink>
+          <LocalizedLink href="/privacy" className={footerLinkClass}>
+            {t("footer.privacy")}
+          </LocalizedLink>
+          <a href="mailto:contact@muslim-app.com" className={footerLinkClass}>
+            {t("footer.contact")}
+          </a>
+        </nav>
+
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-sm text-muted-foreground  order-2 md:order-1">
+          <p className="text-sm text-muted-foreground order-2 md:order-1">
             {t("footer.copyright", { year: new Date().getFullYear() })}
           </p>
 
-          <div className="flex items-center gap-2 order-1 md:order-2">
-            <a
-              href="https://kareem-abdelnabi.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 rounded-xl border border-border bg-background/50 px-4 py-2 text-sm font-medium text-foreground transition-all duration-300 hover:bg-primary/5 hover:border-primary/30 hover:-translate-y-0.5"
-            >
-              <AppIcon icon={IconCode} className="text-primary" />
-              <span
-                className={` ${isEnglish ? "underline-offset-4" : "underline-offset-8"} group-hover:underline`}
-              >
-                {t("footer.madeWith")}
-              </span>
-            </a>
-          </div>
-
-          <div className="flex items-center gap-3 order-3">
-            <a
-              href="https://github.com/karreemm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/50 text-secondary-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25"
-              aria-label="GitHub Profile"
-            >
-              <AppIcon icon={IconBrandGithub} className="text-lg" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/k-abdelnabii"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary/50 text-secondary-foreground transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25"
-              aria-label="LinkedIn Profile"
-            >
-              <AppIcon icon={IconBrandLinkedin} className="text-lg" />
-            </a>
-
-            <button
-              onClick={scrollToTop}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20 transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25 ml-2"
-              aria-label="Back to top"
-            >
-              <AppIcon icon={IconArrowUp} className="text-sm" />
-            </button>
-          </div>
+          <button
+            onClick={scrollToTop}
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20 transition-all duration-300 hover:bg-primary hover:text-primary-foreground hover:scale-110 hover:shadow-lg hover:shadow-primary/25 ml-2 order-1 md:order-2"
+            aria-label={t("footer.backToTop")}
+          >
+            <AppIcon icon={IconArrowUp} className="text-sm" />
+          </button>
         </div>
       </div>
     </footer>

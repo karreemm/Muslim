@@ -136,6 +136,18 @@
     "title": "My Recitations",
     "description": "Review the recitation sessions saved on this device, with your accuracy and mistakes."
   },
+  "about": {
+    "title": "About",
+    "description": "Learn about Muslim, its features, its open-source MIT licence, and its developer Kareem Abdel Nabi."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "How Muslim handles browser storage, location, and Sadaqa Jariyah memorials."
+  },
+  "sources": {
+    "title": "Sources & Licences",
+    "description": "Quran, hadith, tafsir, recitation, font, icon, and dependency sources and licences used by Muslim."
+  },
   "more": {
     "title": "More: All Sections and Settings",
     "description": "All Muslim sections, plus bottom bar, theme and language settings."

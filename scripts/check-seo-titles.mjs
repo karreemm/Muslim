@@ -106,6 +106,9 @@ const staticRoutes = [
   ["/generate-ayah-image", "generateAyahImage"],
   ["/recitation", "recitation"],
   ["/sadaqa-garya", "sadaqaGarya"],
+  ["/about", "about"],
+  ["/privacy", "privacy"],
+  ["/sources", "sources"],
 ];
 
 const titles = new Map();

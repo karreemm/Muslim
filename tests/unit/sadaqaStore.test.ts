@@ -112,6 +112,9 @@ describe("Sadaqa store reads", () => {
     expect(second).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(fake.store.size).toBe(1);
+    const [stored] = [...fake.store.values()];
+    const entry = stored.value as { revalidate?: number };
+    expect(entry.revalidate).toBe(60 * 60 * 24);
   });
 
   it("does not query Supabase when there are no owned slugs", async () => {

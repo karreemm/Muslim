@@ -4,7 +4,7 @@ import { getSupabaseEnv } from "@/lib/env";
 import { createCachedQuery, invalidateCacheTag } from "@/lib/cache/cachedQuery";
 
 const SADAQA_CACHE_TAG = "sadaqa-garya";
-const SADAQA_READ_REVALIDATE_SECONDS = 60;
+const SADAQA_READ_REVALIDATE_SECONDS = 60 * 60 * 24;
 const SADAQA_SLUG_QUERY_CHUNK_SIZE = 50;
 
 function assertSupabaseRows(value: unknown): SupabaseRecord[] {

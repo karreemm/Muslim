@@ -1,0 +1,36 @@
+{
+  "title": "About",
+  "intro": "Muslim is a free, open-source, bilingual Islamic web app built as Sadaqah Jariyah.",
+  "missionTitle": "Our aim",
+  "missionParagraphs": [
+    "Muslim brings daily worship essentials into one calm interface: reading and listening to the Quran, hadith, tafsir, azkar, prayer times, Qibla, live radio, tasbeeh, the Names of Allah, ayah images, Sadaqa Jariyah memorial pages, and on-device recitation practice.",
+    "There are no accounts, no ads, and the only analytics is Vercel Web Analytics. Most data stays in your browser; Sadaqa Jariyah memorials are stored in Supabase."
+  ],
+  "featuresTitle": "What is inside",
+  "features": [
+    "Read the Quran in Uthmani script by surah or juz, with tafsir and translations.",
+    "Listen to full-surah and per-ayah recitations with repeat and playback controls.",
+    "Read hadith collections by book and chapter, and search within a chapter.",
+    "Read tafsir books in Arabic and English.",
+    "Follow morning, evening, and daily azkar, with counters on azkar category pages.",
+    "View prayer times for an Egyptian governorate or a chosen location and find the Qibla direction.",
+    "Listen to live Quran radio and use the tasbeeh counter.",
+    "Explore the Names of Allah and generate ayah images.",
+    "Create Sadaqa Jariyah memorial pages and share them with others.",
+    "Practice recitation from memory on your device; recitation audio never leaves your device."
+  ],
+  "openSourceTitle": "Open source",
+  "openSourceParagraphs": [
+    "The source code is available on GitHub under the MIT License. Contributions, fixes, translations, and accessibility improvements are welcome."
+  ],
+  "repositoryLabel": "Repository",
+  "developerTitle": "Developer",
+  "developerLead": "Built and maintained by",
+  "developerName": "Kareem Abdel Nabi",
+  "developerLinks": {
+    "github": "GitHub profile",
+    "linkedin": "LinkedIn profile"
+  },
+  "contactTitle": "Contact",
+  "contactLead": "For questions, corrections, or privacy requests, email"
+}

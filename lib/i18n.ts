@@ -15,6 +15,9 @@ import enSavedAyahs from "@/locales/en/savedAyahs.json";
 import enKhatmat from "@/locales/en/khatmat.json";
 import enCommon from "@/locales/en/common.json";
 import enFooter from "@/locales/en/footer.json";
+import enAbout from "@/locales/en/about.json";
+import enPrivacy from "@/locales/en/privacy.json";
+import enSources from "@/locales/en/sources.json";
 import enSearchAyah from "@/locales/en/searchAyah.json";
 import enGenerateAyahImage from "@/locales/en/generateAyahImage.json";
 import enRadio from "@/locales/en/radio.json";
@@ -42,6 +45,9 @@ import arSavedAyahs from "@/locales/ar/savedAyahs.json";
 import arKhatmat from "@/locales/ar/khatmat.json";
 import arCommon from "@/locales/ar/common.json";
 import arFooter from "@/locales/ar/footer.json";
+import arAbout from "@/locales/ar/about.json";
+import arPrivacy from "@/locales/ar/privacy.json";
+import arSources from "@/locales/ar/sources.json";
 import arSearchAyah from "@/locales/ar/searchAyah.json";
 import arGenerateAyahImage from "@/locales/ar/generateAyahImage.json";
 import arRadio from "@/locales/ar/radio.json";
@@ -84,6 +90,9 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     khatmat: enKhatmat,
     common: enCommon,
     footer: enFooter,
+    about: enAbout,
+    privacy: enPrivacy,
+    sources: enSources,
     searchAyah: enSearchAyah,
     generateAyahImage: enGenerateAyahImage,
     radio: enRadio,
@@ -112,6 +121,9 @@ const translations: Record<Locale, Record<string, Record<string, unknown>>> = {
     khatmat: arKhatmat,
     common: arCommon,
     footer: arFooter,
+    about: arAbout,
+    privacy: arPrivacy,
+    sources: arSources,
     searchAyah: arSearchAyah,
     generateAyahImage: arGenerateAyahImage,
     radio: arRadio,

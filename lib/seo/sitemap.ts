@@ -69,6 +69,9 @@ const staticRoutes: RouteEntry[] = [
   { path: "/generate-ayah-image", priority: 0.7, changeFrequency: "monthly" },
   { path: "/recitation", priority: 0.8, changeFrequency: "monthly" },
   { path: "/sadaqa-garya", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/about", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/sources", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/privacy", priority: 0.4, changeFrequency: "monthly" },
 ];
 
 function alternatesFor(path: string): Record<string, string> {

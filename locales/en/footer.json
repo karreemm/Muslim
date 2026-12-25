@@ -1,6 +1,10 @@
 {
   "title": "Muslim",
-  "description": "This site is designed as a continuous charity by me",
+  "description": "A free, open-source Islamic platform for Quran, Hadith, Azkar, prayer times, and more.",
+  "about": "About",
+  "sources": "Sources & Licences",
+  "privacy": "Privacy",
+  "contact": "Contact",
   "copyright": "© {{year}} Muslim. All rights reserved.",
-  "madeWith": "Built by Kareem Abdel Nabi"
+  "backToTop": "Back to top"
 }

@@ -1,0 +1,35 @@
+{
+  "title": "Privacy Policy",
+  "intro": "How Muslim handles your data. Muslim is a free, open-source app with no accounts, no sign-in, and no ads.",
+  "sections": [
+    {
+      "heading": "Browser storage",
+      "paragraphs": [
+        "Most features work entirely in your browser. Your settings, saved items, counters, player preferences, and offline downloads are kept on your device, not on our servers.",
+        "You can clear this saved data at any time from the app settings or your browser settings."
+      ]
+    },
+    {
+      "heading": "Location",
+      "paragraphs": [
+        "Location is optional. We do not ask for it when you open the app; we only ask when you choose a feature that needs it, such as prayer times or Qibla.",
+        "If you choose a governorate or save a location, it stays on your device. If you use your current location, we use it only to show prayer times and the Qibla direction.",
+        "Prayer times are calculated on your device, and the Qibla page works on your device as well."
+      ]
+    },
+    {
+      "heading": "Sadaqa Jariyah memorials",
+      "paragraphs": [
+        "Memorial pages are the only content we store on our server. When you create one, we save the name, message, and search-indexing choice so others can view the page.",
+        "Anyone with the link can read a memorial page. Pages are not shown in search engines by default; the creator can choose to allow indexing."
+      ]
+    },
+    {
+      "heading": "What we do not do",
+      "items": [
+        "No user accounts, sign-in, or email collection.",
+        "No advertising network or sale of personal data."
+      ]
+    }
+  ]
+}

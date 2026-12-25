@@ -1,0 +1,62 @@
+{
+  "title": "Sources & Licences",
+  "intro": "Muslim is built from open-source software and third-party Quran, hadith, audio, and metadata sources. Facts below come from the repository.",
+  "sections": [
+    {
+      "heading": "Project licence",
+      "paragraphs": [
+        "The project's own source code is released under the MIT License. See the LICENSE file in the repository. This licence does not cover third-party Quran text, fonts, audio, or other assets."
+      ]
+    },
+    {
+      "heading": "Fonts",
+      "items": [
+        "Quran page fonts and the surah-name font: Quran Foundation / QCF fonts. The Quran fonts may be used only as an integrated part of the application, not redistributed as a standalone font package. Credit: Quran Foundation (quran.foundation).",
+        "Kufam: SIL Open Font License.",
+        "Amiri Quran: SIL Open Font License."
+      ]
+    },
+    {
+      "heading": "Quran text, layout, and data",
+      "items": [
+        "Mushaf layout and QPC word data: Quranic Universal Library (QUL) by Tarteel (qul.tarteel.ai); KFGQPC Madinah mushaf layout. Layout source files are not tracked in Git.",
+        "Word-level Uthmani text and related Quran metadata: Quran.com API by Quran Foundation (api.quran.com). Derived layout JSON is committed; regenerating it needs network access.",
+        "Translations and audio: AlQuran Cloud and Islamic Network (api.alquran.cloud, cdn.islamic.network). Audio is streamed from the provider CDN and is not stored in the repository.",
+        "Quran page metadata and the search index: derived from the committed Quran data and Quran.com API data."
+      ]
+    },
+    {
+      "heading": "Recitations and audio",
+      "items": [
+        "Per-ayah recitation durations: EveryAyah (everyayah.com). Audio is streamed from www.everyayah.com; the repository stores only derived metadata.",
+        "Full-surah recitations: mp3Quran (mp3quran.net), streamed from cdn.mp3quran.net and server hosts; the repository stores only the catalogue.",
+        "Live radio streams: mp3quran.net and qurango.net stream URLs; audio is not stored or redistributed.",
+        "Reciter metadata: derived from EveryAyah, mp3Quran, and radio catalogue metadata."
+      ]
+    },
+    {
+      "heading": "Hadith, tafsir, prayer, and other data",
+      "items": [
+        "Hadith: Hadith API (hadithapi.com). Book, chapter, and hadith data are subject to hadithapi.com terms.",
+        "Tafsir: Quran Tafseer API (api.quran-tafseer.com); proxied server-side and not stored in the repository.",
+        "Names of Allah: Aladhan API (api.aladhan.com) dataset; the prayer-time fixture was generated once from Aladhan. Prayer times themselves are calculated locally in the browser.",
+        "Daily content: curated from the Quran, hadith, and project-maintained azkar data.",
+        "Icons and images: Tabler Icons (MIT); project-generated logo, Open Graph image, and PWA icons; original project artwork."
+      ]
+    },
+    {
+      "heading": "On-device recitation",
+      "items": [
+        "Recitation practice uses Tilawa (@tilawa/core), Tilawa full and lite model weights under a CC BY attribution licence, the Tilawa reference derived from Tanzil Uthmani text (credit Tanzil), ONNX Runtime Web (MIT), and ONNX Runtime Node for development (MIT).",
+        "Tilawa's notices are shipped with the recitation assets when present."
+      ]
+    },
+    {
+      "heading": "Dependencies",
+      "paragraphs": [
+        "Most runtime and development dependencies are MIT or ISC. Notable exceptions listed in the repository include Apache-licensed packages, caniuse-lite under CC BY, server-side sharp images with Apache and LGPL components, and development-only Playwright, TypeScript, and axe-core Playwright under their respective licences.",
+        "Full licence texts remain in each package and repository."
+      ]
+    }
+  ]
+}

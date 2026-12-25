@@ -116,6 +116,9 @@ describe("sitemap", () => {
         "/prayer-times",
         "/search-ayah",
         "/recitation",
+        "/about",
+        "/privacy",
+        "/sources",
       ]) {
         expect(urls).toContain(localizedUrl(locale as "ar" | "en", route));
       }

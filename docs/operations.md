@@ -146,7 +146,7 @@ background, so a transient upstream failure does not replace good content.
   one day with stale-while-revalidate, while 400/404/500 responses are
   `no-store` so empty results and errors are not cached.
 - **Sadaqa Supabase reads** — individual slug reads and the owner list are
-  cached for 60 seconds under the `sadaqa-garya` tag; create/update/delete
+  cached for one day under the `sadaqa-garya` tag; create/update/delete
   invalidates that tag immediately (`{ expire: 0 }`). `GET /api/sadaqa-garya`
   skips the database when the browser has no owned slugs and otherwise fetches
   only those slugs with `slug=in.(...)` instead of reading the whole table.

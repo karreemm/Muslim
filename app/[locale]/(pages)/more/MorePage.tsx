@@ -25,7 +25,10 @@ import { localizePath } from "@/lib/i18n";
 import { ENABLED_NAV_DESTINATIONS } from "@/constants/navigation";
 import { isNavDisabledOffline } from "@/lib/offline/features";
 import { BarEditor } from "@/components/layout/navigation/BarEditor";
-import { SettingsDialog, DownloadsDialog } from "@/components/layout/navigation/SettingsMenu";
+import {
+  SettingsDialog,
+  DownloadsDialog,
+} from "@/components/layout/navigation/SettingsMenu";
 
 export default function MorePage() {
   const { language } = useLanguage();
@@ -158,8 +161,7 @@ export default function MorePage() {
       <div className="grid grid-cols-3 gap-3">
         {otherDestinations.map((destination) => {
           const disabled =
-            !isOnline &&
-            isNavDisabledOffline(destination.id, hasOfflineListenAudio);
+            !isOnline && isNavDisabledOffline(destination.id, hasOfflineListenAudio);
           return (
             <Link
               key={destination.id}
@@ -196,8 +198,7 @@ export default function MorePage() {
           <div className="grid grid-cols-3 gap-3">
             {savedDestinations.map((destination) => {
               const disabled =
-                !isOnline &&
-                isNavDisabledOffline(destination.id, hasOfflineListenAudio);
+                !isOnline && isNavDisabledOffline(destination.id, hasOfflineListenAudio);
               return (
                 <Link
                   key={destination.id}
@@ -274,11 +275,27 @@ export default function MorePage() {
       </div>
 
       <BarEditor open={editorOpen} onClose={() => setEditorOpen(false)} />
+
+      <div className="surface-card mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-4 text-sm font-medium text-muted-foreground">
+        <Link href="/about" className="transition-colors hover:text-primary">
+          {t("footer.about")}
+        </Link>
+        <Link href="/sources" className="transition-colors hover:text-primary">
+          {t("footer.sources")}
+        </Link>
+        <Link href="/privacy" className="transition-colors hover:text-primary">
+          {t("footer.privacy")}
+        </Link>
+        <a
+          href="mailto:contact@muslim-app.com"
+          className="transition-colors hover:text-primary"
+        >
+          {t("footer.contact")}
+        </a>
+      </div>
+
       <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-      <DownloadsDialog
-        open={downloadsOpen}
-        onClose={() => setDownloadsOpen(false)}
-      />
+      <DownloadsDialog open={downloadsOpen} onClose={() => setDownloadsOpen(false)} />
     </PageShell>
   );
 }

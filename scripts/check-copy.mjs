@@ -15,7 +15,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const localesRoot = path.join(root, "locales");
 const locales = ["en", "ar"];
 
-const DIGIT_ALLOWLIST = new Set(["common.notFoundCode", "seo.namesOfAllah.title"]);
+const DIGIT_ALLOWLIST = new Set([
+  "common.notFoundCode",
+  "seo.namesOfAllah.title",
+  // Proper product/service names that contain digits.
+  "sources.sections.3.items.1",
+  "sources.sections.3.items.2",
+  "sources.sections.3.items.3",
+]);
 
 function collectFlat(dir, base, out = {}) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
