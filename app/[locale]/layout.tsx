@@ -30,6 +30,7 @@ import { UserProfileProvider } from "@/context/general/UserProfileContext";
 import ProfileNamePrompt from "@/components/profile/ProfileNamePrompt";
 import { OfflineProvider } from "@/context/features/OfflineContext";
 import { OfflineAudioProvider } from "@/context/features/OfflineAudioContext";
+import { quranSurahNamesFontSource } from "@/lib/quranLayout/config";
 import "../globals.css";
 
 type LocaleLayoutProps = {
@@ -74,6 +75,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     >
       <head>
         <ThemeScript />
+        <style>{`:root { --surah-names-font-src: ${quranSurahNamesFontSource()}; }`}</style>
       </head>
       <body className={`font bg-background dark:bg-background`}>
         <WebsiteJsonLd locale={language} />

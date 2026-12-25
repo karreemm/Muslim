@@ -1,5 +1,6 @@
 "use client";
 
+import { localAssetUrl } from "@/lib/assets";
 import {
   QURAN_LAYOUT_INDEX_PATH,
   quranPagePath,
@@ -27,11 +28,23 @@ function normalizeGlyphs(value: string) {
 }
 
 async function fetchLayoutJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { cache: "force-cache" });
-  if (!response.ok) {
-    throw new Error(`Failed to load ${url}: ${response.status} ${response.statusText}`);
+  const request = async (candidate: string): Promise<T> => {
+    const response = await fetch(candidate, { cache: "force-cache" });
+    if (!response.ok) {
+      throw new Error(
+        `Failed to load ${candidate}: ${response.status} ${response.statusText}`,
+      );
+    }
+    return (await response.json()) as T;
+  };
+
+  try {
+    return await request(url);
+  } catch (error) {
+    const localFallback = localAssetUrl(url);
+    if (localFallback === url) throw error;
+    return request(localFallback);
   }
-  return (await response.json()) as T;
 }
 
 export function loadQuranLayoutIndex() {

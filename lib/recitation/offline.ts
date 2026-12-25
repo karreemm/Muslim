@@ -1,3 +1,4 @@
+import { localAssetUrl } from "@/lib/assets";
 import { DEFAULTS, MODEL_REGISTRY, REFERENCE } from "@tilawa/core";
 
 import {
@@ -84,6 +85,13 @@ async function readCacheUrlSet(cacheName: string): Promise<Set<string>> {
   }
 }
 
+function hasCachedEntry(urls: Set<string>, href: string): boolean {
+  if (urls.has(href)) return true;
+  const localUrl = localAssetUrl(href);
+  if (localUrl === href) return false;
+  return urls.has(resolveUrl(localUrl));
+}
+
 /**
  * Downloads every asset the recitation feature needs in addition to the
  * Tilawa model/reference (which the SDK stores in its own `tilawa-models`
@@ -104,8 +112,10 @@ export async function cacheRecitationOfflineData(
     readCacheUrlSet(QURAN_OFFLINE_CACHE),
   ]);
   const missing = entries.filter((entry) => {
-    if (recitationKeys.has(entry.href)) return false;
-    if (entry.allowQuranCacheShare && quranKeys.has(entry.href)) return false;
+    if (hasCachedEntry(recitationKeys, entry.href)) return false;
+    if (entry.allowQuranCacheShare && hasCachedEntry(quranKeys, entry.href)) {
+      return false;
+    }
     return true;
   });
 
@@ -122,13 +132,29 @@ export async function cacheRecitationOfflineData(
       cursor += 1;
       if (index >= missing.length) return;
       const entry = missing[index];
-      const response = await fetch(entry.href, {
-        cache: "no-store",
-        credentials: entry.allowQuranCacheShare ? "same-origin" : "omit",
-      });
-      if (!response.ok) {
+      const candidates = [entry.href];
+      const localFallback = localAssetUrl(entry.href);
+      if (localFallback !== entry.href) {
+        candidates.push(resolveUrl(localFallback));
+      }
+      let response: Response | null = null;
+      for (const candidate of candidates) {
+        try {
+          const result = await fetch(candidate, {
+            cache: "no-store",
+            credentials: entry.allowQuranCacheShare ? "same-origin" : "omit",
+          });
+          if (result.ok) {
+            response = result;
+            break;
+          }
+        } catch (error) {
+          if (candidate === candidates[candidates.length - 1]) throw error;
+        }
+      }
+      if (!response) {
         failed = true;
-        throw new Error(`Failed to cache ${entry.url}: ${response.status}`);
+        throw new Error(`Failed to cache ${entry.url}`);
       }
       await cache.put(entry.href, response);
       completed += 1;
@@ -172,8 +198,10 @@ export async function checkRecitationOfflineReady(): Promise<boolean> {
   if (!tilawaKeys.has(`${TILAWA_MODEL_BASE_URL}${REFERENCE.path}`)) return false;
 
   for (const entry of getEntries()) {
-    if (recitationKeys.has(entry.href)) continue;
-    if (entry.allowQuranCacheShare && quranKeys.has(entry.href)) continue;
+    if (hasCachedEntry(recitationKeys, entry.href)) continue;
+    if (entry.allowQuranCacheShare && hasCachedEntry(quranKeys, entry.href)) {
+      continue;
+    }
     return false;
   }
   return true;

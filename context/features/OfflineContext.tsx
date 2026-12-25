@@ -10,6 +10,7 @@ import React, {
   useState,
 } from "react";
 
+import { localAssetUrl } from "@/lib/assets";
 import {
   OFFLINE_NAV_FLAG,
   QURAN_OFFLINE_CACHE,
@@ -58,6 +59,36 @@ const EXTERNAL_HEALTH_CHECK_URL =
   "https://api.quran.com/api/v4/chapters/1";
 const HEALTH_CHECK_TIMEOUT_MS = 3000;
 const CONNECTION_POLL_INTERVAL_MS = 15_000;
+
+async function fetchOfflineAsset(
+  absoluteUrl: string,
+  signal: AbortSignal,
+): Promise<Response> {
+  const localFallback = localAssetUrl(absoluteUrl);
+  const candidates = [absoluteUrl];
+  if (localFallback !== absoluteUrl) {
+    candidates.push(new URL(localFallback, window.location.origin).href);
+  }
+  let lastError: unknown;
+  for (const candidate of candidates) {
+    try {
+      const response = await fetch(candidate, {
+        signal,
+        cache: "no-store",
+      });
+      if (response.ok) return response;
+      lastError = new Error(
+        `Failed to download ${candidate}: ${response.status}`,
+      );
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        throw error;
+      }
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
 
 async function getCachedPathSet(cacheName: string): Promise<Set<string>> {
   if (typeof caches === "undefined") return new Set();
@@ -342,13 +373,10 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
           if (index >= missing.length) return;
           const url = missing[index];
           const absoluteUrl = new URL(url, window.location.origin).href;
-          const response = await fetch(absoluteUrl, {
-            signal: controller.signal,
-            cache: "no-store",
-          });
-          if (!response.ok) {
-            throw new Error(`Failed to download ${url}: ${response.status}`);
-          }
+          const response = await fetchOfflineAsset(
+            absoluteUrl,
+            controller.signal,
+          );
           await cache.put(absoluteUrl, response);
           completed += 1;
           if (completed === allUrls.length || completed % 4 === 0) {

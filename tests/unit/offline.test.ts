@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { assetUrl } from "@/lib/assets";
 import {
   QURAN_OFFLINE_CACHE,
   formatOfflineBytes,
@@ -12,12 +13,23 @@ describe("offline quran manifest", () => {
     const urls = getQuranOfflineUrls();
     expect(urls).toHaveLength(1210);
     expect(new Set(urls.map(cachedPathForUrl)).size).toBe(1210);
-    expect(urls).toContain("/layout/index.json?v=af88d379b63f");
-    expect(urls).toContain("/layout/pages/1.json?v=af88d379b63f");
-    expect(urls).toContain("/layout/pages/604.json?v=af88d379b63f");
-    expect(urls).toContain("/fonts/pages/p1.woff2?v=1");
-    expect(urls).toContain("/fonts/pages/p604.woff2?v=1");
+    expect(urls).toContain(assetUrl("/layout/index.json?v=af88d379b63f"));
+    expect(urls).toContain(assetUrl("/layout/pages/1.json?v=af88d379b63f"));
+    expect(urls).toContain(assetUrl("/layout/pages/604.json?v=af88d379b63f"));
+    expect(urls).toContain(assetUrl("/fonts/pages/p1.woff2?v=1"));
+    expect(urls).toContain(assetUrl("/fonts/pages/p604.woff2?v=1"));
     expect(QURAN_OFFLINE_CACHE).toContain("af88d379b63f");
+  });
+
+  it("matches cached paths across local and external asset origins", () => {
+    expect(
+      cachedPathForUrl(
+        "https://assets.muslim-app.com/layout/pages/1.json?v=af88d379b63f",
+      ),
+    ).toBe("/layout/pages/1.json");
+    expect(cachedPathForUrl("/fonts/pages/p1.woff2?v=1")).toBe(
+      "/fonts/pages/p1.woff2",
+    );
   });
 
   it("formats storage sizes safely", () => {

@@ -1,7 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { quranPageFontPath } from "@/lib/quranLayout/config";
+import {
+  quranPageFontPath,
+  quranPageFontSource,
+} from "@/lib/quranLayout/config";
 
 export const useQuranPageFont = (pageNumber: number | undefined) => {
   const [fontReady, setFontReady] = useState(false);
@@ -27,13 +30,12 @@ export const useQuranPageFont = (pageNumber: number | undefined) => {
     setFontTriedPage(null);
 
     const fontName = `p${pageNumber}-font`;
-    const fontUrl = quranPageFontPath(pageNumber);
     const styleId = `quran-font-${pageNumber}`;
 
     if (!document.getElementById(styleId)) {
       const style = document.createElement("style");
       style.id = styleId;
-      style.innerHTML = `@font-face { font-family: '${fontName}'; src: url('${fontUrl}') format('woff2'); font-display: swap; }`;
+      style.innerHTML = `@font-face { font-family: '${fontName}'; src: ${quranPageFontSource(pageNumber)}; font-display: swap; }`;
       document.head.appendChild(style);
     }
 

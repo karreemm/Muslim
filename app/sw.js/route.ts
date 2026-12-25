@@ -7,6 +7,7 @@ import {
   SEARCH_INDEX_CACHE,
   SEARCH_INDEX_URL,
 } from "@/lib/offline/constants";
+import { normalizeAssetBaseUrl } from "@/lib/assets";
 import { RECITATION_ORT_BASE } from "@/lib/recitation/constants";
 
 export const dynamic = "force-static";
@@ -16,6 +17,12 @@ export function GET() {
     process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 8) ||
     process.env.GITHUB_SHA?.slice(0, 8) ||
     "local";
+  const assetBaseUrl = normalizeAssetBaseUrl(
+    process.env.NEXT_PUBLIC_ASSET_BASE_URL,
+  );
+  const assetPathPrefix = assetBaseUrl
+    ? new URL(assetBaseUrl).pathname.replace(/\/+$/, "")
+    : "";
   // "v2" separates the opt-in worker caches from the previous auto-installed
   // worker scheme, so old caches are removed even when no build version is set.
   const cacheVersion = `muslim-v2-${buildVersion}`;
@@ -34,6 +41,9 @@ const AUDIO_CACHE = ${JSON.stringify(AUDIO_OFFLINE_CACHE)};
 const RECITATION_CACHE = ${JSON.stringify(RECITATION_OFFLINE_CACHE)};
 const RECITATION_ORT_BASE = ${JSON.stringify(RECITATION_ORT_BASE)};
 const RECITATION_ORT_URL_BASE = new URL(RECITATION_ORT_BASE, self.location.origin).href;
+const ASSET_BASE_URL = ${JSON.stringify(assetBaseUrl)};
+const ASSET_ORIGIN = ASSET_BASE_URL ? new URL(ASSET_BASE_URL).origin : self.location.origin;
+const ASSET_PATH_PREFIX = ${JSON.stringify(assetPathPrefix)};
 const SEARCH_CACHE = ${JSON.stringify(SEARCH_INDEX_CACHE)};
 const SEARCH_URL = ${JSON.stringify(SEARCH_INDEX_URL)};
 const PRIME_MESSAGE_TYPE = "PRIME_OFFLINE_APP";
@@ -253,9 +263,43 @@ function isCacheableAsset(pathname) {
 }
 
 function isQuranAsset(pathname) {
-  return (
-    pathname.startsWith("/layout/") || pathname.startsWith("/fonts/")
-  );
+  const localPath =
+    ASSET_PATH_PREFIX && pathname.startsWith(ASSET_PATH_PREFIX + "/")
+      ? pathname.slice(ASSET_PATH_PREFIX.length)
+      : pathname;
+  return localPath.startsWith("/layout/") || localPath.startsWith("/fonts/");
+}
+
+function legacyAssetUrl(url) {
+  if (url.origin === self.location.origin || url.origin !== ASSET_ORIGIN) {
+    return null;
+  }
+  const localPath =
+    ASSET_PATH_PREFIX && url.pathname.startsWith(ASSET_PATH_PREFIX + "/")
+      ? url.pathname.slice(ASSET_PATH_PREFIX.length)
+      : url.pathname;
+  return new URL(localPath + url.search, self.location.origin).href;
+}
+
+async function matchCachedAsset(cache, request, url) {
+  const direct = await cache.match(request);
+  if (direct) return direct;
+  const legacy = legacyAssetUrl(url);
+  if (!legacy) return undefined;
+  return cache.match(legacy);
+}
+
+function ensureAssetCors(response, url) {
+  if (url.origin === self.location.origin) return response;
+  const headers = new Headers(response.headers);
+  if (!headers.has("access-control-allow-origin")) {
+    headers.set("access-control-allow-origin", "*");
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
 }
 
 async function cacheFirst(request, cacheName) {
@@ -342,16 +386,17 @@ async function audioCacheFirst(request) {
 }
 
 async function quranAssetFirst(request) {
+  const url = new URL(request.url);
   const quranCache = await caches.open(QURAN_CACHE);
-  const offlineMatch = await quranCache.match(request);
-  if (offlineMatch) return offlineMatch;
+  const offlineMatch = await matchCachedAsset(quranCache, request, url);
+  if (offlineMatch) return ensureAssetCors(offlineMatch, url);
   if (request.cache === "no-store") return fetch(request);
   const recitationCache = await caches.open(RECITATION_CACHE);
-  const recitationMatch = await recitationCache.match(request);
-  if (recitationMatch) return recitationMatch;
+  const recitationMatch = await matchCachedAsset(recitationCache, request, url);
+  if (recitationMatch) return ensureAssetCors(recitationMatch, url);
   const dataCache = await caches.open(DATA_CACHE);
-  const cached = await dataCache.match(request);
-  if (cached) return cached;
+  const cached = await matchCachedAsset(dataCache, request, url);
+  if (cached) return ensureAssetCors(cached, url);
   const response = await fetch(request);
   if (response.ok) await dataCache.put(request, response.clone());
   return response;
@@ -435,7 +480,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.origin !== self.location.origin) return;
+  const isExternalAssetOrigin =
+    url.origin !== self.location.origin && url.origin === ASSET_ORIGIN;
+  if (url.origin !== self.location.origin && !isExternalAssetOrigin) return;
 
   // Never cache authenticated APIs, recitation models/reference (the Tilawa
   // SDK stores those itself), or auth/admin routes.

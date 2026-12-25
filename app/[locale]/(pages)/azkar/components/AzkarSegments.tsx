@@ -5,7 +5,10 @@ import { QuranBasmalaLine } from "@/components/quran/QuranBasmalaLine";
 import { ContentDivider } from "@/components/ui/ContentDivider";
 import { cn } from "@/components/ui/cn";
 import { surahNames } from "@/constants/quranData";
-import { quranPageFontPath } from "@/lib/quranLayout/config";
+import {
+  quranPageFontPath,
+  quranPageFontSource,
+} from "@/lib/quranLayout/config";
 import type {
   AzkarQuranPageBlock,
   AzkarQuranToken,
@@ -67,7 +70,7 @@ function useQuranPageFonts(pages: number[]) {
           if (!document.getElementById(styleId)) {
             const style = document.createElement("style");
             style.id = styleId;
-            style.innerHTML = `@font-face { font-family: '${fontName}'; src: url('${quranPageFontPath(page)}') format('woff2'); font-display: swap; }`;
+            style.innerHTML = `@font-face { font-family: '${fontName}'; src: ${quranPageFontSource(page)}; font-display: swap; }`;
             document.head.appendChild(style);
           }
           try {

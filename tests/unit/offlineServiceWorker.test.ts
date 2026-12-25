@@ -321,6 +321,124 @@ describe("route cache migration", () => {
   });
 });
 
+describe("external asset base and existing downloads", () => {
+  it("serves legacy same-origin layout and font cache entries for external asset requests", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ASSET_BASE_URL", "https://assets.example.com");
+    const source = await getServiceWorker().text();
+    expect(source).toContain('const ASSET_BASE_URL = "https://assets.example.com";');
+
+    const origin = "https://app.example";
+    const assetOrigin = "https://assets.example.com";
+    const store = new Map<string, Map<string, Response>>();
+    const normalizeUrl = (request: string | { url: string }) =>
+      new URL(typeof request === "string" ? request : request.url, origin).href;
+    const getCache = (name: string) => {
+      if (!store.has(name)) store.set(name, new Map());
+      const entries = store.get(name)!;
+      return {
+        async match(request: string | { url: string }) {
+          return entries.get(normalizeUrl(request))?.clone();
+        },
+        async put(request: string | { url: string }, response: Response) {
+          entries.set(normalizeUrl(request), response.clone());
+        },
+        async keys() {
+          return [...entries.keys()].map((url) => ({ url }));
+        },
+      };
+    };
+    const cachesMock = {
+      async open(name: string) {
+        return getCache(name);
+      },
+      async keys() {
+        return [...store.keys()];
+      },
+      async delete(name: string) {
+        return store.delete(name);
+      },
+      async has(name: string) {
+        return store.has(name);
+      },
+      async match(request: string | { url: string }) {
+        for (const name of store.keys()) {
+          const match = await getCache(name).match(request);
+          if (match) return match;
+        }
+        return undefined;
+      },
+    };
+
+    const legacyLayoutUrl = `${origin}/layout/pages/7.json?v=af88d379b63f`;
+    const legacyFontUrl = `${origin}/fonts/pages/p7.woff2?v=1`;
+    await getCache(QURAN_OFFLINE_CACHE).put(
+      legacyLayoutUrl,
+      new Response('{"legacy":true}', {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    await getCache(QURAN_OFFLINE_CACHE).put(
+      legacyFontUrl,
+      new Response("legacy-font", {
+        status: 200,
+        headers: { "content-type": "font/woff2" },
+      }),
+    );
+
+    let fetchCalls = 0;
+    const listeners = new Map<string, ((event: unknown) => void)[]>();
+    const self = {
+      location: { origin },
+      addEventListener(type: string, handler: (event: unknown) => void) {
+        listeners.set(type, [...(listeners.get(type) ?? []), handler]);
+      },
+      skipWaiting: vi.fn(async () => undefined),
+      clients: { claim: vi.fn(async () => undefined) },
+    };
+    vm.runInNewContext(source, {
+      self,
+      caches: cachesMock,
+      fetch: () => {
+        fetchCalls += 1;
+        throw new Error("offline");
+      },
+      URL,
+      Response,
+      Headers,
+      console,
+    });
+
+    async function emitFetch(url: string) {
+      let response: Promise<Response> | undefined;
+      const event = {
+        request: {
+          method: "GET",
+          url,
+          headers: new Headers(),
+          cache: "default",
+        },
+        respondWith(promise: Promise<Response>) {
+          response = promise;
+        },
+      };
+      for (const handler of listeners.get("fetch") ?? []) handler(event);
+      return response ? await response : undefined;
+    }
+
+    const layout = await emitFetch(`${assetOrigin}/layout/pages/7.json?v=af88d379b63f`);
+    expect(await layout!.text()).toBe('{"legacy":true}');
+    expect(layout!.headers.get("content-type")).toBe("application/json");
+    expect(layout!.headers.get("access-control-allow-origin")).toBe("*");
+
+    const font = await emitFetch(`${assetOrigin}/fonts/pages/p7.woff2?v=1`);
+    expect(await font!.text()).toBe("legacy-font");
+    expect(font!.headers.get("content-type")).toBe("font/woff2");
+    expect(font!.headers.get("access-control-allow-origin")).toBe("*");
+    expect(fetchCalls).toBe(0);
+  });
+});
+
 describe("offline service worker lifecycle", () => {
   it("removes an old auto-registered worker and its caches for visitors without offline mode", async () => {
     const oldRegistration = createRegistration();

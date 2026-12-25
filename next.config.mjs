@@ -15,12 +15,17 @@ function recitationAssetOrigin() {
   return urlOrigin((process.env.NEXT_PUBLIC_RECITATION_ASSET_BASE || "").trim());
 }
 
+function publicAssetOrigin() {
+  return urlOrigin((process.env.NEXT_PUBLIC_ASSET_BASE_URL || "").trim());
+}
+
 function recitationOrtOrigin() {
   const explicit = urlOrigin((process.env.NEXT_PUBLIC_RECITATION_ORT_BASE || "").trim());
   if (explicit) return explicit;
   return recitationAssetOrigin() ? "https://cdn.jsdelivr.net" : null;
 }
 
+const externalAssetOrigin = publicAssetOrigin();
 const externalRecitationOrigins = Array.from(
   new Set(
     [recitationAssetOrigin(), recitationOrtOrigin()].filter(Boolean),
@@ -46,14 +51,19 @@ const connectSources = [
   "https://backup.qurango.net",
   "https://qurango.net",
   ...externalRecitationOrigins,
+  ...(externalAssetOrigin ? [externalAssetOrigin] : []),
 ].join(" ");
+
+const externalFontOrigins = Array.from(
+  new Set([externalAssetOrigin, ...externalRecitationOrigins].filter(Boolean)),
+);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src ${scriptSources}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
-  "font-src 'self'",
+  `font-src ${["'self'", ...externalFontOrigins].join(" ")}`,
   "media-src 'self' blob: https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://server15.mp3quran.net https://server8.mp3quran.net https://backup.qurango.net https://qurango.net",
   `connect-src ${connectSources}`,
   "object-src 'none'",

@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { assetUrl } from "@/lib/assets";
 import {
   QURAN_LAYOUT_BASE,
   QURAN_LAYOUT_INDEX_PATH,
@@ -85,13 +86,13 @@ describe("local Quran layout", () => {
 
   it("versions every layout request with the generated hash", () => {
     expect(QURAN_LAYOUT_INDEX_PATH).toBe(
-      `/layout/index.json?v=${QURAN_LAYOUT_VERSION}`,
+      assetUrl(`/layout/index.json?v=${QURAN_LAYOUT_VERSION}`),
     );
     expect(quranPagePath(1)).toBe(
-      `/layout/pages/1.json?v=${QURAN_LAYOUT_VERSION}`,
+      assetUrl(`/layout/pages/1.json?v=${QURAN_LAYOUT_VERSION}`),
     );
     expect(quranPagePath(604)).toBe(
-      `/layout/pages/604.json?v=${QURAN_LAYOUT_VERSION}`,
+      assetUrl(`/layout/pages/604.json?v=${QURAN_LAYOUT_VERSION}`),
     );
   });
 

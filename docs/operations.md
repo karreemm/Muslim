@@ -1,7 +1,7 @@
 ---
 doc_type: guide
 title: "Operations Guide"
-last_updated: "2026-11-21"
+last_updated: "2026-12-25"
 status: active
 ---
 
@@ -33,6 +33,7 @@ moving to a custom domain.
 | `HADITH_API_KEY` | server | yes | Hadith upstream |
 | `HADITH_API_BASE_URL` | server | no | Defaults to `https://hadithapi.com/api` |
 | `NEXT_PUBLIC_SITE_URL` | public | yes in production | Single origin for canonical/OG/JSON-LD/sitemap/share/llms URLs |
+| `NEXT_PUBLIC_ASSET_BASE_URL` | public | no | Optional CDN origin for versioned Quran layout JSON and fonts; empty or invalid falls back to local `/layout` and `/fonts` paths |
 
 `lib/env.ts` validates lazily, so a missing value fails on first use rather than at
 build time. After adding or rotating a variable: update `.env.example`, Vercel
@@ -103,9 +104,10 @@ the commit. Database changes are additive, so no schema rollback is needed.
 - Memorial pages default to `noindex`; creators can opt in to indexing from
   the create form (`indexable` column, default `false`).
 - The service worker (`/sw.js`) caches the offline shell, visited HTML
-  (network-first), hashed assets/fonts/layout data, and never caches API,
-  recitation model assets, or Next RSC payloads. Its cache version follows the
-  deployment commit so old caches are cleaned on activation.
+  (network-first), hashed assets/fonts/layout data (including a configured
+  `NEXT_PUBLIC_ASSET_BASE_URL` origin), and never caches API, recitation model
+  assets, or Next RSC payloads. Its cache version follows the deployment commit
+  so old caches are cleaned on activation.
 
 ## Quran layout cache
 
@@ -122,6 +124,31 @@ deployment therefore gets fresh static entries, while `?v=` still separates
 browser caches. If the layout is served by another CDN, confirm that CDN includes
 the query string in its cache key; otherwise rely on deployment-scoped
 invalidation.
+
+### External asset origin
+
+Set `NEXT_PUBLIC_ASSET_BASE_URL` (for example `https://assets.muslim-app.com`)
+to serve the same versioned `/layout/**` and `/fonts/**` paths from an
+S3-compatible CDN such as Cloudflare R2. The app still keeps the local files in
+`public/` as a fallback:
+
+- `lib/assets.ts` normalizes the base; an empty or invalid value resolves to
+  local same-origin paths.
+- Layout fetches, page/surah-name font faces, offline downloads, and recitation
+  offline downloads try the configured origin first and fall back to the local
+  path on failure.
+- `next.config.mjs` adds the configured origin to CSP `connect-src` and
+  `font-src`; no header changes are needed in the Vercel dashboard.
+- `/sw.js` intercepts the configured asset origin, caches it like local
+  `/layout` and `/fonts` requests, and serves legacy same-origin cache entries
+  for external requests with `Access-Control-Allow-Origin: *` so existing
+  offline downloads survive the switch.
+
+Upload only runtime files to the CDN: `layout/index.json`, `layout/pages/*.json`,
+`fonts/pages/*.woff2`, and `fonts/surah-names/sura_names.woff2`. Keep
+`build-report.json` and `validation-report.json` local. Versioned URLs are
+immutable; when the layout hash or font version changes, upload the new files
+before deploying the matching build.
 
 Regenerate with `npm run build:quran-layout`; use
 `npm run build:quran-layout:rehash` when only build logic changed and the
