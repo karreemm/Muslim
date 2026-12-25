@@ -75,25 +75,25 @@ const cases = [
   },
   {
     path: "/en/listen-quran/reciter/mp3quran.123.123",
-    title: /Mishary .* Quran Recitation \(Hafs .*Murattal\) \| Muslim/,
+    title: /^Mishary .* — Hafs .* — Murattal \| Muslim$/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/listen-quran/reciter/mp3quran.123.123",
-    title: /القرآن الكريم بصوت .* \| مسلم/,
+    title: /^تلاوة .* \| مسلم$/,
     lang: "ar",
     dir: "rtl",
   },
   {
     path: "/en/azkar/category/27",
-    title: /Words of remembrance for morning and evening: Read with Counter \| Muslim/,
+    title: /^Words of remembrance for morning and evening \| Muslim$/,
     lang: "en",
     dir: "ltr",
   },
   {
     path: "/ar/azkar/category/27",
-    title: /أذكار الصباح والمساء مكتوبة مع العدّاد \| مسلم/,
+    title: /^أذكار الصباح والمساء \| مسلم$/,
     lang: "ar",
     dir: "rtl",
   },
@@ -173,7 +173,10 @@ for (const entry of cases) {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+    localStorage.setItem(
+      "userProfile:v1",
+      JSON.stringify({ nameEn: "", nameAr: "", prompted: true }),
+    );
   });
 });
 
@@ -220,9 +223,7 @@ test("localized public pages are cacheable and do not set a language cookie", as
   }
 });
 
-test("llms.txt is available and uses the configured site origin", async ({
-  request,
-}) => {
+test("llms.txt is available and uses the configured site origin", async ({ request }) => {
   const response = await request.get("/llms.txt");
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toContain("text/plain");
@@ -233,9 +234,7 @@ test("llms.txt is available and uses the configured site origin", async ({
   expect(text).toContain("/en/recitation");
 });
 
-test("search-ayah is indexable, but ?q= results are noindex", async ({
-  request,
-}) => {
+test("search-ayah is indexable, but ?q= results are noindex", async ({ request }) => {
   const base = await request.get("/en/search-ayah");
   expect(base.ok()).toBeTruthy();
   const baseHtml = await base.text();
@@ -247,9 +246,7 @@ test("search-ayah is indexable, but ?q= results are noindex", async ({
   expect(resultHtml).toContain('content="noindex');
 });
 
-test("robots.txt allows noindex pages and points to the sitemap", async ({
-  request,
-}) => {
+test("robots.txt allows noindex pages and points to the sitemap", async ({ request }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.ok()).toBeTruthy();
   const robotsText = await robots.text();

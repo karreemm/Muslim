@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Verifies that every indexable public page has a unique title, no raw
- * placeholders, and includes the brand exactly once.
+ * Verifies that every indexable public page has a unique title, a unique
+ * description, no raw placeholders, and includes the brand exactly once.
  */
 
 import fs from "node:fs";
@@ -32,7 +32,7 @@ const { surahNames } = loadTs("constants/quranData.ts");
 const azkarCategories = readJson("data/azkar/azkar.json").categories;
 const azkarLayout = readJson("data/azkar/layout.json");
 const { hadithBooks } = loadTs("constants/hadithData.ts");
-const mp3quranIndex = readJson("data/audio/mp3quran-index.json");
+const tafsirBooks = readJson("data/tafsir/books.json");
 const mp3quranCatalog = readJson("public/data/listenQuran/mp3quran-catalog.json");
 const reciterRegistry = readJson("data/audio/reciter-registry.json");
 const chaptersIndex = readJson("data/hadith/chapters.json");
@@ -50,7 +50,6 @@ function addBrandOnce(title, brand) {
     cleaned === brand ||
     cleaned.startsWith(`${brand}:`) ||
     cleaned.startsWith(`${brand} `) ||
-    cleaned.endsWith(` ${brand}`) ||
     cleaned.includes(` | ${brand}`) ||
     cleaned.includes(` - ${brand}`)
   ) {
@@ -94,6 +93,7 @@ function reciterNameForEdition(edition, locale) {
 
 const staticRoutes = [
   ["/read-quran", "readQuran"],
+  ["/read-tafsir", "readTafsir"],
   ["/read-hadith", "readHadith"],
   ["/listen-quran", "listenQuran"],
   ["/radios", "radios"],
@@ -109,9 +109,10 @@ const staticRoutes = [
 ];
 
 const titles = new Map();
+const descriptions = new Map();
 const violations = [];
 
-function addTitle(route, title, locale) {
+function addSeo(route, title, description, locale) {
   const brand = locale === "ar" ? ar.site.name : en.site.name;
   if (/\{\{|\}\}/.test(title)) {
     violations.push(`${route}: raw placeholder in title: ${title}`);
@@ -121,17 +122,29 @@ function addTitle(route, title, locale) {
   if (!hasBrandSuffix && !hasBrandPrefix) {
     violations.push(`${route}: missing brand in title: ${title}`);
   }
-  if (
-    title.split(` | ${brand}`).length - 1 > 1 ||
-    (hasBrandPrefix && hasBrandSuffix)
-  ) {
+  if (title.split(` | ${brand}`).length - 1 > 1 || (hasBrandPrefix && hasBrandSuffix)) {
     violations.push(`${route}: brand appears more than once: ${title}`);
   }
-  const existing = titles.get(title);
-  if (existing) {
-    violations.push(`duplicate title "${title}" on ${existing} and ${route}`);
+  const existingTitle = titles.get(title);
+  if (existingTitle) {
+    violations.push(`duplicate title "${title}" on ${existingTitle} and ${route}`);
   } else {
     titles.set(title, route);
+  }
+
+  if (/\{\{|\}\}/.test(description)) {
+    violations.push(`${route}: raw placeholder in description: ${description}`);
+  }
+  if (description.trim().length < 20) {
+    violations.push(`${route}: description is too short: ${description}`);
+  }
+  const existingDescription = descriptions.get(description);
+  if (existingDescription) {
+    violations.push(
+      `duplicate description on ${existingDescription} and ${route}: ${description}`,
+    );
+  } else {
+    descriptions.set(description, route);
   }
 }
 
@@ -139,42 +152,49 @@ for (const locale of ["en", "ar"]) {
   const seo = locale === "ar" ? ar : en;
   const brand = seo.site.name;
 
-  addTitle(`/${locale}`, seo.home.title, locale);
+  addSeo(`/${locale}`, seo.home.title, seo.home.description, locale);
 
   for (const [route, key] of staticRoutes) {
-    const title = addBrandOnce(fill(seo[key].title, {}), brand);
-    addTitle(`/${locale}${route}`, title, locale);
+    addSeo(
+      `/${locale}${route}`,
+      addBrandOnce(fill(seo[key].title, {}), brand),
+      fill(seo[key].description, {}),
+      locale,
+    );
   }
 
   for (const surah of surahNames) {
     const name = locale === "ar" ? surah.ar : surah.en;
-    addTitle(
+    addSeo(
       `/${locale}/read-quran/surah/${surah.number}`,
       addBrandOnce(fill(seo.surah.title, { name }), brand),
+      fill(seo.surah.description, { name }),
       locale,
     );
   }
 
   for (let juz = 1; juz <= 30; juz += 1) {
-    addTitle(
+    addSeo(
       `/${locale}/read-quran/juz/${juz}`,
       addBrandOnce(fill(seo.juz.title, { number: juz }), brand),
+      fill(seo.juz.description, { number: juz }),
       locale,
     );
   }
 
   for (const book of hadithBooks) {
     const bookName = locale === "ar" ? book.name_ar : book.name_en;
-    addTitle(
+    addSeo(
       `/${locale}/read-hadith/book/${book.slug}`,
       addBrandOnce(fill(seo.hadithBook.title, { name: bookName }), brand),
+      fill(seo.hadithBook.description, { name: bookName }),
       locale,
     );
 
     for (const chapter of chaptersIndex.books[book.slug] ?? []) {
       const chapterName =
         locale === "ar" ? chapter.chapterArabic : chapter.chapterEnglish;
-      addTitle(
+      addSeo(
         `/${locale}/read-hadith/book/${book.slug}/chapter/${chapter.chapterNumber}`,
         addBrandOnce(
           fill(seo.hadithChapter.title, {
@@ -183,6 +203,37 @@ for (const locale of ["en", "ar"]) {
           }),
           brand,
         ),
+        fill(seo.hadithChapter.description, {
+          book: bookName,
+          chapter: chapterName,
+        }),
+        locale,
+      );
+    }
+  }
+
+  for (const book of tafsirBooks) {
+    const bookName = locale === "ar" ? book.nameAr : book.nameEn;
+    const author = locale === "ar" ? book.authorAr : book.authorEn;
+    addSeo(
+      `/${locale}/read-tafsir/book/${book.slug}`,
+      addBrandOnce(fill(seo.tafsirBook.title, { name: bookName }), brand),
+      fill(seo.tafsirBook.description, { name: bookName, author }),
+      locale,
+    );
+
+    for (const surah of surahNames) {
+      const surahName = locale === "ar" ? surah.ar : surah.en;
+      addSeo(
+        `/${locale}/read-tafsir/book/${book.slug}/surah/${surah.number}`,
+        addBrandOnce(
+          fill(seo.tafsirSurah.title, { surah: surahName, book: bookName }),
+          brand,
+        ),
+        fill(seo.tafsirSurah.description, {
+          surah: surahName,
+          book: bookName,
+        }),
         locale,
       );
     }
@@ -191,9 +242,10 @@ for (const locale of ["en", "ar"]) {
   for (const edition of listenEditions) {
     const name = reciterNameForEdition(edition, locale);
     const editionName = editionLabel(edition, locale);
-    addTitle(
+    addSeo(
       `/${locale}/listen-quran/reciter/${edition.id}`,
       addBrandOnce(fill(seo.reciter.title, { name, edition: editionName }), brand),
+      fill(seo.reciter.description, { name, edition: editionName }),
       locale,
     );
 
@@ -201,7 +253,8 @@ for (const locale of ["en", "ar"]) {
       const surah = surahNames[surahNumber - 1];
       if (!surah) continue;
       const surahName = locale === "ar" ? surah.ar : surah.en;
-      addTitle(
+      const rewaya = locale === "ar" ? edition.rewayaAr : edition.rewayaEn;
+      addSeo(
         `/${locale}/listen-quran/reciter/${edition.id}/${surahNumber}`,
         addBrandOnce(
           fill(seo.reciterSurah.title, {
@@ -211,6 +264,12 @@ for (const locale of ["en", "ar"]) {
           }),
           brand,
         ),
+        fill(seo.reciterSurah.description, {
+          surah: surahName,
+          reciter: name,
+          rewaya,
+          edition: editionName,
+        }),
         locale,
       );
     }
@@ -218,9 +277,10 @@ for (const locale of ["en", "ar"]) {
 
   for (const parent of azkarLayout.parents) {
     const name = locale === "ar" ? parent.title.ar : parent.title.en;
-    addTitle(
+    addSeo(
       `/${locale}/azkar/parent/${parent.id}`,
       addBrandOnce(fill(seo.azkarParent.title, { name }), brand),
+      fill(seo.azkarParent.description, { name }),
       locale,
     );
   }
@@ -231,18 +291,21 @@ for (const locale of ["en", "ar"]) {
       locale === "ar"
         ? (category?.title?.ar ?? category?.title?.en)
         : (category?.title?.en ?? category?.title?.ar);
-    addTitle(
+    addSeo(
       `/${locale}/azkar/category/${categoryId}`,
       addBrandOnce(fill(seo.azkarCategory.title, { name }), brand),
+      fill(seo.azkarCategory.description, { name }),
       locale,
     );
   }
 }
 
 if (violations.length > 0) {
-  console.error(`SEO title check: ${violations.length} violation(s)\n`);
+  console.error(`SEO metadata check: ${violations.length} violation(s)\n`);
   for (const violation of violations.slice(0, 50)) console.error(`- ${violation}`);
   process.exit(1);
 }
 
-console.log(`SEO title check: OK (${titles.size} unique indexable titles)`);
+console.log(
+  `SEO metadata check: OK (${titles.size} unique indexable titles, ${descriptions.size} unique descriptions)`,
+);

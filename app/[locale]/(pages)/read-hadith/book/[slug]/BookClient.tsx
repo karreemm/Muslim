@@ -99,6 +99,7 @@ export default function BookChaptersPage({
                 {chapters.map((chapter) => (
                   <Link
                     key={chapter.id}
+                    prefetch={false}
                     href={`/read-hadith/book/${bookSlug}/chapter/${chapter.chapterNumber}`}
                     className="group relative overflow-hidden surface-card p-5
                         transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10
@@ -107,9 +108,7 @@ export default function BookChaptersPage({
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                     <div className="relative z-10 flex items-start gap-4">
-                      <div
-                        className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-secondary/50 text-lg font-bold transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
-                      >
+                      <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-secondary/50 text-lg font-bold transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                         {chapter.chapterNumber}
                       </div>
 

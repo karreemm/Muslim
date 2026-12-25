@@ -50,6 +50,7 @@ export async function generateMetadata({
       surah: surahName,
       reciter: reciterName,
       rewaya,
+      edition: editionLabel,
     }),
     path: `/listen-quran/reciter/${editionId}/${surahNumber}`,
   });
@@ -83,6 +84,8 @@ export default async function Layout({
     getReciterName(reciter, locale) ??
     (locale === "ar" ? edition.nameAr : edition.nameEn);
   const surahName = locale === "ar" ? surahMeta.ar : surahMeta.en;
+  const editionLabel = getReciterEditionLabel(edition, locale);
+  const rewaya = locale === "ar" ? edition.rewayaAr : edition.rewayaEn;
   const path = `/listen-quran/reciter/${editionId}/${surahNumber}`;
   const base = edition.server.endsWith("/") ? edition.server : `${edition.server}/`;
 
@@ -114,7 +117,8 @@ export default async function Layout({
         description={translate(locale, "seo.reciterSurah.description", {
           surah: surahName,
           reciter: reciterName,
-          rewaya: locale === "ar" ? edition.rewayaAr : edition.rewayaEn,
+          rewaya,
+          edition: editionLabel,
         })}
         contentUrl={`${base}${String(surahNumber).padStart(3, "0")}.mp3`}
         pageUrl={localizedUrl(locale, path)}

@@ -30,10 +30,7 @@ export default function AzkarCategoriesPage() {
   const { isStarred, toggleStar } = useStarredAzkarCategories();
 
   const parents = useMemo(() => getAzkarParents(language), [language]);
-  const categories = useMemo(
-    () => getAzkarCategorySummaries(language),
-    [language],
-  );
+  const categories = useMemo(() => getAzkarCategorySummaries(language), [language]);
 
   const trimmedQuery = query.trim();
   const filteredParents = useMemo(() => {
@@ -46,9 +43,7 @@ export default function AzkarCategoriesPage() {
   const filteredCategories = useMemo(() => {
     if (!trimmedQuery) return categories;
     return categories.filter((category) => {
-      if (
-        matchesSearchTokens(`${category.title.ar} ${category.title.en}`, query)
-      ) {
+      if (matchesSearchTokens(`${category.title.ar} ${category.title.en}`, query)) {
         return true;
       }
       const fullCategory = getAzkarCategory(category.id, language);
@@ -193,6 +188,7 @@ function ParentCard({
 
   return (
     <Link
+      prefetch={false}
       href={`/azkar/parent/${parent.id}`}
       className="group relative overflow-hidden surface-card p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10"
     >

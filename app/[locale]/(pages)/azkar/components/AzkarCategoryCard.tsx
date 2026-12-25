@@ -41,6 +41,7 @@ export default function AzkarCategoryCard({
       />
 
       <Link
+        prefetch={false}
         href={`/azkar/category/${category.id}`}
         className="relative z-10 flex items-start gap-4 p-5 pe-14"
       >
@@ -52,9 +53,7 @@ export default function AzkarCategoryCard({
           <h3 className="type-card break-words leading-snug transition-colors group-hover:text-primary">
             {title}
           </h3>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {itemsCountLabel}
-          </p>
+          <p className="mt-1 text-xs text-muted-foreground">{itemsCountLabel}</p>
         </div>
       </Link>
     </div>

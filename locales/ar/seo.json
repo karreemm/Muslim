@@ -21,11 +21,11 @@
     "description": "آيات التفسير التي حفظتها للرجوع إليها."
   },
   "tafsirBook": {
-    "title": "{{name}} — كتاب تفسير",
+    "title": "{{name}} — تفسير",
     "description": "اقرأ {{name}} للمؤلف {{author}} مع تفسير القرآن سورة بسورة."
   },
   "tafsirSurah": {
-    "title": "سورة {{surah}} — تفسير {{book}}",
+    "title": "تفسير {{surah}} — {{book}}",
     "description": "اقرأ تفسير سورة {{surah}} من {{book}}."
   },
   "khatmat": {
@@ -105,19 +105,19 @@
     "description": "اقرأ أحاديث {{chapter}} من {{book}} بالعربية والإنجليزية، وابحث داخله، واحفظ الأحاديث المفضلة."
   },
   "reciter": {
-    "title": "القرآن الكريم بصوت {{name}} ({{edition}})",
-    "description": "استمع إلى القرآن الكريم كاملاً بصوت {{name}}، وشغّل السور مباشرة مع التنقل السريع والتحميل."
+    "title": "تلاوة {{name}} — {{edition}}",
+    "description": "استمع إلى القرآن الكريم بصوت {{name}} ({{edition}})، وشغّل السور مع التنقل السريع والتحميل."
   },
   "reciterSurah": {
-    "title": "سورة {{surah}} بصوت {{reciter}} ({{edition}})",
-    "description": "استمع إلى سورة {{surah}} بصوت {{reciter}} برواية {{rewaya}}، مع التنقل السريع وتحميل التلاوة."
+    "title": "{{surah}} بصوت {{reciter}} ({{edition}})",
+    "description": "استمع إلى سورة {{surah}} بصوت {{reciter}} ({{edition}})، مع التنقل السريع وتحميل التلاوة."
   },
   "azkarParent": {
     "title": "{{name}}: أقسام الأذكار",
     "description": "تصفح أقسام {{name}} واقرأ الأذكار بالعربية والإنجليزية."
   },
   "azkarCategory": {
-    "title": "{{name}} مكتوبة مع العدّاد",
+    "title": "{{name}}",
     "description": "اقرأ {{name}} مكتوبة مع عدّاد لكل ذكر، وتابع تقدمك اليومي."
   },
   "sadaqaMemorial": {

@@ -21,11 +21,11 @@
     "description": "The tafsir ayahs you saved for later reading."
   },
   "tafsirBook": {
-    "title": "{{name}} — Tafsir Book",
+    "title": "{{name}} — Tafsir",
     "description": "Read {{name}} by {{author}} with surah-by-surah Quran tafsir."
   },
   "tafsirSurah": {
-    "title": "Surah {{surah}} — {{book}} Tafsir",
+    "title": "{{surah}} Tafsir — {{book}}",
     "description": "Read the tafsir of Surah {{surah}} from {{book}}."
   },
   "khatmat": {
@@ -105,19 +105,19 @@
     "description": "Read the hadiths of {{book}}, {{chapter}}, in Arabic and English. Search within the chapter and save your favourites."
   },
   "reciter": {
-    "title": "{{name}} Quran Recitation ({{edition}})",
-    "description": "Listen to the Holy Quran recited by {{name}}. Play full surahs online, seek quickly and download them."
+    "title": "{{name}} — {{edition}}",
+    "description": "Listen to the Holy Quran recited by {{name}} ({{edition}}). Play full surahs, seek quickly and download."
   },
   "reciterSurah": {
-    "title": "Surah {{surah}} by {{reciter}} ({{edition}})",
-    "description": "Listen to Surah {{surah}} recited by {{reciter}}. Rewaya: {{rewaya}}. Seek quickly and download the recitation."
+    "title": "{{surah}} by {{reciter}} ({{edition}})",
+    "description": "Listen to Surah {{surah}} recited by {{reciter}} ({{edition}}). Seek quickly and download the recitation."
   },
   "azkarParent": {
     "title": "{{name}}: Azkar Categories",
     "description": "Browse {{name}} categories and read the azkar in Arabic and English."
   },
   "azkarCategory": {
-    "title": "{{name}}: Read with Counter",
+    "title": "{{name}}",
     "description": "Read {{name}} with a counter for each zekr and keep track of your daily progress."
   },
   "sadaqaMemorial": {

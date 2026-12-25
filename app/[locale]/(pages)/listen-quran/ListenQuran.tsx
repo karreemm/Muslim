@@ -330,6 +330,7 @@ function EditionCard({
       />
 
       <Link
+        prefetch={false}
         href={`/listen-quran/reciter/${edition.id}`}
         className="relative z-10 flex items-center gap-4 p-5 pe-14"
       >
@@ -356,4 +357,3 @@ function EditionCard({
     </div>
   );
 }
-

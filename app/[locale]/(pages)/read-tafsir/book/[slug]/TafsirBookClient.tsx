@@ -65,6 +65,7 @@ export default function TafsirBookClient({
             {filteredSurahs.map((surah) => (
               <Link
                 key={surah.number}
+                prefetch={false}
                 href={`/read-tafsir/book/${bookSlug}/surah/${surah.number}`}
                 aria-label={
                   isArabic
@@ -97,9 +98,7 @@ export default function TafsirBookClient({
                         />
                       </h3>
                       {language === "en" ? (
-                        <p className="mt-0.5 text-xs text-muted-foreground">
-                          {surah.en}
-                        </p>
+                        <p className="mt-0.5 text-xs text-muted-foreground">{surah.en}</p>
                       ) : null}
                     </div>
                   </div>

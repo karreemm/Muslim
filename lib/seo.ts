@@ -104,7 +104,6 @@ export function addBrandOnce(title: string, brand: string): string {
     cleaned === brand ||
     cleaned.startsWith(`${brand}:`) ||
     cleaned.startsWith(`${brand} `) ||
-    cleaned.endsWith(` ${brand}`) ||
     cleaned.includes(` | ${brand}`) ||
     cleaned.includes(` - ${brand}`)
   ) {
@@ -129,9 +128,7 @@ export function createMetadata({
   const defaultTitle = root ? homeTitle : siteDefaultTitle;
   const defaultDescription = root ? homeDescription : siteDescription(locale);
   const pageTitle = title?.trim();
-  const fullTitle = pageTitle
-    ? addBrandOnce(pageTitle, localizedSiteName)
-    : defaultTitle;
+  const fullTitle = pageTitle ? addBrandOnce(pageTitle, localizedSiteName) : defaultTitle;
   const resolvedDescription = description?.trim() || defaultDescription;
   const canonical = localizedUrl(locale, path);
   const languages = {

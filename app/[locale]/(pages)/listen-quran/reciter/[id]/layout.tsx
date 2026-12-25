@@ -33,7 +33,10 @@ export async function generateMetadata({
       name,
       edition: editionLabel,
     }),
-    description: translate(locale, "seo.reciter.description", { name }),
+    description: translate(locale, "seo.reciter.description", {
+      name,
+      edition: editionLabel,
+    }),
     path: canonicalPath,
   });
 }

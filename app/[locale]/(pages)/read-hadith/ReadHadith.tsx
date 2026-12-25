@@ -24,13 +24,12 @@ export default function ReadHadithPage({ locale }: { locale: Locale }) {
         {hadithBooks.map((book) => {
           const chapterCount = getIndexedHadithChapters(book.slug).length;
           const name = isEnglish ? book.name_en : book.name_ar;
-          const description = isEnglish
-            ? book.description_en
-            : book.description_ar;
+          const description = isEnglish ? book.description_en : book.description_ar;
 
           return (
             <Link
               key={book.id}
+              prefetch={false}
               href={localizePath(locale, `/read-hadith/book/${book.slug}`)}
               className="group relative overflow-hidden surface-card p-6
                   transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-primary/10

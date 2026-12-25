@@ -4,10 +4,7 @@ import { describe, expect, it } from "vitest";
 import robots from "@/app/robots";
 import { buildManifest } from "@/lib/manifest";
 import { SITE_URL, addBrandOnce, createMetadata, localizedUrl } from "@/lib/seo";
-import {
-  getSitemapEntries,
-  renderUrlset,
-} from "@/lib/seo/sitemap";
+import { getSitemapEntries, renderUrlset } from "@/lib/seo/sitemap";
 import { absoluteSiteUrl } from "@/lib/site";
 import { DEFAULT_EDITION_ID } from "@/lib/services/listenQuran/mp3quran";
 
@@ -92,7 +89,7 @@ describe("createMetadata", () => {
 });
 
 describe("sitemap", () => {
-  const entries = getSitemapEntries(new Date("2026-12-14"));
+  const entries = getSitemapEntries();
   const urls = entries.map((entry) => entry.url);
 
   it("contains all core routes in both locales", () => {
@@ -133,15 +130,11 @@ describe("sitemap", () => {
 
   it("includes indexed hadith chapters but omits reciter-surah pages for now", () => {
     expect(
-      urls.some((url) =>
-        /\/read-hadith\/book\/sahih-muslim\/chapter\/\d+$/.test(url),
-      ),
+      urls.some((url) => /\/read-hadith\/book\/sahih-muslim\/chapter\/\d+$/.test(url)),
     ).toBe(true);
-    expect(
-      urls.some((url) =>
-        /\/listen-quran\/reciter\/[^/]+\/\d+$/.test(url),
-      ),
-    ).toBe(false);
+    expect(urls.some((url) => /\/listen-quran\/reciter\/[^/]+\/\d+$/.test(url))).toBe(
+      false,
+    );
   });
 
   it("renders a valid urlset", () => {
@@ -150,6 +143,38 @@ describe("sitemap", () => {
     expect(xml).toContain("<urlset");
     expect(xml).toContain('hreflang="ar"');
     expect(xml).toContain('hreflang="x-default"');
+  });
+
+  it("uses real source dates for lastmod and omits unknown dates", () => {
+    const byUrl = new Map(entries.map((entry) => [entry.url, entry]));
+
+    // Hadith data has a real generatedAt date.
+    expect(
+      byUrl
+        .get(localizedUrl("en", "/read-hadith/book/sahih-bukhari"))
+        ?.lastModified?.toISOString(),
+    ).toBe("2026-12-14T00:00:00.000Z");
+    expect(
+      byUrl
+        .get(localizedUrl("en", "/read-hadith/book/sahih-bukhari/chapter/1"))
+        ?.lastModified?.toISOString(),
+    ).toBe("2026-12-14T00:00:00.000Z");
+
+    // Reciter catalog has a real generatedAt timestamp.
+    expect(
+      byUrl.get(localizedUrl("en", "/listen-quran"))?.lastModified?.toISOString(),
+    ).toBe("2026-11-30T13:32:38.423Z");
+    expect(
+      byUrl
+        .get(localizedUrl("en", `/listen-quran/reciter/${DEFAULT_EDITION_ID}`))
+        ?.lastModified?.toISOString(),
+    ).toBe("2026-11-30T13:32:38.423Z");
+
+    // No real source date: lastmod is omitted from both entries and XML.
+    const surahUrl = localizedUrl("en", "/read-quran/surah/1");
+    expect(byUrl.get(surahUrl)?.lastModified).toBeUndefined();
+    const xml = renderUrlset(entries.filter((entry) => entry.url === surahUrl));
+    expect(xml).not.toContain("<lastmod>");
   });
 
   it("declares hreflang alternates for every entry", () => {

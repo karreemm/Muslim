@@ -64,38 +64,39 @@ export default function ReadTafsir() {
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredBooks.map((book) => {
-            const name = tafsirBookName(book, language);
-            const author = tafsirBookAuthor(book, language);
-            const description = tafsirBookDescription(book, language);
+              const name = tafsirBookName(book, language);
+              const author = tafsirBookAuthor(book, language);
+              const description = tafsirBookDescription(book, language);
 
-            return (
-              <Link
-                key={book.id}
-                href={`/read-tafsir/book/${book.slug}`}
-                className="group relative overflow-hidden surface-card p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 backdrop-blur-sm"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              return (
+                <Link
+                  key={book.id}
+                  prefetch={false}
+                  href={`/read-tafsir/book/${book.slug}`}
+                  className="group relative overflow-hidden surface-card p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10 backdrop-blur-sm"
+                >
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-                <div className="relative z-10 flex h-full flex-col gap-5">
-                  <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <TafseerIcon size={20} />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="type-card transition-colors group-hover:text-primary">
-                        {name}
-                      </h2>
-                      <p className="mt-1 text-sm text-muted-foreground">{author}</p>
+                  <div className="relative z-10 flex h-full flex-col gap-5">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <TafseerIcon size={20} />
+                      </span>
+                      <div className="min-w-0">
+                        <h2 className="type-card transition-colors group-hover:text-primary">
+                          {name}
+                        </h2>
+                        <p className="mt-1 text-sm text-muted-foreground">{author}</p>
+                      </div>
                     </div>
-                  </div>
 
-                  <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                    {description}
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
+                    <p className="line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {description}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         )}
       </PageShell>

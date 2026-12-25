@@ -63,9 +63,7 @@ export default function ListenReciterPage({
   const pickEdition = (rewayaId: number, styleKey: string) => {
     const candidate = pickReciterEdition(editionChoices, rewayaId, styleKey);
     if (candidate && candidate.id !== edition.id) {
-      router.replace(
-        localizePath(language, `/listen-quran/reciter/${candidate.id}`),
-      );
+      router.replace(localizePath(language, `/listen-quran/reciter/${candidate.id}`));
     }
   };
 
@@ -94,8 +92,7 @@ export default function ListenReciterPage({
               value: String(item.rewayaId),
               label: isArabic ? item.rewayaAr : item.rewayaEn,
             })),
-            onSelect: (value: string) =>
-              pickEdition(Number(value), edition.styleKey),
+            onSelect: (value: string) => pickEdition(Number(value), edition.styleKey),
           },
         ]
       : []),
@@ -109,8 +106,7 @@ export default function ListenReciterPage({
               value: item.styleKey,
               label: isArabic ? item.styleAr : item.styleEn,
             })),
-            onSelect: (value: string) =>
-              pickEdition(edition.rewayaId, value),
+            onSelect: (value: string) => pickEdition(edition.rewayaId, value),
           },
         ]
       : []),
@@ -162,6 +158,7 @@ export default function ListenReciterPage({
               return (
                 <Link
                   key={surahNumber}
+                  prefetch={false}
                   href={`/listen-quran/reciter/${edition.id}/${surahNumber}`}
                   className="group relative overflow-hidden surface-card p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
                 >
