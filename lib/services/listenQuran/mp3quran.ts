@@ -36,6 +36,20 @@ export interface Mp3QuranStyle {
   nameEn: string;
 }
 
+export type ReciterEditionView = Pick<
+  Mp3QuranEdition,
+  | "id"
+  | "reciterId"
+  | "nameAr"
+  | "nameEn"
+  | "rewayaAr"
+  | "rewayaEn"
+  | "styleAr"
+  | "styleEn"
+  | "surahTotal"
+  | "surahList"
+>;
+
 export interface Mp3QuranCatalog {
   generatedAt: string;
   provider: string;
@@ -80,9 +94,15 @@ export function editionName(edition: Mp3QuranEdition, language: string) {
  * Canonical reciter name for an edition, independent of the provider spelling.
  * Falls back to the catalog name if an edition is not mapped.
  */
-export function editionReciterName(edition: Mp3QuranEdition, language: string) {
+export function editionReciterName(
+  edition: Pick<Mp3QuranEdition, "reciterId" | "nameAr" | "nameEn">,
+  language: string,
+) {
   const reciter = getReciterByMp3QuranId(edition.reciterId);
-  return getReciterName(reciter, language) ?? editionName(edition, language);
+  return (
+    getReciterName(reciter, language) ??
+    (language === "ar" ? edition.nameAr : edition.nameEn)
+  );
 }
 
 /** Search text including canonical names, aliases, rewaya, and style. */
@@ -98,7 +118,9 @@ export function editionSearchText(edition: Mp3QuranEdition) {
   ].join(" ");
 }
 
-export function availableSurahs(edition: Mp3QuranEdition) {
+export function availableSurahs(
+  edition: Pick<Mp3QuranEdition, "surahList">,
+) {
   return [...edition.surahList].sort((a, b) => a - b);
 }
 

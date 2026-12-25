@@ -1,6 +1,10 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import mp3quranIndex from "@/data/audio/mp3quran-index.json";
-import { resolveReciterEdition } from "@/lib/services/listenQuran/reciterEdition";
+import { isLocale } from "@/lib/i18n";
+import {
+  resolveReciterEdition,
+  toReciterEditionView,
+} from "@/lib/services/listenQuran/reciterEdition";
 import ReciterClient from "./ReciterClient";
 
 export function generateStaticParams() {
@@ -10,11 +14,15 @@ export function generateStaticParams() {
 export default async function Page({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 }) {
-  const { id } = await params;
-  const { edition } = resolveReciterEdition(id);
+  const { locale, id } = await params;
+  const { editionId, edition } = resolveReciterEdition(id);
   if (!edition) notFound();
 
-  return <ReciterClient id={id} />;
+  if (isLocale(locale) && editionId !== id) {
+    redirect(`/${locale}/listen-quran/reciter/${editionId}`);
+  }
+
+  return <ReciterClient edition={toReciterEditionView(edition)} />;
 }

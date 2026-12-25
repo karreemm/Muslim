@@ -1,9 +1,11 @@
 import mp3quranCatalog from "@/public/data/listenQuran/mp3quran-catalog.json";
 import { LEGACY_RECITER_MAP } from "./mp3quran";
+import type { ReciterEditionView } from "./mp3quran";
 import type { Locale } from "@/lib/i18n";
 
 export interface ReciterEdition {
   id: string;
+  reciterId: number;
   nameAr: string;
   nameEn: string;
   rewayaAr: string;
@@ -11,6 +13,7 @@ export interface ReciterEdition {
   styleAr: string;
   styleEn: string;
   server: string;
+  surahTotal: number;
   surahList: number[];
 }
 
@@ -52,6 +55,24 @@ export function getReciterEditionLabel(
 
   if (!base) return edition.id;
   return duplicateCount > 1 ? `${base} (${edition.id})` : base;
+}
+
+/** Minimal serializable edition data needed by the static reciter landing page. */
+export function toReciterEditionView(
+  edition: ReciterEdition,
+): ReciterEditionView {
+  return {
+    id: edition.id,
+    reciterId: edition.reciterId,
+    nameAr: edition.nameAr,
+    nameEn: edition.nameEn,
+    rewayaAr: edition.rewayaAr,
+    rewayaEn: edition.rewayaEn,
+    styleAr: edition.styleAr,
+    styleEn: edition.styleEn,
+    surahTotal: edition.surahTotal,
+    surahList: edition.surahList,
+  };
 }
 
 export function isSurahAvailableInEdition(
