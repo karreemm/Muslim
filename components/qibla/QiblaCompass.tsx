@@ -112,41 +112,10 @@ export function QiblaCompass() {
     en: string;
     ar: string;
   } | null>(null);
-  const manualSelectionRef = useRef(false);
 
   const [isQiblaAligned, setIsQiblaAligned] = useState(false);
   const alignedRef = useRef(false);
   const alignHoldTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    if (
-      typeof navigator === "undefined" ||
-      typeof navigator.permissions?.query !== "function"
-    ) {
-      return;
-    }
-
-    let cancelled = false;
-    navigator.permissions
-      .query({ name: "geolocation" })
-      .then((status) => {
-        if (
-          !cancelled &&
-          status.state === "granted" &&
-          !manualSelectionRef.current &&
-          !location
-        ) {
-          requestLocation();
-        }
-      })
-      .catch(() => {
-        // Permission state is unavailable; the explicit action still works.
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [location, requestLocation]);
 
   const currentLocationLabel = t("qibla.currentLocation");
   const chooseGovernorateLabel = t("qibla.chooseGovernorate");
@@ -293,12 +262,10 @@ export function QiblaCompass() {
 
     if (!setManualLocation(selected.latitude, selected.longitude)) return;
 
-    manualSelectionRef.current = true;
     setManualGovernorate({ en: selected.en, ar: selected.ar });
   };
 
   const handleRequestLocation = () => {
-    manualSelectionRef.current = false;
     requestLocation();
   };
 
@@ -328,6 +295,12 @@ export function QiblaCompass() {
               </div>
             ) : (
               <>
+                {!hasLocation && !locationError ? (
+                  <p className="mb-3 max-w-md text-center text-sm text-muted-foreground">
+                    {t("qibla.locationRequired")}
+                  </p>
+                ) : null}
+
                 <div className="mb-3 flex w-full items-center gap-3">
                   <div
                     className="flex min-w-0 items-center gap-2"

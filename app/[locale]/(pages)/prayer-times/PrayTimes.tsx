@@ -12,6 +12,7 @@ import {
 } from "@/hooks/prayerTimes";
 import PrayerLocationModal from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationModal";
 import PrayerTimesHeader from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesHeader";
+import PrayerLocationPrompt from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationPrompt";
 import PrayerDateNavigator from "@/app/[locale]/(pages)/prayer-times/components/PrayerDateNavigator";
 import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
 import PrayerTimesGrid from "@/app/[locale]/(pages)/prayer-times/components/PrayerTimesGrid";
@@ -29,6 +30,7 @@ export default function PrayerTimes() {
 
   const {
     address,
+    initialized,
     selectedGovernorate,
     setSelectedGovernorate,
     location,
@@ -91,6 +93,7 @@ export default function PrayerTimes() {
 
   const showSkeletons =
     !rawPrayerTimes || (isToday && summary === null);
+  const needsLocation = initialized && !address;
 
   const errorMessage = prayerTimesError ? (
     <div className="flex items-center justify-center rounded-2xl border border-destructive/20 bg-destructive/10 p-6">
@@ -109,12 +112,12 @@ export default function PrayerTimes() {
       >
         <PrayerTimesHeader
           title={t("prayerTimes.title")}
-          locationName={locationName}
+          locationName={initialized && address ? locationName : undefined}
           resolvingLocationName={resolvingLocationName}
           onChangeLocation={handleChangeLocation}
         />
 
-        {activeDateKey ? (
+        {(!initialized || address) && activeDateKey ? (
           <PrayerDateNavigator
             dateKey={activeDateKey}
             language={language}
@@ -125,39 +128,45 @@ export default function PrayerTimes() {
           />
         ) : null}
 
-        {errorMessage}
-
-        {!prayerTimesError && showSkeletons ? (
+        {needsLocation ? (
+          <PrayerLocationPrompt onSetLocation={handleChangeLocation} />
+        ) : (
           <>
-            {isToday ? <NextPrayerCardSkeleton /> : null}
-            <PrayerTimesGridSkeleton />
-          </>
-        ) : null}
+            {errorMessage}
 
-        {!prayerTimesError && !showSkeletons && rawPrayerTimes ? (
-          <>
-            {isToday && summary ? (
-              <NextPrayerCard
-                mode={summary.mode}
-                prayerLabel={summary.prayerLabel}
-                timerValue={summary.timerValue}
-                titleText={t(
-                  summary.mode === "current"
-                    ? "prayerTimes.currentPrayer"
-                    : "prayerTimes.nextPrayer",
-                )}
-              />
+            {!prayerTimesError && showSkeletons ? (
+              <>
+                {isToday ? <NextPrayerCardSkeleton /> : null}
+                <PrayerTimesGridSkeleton />
+              </>
             ) : null}
 
-            <PrayerTimesGrid
-              language={language}
-              rawPrayerTimes={rawPrayerTimes}
-              highlightedPrayer={
-                isToday ? (summary?.activePrayer ?? null) : null
-              }
-            />
+            {!prayerTimesError && !showSkeletons && rawPrayerTimes ? (
+              <>
+                {isToday && summary ? (
+                  <NextPrayerCard
+                    mode={summary.mode}
+                    prayerLabel={summary.prayerLabel}
+                    timerValue={summary.timerValue}
+                    titleText={t(
+                      summary.mode === "current"
+                        ? "prayerTimes.currentPrayer"
+                        : "prayerTimes.nextPrayer",
+                    )}
+                  />
+                ) : null}
+
+                <PrayerTimesGrid
+                  language={language}
+                  rawPrayerTimes={rawPrayerTimes}
+                  highlightedPrayer={
+                    isToday ? (summary?.activePrayer ?? null) : null
+                  }
+                />
+              </>
+            ) : null}
           </>
-        ) : null}
+        )}
       </PageShell>
 
       <PrayerLocationModal

@@ -23,5 +23,8 @@
   "locationModalLocating": "Getting your location...",
   "or": "Or",
   "confirmGovernorate": "Confirm",
-  "changeLocation": "Change location"
+  "changeLocation": "Change location",
+  "locationPromptTitle": "Set your location",
+  "locationPromptDescription": "Choose your governorate or use your location to see accurate prayer times.",
+  "setLocation": "Set location"
 }

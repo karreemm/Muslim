@@ -12,6 +12,7 @@ import {
 } from "@/hooks/prayerTimes";
 import NextPrayerCard from "@/app/[locale]/(pages)/prayer-times/components/NextPrayerCard";
 import PrayerLocationModal from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationModal";
+import PrayerLocationPrompt from "@/app/[locale]/(pages)/prayer-times/components/PrayerLocationPrompt";
 import { cn } from "@/components/ui/cn";
 import {
   PRAYER_KEYS,
@@ -25,6 +26,7 @@ function HomePrayerStatusContent() {
   const { t } = useTranslation();
   const {
     address,
+    initialized,
     selectedGovernorate,
     setSelectedGovernorate,
     location,
@@ -77,7 +79,26 @@ function HomePrayerStatusContent() {
     />
   );
 
-  if (!address || !todayKey || !rawPrayerTimes || !summary) {
+  if (!initialized) return null;
+
+  if (!address) {
+    return (
+      <>
+        {locationModal}
+        <div
+          data-home-prayer-status=""
+          className="surface-card mt-4 p-3 sm:p-4"
+        >
+          <PrayerLocationPrompt
+            onSetLocation={handleChangeLocation}
+            className="p-4 sm:p-5"
+          />
+        </div>
+      </>
+    );
+  }
+
+  if (!todayKey || !rawPrayerTimes || !summary) {
     return locationModal;
   }
 

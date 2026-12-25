@@ -213,7 +213,17 @@ describe("QiblaCompass", () => {
     expect(screen.getByText(/Calculated from true north/)).toBeInTheDocument();
   });
 
-  it("locates automatically when geolocation permission is already granted", async () => {
+  it("does not request geolocation automatically even when permission is already granted", async () => {
+    const getCurrentPosition = vi.fn((success: PositionCallback) =>
+      success({
+        coords: {
+          latitude: 30.0444,
+          longitude: 31.2357,
+          accuracy: 12,
+        },
+        timestamp: Date.now(),
+      } as GeolocationPosition),
+    );
     Object.defineProperty(navigator, "permissions", {
       configurable: true,
       value: {
@@ -222,23 +232,22 @@ describe("QiblaCompass", () => {
     });
     Object.defineProperty(navigator, "geolocation", {
       configurable: true,
-      value: {
-        getCurrentPosition: vi.fn((success: PositionCallback) =>
-          success({
-            coords: {
-              latitude: 30.0444,
-              longitude: 31.2357,
-              accuracy: 12,
-            },
-            timestamp: Date.now(),
-          } as GeolocationPosition),
-        ),
-      },
+      value: { getCurrentPosition },
     });
 
     renderCompass();
 
-    expect(await screen.findByText("136.1°")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Set your location or choose a governorate to see the Qibla direction.",
+      ),
+    ).toBeInTheDocument();
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByRole("button", { name: "Use my location" }));
+
+    expect(getCurrentPosition).toHaveBeenCalledTimes(1);
+    expect(await screen.findByText("136.1\u00b0")).toBeInTheDocument();
     expect(await screen.findByText("El Khalifa, Cairo")).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: "Choose a governorate" }),

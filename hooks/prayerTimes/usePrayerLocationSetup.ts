@@ -13,87 +13,15 @@ import {
   findNearestGovernorate,
   type EgyptianGovernorate,
 } from "@/lib/location";
-import { calculateDistanceBetween, isValidCoordinates } from "@/lib/qibla";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 import {
   DEFAULT_GOVERNORATE,
   readPrayerLocationPreference,
   writePrayerLocationPreference,
   type Governorate,
-  type PrayerLocationPreference,
 } from "@/lib/services/prayerTimes/prayerTimesStorage";
 
 import type { LocationData } from "./usePrayerTimes";
-
-const LOCATION_CHANGE_THRESHOLD_KM = 5;
-
-type GeolocationPermissionState =
-  | "granted"
-  | "denied"
-  | "prompt"
-  | "unsupported";
-
-function getGeolocationPermissionState(): Promise<GeolocationPermissionState> {
-  if (
-    typeof navigator === "undefined" ||
-    typeof navigator.permissions?.query !== "function"
-  ) {
-    return Promise.resolve("unsupported");
-  }
-
-  return navigator.permissions
-    .query({ name: "geolocation" })
-    .then((status) => status.state)
-    .catch(() => "unsupported" as const);
-}
-
-function checkStoredGpsChanged(
-  stored: Extract<PrayerLocationPreference, { mode: "gps" }>,
-  onChanged: () => void,
-  isCancelled: () => boolean,
-): void {
-  if (typeof navigator === "undefined" || !navigator.geolocation) return;
-
-  const checkPosition = () => {
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        if (isCancelled()) return;
-        const current = {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        };
-        if (!isValidCoordinates(current)) return;
-
-        const distanceKm = calculateDistanceBetween(
-          { latitude: stored.latitude, longitude: stored.longitude },
-          current,
-        );
-        if (distanceKm >= LOCATION_CHANGE_THRESHOLD_KM) {
-          onChanged();
-        }
-      },
-      () => {
-        // Keep using the cached location when the silent check fails.
-      },
-      {
-        enableHighAccuracy: false,
-        timeout: 8000,
-        maximumAge: 5 * 60 * 1000,
-      },
-    );
-  };
-
-  if (typeof navigator.permissions?.query === "function") {
-    navigator.permissions
-      .query({ name: "geolocation" })
-      .then((status) => {
-        if (status.state === "granted") checkPosition();
-      })
-      .catch(() => {
-        // Permission API unavailable; do not risk a prompt.
-      });
-  }
-}
 
 function getDeviceTimeZone(): string {
   try {
@@ -109,6 +37,7 @@ function findGovernorateMeta(governorate: Governorate) {
 
 export interface UsePrayerLocationSetupReturn {
   address: LocationData | null;
+  initialized: boolean;
   selectedGovernorate: Governorate;
   setSelectedGovernorate: (governorate: Governorate) => void;
   location: ReturnType<typeof useUserLocation>["location"];
@@ -145,21 +74,12 @@ export function usePrayerLocationSetup(): UsePrayerLocationSetupReturn {
       ),
     );
   const [locationReady, setLocationReady] = useState(false);
+  const [initialized, setInitialized] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [modalStep, setModalStep] = useState<"choose" | "locating">("choose");
   const [modalError, setModalError] = useState<LocationErrorCode | null>(null);
 
-  const startLocating = useCallback(() => {
-    setModalStep("locating");
-    setModalError(null);
-    setModalOpen(true);
-    requestLocation({ fallbackToIp: false });
-  }, [requestLocation]);
-
   useEffect(() => {
-    let cancelled = false;
-    const isCancelled = () => cancelled;
-
     const stored = readPrayerLocationPreference();
     if (stored?.mode === "governorate") {
       clearUserLocationSession();
@@ -167,9 +87,8 @@ export function usePrayerLocationSetup(): UsePrayerLocationSetupReturn {
       writeJSON(STORAGE_KEYS.selectedGovernorate, stored.governorate);
       setLocationReady(true);
       setModalOpen(false);
-      return () => {
-        cancelled = true;
-      };
+      setInitialized(true);
+      return;
     }
 
     if (stored?.mode === "gps") {
@@ -184,37 +103,17 @@ export function usePrayerLocationSetup(): UsePrayerLocationSetupReturn {
       });
       setLocationReady(true);
       setModalOpen(false);
-
-      checkStoredGpsChanged(
-        stored,
-        () => {
-          if (isCancelled()) return;
-          startLocating();
-        },
-        isCancelled,
-      );
-
-      return () => {
-        cancelled = true;
-      };
+      setInitialized(true);
+      return;
     }
 
-    void getGeolocationPermissionState().then((permission) => {
-      if (cancelled) return;
-      if (permission === "granted") {
-        startLocating();
-        return;
-      }
-
-      setModalStep("choose");
-      setModalError(permission === "denied" ? "permission-denied" : null);
-      setModalOpen(true);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [startLocating]);
+    // Never open the picker or request geolocation automatically. Callers
+    // render an in-page prompt until the visitor explicitly opens the picker.
+    setModalStep("choose");
+    setModalError(null);
+    setModalOpen(false);
+    setInitialized(true);
+  }, []);
 
   useEffect(() => {
     if (!modalOpen || modalStep !== "locating") return;
@@ -321,6 +220,7 @@ export function usePrayerLocationSetup(): UsePrayerLocationSetupReturn {
 
   return {
     address,
+    initialized,
     selectedGovernorate,
     setSelectedGovernorate,
     location,

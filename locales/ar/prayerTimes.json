@@ -23,5 +23,8 @@
   "locationModalLocating": "جارٍ تحديد موقعك...",
   "or": "أو",
   "confirmGovernorate": "تأكيد",
-  "changeLocation": "تغيير الموقع"
+  "changeLocation": "تغيير الموقع",
+  "locationPromptTitle": "حدد موقعك",
+  "locationPromptDescription": "اختر محافظتك أو استخدم موقعك لعرض مواقيت الصلاة بدقة.",
+  "setLocation": "حدد الموقع"
 }
