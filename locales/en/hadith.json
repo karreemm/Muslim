@@ -12,7 +12,8 @@
     "chapterCount": "Chapter",
     "hadithCount": "Hadith",
     "chapterNumber": "Chapter {{number}}",
-    "chapterWithName": "Chapter {{number}}: {{name}}"
+    "chapterWithName": "Chapter {{number}}: {{name}}",
+    "allChapters": "All chapters"
   },
   "chapter": {
     "title": "Chapter Hadiths",

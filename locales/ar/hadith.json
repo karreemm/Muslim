@@ -12,7 +12,8 @@
     "chapterCount": "باب",
     "hadithCount": "حديث",
     "chapterNumber": "الباب {{number}}",
-    "chapterWithName": "الباب {{number}}: {{name}}"
+    "chapterWithName": "الباب {{number}}: {{name}}",
+    "allChapters": "جميع الأبواب"
   },
   "chapter": {
     "title": "أحاديث الباب",

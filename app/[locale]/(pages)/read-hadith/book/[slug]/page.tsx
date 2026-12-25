@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { hadithBooks } from "@/constants/hadithData";
 import { getIndexedHadithChapters } from "@/lib/hadith/chapterIndex";
 import { isLocale } from "@/lib/i18n";
@@ -37,25 +36,11 @@ export default async function Page({
   );
 
   return (
-    <>
-      <BookClient
-        bookSlug={slug}
-        bookNameEn={book.name_en}
-        bookNameAr={book.name_ar}
-        initialChapters={initialChapters}
-      />
-      {/* Complete chapter index in server HTML so paginated chapters stay crawlable. */}
-      <nav hidden aria-hidden="true" data-chapter-index="">
-        {initialChapters.map((chapter) => (
-          <Link
-            key={chapter.chapterNumber}
-            href={`/${locale}/read-hadith/book/${slug}/chapter/${chapter.chapterNumber}`}
-            prefetch={false}
-          >
-            {locale === "ar" ? chapter.chapterArabic : chapter.chapterEnglish}
-          </Link>
-        ))}
-      </nav>
-    </>
+    <BookClient
+      bookSlug={slug}
+      bookNameEn={book.name_en}
+      bookNameAr={book.name_ar}
+      initialChapters={initialChapters}
+    />
   );
 }
