@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
   IconCheck,
-  IconCloudOff,
   IconMoon,
   IconPalette,
   IconSun,
@@ -12,7 +11,6 @@ import {
 
 import { AppIcon } from "@/components/icons/AppIcon";
 import { Button } from "@/components/ui/Button";
-import OfflineSettingsPanel from "./OfflineSettingsPanel";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { usePalette } from "@/context/general/PaletteContext";
 import { useTheme } from "@/context/general/ThemeContext";
@@ -22,7 +20,7 @@ import { PALETTE_PRESETS, type PaletteMode } from "@/utils/paletteEngine";
 
 const PRESET_KEYS = Object.keys(PALETTE_PRESETS) as Exclude<PaletteMode, "custom">[];
 
-export type SettingsTab = "profile" | "preferences" | "downloads";
+export type SettingsTab = "profile" | "preferences";
 
 type SettingsContentProps = {
   open?: boolean;
@@ -37,7 +35,6 @@ const TABS: Array<{
 }> = [
   { id: "profile", labelKey: "offline.tabProfile", icon: IconUser },
   { id: "preferences", labelKey: "offline.tabPreferences", icon: IconPalette },
-  { id: "downloads", labelKey: "offline.tabDownloads", icon: IconCloudOff },
 ];
 
 export function SettingsContent({
@@ -124,7 +121,7 @@ export function SettingsContent({
         ref={tabListRef}
         role="tablist"
         aria-label={t("common.settings")}
-        className="relative grid w-full shrink-0 grid-cols-3 surface-card border-border/50 bg-muted/50 p-1.5 backdrop-blur-sm"
+        className="relative grid w-full shrink-0 grid-cols-2 surface-card border-border/50 bg-muted/50 p-1.5 backdrop-blur-sm"
       >
         <div
           className="pointer-events-none absolute top-1.5 bottom-1.5 bg-primary rounded-xl shadow-lg shadow-primary/25 transition-all duration-300 ease-out"
@@ -363,15 +360,6 @@ export function SettingsContent({
         </div>
         ) : null}
 
-        {activeTab === "downloads" ? (
-          <section
-            id="settings-panel-downloads"
-            role="tabpanel"
-            aria-labelledby="settings-tab-downloads"
-          >
-            <OfflineSettingsPanel />
-          </section>
-        ) : null}
       </div>
     </div>
   );

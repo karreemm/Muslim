@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   IconChevronLeft,
   IconChevronRight,
+  IconCloudDownload,
   IconPencil,
   IconSearch,
   IconSettings,
@@ -24,7 +25,7 @@ import { localizePath } from "@/lib/i18n";
 import { ENABLED_NAV_DESTINATIONS } from "@/constants/navigation";
 import { isNavDisabledOffline } from "@/lib/offline/features";
 import { BarEditor } from "@/components/layout/navigation/BarEditor";
-import { SettingsDialog } from "@/components/layout/navigation/SettingsMenu";
+import { SettingsDialog, DownloadsDialog } from "@/components/layout/navigation/SettingsMenu";
 
 export default function MorePage() {
   const { language } = useLanguage();
@@ -43,6 +44,7 @@ export default function MorePage() {
   const [wholeWord, setWholeWord] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [downloadsOpen, setDownloadsOpen] = useState(false);
 
   const inBar = new Set(items);
   const otherDestinations = ENABLED_NAV_DESTINATIONS.filter(
@@ -252,10 +254,31 @@ export default function MorePage() {
           </span>
           <AppIcon icon={RowChevron} className="text-base text-muted-foreground" />
         </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setSettingsOpen(false);
+            setDownloadsOpen(true);
+          }}
+          className="flex w-full items-center gap-3 px-4 py-4 text-start transition-colors hover:bg-secondary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <AppIcon icon={IconCloudDownload} className="text-base" />
+          </span>
+          <span className="flex-1 text-sm font-medium text-foreground">
+            {t("offline.tabDownloads")}
+          </span>
+          <AppIcon icon={RowChevron} className="text-base text-muted-foreground" />
+        </button>
       </div>
 
       <BarEditor open={editorOpen} onClose={() => setEditorOpen(false)} />
       <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <DownloadsDialog
+        open={downloadsOpen}
+        onClose={() => setDownloadsOpen(false)}
+      />
     </PageShell>
   );
 }

@@ -8,8 +8,9 @@ import Link from "@/components/i18n/LocalizedLink";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { NAV_DESTINATION_MAP } from "@/constants/navigation";
 import { RECITATION_ENABLED } from "@/lib/recitation/constants";
-import { IconSettings } from "@tabler/icons-react";
+import { IconCloudDownload, IconSettings } from "@tabler/icons-react";
 import {
+  DownloadsDialog,
   SettingsDialog,
 } from "@/components/layout/navigation/SettingsMenu";
 import type { SettingsTab } from "@/components/layout/navigation/SettingsContent";
@@ -53,6 +54,7 @@ export default function Navbar() {
   const { t } = useTranslation();
   const [isNavVisible, setIsNavVisible] = useState(true);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [downloadsOpen, setDownloadsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>("profile");
   const lastScrollY = useRef(0);
 
@@ -73,8 +75,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const openOffline = () => {
-      setSettingsTab("downloads");
-      setSettingsOpen(true);
+      setSettingsOpen(false);
+      setDownloadsOpen(true);
     };
     window.addEventListener(OPEN_OFFLINE_SETTINGS_EVENT, openOffline);
     return () =>
@@ -126,6 +128,20 @@ export default function Navbar() {
 
             <div className="h-5 w-px bg-border/60" aria-hidden="true" />
 
+            <button
+              type="button"
+              onClick={() => {
+                setSettingsOpen(false);
+                setDownloadsOpen(true);
+              }}
+              aria-label={t("offline.tabDownloads")}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-transparent text-foreground/70 transition-all duration-200 hover:border-border/60 hover:bg-secondary/50 hover:text-primary"
+            >
+              <AppIcon icon={IconCloudDownload} className="text-xl" />
+            </button>
+
+            <div className="h-5 w-px bg-border/60" aria-hidden="true" />
+
             <KhatmaMenu routes={savedRoutes} />
           </div>
         </div>
@@ -138,6 +154,11 @@ export default function Navbar() {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
         initialTab={settingsTab}
+      />
+
+      <DownloadsDialog
+        open={downloadsOpen}
+        onClose={() => setDownloadsOpen(false)}
       />
     </>
   );
