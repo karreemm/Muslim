@@ -3,13 +3,16 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export function NextPrayerCardSkeleton() {
   return (
     <div className="flex flex-col gap-3 rounded-3xl border border-primary/15 bg-gradient-to-br from-primary/10 via-primary/5 to-background p-5 sm:p-6">
-      <Skeleton className="h-4 w-24 bg-foreground/10" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-baseline gap-3">
-          <Skeleton className="h-8 w-24 bg-foreground/10" />
-          <Skeleton className="h-8 w-20 bg-foreground/10" />
+        <div className="flex items-baseline gap-2">
+          <Skeleton className="h-4 w-24 bg-foreground/10" />
+          <Skeleton className="h-6 w-20 bg-foreground/10" />
         </div>
-        <Skeleton className="h-4 w-36 bg-foreground/10" />
+        <Skeleton className="h-4 w-24 bg-foreground/10" />
+      </div>
+      <div className="flex items-center gap-2">
+        <Skeleton className="h-5 w-5 rounded-full bg-foreground/10" />
+        <Skeleton className="h-9 w-40 bg-foreground/10" />
       </div>
     </div>
   );

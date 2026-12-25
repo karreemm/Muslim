@@ -103,14 +103,12 @@ function HomePrayerStatusContent() {
         <NextPrayerCard
           mode={summary.mode}
           prayerLabel={summary.prayerLabel}
-          prayerTime={summary.prayerTime}
           timerValue={summary.timerValue}
           titleText={t(
             summary.mode === "current"
               ? "prayerTimes.currentPrayer"
               : "prayerTimes.nextPrayer",
           )}
-          timerLabel={t(summary.timerLabelKey)}
           locationName={displayLocationName}
           onChangeLocation={handleChangeLocation}
           className="rounded-2xl border-0 p-4 sm:p-5"

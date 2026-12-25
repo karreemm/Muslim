@@ -139,14 +139,12 @@ export default function PrayerTimes() {
               <NextPrayerCard
                 mode={summary.mode}
                 prayerLabel={summary.prayerLabel}
-                prayerTime={summary.prayerTime}
                 timerValue={summary.timerValue}
                 titleText={t(
                   summary.mode === "current"
                     ? "prayerTimes.currentPrayer"
                     : "prayerTimes.nextPrayer",
                 )}
-                timerLabel={t(summary.timerLabelKey)}
               />
             ) : null}
 
