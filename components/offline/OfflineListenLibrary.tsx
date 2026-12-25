@@ -61,11 +61,12 @@ export default function OfflineListenLibrary() {
         filters={[]}
       />
 
-      <PageShell width="content">
+      <PageShell width="content" mark={false}>
         <div className="page-stack">
           <PageHeader
             title={t("listenQuran.offlineTitle")}
             subtitle={t("listenQuran.offlineSubtitle")}
+            headingLevel={2}
           />
 
           {!entriesLoaded ? (

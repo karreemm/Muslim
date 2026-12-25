@@ -11,6 +11,12 @@ export type PageShellProps = {
   width?: PageWidth;
   /** Removes the default top padding for full-bleed layouts. */
   flush?: boolean;
+  /**
+   * Marks the primary page shell for layout measurements. Alternate views
+   * rendered alongside it for CSS-only swapping pass `false` so only the
+   * primary shell carries the marker.
+   */
+  mark?: boolean;
 };
 
 const widthClasses: Record<PageWidth, string> = {
@@ -28,10 +34,11 @@ export function PageShell({
   decorations,
   width = "wide",
   flush = false,
+  mark = true,
 }: PageShellProps) {
   return (
     <div
-      data-page-shell=""
+      {...(mark ? { "data-page-shell": "" } : {})}
       className={cn(
         "relative w-full min-h-screen bg-background pb-[calc(2rem+var(--bottom-nav-height)+var(--audio-player-height,0px))] sm:pb-[calc(2.5rem+var(--bottom-nav-height)+var(--audio-player-height,0px))] lg:pb-[calc(6rem+var(--audio-player-height,0px))] text-foreground",
         className,
@@ -43,7 +50,7 @@ export function PageShell({
         </div>
       ) : null}
       <div
-        data-page-shell-container=""
+        {...(mark ? { "data-page-shell-container": "" } : {})}
         className={cn(
           "relative z-10 mx-auto",
           widthClasses[width],
