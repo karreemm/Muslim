@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import mp3quranIndex from "@/data/audio/mp3quran-index.json";
 import { isLocale } from "@/lib/i18n";
 import {
+  getOtherReciterEditionChoices,
   resolveReciterEdition,
   toReciterEditionView,
 } from "@/lib/services/listenQuran/reciterEdition";
@@ -24,5 +25,10 @@ export default async function Page({
     redirect(`/${locale}/listen-quran/reciter/${editionId}`);
   }
 
-  return <ReciterClient edition={toReciterEditionView(edition)} />;
+  return (
+    <ReciterClient
+      edition={toReciterEditionView(edition)}
+      otherEditions={getOtherReciterEditionChoices(edition)}
+    />
+  );
 }

@@ -7,9 +7,12 @@ import { surahNames } from "@/constants/quranData";
 import {
   availableSurahs,
   editionReciterName,
+  pickReciterEdition,
   type Mp3QuranEdition,
+  type ReciterEditionChoice,
 } from "@/lib/services/listenQuran/mp3quran";
 import {
+  getOtherReciterEditionChoices,
   resolveReciterEdition,
   toReciterEditionView,
 } from "@/lib/services/listenQuran/reciterEdition";
@@ -35,8 +38,10 @@ describe("reciter landing server data", () => {
         "nameAr",
         "nameEn",
         "reciterId",
+        "rewayaId",
         "rewayaAr",
         "rewayaEn",
+        "styleKey",
         "styleAr",
         "styleEn",
         "surahList",
@@ -46,8 +51,10 @@ describe("reciter landing server data", () => {
     expect(view.id).toBe(source.id);
     expect(view.nameAr).toBe(source.nameAr);
     expect(view.nameEn).toBe(source.nameEn);
+    expect(view.rewayaId).toBe(source.rewayaId);
     expect(view.rewayaAr).toBe(source.rewayaAr);
     expect(view.rewayaEn).toBe(source.rewayaEn);
+    expect(view.styleKey).toBe(source.styleKey);
     expect(view.styleAr).toBe(source.styleAr);
     expect(view.styleEn).toBe(source.styleEn);
     expect(view.surahTotal).toBe(source.surahTotal);
@@ -75,5 +82,68 @@ describe("reciter landing server data", () => {
     const resolved = resolveReciterEdition("ar.alafasy");
     expect(resolved.editionId).toBe("mp3quran.123.123");
     expect(resolved.edition?.id).toBe("mp3quran.123.123");
+  });
+
+  it("passes only compact sibling edition options, excluding the current one", () => {
+    const current = resolveReciterEdition("mp3quran.39.39").edition!;
+    const others = getOtherReciterEditionChoices(current);
+    expect(others.length).toBeGreaterThan(1);
+    expect(others.some((item) => item.id === current.id)).toBe(false);
+    for (const item of others) {
+      expect(Object.keys(item).sort()).toEqual(
+        [
+          "id",
+          "rewayaId",
+          "rewayaAr",
+          "rewayaEn",
+          "styleKey",
+          "styleAr",
+          "styleEn",
+        ].sort(),
+      );
+      const source = editions.find((edition) => edition.id === item.id)!;
+      expect(item.rewayaId).toBe(source.rewayaId);
+      expect(item.rewayaAr).toBe(source.rewayaAr);
+      expect(item.rewayaEn).toBe(source.rewayaEn);
+      expect(item.styleKey).toBe(source.styleKey);
+      expect(item.styleAr).toBe(source.styleAr);
+      expect(item.styleEn).toBe(source.styleEn);
+      expect(source.reciterId).toBe(current.reciterId);
+    }
+  });
+
+  it("switching rewaya and style opens the matching reciter edition", () => {
+    const current = resolveReciterEdition("mp3quran.39.39").edition!;
+    const view = toReciterEditionView(current);
+    const choices: ReciterEditionChoice[] = [
+      {
+        id: view.id,
+        rewayaId: view.rewayaId,
+        rewayaAr: view.rewayaAr,
+        rewayaEn: view.rewayaEn,
+        styleKey: view.styleKey,
+        styleAr: view.styleAr,
+        styleEn: view.styleEn,
+      },
+      ...getOtherReciterEditionChoices(current),
+    ];
+
+    // Unchanged selection keeps the current edition.
+    expect(pickReciterEdition(choices, 1, "murattal")?.id).toBe("mp3quran.39.39");
+    // Rewaya-only change keeps Murattal.
+    expect(pickReciterEdition(choices, 5, "murattal")?.id).toBe("mp3quran.39.323");
+    // Style-only change keeps Hafs.
+    expect(pickReciterEdition(choices, 1, "mujawwad")?.id).toBe("mp3quran.39.325");
+    // Exact rewaya + style pair.
+    expect(pickReciterEdition(choices, 13, "mujawwad")?.id).toBe("mp3quran.39.328");
+    // Target id resolves back to the real catalog edition and route path.
+    const target = editions.find(
+      (edition) => edition.id === pickReciterEdition(choices, 13, "mujawwad")?.id,
+    );
+    expect(target?.rewayaId).toBe(13);
+    expect(target?.styleKey).toBe("mujawwad");
+    expect(`/en/listen-quran/reciter/${target?.id}`).toBe(
+      "/en/listen-quran/reciter/mp3quran.39.328",
+    );
   });
 });

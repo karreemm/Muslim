@@ -42,13 +42,44 @@ export type ReciterEditionView = Pick<
   | "reciterId"
   | "nameAr"
   | "nameEn"
+  | "rewayaId"
   | "rewayaAr"
   | "rewayaEn"
+  | "styleKey"
   | "styleAr"
   | "styleEn"
   | "surahTotal"
   | "surahList"
 >;
+
+/** Compact option passed for switching between a reciter's editions. */
+export interface ReciterEditionChoice {
+  id: string;
+  rewayaId: number;
+  rewayaAr: string;
+  rewayaEn: string;
+  styleKey: string;
+  styleAr: string;
+  styleEn: string;
+}
+
+/**
+ * Same selection order the landing page used before: exact rewaya+style,
+ * then same rewaya, then same style. Returns undefined if nothing matches.
+ */
+export function pickReciterEdition(
+  choices: ReciterEditionChoice[],
+  rewayaId: number,
+  styleKey: string,
+): ReciterEditionChoice | undefined {
+  return (
+    choices.find(
+      (item) => item.rewayaId === rewayaId && item.styleKey === styleKey,
+    ) ??
+    choices.find((item) => item.rewayaId === rewayaId) ??
+    choices.find((item) => item.styleKey === styleKey)
+  );
+}
 
 export interface Mp3QuranCatalog {
   generatedAt: string;

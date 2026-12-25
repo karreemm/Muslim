@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "@/components/i18n/LocalizedLink";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -9,22 +10,64 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import SearchNavbar from "@/components/search/SearchNavbar";
 import { SurahNameGlyph } from "@/components/quran/SurahNameGlyph";
 import { surahNames } from "@/constants/quranData";
+import { localizePath } from "@/lib/i18n";
 import { matchesSearchTokens } from "@/utils/helpers";
 import {
   availableSurahs,
   editionReciterName,
+  pickReciterEdition,
+  type ReciterEditionChoice,
   type ReciterEditionView,
 } from "@/lib/services/listenQuran/mp3quran";
 
 export default function ListenReciterPage({
   edition,
+  otherEditions,
 }: {
   edition: ReciterEditionView;
+  otherEditions: ReciterEditionChoice[];
 }) {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const router = useRouter();
   const isArabic = language === "ar";
   const [query, setQuery] = useState("");
+
+  const editionChoices = useMemo<ReciterEditionChoice[]>(
+    () => [
+      {
+        id: edition.id,
+        rewayaId: edition.rewayaId,
+        rewayaAr: edition.rewayaAr,
+        rewayaEn: edition.rewayaEn,
+        styleKey: edition.styleKey,
+        styleAr: edition.styleAr,
+        styleEn: edition.styleEn,
+      },
+      ...otherEditions,
+    ],
+    [edition, otherEditions],
+  );
+  const rewayat = useMemo(
+    () =>
+      [...new Map(editionChoices.map((item) => [item.rewayaId, item])).values()].sort(
+        (a, b) => a.rewayaId - b.rewayaId,
+      ),
+    [editionChoices],
+  );
+  const styles = useMemo(
+    () => [...new Map(editionChoices.map((item) => [item.styleKey, item])).values()],
+    [editionChoices],
+  );
+
+  const pickEdition = (rewayaId: number, styleKey: string) => {
+    const candidate = pickReciterEdition(editionChoices, rewayaId, styleKey);
+    if (candidate && candidate.id !== edition.id) {
+      router.replace(
+        localizePath(language, `/listen-quran/reciter/${candidate.id}`),
+      );
+    }
+  };
 
   const surahs = availableSurahs(edition);
   const visibleSurahs = query.trim()
@@ -40,6 +83,39 @@ export default function ListenReciterPage({
   const rewaya = isArabic ? edition.rewayaAr : edition.rewayaEn;
   const style = isArabic ? edition.styleAr : edition.styleEn;
 
+  const filters = [
+    ...(rewayat.length > 1
+      ? [
+          {
+            key: "rewaya",
+            label: t("listenQuran.catalog.rewaya"),
+            selectedLabel: rewaya,
+            items: rewayat.map((item) => ({
+              value: String(item.rewayaId),
+              label: isArabic ? item.rewayaAr : item.rewayaEn,
+            })),
+            onSelect: (value: string) =>
+              pickEdition(Number(value), edition.styleKey),
+          },
+        ]
+      : []),
+    ...(styles.length > 1
+      ? [
+          {
+            key: "style",
+            label: t("listenQuran.catalog.style"),
+            selectedLabel: style,
+            items: styles.map((item) => ({
+              value: item.styleKey,
+              label: isArabic ? item.styleAr : item.styleEn,
+            })),
+            onSelect: (value: string) =>
+              pickEdition(edition.rewayaId, value),
+          },
+        ]
+      : []),
+  ];
+
   return (
     <>
       <SearchNavbar
@@ -49,7 +125,7 @@ export default function ListenReciterPage({
           onChange: setQuery,
           placeholder: t("listenQuran.sidebar.searchPlaceholder"),
         }}
-        filters={[]}
+        filters={filters}
       />
 
       <PageShell>
