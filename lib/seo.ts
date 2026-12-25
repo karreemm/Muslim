@@ -89,6 +89,8 @@ type CreateMetadataInput = {
   path?: string;
   keywords?: string[];
   noIndex?: boolean;
+  /** Whether crawlers may follow links when `noIndex` is true. */
+  follow?: boolean;
   /** The root layout metadata needs a title template and app-level defaults. */
   root?: boolean;
 };
@@ -119,6 +121,7 @@ export function createMetadata({
   path = "/",
   keywords,
   noIndex = false,
+  follow = false,
   root = false,
 }: CreateMetadataInput): Metadata {
   const localizedSiteName = siteName(locale);
@@ -182,7 +185,7 @@ export function createMetadata({
       ? {
           robots: {
             index: false,
-            follow: false,
+            follow,
           },
         }
       : {}),

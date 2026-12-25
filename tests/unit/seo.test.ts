@@ -55,6 +55,18 @@ describe("createMetadata", () => {
     expect(metadata.robots).toEqual({ index: false, follow: false });
   });
 
+  it("can keep links followable when a route is noindex", () => {
+    const metadata = createMetadata({
+      locale: "en",
+      title: "Daily Ayah",
+      path: "/daily/ayah/1",
+      noIndex: true,
+      follow: true,
+    });
+
+    expect(metadata.robots).toEqual({ index: false, follow: true });
+  });
+
   it("only adds app-level defaults to the root metadata", () => {
     const root = createMetadata({ locale: "en", root: true });
     const child = createMetadata({ locale: "en", title: "Read Quran" });

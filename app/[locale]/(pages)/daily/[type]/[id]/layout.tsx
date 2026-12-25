@@ -24,6 +24,7 @@ export async function generateMetadata({
     description: item.description,
     path: item.path,
     noIndex: true,
+    follow: true,
   });
 }
 
