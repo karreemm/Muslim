@@ -55,7 +55,24 @@ export function useQuranLineProgress({
       target = element;
       break;
     }
-    if (!target) return;
+    if (!target) {
+      // If every line is above the reading viewport, the reader has scrolled
+      // past the last line (for example by dragging the scrollbar or pressing
+      // End). Finish the bar so progress cannot remain stuck below 100%.
+      const lastLine = lineElements[lineElements.length - 1];
+      if (!lastLine || lastLine.getBoundingClientRect().bottom > viewport.top) {
+        return;
+      }
+      if (
+        lastProgressRef.current !== null &&
+        Math.abs(100 - lastProgressRef.current) < 0.05
+      ) {
+        return;
+      }
+      lastProgressRef.current = 100;
+      onProgressChange(100);
+      return;
+    }
 
     const pageElement = target.closest<HTMLElement>('[id^="page-"]');
     if (!pageElement) return;
