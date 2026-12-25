@@ -1,0 +1,414 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { GET as getServiceWorker } from "@/app/sw.js/route";
+import {
+  AUDIO_OFFLINE_CACHE,
+  QURAN_OFFLINE_CACHE,
+  RECITATION_OFFLINE_CACHE,
+} from "@/lib/offline/constants";
+import {
+  disableOfflineMode,
+  enableOfflineMode,
+  hasOfflineData,
+  reconcileOfflineModeAfterRemoval,
+  syncOfflineServiceWorkerOnVisit,
+} from "@/lib/offline/serviceWorker";
+import { STORAGE_KEYS, writeString } from "@/lib/storage";
+
+type FakeWorker = {
+  state: ServiceWorkerState;
+  postMessage: ReturnType<typeof vi.fn>;
+  addEventListener: ReturnType<typeof vi.fn>;
+  removeEventListener: ReturnType<typeof vi.fn>;
+};
+
+interface FakeRegistration {
+  active: FakeWorker | null;
+  installing: FakeWorker | null;
+  waiting: FakeWorker | null;
+  update: ReturnType<typeof vi.fn>;
+  unregister: ReturnType<typeof vi.fn>;
+}
+
+function createFakeCacheStorage(initial: Record<string, string[]> = {}) {
+  const store = new Map<string, Map<string, Response>>();
+  for (const [name, urls] of Object.entries(initial)) {
+    store.set(name, new Map(urls.map((url) => [url, new Response("cached")])));
+  }
+  return {
+    store,
+    async keys() {
+      return [...store.keys()];
+    },
+    async has(name: string) {
+      return store.has(name);
+    },
+    async delete(name: string) {
+      return store.delete(name);
+    },
+    async open(name: string) {
+      if (!store.has(name)) store.set(name, new Map());
+      const entries = store.get(name)!;
+      return {
+        async keys() {
+          return [...entries.keys()].map((url) => ({ url }));
+        },
+        async match(request: string) {
+          return entries.get(request);
+        },
+        async put(request: string, response: Response) {
+          entries.set(request, response);
+        },
+      };
+    },
+    async match(request: string) {
+      for (const entries of store.values()) {
+        if (entries.has(request)) return entries.get(request);
+      }
+      return undefined;
+    },
+  };
+}
+
+function createWorker(): FakeWorker {
+  return {
+    state: "activated",
+    postMessage: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  };
+}
+
+function createRegistration(active = createWorker()): FakeRegistration {
+  return {
+    active,
+    installing: null,
+    waiting: null,
+    update: vi.fn(async () => undefined),
+    unregister: vi.fn(async () => true),
+  };
+}
+
+function installServiceWorkerMock(
+  options: {
+    existing?: FakeRegistration[];
+    active?: FakeWorker;
+  } = {},
+) {
+  const active = options.active ?? createWorker();
+  const registration = createRegistration(active);
+  const existing = options.existing ?? [];
+  const serviceWorker = {
+    getRegistrations: vi.fn(async () => existing),
+    register: vi.fn(async () => registration),
+    ready: Promise.resolve(registration),
+  };
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true,
+    value: serviceWorker,
+  });
+  return { serviceWorker, registration, active };
+}
+
+function lastPrimeMessage(active: FakeWorker) {
+  const calls = active.postMessage.mock.calls;
+  return calls.at(-1)?.[0] as
+    { type: string; routes: string[]; includeRecitationAssets: boolean } | undefined;
+}
+
+beforeEach(() => {
+  window.localStorage.clear();
+  vi.stubEnv("NODE_ENV", "production");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response("[]", { status: 200 })),
+  );
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+  Reflect.deleteProperty(navigator, "serviceWorker");
+  window.localStorage.clear();
+});
+
+describe("service worker cache policy", () => {
+  it("keeps content-hashed asset caches stable across deployments and preserves downloaded caches", async () => {
+    const source = await getServiceWorker().text();
+    expect(source).toContain('const SHELL_CACHE = "muslim-v2-shell";');
+    expect(source).toContain('const ASSET_CACHE = "muslim-v2-assets";');
+    expect(source).toContain('const DATA_CACHE = "muslim-v2-data";');
+    expect(source).toContain('const ROUTE_CACHE = CACHE_VERSION + "-routes";');
+    for (const cacheName of [
+      QURAN_OFFLINE_CACHE,
+      AUDIO_OFFLINE_CACHE,
+      RECITATION_OFFLINE_CACHE,
+    ]) {
+      expect(source).toContain(`"${cacheName}"`);
+    }
+  });
+
+  it("installs only the offline shell and primes routes from the feature request", async () => {
+    const source = await getServiceWorker().text();
+    const installStart = source.indexOf('self.addEventListener("install"');
+    const messageStart = source.indexOf('self.addEventListener("message"');
+    const installBlock = source.slice(installStart, messageStart);
+    expect(installBlock).toContain("PRECACHE_URLS");
+    expect(installBlock).not.toContain("ROUTE_CACHE");
+    expect(installBlock).not.toContain("ASSET_CACHE");
+    expect(source).toContain('const PRECACHE_URLS = ["/offline.html"];');
+    expect(source).not.toContain("buildPrecacheRoutes");
+  });
+});
+
+describe("offline service worker lifecycle", () => {
+  it("removes an old auto-registered worker and its caches for visitors without offline mode", async () => {
+    const oldRegistration = createRegistration();
+    const { serviceWorker } = installServiceWorkerMock({
+      existing: [oldRegistration],
+    });
+    vi.stubGlobal(
+      "caches",
+      createFakeCacheStorage({
+        "muslim-local-shell": ["/offline.html"],
+        "muslim-local-routes": ["/en"],
+        "muslim-search-index-v1": ["/data/search-quran/quran-index.json"],
+      }),
+    );
+
+    await syncOfflineServiceWorkerOnVisit();
+
+    expect(oldRegistration.unregister).toHaveBeenCalledTimes(1);
+    expect(serviceWorker.register).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem(STORAGE_KEYS.offlineModeEnabled)).toBeNull();
+    expect(await caches.keys()).toEqual([]);
+  });
+
+  describe("preserves downloads from before this change with no opt-in flag", () => {
+    it("keeps downloaded Quran pages and primes only reader routes", async () => {
+      vi.stubGlobal(
+        "caches",
+        createFakeCacheStorage({
+          [QURAN_OFFLINE_CACHE]: ["/layout/pages/1.json"],
+          "muslim-local-routes": ["/en"],
+        }),
+      );
+      const { serviceWorker, active } = installServiceWorkerMock();
+
+      await syncOfflineServiceWorkerOnVisit();
+
+      expect(serviceWorker.register).toHaveBeenCalledTimes(1);
+      expect(window.localStorage.getItem(STORAGE_KEYS.offlineModeEnabled)).toBe("1");
+      expect(await caches.keys()).toContain(QURAN_OFFLINE_CACHE);
+      // Page-side cleanup is skipped; the new worker's activate step removes
+      // legacy worker caches while keeping downloaded-content caches.
+      expect(await caches.keys()).toContain("muslim-local-routes");
+      const message = lastPrimeMessage(active)!;
+      expect(message.type).toBe("PRIME_OFFLINE_APP");
+      expect(message.includeRecitationAssets).toBe(false);
+      expect(message.routes).toContain("/ar/read-quran/surah/1");
+      expect(message.routes).toHaveLength(146);
+      expect(message.routes.some((route) => route.includes("recitation"))).toBe(false);
+      expect(message.routes.some((route) => route.includes("listen-quran"))).toBe(false);
+    });
+
+    it("keeps read-mode audio and primes only its reader route", async () => {
+      writeString(
+        STORAGE_KEYS.offlineAudioManifest,
+        JSON.stringify([
+          {
+            id: "ayah:ar.alafasy:2",
+            mode: "ayah",
+            surah: 2,
+            sourceId: "ar.alafasy",
+            urls: ["https://example.test/audio.mp3"],
+          },
+        ]),
+      );
+      vi.stubGlobal(
+        "caches",
+        createFakeCacheStorage({
+          [AUDIO_OFFLINE_CACHE]: ["https://example.test/audio.mp3"],
+        }),
+      );
+      const { active } = installServiceWorkerMock();
+
+      await syncOfflineServiceWorkerOnVisit();
+
+      expect(await caches.keys()).toContain(AUDIO_OFFLINE_CACHE);
+      expect(window.localStorage.getItem(STORAGE_KEYS.offlineModeEnabled)).toBe("1");
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(false);
+      expect(message.routes).toEqual(["/ar", "/ar/read-quran", "/ar/read-quran/surah/2"]);
+    });
+
+    it("keeps listen-mode audio and primes only its listening routes", async () => {
+      writeString(
+        STORAGE_KEYS.offlineAudioManifest,
+        JSON.stringify([
+          {
+            id: "surah:mp3quran.123.123:3",
+            mode: "surah",
+            surah: 3,
+            sourceId: "mp3quran.123.123",
+            urls: ["https://example.test/surah.mp3"],
+          },
+        ]),
+      );
+      vi.stubGlobal(
+        "caches",
+        createFakeCacheStorage({
+          [AUDIO_OFFLINE_CACHE]: ["https://example.test/surah.mp3"],
+        }),
+      );
+      const { active } = installServiceWorkerMock();
+
+      await syncOfflineServiceWorkerOnVisit();
+
+      expect(await caches.keys()).toContain(AUDIO_OFFLINE_CACHE);
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(false);
+      expect(message.routes).toEqual([
+        "/ar",
+        "/ar/listen-quran",
+        "/ar/listen-quran/reciter/mp3quran.123.123",
+        "/ar/listen-quran/reciter/mp3quran.123.123/3",
+      ]);
+      expect(message.routes.some((route) => route.includes("read-quran"))).toBe(false);
+    });
+
+    it("keeps recitation data and requests recitation runtime assets", async () => {
+      vi.stubGlobal(
+        "caches",
+        createFakeCacheStorage({
+          [RECITATION_OFFLINE_CACHE]: ["/layout/pages/1.json"],
+        }),
+      );
+      const { active } = installServiceWorkerMock();
+
+      await syncOfflineServiceWorkerOnVisit();
+
+      expect(await caches.keys()).toContain(RECITATION_OFFLINE_CACHE);
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(true);
+      expect(message.routes).toEqual(["/ar", "/ar/recitation"]);
+    });
+  });
+
+  describe("explicit opt-in targets", () => {
+    it("primes the full reader without recitation assets for Quran downloads", async () => {
+      vi.stubGlobal("caches", createFakeCacheStorage());
+      const { active, serviceWorker } = installServiceWorkerMock();
+
+      await enableOfflineMode({ feature: "quran" });
+
+      expect(serviceWorker.register).toHaveBeenCalledTimes(1);
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(false);
+      expect(message.routes).toHaveLength(146);
+      expect(message.routes).toContain("/ar/read-quran/juz/30");
+      expect(message.routes).not.toContain("/ar/recitation");
+    });
+
+    it("primes only the surah for read-mode audio downloads", async () => {
+      vi.stubGlobal("caches", createFakeCacheStorage());
+      const { active } = installServiceWorkerMock();
+
+      await enableOfflineMode({ feature: "read-audio", surahNumber: 5 });
+
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(false);
+      expect(message.routes).toEqual(["/ar", "/ar/read-quran", "/ar/read-quran/surah/5"]);
+    });
+
+    it("primes only the reciter/surah listening route for listen-mode audio", async () => {
+      vi.stubGlobal("caches", createFakeCacheStorage());
+      const { active } = installServiceWorkerMock();
+
+      await enableOfflineMode({
+        feature: "listen-audio",
+        editionId: "mp3quran.123.123",
+        surahNumber: 7,
+      });
+
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(false);
+      expect(message.routes).toEqual([
+        "/ar",
+        "/ar/listen-quran",
+        "/ar/listen-quran/reciter/mp3quran.123.123",
+        "/ar/listen-quran/reciter/mp3quran.123.123/7",
+      ]);
+    });
+
+    it("requests recitation assets only for recitation downloads", async () => {
+      vi.stubGlobal("caches", createFakeCacheStorage());
+      const { active } = installServiceWorkerMock();
+
+      await enableOfflineMode({ feature: "recitation" });
+
+      const message = lastPrimeMessage(active)!;
+      expect(message.includeRecitationAssets).toBe(true);
+      expect(message.routes).toEqual(["/ar", "/ar/recitation"]);
+    });
+  });
+
+  it("disables offline mode, unregisters the worker, and clears managed caches", async () => {
+    const audioCache = createFakeCacheStorage({
+      [AUDIO_OFFLINE_CACHE]: ["https://example.test/001001.mp3"],
+      "muslim-v2-shell": ["/offline.html"],
+    });
+    vi.stubGlobal("caches", audioCache);
+    const registration = createRegistration();
+    installServiceWorkerMock({ existing: [registration] });
+    window.localStorage.setItem(STORAGE_KEYS.offlineModeEnabled, "1");
+
+    await disableOfflineMode();
+
+    expect(registration.unregister).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem(STORAGE_KEYS.offlineModeEnabled)).toBe("0");
+    expect(await caches.keys()).toEqual([]);
+  });
+
+  it("keeps the worker while another download type still exists", async () => {
+    vi.stubGlobal(
+      "caches",
+      createFakeCacheStorage({
+        [QURAN_OFFLINE_CACHE]: ["/layout/pages/1.json"],
+        [AUDIO_OFFLINE_CACHE]: [],
+      }),
+    );
+    const registration = createRegistration();
+    const { serviceWorker } = installServiceWorkerMock({
+      existing: [registration],
+    });
+    window.localStorage.setItem(STORAGE_KEYS.offlineModeEnabled, "1");
+
+    await reconcileOfflineModeAfterRemoval();
+
+    expect(registration.unregister).not.toHaveBeenCalled();
+    expect(serviceWorker.register).not.toHaveBeenCalled();
+    expect(window.localStorage.getItem(STORAGE_KEYS.offlineModeEnabled)).toBe("1");
+    expect(await caches.keys()).toContain(QURAN_OFFLINE_CACHE);
+  });
+
+  it("removes the worker only after the last offline download is deleted", async () => {
+    const cacheStorage = createFakeCacheStorage({
+      [AUDIO_OFFLINE_CACHE]: [],
+      "muslim-v2-shell": ["/offline.html"],
+    });
+    vi.stubGlobal("caches", cacheStorage);
+    const registration = createRegistration();
+    const { serviceWorker } = installServiceWorkerMock({
+      existing: [registration],
+    });
+    window.localStorage.setItem(STORAGE_KEYS.offlineModeEnabled, "1");
+
+    await reconcileOfflineModeAfterRemoval();
+
+    expect(registration.unregister).toHaveBeenCalledTimes(1);
+    expect(serviceWorker.register).not.toHaveBeenCalled();
+    expect(await caches.keys()).toEqual([]);
+    expect(await hasOfflineData()).toBe(false);
+  });
+});

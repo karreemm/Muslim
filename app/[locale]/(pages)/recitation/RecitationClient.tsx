@@ -30,6 +30,7 @@ import { useRecitationFollow } from "@/hooks/recitation/useRecitationFollow";
 import { useRecitationWorker } from "@/hooks/recitation/useRecitationWorker";
 import { surahNames } from "@/constants/quranData";
 import { RECITATION_GUIDE_KEY } from "@/lib/recitation/constants";
+import { enableOfflineMode } from "@/lib/offline/serviceWorker";
 import {
   cacheRecitationOfflineData,
   checkRecitationOfflineReady,
@@ -462,6 +463,7 @@ export default function RecitationClient() {
     const hadModel = readString(DOWNLOADED_KEY, "0") === "1";
     try {
       await worker.init();
+      await enableOfflineMode({ feature: "recitation" });
       setOfflineProgress({ completed: 0, total: 0 });
       await cacheRecitationOfflineData((progress) => {
         setOfflineProgress(progress);

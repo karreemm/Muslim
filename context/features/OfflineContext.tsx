@@ -13,11 +13,14 @@ import React, {
 import {
   OFFLINE_NAV_FLAG,
   QURAN_OFFLINE_CACHE,
-  SEARCH_INDEX_CACHE,
-  SEARCH_INDEX_URL,
   cachedPathForUrl,
   getQuranOfflineUrls,
 } from "@/lib/offline/constants";
+import {
+  disableOfflineMode,
+  enableOfflineMode,
+  reconcileOfflineModeAfterRemoval,
+} from "@/lib/offline/serviceWorker";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
 
 export type OfflineDownloadState = "idle" | "downloading" | "paused" | "error";
@@ -233,34 +236,6 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     };
   }, [refreshQuranStatus, refreshConnectionStatus]);
 
-  // Warm the search index into Cache Storage in the background so offline
-  // search works even if the user never opened the search page online.
-  useEffect(() => {
-    if (!isOnline || typeof caches === "undefined") return;
-    let cancelled = false;
-    const timer = window.setTimeout(() => {
-      const warm = async () => {
-        try {
-          const existing = await caches.match(SEARCH_INDEX_URL);
-          if (existing) return;
-          const response = await fetch(SEARCH_INDEX_URL, {
-            cache: "no-store",
-          });
-          if (!response.ok || cancelled) return;
-          const cache = await caches.open(SEARCH_INDEX_CACHE);
-          await cache.put(SEARCH_INDEX_URL, response.clone());
-        } catch {
-          // Warmup is best effort; online search still works.
-        }
-      };
-      void warm();
-    }, 2500);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [isOnline]);
-
   const dismissBanner = useCallback(() => {
     setBannerDismissed(true);
     writeString(STORAGE_KEYS.offlineQuranBannerDismissed, "1");
@@ -339,6 +314,15 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     runningRef.current = true;
     setDownloadError(null);
     setDownloadState("downloading");
+
+    // Explicit download is the opt-in point for the offline worker.
+    await enableOfflineMode({ feature: "quran" });
+    if (controller.signal.aborted) {
+      runningRef.current = false;
+      abortRef.current = null;
+      setDownloadState("paused");
+      return;
+    }
 
     try {
       const cache = await caches.open(QURAN_OFFLINE_CACHE);
@@ -425,6 +409,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     setDownloadState("idle");
     setDownloadError(null);
     setProgress({ completed: 0, total: urls.length });
+    await reconcileOfflineModeAfterRemoval();
   }, [urls.length]);
 
   const clearOfflineCaches = useCallback(async () => {
@@ -437,6 +422,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
         // Ignore cache clearing failures.
       }
     }
+    await disableOfflineMode({ clearManagedCaches: false });
     setQuranDownloaded(false);
     setDownloadState("idle");
     setDownloadError(null);

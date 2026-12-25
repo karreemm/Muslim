@@ -39,6 +39,7 @@ export const STORAGE_KEYS = {
   dailyHidden: "dailyHidden:v1",
   offlineQuranBannerDismissed: "offlineQuranBannerDismissed:v1",
   offlineAudioManifest: "offlineAudioManifest:v1",
+  offlineModeEnabled: "offlineModeEnabled:v1",
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

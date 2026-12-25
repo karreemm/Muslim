@@ -24,6 +24,10 @@ import {
   type OfflineListenTrackInput,
 } from "@/lib/offline/audio";
 import { AUDIO_OFFLINE_CACHE } from "@/lib/offline/constants";
+import {
+  enableOfflineMode,
+  reconcileOfflineModeAfterRemoval,
+} from "@/lib/offline/serviceWorker";
 
 export interface OfflineAudioDownloadState {
   status: "downloading" | "error";
@@ -238,14 +242,15 @@ export function OfflineAudioProvider({
   const startReadDownload = useCallback(
     (reciterId: string, surahNumber: number) => {
       const id = offlineAudioEntryId("ayah", reciterId, surahNumber);
-      startTask(id, ({ signal, onProgress }) =>
-        downloadReadSurahAudio({
+      startTask(id, async ({ signal, onProgress }) => {
+        await enableOfflineMode({ feature: "read-audio", surahNumber });
+        return downloadReadSurahAudio({
           reciterId,
           surahNumber,
           signal,
           onProgress,
-        }),
-      );
+        });
+      });
     },
     [startTask],
   );
@@ -253,9 +258,14 @@ export function OfflineAudioProvider({
   const startListenDownload = useCallback(
     (track: OfflineListenTrackInput) => {
       const id = offlineAudioEntryId("surah", track.editionId, track.surah);
-      startTask(id, ({ signal, onProgress }) =>
-        downloadListenSurahAudio({ track, signal, onProgress }),
-      );
+      startTask(id, async ({ signal, onProgress }) => {
+        await enableOfflineMode({
+          feature: "listen-audio",
+          editionId: track.editionId,
+          surahNumber: track.surah,
+        });
+        return downloadListenSurahAudio({ track, signal, onProgress });
+      });
     },
     [startTask],
   );
@@ -273,6 +283,7 @@ export function OfflineAudioProvider({
           previous.filter((item) => item.id !== entryId),
         );
       }
+      await reconcileOfflineModeAfterRemoval();
     },
     [cancelDownload, commitEntries],
   );
@@ -285,6 +296,7 @@ export function OfflineAudioProvider({
     setDownloads({});
     await clearStoredAudioCache();
     commitEntries(() => []);
+    await reconcileOfflineModeAfterRemoval();
   }, [commitEntries]);
 
   const isAudioDownloaded = useCallback(

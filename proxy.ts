@@ -84,6 +84,6 @@ export const config = {
      * locales). Localized public pages other than `/more` are served without
      * proxy overhead so their HTML can be cached at the CDN edge.
      */
-    "/((?!api|_next/static|_next/image|_vercel|tilawa|ar/|en/|ar$|en$|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|llms.txt|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|css|js|mjs|map|json|txt|xml|webmanifest|onnx|wasm)$).*)",
+    "/((?!api|_next/static|_next/image|_vercel|tilawa|ar/|en/|ar$|en$|favicon.ico|robots.txt|sitemap.xml|manifest.webmanifest|llms.txt|offline.html|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|css|js|mjs|map|json|txt|xml|webmanifest|onnx|wasm)$).*)",
   ],
 };
