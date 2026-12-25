@@ -1,7 +1,16 @@
 import "@testing-library/jest-dom/vitest";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { afterAll, afterEach, beforeAll, vi } from "vitest";
 import { cleanup } from "@testing-library/react";
 import { server } from "./mocks/server";
+
+// Next's data cache relies on AsyncLocalStorage being available globally.
+const globalStore = globalThis as typeof globalThis & {
+  AsyncLocalStorage?: typeof AsyncLocalStorage;
+};
+if (!globalStore.AsyncLocalStorage) {
+  globalStore.AsyncLocalStorage = AsyncLocalStorage;
+}
 
 beforeAll(() => server.listen());
 afterEach(() => {

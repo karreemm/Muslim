@@ -26,11 +26,15 @@ describe("GET /api/search-quran", () => {
     expect(payload.count).toBeGreaterThan(0);
     expect(payload.matches.length).toBeLessThanOrEqual(5);
     expect(payload.totalPages).toBeGreaterThanOrEqual(1);
+    expect(response.headers.get("cache-control")).toBe(
+      "public, s-maxage=86400, stale-while-revalidate=604800",
+    );
   });
 
-  it("returns 404 when nothing matches", async () => {
+  it("returns 404 with no-store when nothing matches", async () => {
     const response = await GET(request("q=zzzzzzzz&limit=5"));
     expect(response.status).toBe(404);
+    expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
   it("rejects invalid IDs and unbounded pagination", async () => {

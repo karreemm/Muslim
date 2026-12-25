@@ -51,11 +51,10 @@ async function waitForOfflineReaderRoute(
     .toBe(true);
 }
 
-test("serves versioned layout and fonts from the configured asset base", async ({
+test("serves versioned layout and fonts from the configured or local asset base", async ({
   page,
 }) => {
   const base = (process.env.NEXT_PUBLIC_ASSET_BASE_URL ?? "").trim().replace(/\/+$/, "");
-  test.skip(!base, "No NEXT_PUBLIC_ASSET_BASE_URL configured for this test process");
 
   const requested: string[] = [];
   page.on("request", (request) => requested.push(request.url()));
@@ -67,18 +66,26 @@ test("serves versioned layout and fonts from the configured asset base", async (
     timeout: 30_000,
   });
 
+  const origin = new URL(page.url()).origin;
+  const expectedBase = base || origin;
   const csp = response?.headers()["content-security-policy-report-only"] ?? "";
-  const assetOrigin = new URL(base).origin;
   const connectSources = csp.match(/connect-src ([^;]+)/)?.[1]?.split(/\s+/) ?? [];
   const fontSources = csp.match(/font-src ([^;]+)/)?.[1]?.split(/\s+/) ?? [];
-  expect(connectSources).toContain(assetOrigin);
-  expect(fontSources).toContain(assetOrigin);
 
-  expect(requested.some((url) => url.startsWith(`${base}/layout/index.json?v=`))).toBe(
-    true,
-  );
+  if (base) {
+    const assetOrigin = new URL(base).origin;
+    expect(connectSources).toContain(assetOrigin);
+    expect(fontSources).toContain(assetOrigin);
+  } else {
+    expect(connectSources).toContain("'self'");
+    expect(fontSources).toContain("'self'");
+  }
+
   expect(
-    requested.some((url) => url.startsWith(`${base}/fonts/pages/p1.woff2?v=1`)),
+    requested.some((url) => url.startsWith(`${expectedBase}/layout/index.json?v=`)),
+  ).toBe(true);
+  expect(
+    requested.some((url) => url.startsWith(`${expectedBase}/fonts/pages/p1.woff2?v=1`)),
   ).toBe(true);
 });
 

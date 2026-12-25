@@ -3,7 +3,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import quranIndex from "@/data/searchQuran/quran-index.json";
-import { TAFSEER_REVALIDATE_SECONDS } from "@/lib/tafsir/constants";
 import { getTafsirFirstPage } from "@/lib/services/readQuran/tafsirServer";
 
 interface QuranIndexEntry {
@@ -47,8 +46,8 @@ describe("getTafsirFirstPage", () => {
     expect(result.ayahNumbers).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(
       fetchMock.mock.calls.every(([, init]) => {
-        const options = init as { next?: { revalidate?: number } } | undefined;
-        return options?.next?.revalidate === TAFSEER_REVALIDATE_SECONDS;
+        const options = init as RequestInit | undefined;
+        return options?.cache === "no-store" && options.signal instanceof AbortSignal;
       }),
     ).toBe(true);
 

@@ -89,9 +89,12 @@ the commit. Database changes are additive, so no schema rollback is needed.
   `/tilawa/*` assets are immutable. Unversioned `/icons` and `/images` use a
   one-day revalidating cache so icon updates are not stuck for a year.
 - Sadaqa memorial API reads use a short public `s-maxage=60` window with
-  stale-while-revalidate. Create/delete mutations return `no-store`; if a
+  stale-while-revalidate. Create/update/delete mutations return `no-store`; if a
   memorial changes and a CDN copy is stale, purge the affected path or wait for
   the short TTL.
+- Repeated successful API responses are cached; validation errors, empty search
+  results, upstream failures, and other error responses are explicitly
+  `no-store` so a CDN never stores an error or empty result.
 - `app/manifest.webmanifest` stays `no-store` intentionally because it varies
   by theme/palette cookies.
 - `/llms.txt`, `/robots.txt`, and `/sitemap.xml` are publicly cacheable.
@@ -108,6 +111,47 @@ the commit. Database changes are additive, so no schema rollback is needed.
   `NEXT_PUBLIC_ASSET_BASE_URL` origin), and never caches API, recitation model
   assets, or Next RSC payloads. Its cache version follows the deployment commit
   so old caches are cleaned on activation.
+
+## Heavy traffic and upstream caching
+
+All validated server caches use `lib/cache/cachedQuery.ts`, which wraps Next's
+persistent data cache. Only resolved, validated values are stored: a thrown
+upstream error or malformed/empty payload is never cached, so the next request
+retries. When a cached entry is stale, Next serves it while revalidating in the
+background, so a transient upstream failure does not replace good content.
+
+- **Hadith API (`hadithapi.com`)** — set `HADITH_API_KEY` server-side. Successful
+  `books`, `chapters`, and `hadiths` responses are validated for structure and
+  cached for one year under the `hadith-api` tag. Fetches use a 15s timeout and
+  retry once for network errors, 5xx, or invalid 200 payloads. An upstream `429`
+  does not retry: the server records `Retry-After` (default 60s), pauses new
+  upstream calls for that cooldown, and `/api/hadith` returns `503` with
+  `Retry-After` and `Cache-Control: no-store`. Other upstream errors map to
+  `502` with `no-store`; invalid/empty responses are not cached. An uncached
+  Hadith chapter page propagates an upstream 429/5xx to the error boundary as a
+  temporary HTTP `500` with `no-store` — never a `404` or a cached empty page.
+  Upstream responses observed in December 2026 include `x-ratelimit-limit: 60`
+  and a decreasing `x-ratelimit-remaining`; the reset window header is not
+  exposed, so honour `Retry-After` and keep the server cache enabled.
+- **Tafsir source (`api.quran-tafseer.com`)** — the book list and each ayah
+  payload are validated (`text` must be a non-empty string, lists must be
+  non-empty) and cached for one year under the `tafseer` tag. Fetches use a 15s
+  timeout and retry once for network errors, 5xx, or invalid 200 payloads.
+  `/api/tafseer` returns `503` with `Retry-After: 30` and `no-store` on failure;
+  the surah page throws instead of rendering an empty page, so ISR never stores
+  an empty or error page.
+- **Quran search** — the search page uses the local cached index and does not
+  call `/api/search-quran`; the API is local in-memory search only (no
+  third-party search bill). Successful API responses are publicly cacheable for
+  one day with stale-while-revalidate, while 400/404/500 responses are
+  `no-store` so empty results and errors are not cached.
+- **Sadaqa Supabase reads** — individual slug reads and the owner list are
+  cached for 60 seconds under the `sadaqa-garya` tag; create/update/delete
+  invalidates that tag immediately (`{ expire: 0 }`). `GET /api/sadaqa-garya`
+  skips the database when the browser has no owned slugs and otherwise fetches
+  only those slugs with `slug=in.(...)` instead of reading the whole table.
+  Error responses and 404s are `no-store`; the public `[slug]` API keeps its
+  short `s-maxage=60` CDN window.
 
 ## Quran layout cache
 
@@ -166,6 +210,11 @@ Web Analytics. Watch for:
 
 - `GET/POST /api/sadaqa-garya failed` → Supabase paused, wrong key, or table name.
 - Repeated `429` → a client is spamming create/delete requests.
+- `GET /api/hadith` 503 with `Retry-After` → upstream rate limit (or our cooldown
+  from an upstream 429); check the hadithapi.com key/plan. 502 usually means an
+  invalid key or invalid upstream payload.
+- `GET /api/tafseer` 503 → `api.quran-tafseer.com` is unavailable or returned an
+  empty/invalid payload; do not add a fallback cache for errors.
 - New `script-src`/`connect-src` CSP reports after a deploy → add the origin or fix
   the inline script.
 

@@ -1,9 +1,7 @@
 import quranIndex from "@/data/searchQuran/quran-index.json";
 import { surahNames } from "@/constants/quranData";
-import {
-  TAFSEER_AYAHS_PER_PAGE,
-  TAFSEER_REVALIDATE_SECONDS,
-} from "@/lib/tafsir/constants";
+import { TAFSEER_AYAHS_PER_PAGE } from "@/lib/tafsir/constants";
+import { getTafsirAyah } from "@/lib/tafsir/upstream";
 import type { QuranVerse } from "@/lib/quranLayout/types";
 import type { AyahTafseer } from "@/lib/services/readQuran/GetTafseer";
 
@@ -22,50 +20,6 @@ export interface TafsirFirstPage {
   ayahNumbers: number[];
   verses: QuranVerse[];
   tafsir: Record<number, AyahTafseer>;
-}
-
-async function fetchTafsirAyah(
-  bookId: number,
-  surahNumber: number,
-  ayahNumber: number,
-): Promise<AyahTafseer> {
-  const url = `http://api.quran-tafseer.com/tafseer/${bookId}/${surahNumber}/${ayahNumber}`;
-  let lastError: Error | null = null;
-
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    try {
-      const response = await fetch(url, {
-        next: { revalidate: TAFSEER_REVALIDATE_SECONDS },
-        signal: AbortSignal.timeout(15_000),
-      });
-      if (!response.ok) {
-        lastError = new Error(
-          `Tafsir source returned HTTP ${response.status} for ${bookId}/${surahNumber}/${ayahNumber}`,
-        );
-        if (response.status < 500) break;
-        continue;
-      }
-
-      const data = (await response.json()) as Partial<AyahTafseer> | null;
-      if (
-        !data ||
-        typeof data !== "object" ||
-        typeof data.text !== "string" ||
-        data.text.trim().length === 0
-      ) {
-        lastError = new Error(
-          `Tafsir source returned empty text for ${bookId}/${surahNumber}/${ayahNumber}`,
-        );
-        continue;
-      }
-
-      return data as AyahTafseer;
-    } catch (error) {
-      lastError = error instanceof Error ? error : new Error("Failed to fetch tafsir");
-    }
-  }
-
-  throw lastError ?? new Error("Failed to fetch tafsir");
 }
 
 /**
@@ -115,7 +69,7 @@ export async function getTafsirFirstPage(
   }));
 
   const list = await Promise.all(
-    ayahNumbers.map((ayahNumber) => fetchTafsirAyah(bookId, surahNumber, ayahNumber)),
+    ayahNumbers.map((ayahNumber) => getTafsirAyah(bookId, surahNumber, ayahNumber)),
   );
   const tafsir: Record<number, AyahTafseer> = {};
   ayahNumbers.forEach((ayahNumber, index) => {

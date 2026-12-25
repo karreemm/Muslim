@@ -1,6 +1,32 @@
 import crypto from "crypto";
 import { DeceasedPerson } from "@/types/sadaqa";
 import { getSupabaseEnv } from "@/lib/env";
+import { createCachedQuery, invalidateCacheTag } from "@/lib/cache/cachedQuery";
+
+const SADAQA_CACHE_TAG = "sadaqa-garya";
+const SADAQA_READ_REVALIDATE_SECONDS = 60;
+const SADAQA_SLUG_QUERY_CHUNK_SIZE = 50;
+
+function assertSupabaseRows(value: unknown): SupabaseRecord[] {
+  if (!Array.isArray(value)) {
+    throw new Error("Invalid Sadaqa response from Supabase");
+  }
+  if (
+    !value.every(
+      (row) =>
+        Boolean(row) &&
+        typeof row === "object" &&
+        typeof (row as { slug?: unknown }).slug === "string",
+    )
+  ) {
+    throw new Error("Malformed Sadaqa record from Supabase");
+  }
+  return value as SupabaseRecord[];
+}
+
+function invalidateSadaqaCache(): void {
+  invalidateCacheTag(SADAQA_CACHE_TAG);
+}
 
 interface CreateDeceasedInput {
   nameEn: string;
@@ -137,7 +163,7 @@ async function supabaseSlugExists(slug: string): Promise<boolean> {
   }
 
   const rows = (await response.json()) as Array<{ id: string }>;
-  return rows.length > 0;
+  return Array.isArray(rows) && rows.length > 0;
 }
 
 async function readSadaqaRecordsFromSupabase(): Promise<DeceasedPerson[]> {
@@ -151,8 +177,36 @@ async function readSadaqaRecordsFromSupabase(): Promise<DeceasedPerson[]> {
     throw new Error("Failed to load Sadaqa records from Supabase");
   }
 
-  const rows = (await response.json()) as SupabaseRecord[];
+  const rows = assertSupabaseRows(await response.json());
   return rows.map(mapSupabaseToApp);
+}
+
+async function readSadaqaRecordsBySlugsFromSupabase(
+  slugs: string[],
+): Promise<DeceasedPerson[]> {
+  const unique = Array.from(
+    new Set(slugs.map((slug) => normalizeText(slug)).filter(Boolean)),
+  ).sort();
+  if (unique.length === 0) return [];
+
+  const records: DeceasedPerson[] = [];
+  for (let offset = 0; offset < unique.length; offset += SADAQA_SLUG_QUERY_CHUNK_SIZE) {
+    const chunk = unique.slice(offset, offset + SADAQA_SLUG_QUERY_CHUNK_SIZE);
+    const filter = chunk.map((slug) => encodeURIComponent(slug)).join(",");
+    const response = await supabaseRequest(`?slug=in.(${filter})&select=*`, {
+      method: "GET",
+      headers: supabaseHeaders(),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to load Sadaqa records from Supabase");
+    }
+
+    const rows = assertSupabaseRows(await response.json());
+    records.push(...rows.map(mapSupabaseToApp));
+  }
+  return records;
 }
 
 async function getSadaqaRecordBySlugFromSupabase(
@@ -171,7 +225,7 @@ async function getSadaqaRecordBySlugFromSupabase(
     throw new Error("Failed to fetch Sadaqa record from Supabase");
   }
 
-  const rows = (await response.json()) as SupabaseRecord[];
+  const rows = assertSupabaseRows(await response.json());
   if (rows.length === 0) {
     return null;
   }
@@ -227,7 +281,12 @@ async function createSadaqaRecordInSupabase(
     throw new Error("Failed to create Sadaqa record in Supabase");
   }
 
-  const rows = (await response.json()) as SupabaseRecord[];
+  const rowsRaw: unknown = await response.json();
+  if (!Array.isArray(rowsRaw)) {
+    throw new Error("Invalid Sadaqa create response from Supabase");
+  }
+  const rows = rowsRaw as SupabaseRecord[];
+  invalidateSadaqaCache();
   if (rows.length === 0) {
     return { deceased, deleteToken };
   }
@@ -287,8 +346,14 @@ async function deleteSadaqaRecordBySlugFromSupabase(
     throw new Error("Failed to delete Sadaqa record from Supabase");
   }
 
-  const rows = (await response.json()) as Array<{ id: string }>;
-  return rows.length > 0 ? "deleted" : "not_found";
+  const rowsRaw: unknown = await response.json();
+  if (!Array.isArray(rowsRaw)) {
+    throw new Error("Invalid Sadaqa delete response from Supabase");
+  }
+  const rows = rowsRaw as Array<{ id: string }>;
+  if (rows.length === 0) return "not_found";
+  invalidateSadaqaCache();
+  return "deleted";
 }
 
 async function updateSadaqaRecordInSupabase(
@@ -350,22 +415,55 @@ async function updateSadaqaRecordInSupabase(
     throw new Error("Failed to update Sadaqa record in Supabase");
   }
 
-  const rows = (await response.json()) as SupabaseRecord[];
+  const rowsRaw: unknown = await response.json();
+  if (!Array.isArray(rowsRaw)) {
+    throw new Error("Invalid Sadaqa update response from Supabase");
+  }
+  const rows = rowsRaw as SupabaseRecord[];
   if (rows.length === 0) {
     return { status: "not_found" };
   }
 
+  invalidateSadaqaCache();
   return { status: "updated", deceased: mapSupabaseToApp(rows[0]) };
 }
 
+const loadAllSadaqaRecords = createCachedQuery(readSadaqaRecordsFromSupabase, {
+  keyParts: ["sadaqa-records"],
+  revalidate: SADAQA_READ_REVALIDATE_SECONDS,
+  tags: [SADAQA_CACHE_TAG],
+});
+
+const loadSadaqaRecordsBySlugs = createCachedQuery(readSadaqaRecordsBySlugsFromSupabase, {
+  keyParts: ["sadaqa-records-by-slugs"],
+  revalidate: SADAQA_READ_REVALIDATE_SECONDS,
+  tags: [SADAQA_CACHE_TAG],
+});
+
+const loadSadaqaRecordBySlug = createCachedQuery(getSadaqaRecordBySlugFromSupabase, {
+  keyParts: ["sadaqa-record-by-slug"],
+  revalidate: SADAQA_READ_REVALIDATE_SECONDS,
+  tags: [SADAQA_CACHE_TAG],
+});
+
 export async function readSadaqaRecords(): Promise<DeceasedPerson[]> {
-  return readSadaqaRecordsFromSupabase();
+  return loadAllSadaqaRecords();
+}
+
+export async function readSadaqaRecordsBySlugs(
+  slugs: string[],
+): Promise<DeceasedPerson[]> {
+  const unique = Array.from(
+    new Set(slugs.map((slug) => normalizeText(slug)).filter(Boolean)),
+  ).sort();
+  if (unique.length === 0) return [];
+  return loadSadaqaRecordsBySlugs(unique);
 }
 
 export async function getSadaqaRecordBySlug(
   slug: string,
 ): Promise<DeceasedPerson | null> {
-  return getSadaqaRecordBySlugFromSupabase(slug);
+  return loadSadaqaRecordBySlug(normalizeText(slug));
 }
 
 export async function createSadaqaRecord(

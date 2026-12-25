@@ -29,14 +29,20 @@ export async function GET(_req: Request, context: { params: Promise<{ slug: stri
   const slug = safeDecodeSlug(rawSlug);
 
   if (!slug) {
-    return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid slug" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   try {
     const deceased = await getSadaqaRecordBySlug(slug);
 
     if (!deceased) {
-      return NextResponse.json({ error: "Not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Not found" },
+        { status: 404, headers: { "Cache-Control": "no-store" } },
+      );
     }
 
     return NextResponse.json(
@@ -44,8 +50,7 @@ export async function GET(_req: Request, context: { params: Promise<{ slug: stri
       {
         status: 200,
         headers: {
-          "Cache-Control":
-            "public, s-maxage=60, stale-while-revalidate=300",
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
         },
       },
     );
@@ -72,6 +77,7 @@ export async function PATCH(
         headers: {
           "Retry-After": String(limit.retryAfterSec),
           "X-RateLimit-Remaining": String(limit.remaining),
+          "Cache-Control": "no-store",
         },
       },
     );
@@ -81,21 +87,30 @@ export async function PATCH(
   const slug = safeDecodeSlug(rawSlug);
 
   if (!slug) {
-    return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid slug" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   const headerDeleteToken = req.headers.get("x-sadaqa-delete-token")?.trim() || "";
   const cookieDeleteToken = getDeleteTokenFromRequest(req, slug);
   const deleteToken = headerDeleteToken || cookieDeleteToken;
   if (!deleteToken) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   let body: Record<string, unknown>;
   try {
     body = (await req.json()) as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid request body" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   const nameEn = typeof body?.nameEn === "string" ? body.nameEn.trim() : "";
@@ -103,7 +118,7 @@ export async function PATCH(
   if (!nameEn || !nameAr) {
     return NextResponse.json(
       { error: "nameEn and nameAr are required" },
-      { status: 400 },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
     );
   }
 
@@ -117,11 +132,17 @@ export async function PATCH(
     });
 
     if (result.status === "not_found") {
-      return NextResponse.json({ error: "Not found" }, { status: 404 });
+      return NextResponse.json(
+        { error: "Not found" },
+        { status: 404, headers: { "Cache-Control": "no-store" } },
+      );
     }
 
     if (result.status === "unauthorized") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json(
+        { error: "Unauthorized" },
+        { status: 401, headers: { "Cache-Control": "no-store" } },
+      );
     }
 
     return NextResponse.json(
@@ -151,6 +172,7 @@ export async function DELETE(
         headers: {
           "Retry-After": String(limit.retryAfterSec),
           "X-RateLimit-Remaining": String(limit.remaining),
+          "Cache-Control": "no-store",
         },
       },
     );
@@ -160,14 +182,20 @@ export async function DELETE(
   const slug = safeDecodeSlug(rawSlug);
 
   if (!slug) {
-    return NextResponse.json({ error: "Invalid slug" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Invalid slug" },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   const headerDeleteToken = req.headers.get("x-sadaqa-delete-token")?.trim() || "";
   const cookieDeleteToken = getDeleteTokenFromRequest(req, slug);
   const deleteToken = headerDeleteToken || cookieDeleteToken;
   if (!deleteToken) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   let deleted: Awaited<ReturnType<typeof deleteSadaqaRecordBySlug>>;
@@ -182,17 +210,26 @@ export async function DELETE(
   }
 
   if (deleted === "not_found") {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return NextResponse.json(
+      { error: "Not found" },
+      { status: 404, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   if (deleted === "unauthorized") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   const tokens = readDeleteTokenMapFromRequest(req);
   delete tokens[slug];
 
-  const response = NextResponse.json({ success: true }, { status: 200 });
+  const response = NextResponse.json(
+    { success: true },
+    { status: 200, headers: { "Cache-Control": "no-store" } },
+  );
   response.cookies.set({
     name: deleteTokenCookieName(),
     value: buildDeleteTokenCookieValue(tokens),

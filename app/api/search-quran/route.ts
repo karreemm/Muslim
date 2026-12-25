@@ -86,7 +86,10 @@ export async function GET(request: Request) {
     const results = searchLocalQuran(query, surah, page, limit, wholeWord);
 
     if (results.count === 0) {
-      return NextResponse.json(results, { status: 404 });
+      return NextResponse.json(results, {
+        status: 404,
+        headers: { "Cache-Control": "no-store" },
+      });
     }
 
     return NextResponse.json(results, {
@@ -96,6 +99,9 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     logger.error("Search error:", error);
-    return NextResponse.json({ error: "Failed to search Quran" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to search Quran" },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
   }
 }

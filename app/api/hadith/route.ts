@@ -169,9 +169,22 @@ export async function GET(req: Request) {
         status: error.status,
         body: error.body,
       });
-      return NextResponse.json({ error: "Failed to fetch hadith data" }, { status: 502 });
+      const unavailable = error.status === 429 || error.status === 503;
+      const headers: Record<string, string> = {
+        "Cache-Control": "no-store",
+      };
+      if (unavailable && error.retryAfterSec) {
+        headers["Retry-After"] = String(error.retryAfterSec);
+      }
+      return NextResponse.json(
+        { error: "Failed to fetch hadith data" },
+        { status: unavailable ? 503 : 502, headers },
+      );
     }
     logger.error("GET /api/hadith failed:", error);
-    return NextResponse.json({ error: "Failed to fetch hadith data" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch hadith data" },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
   }
 }

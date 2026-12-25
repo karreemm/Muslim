@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   createSadaqaRecord,
-  readSadaqaRecords,
+  readSadaqaRecordsBySlugs,
 } from "@/lib/sadaqaGarya/sadaqaGaryaStore";
 import { getClientIp, isRateLimited } from "@/lib/apiSecurity";
 import { logger } from "@/lib/logger";
@@ -17,13 +17,11 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   try {
     const tokens = readDeleteTokenMapFromRequest(req);
-    const ownedSlugs = Object.keys(tokens);
-    const ownedSet = new Set(ownedSlugs);
-
     // Only return memorials owned by this browser. Public memorial pages are
     // still available through `/api/sadaqa-garya/[slug]`.
-    const allRecords = await readSadaqaRecords();
-    const deceased = allRecords.filter((record) => ownedSet.has(record.slug));
+    const ownedSlugs = Object.keys(tokens);
+    const deceased =
+      ownedSlugs.length === 0 ? [] : await readSadaqaRecordsBySlugs(ownedSlugs);
 
     return NextResponse.json(
       { deceased, ownedSlugs },
@@ -49,6 +47,7 @@ export async function POST(req: Request) {
         headers: {
           "Retry-After": String(limit.retryAfterSec),
           "X-RateLimit-Remaining": String(limit.remaining),
+          "Cache-Control": "no-store",
         },
       },
     );
@@ -111,5 +110,8 @@ export async function POST(req: Request) {
 }
 
 export async function DELETE() {
-  return NextResponse.json({ error: "Method not allowed" }, { status: 405 });
+  return NextResponse.json(
+    { error: "Method not allowed" },
+    { status: 405, headers: { "Cache-Control": "no-store" } },
+  );
 }
