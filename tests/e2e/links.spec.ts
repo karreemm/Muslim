@@ -46,7 +46,10 @@ async function allowMoreRoute(page: import("@playwright/test").Page, route: stri
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+    localStorage.setItem(
+      "userProfile:v1",
+      JSON.stringify({ nameEn: "", nameAr: "", prompted: true }),
+    );
   });
 });
 
@@ -96,7 +99,27 @@ test("primary internal links resolve", async ({ page, request }) => {
     }
   }
 
-  for (const path of paths) {
+  // Every chapter page fetches the external Hadith API. Checking every
+  // crawlable chapter link in both locales exhausts its rate limit; keep one
+  // representative chapter per locale here. Presence of all chapter links is
+  // covered by the crawlability suite.
+  const hadithChapterPattern = /^\/(?:en|ar)\/read-hadith\/book\/[^/]+\/chapter\/\d+$/;
+  const pathsToCheck = new Set(
+    [...paths].filter((path) => !hadithChapterPattern.test(path)),
+  );
+  for (const locale of ["en", "ar"]) {
+    const sample = [...paths]
+      .sort()
+      .find(
+        (path) =>
+          path.startsWith(`/${locale}/read-hadith/book/`) &&
+          path.endsWith("/chapter/1") &&
+          hadithChapterPattern.test(path),
+      );
+    if (sample) pathsToCheck.add(sample);
+  }
+
+  for (const path of pathsToCheck) {
     const response = await request.get(path);
     expect(response.status(), `${path} returned ${response.status()}`).toBeLessThan(400);
   }
