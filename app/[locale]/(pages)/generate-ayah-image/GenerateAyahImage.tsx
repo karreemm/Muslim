@@ -14,7 +14,6 @@ import AyahImagePreview from "./components/AyahImagePreview";
 import AyahSelectorSection from "./components/AyahSelectorSection";
 import { surahNames } from "@/constants/quranData";
 import { toArabicNumber } from "@/utils/helpers";
-import { trackEvent } from "@/lib/analytics/client";
 import { IconDownload } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 
@@ -171,7 +170,6 @@ export default function GenerateAyahImage() {
       link.download = `${filenameSurah} - ${filenameAyah}.png`;
       link.href = dataUrl;
       link.click();
-      trackEvent("ayah_image_generated");
     } catch (err) {
       setExportError(
         err instanceof Error

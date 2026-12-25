@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
-import { trackEvent } from "@/lib/analytics/client";
 
 export interface SavedTafsirItem {
   bookSlug: string;
@@ -84,7 +83,6 @@ export const SavedTafsirProvider: React.FC<{ children: React.ReactNode }> = ({
       if (exists) return prev;
       return [...prev, item];
     });
-    trackEvent("tafsir_ayah_saved");
   };
 
   const clearSavedTafsir = () => {

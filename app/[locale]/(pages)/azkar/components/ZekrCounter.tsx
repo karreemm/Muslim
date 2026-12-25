@@ -4,10 +4,9 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useZekrCounter } from "@/context/features/ZekrCounterContext";
 import { toArabicNumber } from "@/utils/helpers";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { IconCheck, IconPlus } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { trackEvent } from "@/lib/analytics/client";
 
 interface ZekrCounterProps {
   categoryId: string;
@@ -29,17 +28,7 @@ export default function ZekrCounter({
 
   const current = getCount(categoryId, number);
   const completed = isCompleted(categoryId, number, totalCount);
-  const completedTrackedRef = useRef(false);
   const progress = Math.min((current / totalCount) * 100, 100);
-
-  useEffect(() => {
-    if (completed && !completedTrackedRef.current) {
-      completedTrackedRef.current = true;
-      trackEvent("zekr_completed", { category: categoryId });
-    } else if (!completed) {
-      completedTrackedRef.current = false;
-    }
-  }, [categoryId, completed]);
 
   const display = (value: number) => (isArabic ? toArabicNumber(value) : `${value}`);
 

@@ -6,7 +6,6 @@ import {
   tafsirBookName,
   tafsirBooks,
 } from "@/lib/tafsir/books";
-import { normalizeAnalyticsPath } from "@/lib/analytics/shared";
 
 describe("tafsir book registry", () => {
   it("only exposes Arabic and English books", () => {
@@ -39,12 +38,3 @@ describe("tafsir book registry", () => {
   });
 });
 
-describe("tafsir analytics paths", () => {
-  it("normalizes tafsir reader and saved routes", () => {
-    expect(normalizeAnalyticsPath("/en/read-tafsir").path).toBe("/read-tafsir");
-    expect(
-      normalizeAnalyticsPath("/ar/read-tafsir/book/tafsir-ibn-kathir/surah/2").path,
-    ).toBe("/read-tafsir/book/[slug]/surah/[n]");
-    expect(normalizeAnalyticsPath("/en/my-tafsir").path).toBe("/my-tafsir");
-  });
-});

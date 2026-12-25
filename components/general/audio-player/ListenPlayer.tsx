@@ -9,7 +9,6 @@ import { useListenAudio } from "@/context/features/ListenAudioContext";
 import { useOffline } from "@/context/features/OfflineContext";
 import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
-import { trackEvent } from "@/lib/analytics/client";
 import { useRadioPlayer } from "@/hooks/radio";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
@@ -259,7 +258,6 @@ function ListenModePlayer() {
         fileName: `${track.reciterNameEn}-${String(track.surah).padStart(3, "0")}`,
       });
       setDownloadStatus("success");
-      trackEvent("listen_quran_downloaded");
       window.setTimeout(() => setDownloadStatus("idle"), 2_500);
     } catch (error) {
       console.error("ListenPlayer download error:", error);

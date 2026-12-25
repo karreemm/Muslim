@@ -23,7 +23,6 @@ import {
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
 import { useOffline } from "@/context/features/OfflineContext";
 import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
-import { trackEvent } from "@/lib/analytics/client";
 
 interface QuranAudioContextType {
   surahNumber: number | null;
@@ -382,7 +381,6 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsPlaying(true);
       setPlayTrigger((t) => t + 1);
       triggerScrollToAyah(0);
-      trackEvent("quran_audio_play", { mode: "surah", surah: sNumber });
       claim("read");
     },
     [
@@ -428,7 +426,6 @@ export const QuranAudioProvider: React.FC<{ children: React.ReactNode }> = ({
       setIsPlaying(true);
       setPlayAyahTrigger((t) => t + 1);
       triggerScrollToAyah(ayahIndex);
-      trackEvent("quran_audio_play", { mode: "ayah", surah: sNumber });
       claim("read");
     },
     [

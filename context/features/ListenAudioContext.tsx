@@ -11,7 +11,6 @@ import React, {
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
 import { useOffline } from "@/context/features/OfflineContext";
 import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
-import { trackEvent } from "@/lib/analytics/client";
 import { getCachedAudioBlobUrl } from "@/lib/offline/audio";
 
 export interface ListenTrack {
@@ -413,7 +412,6 @@ export function ListenAudioProvider({ children }: { children: React.ReactNode })
       }
 
       claim("listen");
-      trackEvent("listen_quran_play", { surah: next.surah });
       const requestId = ++playRequestRef.current;
       pendingAutoplayRef.current = false;
       trackRef.current = next;

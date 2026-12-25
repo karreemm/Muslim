@@ -9,7 +9,6 @@ import { useListenAudio } from "@/context/features/ListenAudioContext";
 import { useOffline } from "@/context/features/OfflineContext";
 import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
-import { trackEvent } from "@/lib/analytics/client";
 import { useRadioPlayer } from "@/hooks/radio";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/context/general/LanguageContext";
@@ -557,9 +556,6 @@ const AudioPlayerInner: React.FC<InnerProps> = ({
     setDownloadStatus("downloading");
     const result = await downloadSurah();
     setDownloadStatus(result.success ? "success" : "error");
-    if (result.success) {
-      trackEvent("quran_audio_downloaded");
-    }
     setTimeout(() => setDownloadStatus("idle"), 3000);
   };
 

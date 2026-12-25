@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
-import { trackEvent } from "@/lib/analytics/client";
 
 interface SavedAyah {
   surahNameEn: string | undefined;
@@ -50,7 +49,6 @@ export const SavedAyahsProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   const saveAyah = (ayah: SavedAyah) => {
-    trackEvent("ayah_saved");
     setSavedAyahs((prev) => {
       const next = prev.filter(
         (item) =>

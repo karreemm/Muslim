@@ -7,9 +7,8 @@ status: active
 
 # Operations Guide
 
-The app is stateless. All state is in the browser except Sadaqa Jariyah memorials
-and optional first-party analytics events, which live in Supabase. There is no
-session store, queue, or in-app cron.
+The app is stateless. All state is in the browser except Sadaqa Jariyah memorials,
+which live in Supabase. There is no session store, queue, or in-app cron.
 
 ## Environments
 
@@ -34,16 +33,6 @@ moving to a custom domain.
 | `HADITH_API_KEY` | server | yes | Hadith upstream |
 | `HADITH_API_BASE_URL` | server | no | Defaults to `https://hadithapi.com/api` |
 | `NEXT_PUBLIC_SITE_URL` | public | yes in production | Single origin for canonical/OG/JSON-LD/sitemap/share/llms URLs |
-| `ANALYTICS_SUPABASE_URL` | server | no | Dedicated analytics Supabase project URL |
-| `ANALYTICS_SUPABASE_SERVICE_ROLE_KEY` | server | no | Analytics DB write/read key (server-only) |
-| `ANALYTICS_TABLE` | server | no | Defaults to `site_analytics_events` |
-| `ANALYTICS_HASH_SALT` | server | no | HMAC salt for hashing anonymous visitor/session IDs |
-| `ANALYTICS_DASHBOARD_PASSWORD` | server | no | Password for the private `/insights` dashboard (12+ characters) |
-| `ANALYTICS_SESSION_SECRET` | server | no | Signs dashboard session cookies (32+ characters) |
-
-Analytics is optional: if its variables are missing, event collection is a no-op
-and `/insights` shows a setup notice. Never commit real analytics values; keep
-all of them server-only (no `NEXT_PUBLIC_` prefix).
 
 `lib/env.ts` validates lazily, so a missing value fails on first use rather than at
 build time. After adding or rotating a variable: update `.env.example`, Vercel
@@ -65,25 +54,9 @@ Table `sadaqa_garya_records`: `id`, `slug` (unique), `name_en`, `name_ar`,
 
 ## Analytics
 
-Table `site_analytics_events` stores anonymous, hashed event data. Apply
-`data/analytics/analytics_schema.sql` in the analytics Supabase project (a
-dedicated project is recommended when available; the current production schema
-is applied in the existing Muslim project as a separately protected table). The
-schema file is safe to publish; it contains no data or keys.
-
-- The browser sends events to `POST /api/analytics/collect`; the route validates
-  them, hashes visitor/session IDs with `ANALYTICS_HASH_SALT`, and inserts with the
-  server-only service-role key. It never returns analytics data.
-- Public clones have no env values, so collection is disabled and `/insights`
-  shows a not-configured notice. RLS is enabled with no `anon`/`authenticated`
-  policies and both roles are revoked.
-- `/insights` is server-rendered behind `ANALYTICS_DASHBOARD_PASSWORD` with a
-  signed HttpOnly cookie (`ANALYTICS_SESSION_SECRET`), rate-limited login, and
-  `noindex`. It never exposes raw events or keys; only aggregates reach the
-  authenticated browser.
-- Preview deployments (`VERCEL_ENV !== "production"`) ignore collection events.
-- Feature events are defined in `lib/analytics/shared.ts`; add new events there
-  and in the relevant feature component.
+Website traffic analytics are provided by Vercel Web Analytics
+(`@vercel/analytics`). There is no first-party analytics collector, event table,
+or private dashboard.
 
 ## Deploy
 
@@ -161,14 +134,11 @@ download links. Normal builds, tests, CI, and deployment do not need them.
 
 ## Monitoring
 
-Vercel function logs are the operational sink; first-party analytics events live
-only in the private analytics Supabase project and are viewed through `/insights`.
-Watch for:
+Vercel function logs are the operational sink; traffic reports live in Vercel
+Web Analytics. Watch for:
 
 - `GET/POST /api/sadaqa-garya failed` → Supabase paused, wrong key, or table name.
-- `POST /api/analytics/collect failed` → analytics Supabase paused, wrong key, or
-  table missing.
-- Repeated `429` → a client is spamming create/delete or analytics ingestion.
+- Repeated `429` → a client is spamming create/delete requests.
 - New `script-src`/`connect-src` CSP reports after a deploy → add the origin or fix
   the inline script.
 

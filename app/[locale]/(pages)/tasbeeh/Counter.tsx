@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 
 import { useLanguage } from "../../../../context/general/LanguageContext";
 import { useTasbeeh } from "../../../../context/features/TasbeehContext";
@@ -14,7 +14,6 @@ import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { IconRotateClockwise } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
 import TasbeehSebha from "./TasbeehSebha";
-import { trackEvent } from "@/lib/analytics/client";
 
 const Counter = () => {
   const { language } = useLanguage();
@@ -32,7 +31,6 @@ const Counter = () => {
 
   const [showCelebration, setShowCelebration] = useState(false);
   const [progress, setProgress] = useState(0);
-  const goalTrackedRef = useRef(false);
 
   useEffect(() => {
     const percentage = goal > 0 ? Math.min((count / goal) * 100, 100) : 0;
@@ -52,12 +50,6 @@ const Counter = () => {
   useEffect(() => {
     if (count === goal && goal !== 0 && goal > 0) {
       setShowCelebration(true);
-      if (!goalTrackedRef.current) {
-        goalTrackedRef.current = true;
-        trackEvent("tasbeeh_goal_reached", { goal });
-      }
-    } else if (count < goal) {
-      goalTrackedRef.current = false;
     }
   }, [count, goal]);
 
@@ -140,9 +132,7 @@ const Counter = () => {
               <span className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 {t("tasbeeh.progress")}
               </span>
-              <span className="type-metric text-primary">
-                {Math.round(progress)}%
-              </span>
+              <span className="type-metric text-primary">{Math.round(progress)}%</span>
             </div>
 
             <div className="w-full h-4 bg-muted rounded-full overflow-hidden mb-3">
