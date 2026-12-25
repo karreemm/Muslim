@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getHadith } from "@/app/api/hadith/route";
 import { GET as getTafseer } from "@/app/api/tafseer/route";
 import { GET as searchQuran } from "@/app/api/search-quran/route";
+import { fetchUpstreamHadith } from "@/lib/hadith/serverApi";
 
 function get(handler: (request: Request) => Promise<Response> | Response, query: string) {
   return handler(new Request(`http://localhost/api/test?${query}`));
@@ -96,6 +97,37 @@ describe("GET /api/hadith validation", () => {
   ])("rejects invalid input: %s", async (query) => {
     const response = await get(getHadith, query);
     expect(response.status).toBe(400);
+  });
+
+  it.each(["Sahih", "Hasan", "Da`eef"])(
+    "forwards the exact upstream status value %s",
+    async (status) => {
+      const response = await get(
+        getHadith,
+        `mode=hadiths&book=sahih-bukhari&status=${encodeURIComponent(status)}&paginate=10&page=1`,
+      );
+      expect(response.status).toBe(200);
+      expect(fetchUpstreamHadith).toHaveBeenCalledWith(
+        expect.objectContaining({
+          mode: "hadiths",
+          book: "sahih-bukhari",
+          status,
+          paginate: "10",
+          page: "1",
+        }),
+        expect.anything(),
+      );
+    },
+  );
+
+  it("rejects status values that are not the exact upstream spellings", async () => {
+    for (const status of ["sahih", "Daif", "Da'eef", "Sahih "]) {
+      const response = await get(
+        getHadith,
+        `mode=hadiths&book=sahih-bukhari&status=${encodeURIComponent(status)}`,
+      );
+      expect(response.status).toBe(400);
+    }
   });
 
   it("accepts the real chapter listing and chapter query used by the app", async () => {
