@@ -1,7 +1,5 @@
-import { surahNames } from "@/constants/quranData";
+﻿import { surahNames } from "@/constants/quranData";
 import { getReciter } from "@/constants/recitersData";
-import { fetchBlob } from "@/lib/http";
-import { logger } from "@/lib/logger";
 
 export interface Ayah {
   number: number;
@@ -51,19 +49,4 @@ export const fetchSurahByNumber = async (
       audio: buildEveryayahAyahUrl(reciter.folder, surahNumber, index + 1),
     })),
   };
-};
-
-export const fetchAyahAudio = async (
-  surahNumber: number,
-  ayahNumber: number,
-  reciterId: string,
-): Promise<Blob | null> => {
-  try {
-    return await fetchBlob(
-      `/api/proxy?surahNumber=${surahNumber}&ayahNumber=${ayahNumber}&reciterId=${reciterId}`,
-    );
-  } catch (error) {
-    logger.error(`Error fetching audio for ayah ${ayahNumber}:`, error);
-    return null;
-  }
 };

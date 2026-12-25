@@ -16,17 +16,17 @@ server-side except Quran/hadith/radio reads proxied through these routes.
 |---|---|---|---|
 | `/api/hadith` | GET | `HADITH_API_KEY` | Hadith proxy: `mode=books\|chapters\|hadiths` |
 | `/api/search-quran` | GET | query ≥ 2 letters, ≤ 200 chars | Local Quran index search |
-| `/api/tafseer` | GET | numeric bounds | Tafseer proxy, 1-year cache |
-| `/api/proxy` | GET | reciter allowlist + ayah bounds | Reciter audio via EveryAyah |
-| `/api/download-audio` | POST | host allowlist, ≤ 300 URLs | Surah download |
+| `/api/tafseer` | GET | real tafsir book ID, surah 1–114, ayah within surah | Tafseer proxy, 1-year cache |
 | `/api/sadaqa-garya` | GET, POST | create 8/min/IP | Owned memorials / create |
 | `/api/sadaqa-garya/[slug]` | GET, DELETE | delete 10/min/IP + token | Public memorial / owner delete |
 | `/api/csp-report` | POST | 120/min/IP, 16 KB | CSP report collector |
 
 Rules:
 
-- Keep the host allowlists in the proxy and download routes; they are the SSRF
-  boundary.
+- Keep API inputs restricted to real IDs and bounded values.
+- Audio downloads (full surahs and joined per-ayah MP3s) run directly in the
+  browser against the CORS-enabled audio CDNs. `/api/proxy` and
+  `/api/download-audio` were removed.
 - Errors are generic; upstream details stay in server logs. Responses that touch
   memorials use `no-store`.
 - The Supabase store uses the service-role key. Never import it into client code.

@@ -85,8 +85,8 @@ records whether the current viewport can show the mobile bottom bar; it gates
 
 Internal API (details in [`api.md`](./api.md)):
 
-`/api/hadith` · `/api/search-quran` · `/api/tafseer` · `/api/proxy` ·
-`/api/download-audio` · `/api/sadaqa-garya` ·
+`/api/hadith` · `/api/search-quran` · `/api/tafseer` ·
+`/api/sadaqa-garya` ·
 `/api/sadaqa-garya/[slug]` · `/api/csp-report`
 
 External: Quran.com, AlQuran Cloud, EveryAyah, Quran Tafseer, Islamic Network CDN,

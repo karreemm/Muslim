@@ -32,4 +32,16 @@ describe("GET /api/search-quran", () => {
     const response = await GET(request("q=zzzzzzzz&limit=5"));
     expect(response.status).toBe(404);
   });
+
+  it("rejects invalid IDs and unbounded pagination", async () => {
+    for (const query of [
+      "q=%D8%A7%D9%84%D9%84%D9%87&surah=115",
+      "q=%D8%A7%D9%84%D9%84%D9%87&page=1001",
+      "q=%D8%A7%D9%84%D9%84%D9%87&limit=101",
+      "q=%D8%A7%D9%84%D9%84%D9%87&wholeWord=yes",
+    ]) {
+      const response = await GET(request(query));
+      expect(response.status).toBe(400);
+    }
+  });
 });

@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("userProfile:v1", JSON.stringify({ nameEn: "", nameAr: "", prompted: true }));
+    localStorage.setItem(
+      "userProfile:v1",
+      JSON.stringify({ nameEn: "", nameAr: "", prompted: true }),
+    );
   });
 });
 
@@ -97,22 +100,30 @@ test("recitation assets are not locale-redirected", async ({ request }) => {
   }
 });
 
-test("proxy and search inputs are validated", async ({ request }) => {
-  const badReciter = await request.get(
-    "/api/proxy?reciterId=bad&surahNumber=1&ayahNumber=1",
+test("removed proxy and API inputs are validated", async ({ request }) => {
+  const removedProxy = await request.get(
+    "/api/proxy?reciterId=ar.alafasy&surahNumber=1&ayahNumber=1",
   );
-  expect(badReciter.status()).toBe(400);
+  expect(removedProxy.status()).toBe(404);
 
-  const badSurah = await request.get(
-    "/api/proxy?reciterId=ar.alafasy&surahNumber=999&ayahNumber=1",
-  );
-  expect(badSurah.status()).toBe(400);
+  const removedDownload = await request.post("/api/download-audio");
+  expect(removedDownload.status()).toBe(404);
 
   const tafseer = await request.get("/api/tafseer?tafseerId=bad");
   expect(tafseer.status()).toBe(400);
 
+  const unknownTafseer = await request.get(
+    "/api/tafseer?tafseerId=999&surahNumber=1&ayahNumber=1",
+  );
+  expect(unknownTafseer.status()).toBe(400);
+
   const cappedSearch = await request.get(
     "/api/search-quran?q=%D8%A7%D9%84%D9%84%D9%87&limit=99999&page=99999",
   );
-  expect(cappedSearch.status()).toBeLessThan(500);
+  expect(cappedSearch.status()).toBe(400);
+
+  const badHadith = await request.get(
+    "/api/hadith?mode=hadiths&book=unknown&paginate=9999",
+  );
+  expect(badHadith.status()).toBe(400);
 });

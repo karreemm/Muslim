@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { downloadAudioFromUrls } from "@/lib/services/audioDownload";
 import { Surah } from "@/lib/services/listenQuran/GetSurah";
 
-type Progress = "idle" | "registering" | "downloading" | "error";
+type Progress = "idle" | "downloading" | "error";
 
 export function useSurahDownload(surah: Surah | null, surahNumber: number) {
   const [isDownloading, setIsDownloading] = useState(false);
@@ -14,38 +15,12 @@ export function useSurahDownload(surah: Surah | null, surahNumber: number) {
     setProgress("downloading");
 
     try {
-      const iframe = document.createElement("iframe");
-      iframe.name = "surah-download-iframe";
-      iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute;";
-      document.body.appendChild(iframe);
-
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = "/api/download-audio";
-      form.target = "surah-download-iframe";
-
-      const urlsInput = document.createElement("input");
-      urlsInput.type = "hidden";
-      urlsInput.name = "urls";
-      urlsInput.value = JSON.stringify(surah.ayahs.map((a) => a.audio));
-      form.appendChild(urlsInput);
-
-      const nameInput = document.createElement("input");
-      nameInput.type = "hidden";
-      nameInput.name = "fileName";
-      nameInput.value = surah.name ?? `Surah-${surahNumber}`;
-      form.appendChild(nameInput);
-
-      document.body.appendChild(form);
-      form.submit();
-      document.body.removeChild(form);
-
-      setTimeout(() => {
-        if (document.body.contains(iframe)) {
-          document.body.removeChild(iframe);
-        }
-      }, 10_000);
-
+      // Audio is fetched and joined in the browser directly from the audio
+      // CDNs, so no download bytes pass through the app server.
+      await downloadAudioFromUrls({
+        urls: surah.ayahs.map((ayah) => ayah.audio),
+        fileName: surah.name ?? `Surah-${surahNumber}`,
+      });
       return { success: true };
     } catch (error) {
       console.error("useSurahDownload error:", error);

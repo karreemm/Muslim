@@ -26,6 +26,7 @@ import {
   type OfflineAudioEntry,
 } from "@/lib/offline/audio";
 import { matchesSearchTokens } from "@/utils/helpers";
+import { downloadAudioFromUrls } from "@/lib/services/audioDownload";
 import { compareReciterNames } from "@/lib/reciters/registry";
 
 import SkipIcon from "@/components/general/audio-player/SkipIcon";
@@ -118,6 +119,9 @@ function ListenModePlayer() {
   const [mobileView, setMobileView] = useState<
     "home" | "reciter" | "speed" | null
   >(null);
+  const [downloadStatus, setDownloadStatus] = useState<
+    "idle" | "downloading" | "success" | "error"
+  >("idle");
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const reciterMenuRef = useRef<HTMLDivElement>(null);
   const reciterButtonRef = useRef<HTMLButtonElement>(null);
@@ -244,34 +248,24 @@ function ListenModePlayer() {
     setShowReciterMenu(false);
   };
 
-  const handleDownload = () => {
-    const iframe = document.createElement("iframe");
-    iframe.name = "listen-download";
-    iframe.style.cssText = "display:none;width:0;height:0;border:0;position:absolute;";
-    document.body.appendChild(iframe);
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = "/api/download-audio";
-    form.target = iframe.name;
-
-    const urls = document.createElement("input");
-    urls.type = "hidden";
-    urls.name = "urls";
-    urls.value = JSON.stringify([track.url]);
-    form.appendChild(urls);
-
-    const name = document.createElement("input");
-    name.type = "hidden";
-    name.name = "fileName";
-    name.value = `${track.reciterNameEn}-${String(track.surah).padStart(3, "0")}`;
-    form.appendChild(name);
-
-    document.body.appendChild(form);
-    form.submit();
-    document.body.removeChild(form);
-    setTimeout(() => iframe.remove(), 10_000);
-    trackEvent("listen_quran_downloaded");
+  const handleDownload = async () => {
+    if (downloadStatus === "downloading") return;
+    setDownloadStatus("downloading");
+    try {
+      // Full-surah MP3s are fetched directly from the audio CDN in the
+      // browser, so no download traffic passes through the app server.
+      await downloadAudioFromUrls({
+        urls: [track.url],
+        fileName: `${track.reciterNameEn}-${String(track.surah).padStart(3, "0")}`,
+      });
+      setDownloadStatus("success");
+      trackEvent("listen_quran_downloaded");
+      window.setTimeout(() => setDownloadStatus("idle"), 2_500);
+    } catch (error) {
+      console.error("ListenPlayer download error:", error);
+      setDownloadStatus("error");
+      window.setTimeout(() => setDownloadStatus("idle"), 3_000);
+    }
   };
 
   const reciterMenuContent = (
@@ -469,11 +463,23 @@ function ListenModePlayer() {
           />
 
           <PlayerIconButton
-            onClick={handleDownload}
+            onClick={() => void handleDownload()}
+            disabled={downloadStatus === "downloading"}
             tooltip={t("listenQuran.catalog.download")}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110 transition-all duration-200"
+            className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${downloadStatus === "success" ? "text-success bg-success/10" : downloadStatus === "error" ? "text-destructive bg-destructive/10" : "text-muted-foreground hover:text-primary hover:bg-secondary hover:scale-110"}`}
           >
-            <AppIcon icon={IconDownload} className="text-sm" />
+            <AppIcon
+              icon={
+                downloadStatus === "success"
+                  ? IconCheck
+                  : downloadStatus === "error"
+                    ? IconAlertTriangle
+                    : downloadStatus === "downloading"
+                      ? IconLoader2
+                      : IconDownload
+              }
+              className={`text-sm ${downloadStatus === "downloading" ? "animate-spin" : ""}`}
+            />
           </PlayerIconButton>
 
           <div className="w-px h-5 bg-border mx-1" />
@@ -562,8 +568,9 @@ function ListenModePlayer() {
 
               <button
                 type="button"
-                onClick={handleDownload}
-                className="flex items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/30"
+                onClick={() => void handleDownload()}
+                disabled={downloadStatus === "downloading"}
+                className="flex items-center gap-2 rounded-xl border border-border/60 bg-card px-3 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/30 disabled:opacity-50"
               >
                 <AppIcon icon={IconDownload} className="text-base text-muted-foreground" />
                 <span className="truncate">{t("listenQuran.catalog.download")}</span>

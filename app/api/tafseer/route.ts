@@ -1,52 +1,72 @@
 import { NextResponse } from "next/server";
 import { surahNames } from "@/constants/quranData";
+import { tafsirBooks } from "@/lib/tafsir/books";
 import { logger } from "@/lib/logger";
 import {
   TAFSEER_CACHE_CONTROL,
   TAFSEER_REVALIDATE_SECONDS,
 } from "@/lib/tafsir/constants";
 
-function parseIntParam(value: string | null, min: number, max: number) {
-  if (!value) return null;
-  const parsed = Number.parseInt(value, 10);
-  return Number.isInteger(parsed) && parsed >= min && parsed <= max ? parsed : null;
+const ALLOWED_PARAMS = new Set(["tafseerId", "surahNumber", "ayahNumber"]);
+const TAFSIR_IDS = new Set(tafsirBooks.map((book) => book.id));
+
+function badRequest(message: string) {
+  return NextResponse.json(
+    { error: message },
+    { status: 400, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+function parseStrictInt(raw: string | null, min: number, max: number): number | null {
+  if (raw === null || !/^\d+$/.test(raw)) return null;
+  const value = Number(raw);
+  return Number.isSafeInteger(value) && value >= min && value <= max ? value : null;
 }
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const tafseerId = parseIntParam(searchParams.get("tafseerId"), 1, 1000);
-  const surahNumber = parseIntParam(searchParams.get("surahNumber"), 1, 114);
-  const ayahNumber = parseIntParam(searchParams.get("ayahNumber"), 1, 300);
-  const hasAnyParam = ["tafseerId", "surahNumber", "ayahNumber"].some((key) =>
-    searchParams.has(key),
-  );
 
-  try {
-    let url: string;
-    if (!hasAnyParam) {
-      url = "http://api.quran-tafseer.com/tafseer";
-    } else if (tafseerId && surahNumber && ayahNumber) {
-      const surahMeta = surahNames[surahNumber - 1];
-      if (!surahMeta || ayahNumber > surahMeta.ayahs) {
-        return NextResponse.json(
-          { error: "Ayah not found" },
-          { status: 404, headers: { "Cache-Control": "no-store" } },
-        );
-      }
-      url = `http://api.quran-tafseer.com/tafseer/${tafseerId}/${surahNumber}/${ayahNumber}`;
-    } else {
-      return NextResponse.json(
-        {
-          error:
-            "Invalid parameters. Provide either no parameters for list, or all three (tafseerId, surahNumber, ayahNumber) for specific tafseer.",
-        },
-        {
-          status: 400,
-          headers: { "Cache-Control": "no-store" },
-        },
+  for (const key of searchParams.keys()) {
+    if (!ALLOWED_PARAMS.has(key) || searchParams.getAll(key).length !== 1) {
+      return badRequest("Invalid query parameter");
+    }
+  }
+
+  const keys = [...searchParams.keys()];
+  let url: string;
+
+  if (keys.length === 0) {
+    url = "http://api.quran-tafseer.com/tafseer";
+  } else {
+    if (keys.length !== 3) {
+      return badRequest(
+        "Provide either no parameters for the tafsir list, or tafseerId, surahNumber and ayahNumber.",
       );
     }
 
+    const tafseerId = parseStrictInt(searchParams.get("tafseerId"), 1, 1000);
+    const surahNumber = parseStrictInt(searchParams.get("surahNumber"), 1, 114);
+    const ayahNumber = parseStrictInt(searchParams.get("ayahNumber"), 1, 300);
+
+    if (!tafseerId || !TAFSIR_IDS.has(tafseerId)) {
+      return badRequest("Invalid tafseerId");
+    }
+    if (!surahNumber) {
+      return badRequest("Invalid surahNumber");
+    }
+    if (!ayahNumber) {
+      return badRequest("Invalid ayahNumber");
+    }
+
+    const surahMeta = surahNames[surahNumber - 1];
+    if (!surahMeta || ayahNumber > surahMeta.ayahs) {
+      return badRequest("Ayah not found");
+    }
+
+    url = `http://api.quran-tafseer.com/tafseer/${tafseerId}/${surahNumber}/${ayahNumber}`;
+  }
+
+  try {
     let response: Response | null = null;
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
