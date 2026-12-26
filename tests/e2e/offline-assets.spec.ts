@@ -51,6 +51,38 @@ async function waitForOfflineReaderRoute(
     .toBe(true);
 }
 
+async function waitForOfflineRouteAssets(
+  page: import("@playwright/test").Page,
+  route: string,
+  timeout = 120_000,
+) {
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(async (targetRoute) => {
+          if (!navigator.serviceWorker?.controller) return false;
+          const keys = await caches.keys();
+          const routeKey = keys.find((key) => key.endsWith("-routes"));
+          if (!routeKey) return false;
+          const routeCache = await caches.open(routeKey);
+          const response = await routeCache.match(targetRoute);
+          if (!response) return false;
+          const assetCache = await caches.open("muslim-v2-assets");
+          const html = await response.text();
+          for (const match of html.matchAll(
+            /(?:src|href)="(\/_next\/static\/[^"]+)"/g,
+          )) {
+            const url = match[1].replace(/&amp;/g, "&");
+            if (!/\.(?:js|mjs|css|woff2?)(?:\?|$)/i.test(url)) continue;
+            if (!(await assetCache.match(url))) return false;
+          }
+          return true;
+        }, route),
+      { timeout, intervals: [500] },
+    )
+    .toBe(true);
+}
+
 test("normal browser visitor gets no service worker or caches", async ({
   browser,
 }) => {
@@ -353,6 +385,17 @@ test("keeps existing same-origin offline downloads readable offline after switch
   // Reload online so the opt-in worker takes over and primes the reader shell.
   await page.reload({ waitUntil: "domcontentloaded" });
   await waitForOfflineReaderRoute(page, "/en/read-quran/surah/1");
+  // Existing layout/fonts-only downloads fetch the search index automatically
+  // on their next online visit.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () =>
+          Boolean(await caches.match("/data/search-quran/quran-index.json")),
+        ),
+      { timeout: 30_000, intervals: [250] },
+    )
+    .toBe(true);
 
   await context.setOffline(true);
   await page.goto("/en/read-quran/surah/1", { waitUntil: "domcontentloaded" });
@@ -372,7 +415,7 @@ test("downloads Quran layout and fonts and reads offline", async ({ page, contex
   await expect(dialog).toBeVisible();
   const quranCard = dialog.locator("[data-offline-quran-card]");
   await expect(quranCard).toContainText("The Holy Quran (Complete)");
-  await expect(quranCard).toContainText("120 MB");
+  await expect(quranCard).toContainText("124 MB");
   await expect(quranCard.getByRole("button")).toHaveCount(1);
   const download = dialog.getByRole("button", {
     name: "Download",
@@ -405,4 +448,93 @@ test("downloads Quran layout and fonts and reads offline", async ({ page, contex
     timeout: 30_000,
   });
   await expect(page.getByText("Download Quran for offline reading")).toHaveCount(0);
+});
+
+test("full Quran download includes search without opening Search online", async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(300_000);
+  await page.goto("/en", { waitUntil: "domcontentloaded" });
+
+  await page.getByRole("button", { name: "Downloads", exact: true }).first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  const quranCard = dialog.locator("[data-offline-quran-card]");
+  await expect(quranCard).toContainText("The Holy Quran (Complete)");
+  await expect(quranCard).toContainText("124 MB");
+  await quranCard.getByRole("button", { name: "Download", exact: true }).click();
+  await expect(quranCard.locator("[data-offline-quran-progress]")).toBeVisible({
+    timeout: 10_000,
+  });
+  await expect(dialog.getByRole("button", { name: "Delete", exact: true })).toBeVisible({
+    timeout: 240_000,
+  });
+
+  // The search index is part of the download and is cached before completion.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () =>
+          Boolean(await caches.match("/data/search-quran/quran-index.json")),
+        ),
+      { timeout: 30_000, intervals: [250] },
+    )
+    .toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await waitForOfflineRouteAssets(page, "/en/read-quran/surah/1");
+  await waitForOfflineRouteAssets(page, "/en/search-ayah");
+
+  // Search was never opened while online. It must still work offline now.
+  await context.setOffline(true);
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.offline === "1"), {
+      timeout: 10_000,
+    })
+    .toBe(true);
+  await page.goto("/en/search-ayah", { waitUntil: "domcontentloaded" });
+  await page.evaluate(() => document.fonts.ready);
+
+  const searchInput = page.getByRole("searchbox", { name: "Search" });
+  const searchButton = page.getByRole("button", { name: "Search", exact: true });
+  await expect(async () => {
+    await searchInput.fill("الرحمن");
+    await expect(searchButton).toBeEnabled({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
+  await searchButton.click();
+
+  const openButton = page.getByRole("button", { name: "Open in Quran" }).first();
+  await expect(openButton).toBeVisible({ timeout: 15_000 });
+  await openButton.click();
+
+  await expect(page).toHaveURL(/\/en\/read-quran\/surah\/\d+\?ayah=\d+/);
+  await expect(page.locator("[data-quran-word]").first()).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByText("Download Quran for offline reading")).toHaveCount(0);
+
+  // Deleting the Quran download removes the search index too.
+  await context.setOffline(false);
+  await page.goto("/en", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Downloads", exact: true }).first().click();
+  const deleteCard = page
+    .getByRole("dialog")
+    .locator("[data-offline-quran-card]");
+  await deleteCard.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(
+    deleteCard.getByRole("button", { name: "Download", exact: true }),
+  ).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(async (quranCacheName) => {
+        const keys = await caches.keys();
+        return {
+          quranCached: keys.includes(quranCacheName),
+          searchIndexCached: keys.includes("muslim-search-index-v1"),
+        };
+      }, QURAN_OFFLINE_CACHE),
+    )
+    .toEqual({ quranCached: false, searchIndexCached: false });
 });

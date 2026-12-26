@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { assetUrl } from "@/lib/assets";
 import {
+  QURAN_DOWNLOAD_ESTIMATE_MB,
+  QURAN_ESTIMATE_MB,
   QURAN_OFFLINE_CACHE,
+  SEARCH_INDEX_ESTIMATE_MB,
+  SEARCH_INDEX_URL,
   formatOfflineBytes,
   getQuranOfflineUrls,
 } from "@/lib/offline/constants";
@@ -26,16 +30,25 @@ describe("core offline routes", () => {
 });
 
 describe("offline quran manifest", () => {
-  it("lists all 604 layouts, 604 fonts, and shared assets", () => {
+  it("lists all 604 layouts, 604 fonts, shared assets, and the search index", () => {
     const urls = getQuranOfflineUrls();
-    expect(urls).toHaveLength(1210);
-    expect(new Set(urls.map(cachedPathForUrl)).size).toBe(1210);
+    expect(urls).toHaveLength(1211);
+    expect(new Set(urls.map(cachedPathForUrl)).size).toBe(1211);
     expect(urls).toContain(assetUrl("/layout/index.json?v=af88d379b63f"));
     expect(urls).toContain(assetUrl("/layout/pages/1.json?v=af88d379b63f"));
     expect(urls).toContain(assetUrl("/layout/pages/604.json?v=af88d379b63f"));
     expect(urls).toContain(assetUrl("/fonts/pages/p1.woff2?v=1"));
     expect(urls).toContain(assetUrl("/fonts/pages/p604.woff2?v=1"));
+    expect(urls).toContain(SEARCH_INDEX_URL);
     expect(QURAN_OFFLINE_CACHE).toContain("af88d379b63f");
+  });
+
+  it("counts the search index in the Quran download size estimate", () => {
+    expect(SEARCH_INDEX_ESTIMATE_MB).toBe(4);
+    expect(QURAN_DOWNLOAD_ESTIMATE_MB).toBe(
+      QURAN_ESTIMATE_MB + SEARCH_INDEX_ESTIMATE_MB,
+    );
+    expect(QURAN_DOWNLOAD_ESTIMATE_MB).toBe(124);
   });
 
   it("matches cached paths across local and external asset origins", () => {

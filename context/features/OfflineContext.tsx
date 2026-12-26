@@ -14,9 +14,16 @@ import { localAssetUrl } from "@/lib/assets";
 import {
   OFFLINE_NAV_FLAG,
   QURAN_OFFLINE_CACHE,
+  SEARCH_INDEX_CACHE,
+  SEARCH_INDEX_URL,
   cachedPathForUrl,
   getQuranOfflineUrls,
 } from "@/lib/offline/constants";
+import {
+  checkQuranDownloadStatus,
+  getQuranOfflineCacheName,
+  removeQuranDownloadCaches,
+} from "@/lib/offline/quranDownload";
 import {
   disableOfflineMode,
   enableOfflineMode,
@@ -92,30 +99,6 @@ async function getCachedPathSet(cacheName: string): Promise<Set<string>> {
   return new Set(requests.map((request) => cachedPathForUrl(request.url)));
 }
 
-function expectedPathSet() {
-  return new Set(getQuranOfflineUrls().map(cachedPathForUrl));
-}
-
-async function checkQuranComplete(): Promise<{
-  complete: boolean;
-  completed: number;
-  total: number;
-}> {
-  const paths = expectedPathSet();
-  if (
-    typeof caches === "undefined" ||
-    !(await caches.has(QURAN_OFFLINE_CACHE).catch(() => false))
-  ) {
-    return { complete: false, completed: 0, total: paths.size };
-  }
-  const cached = await getCachedPathSet(QURAN_OFFLINE_CACHE);
-  let completed = 0;
-  for (const path of paths) {
-    if (cached.has(path)) completed += 1;
-  }
-  return { complete: completed === paths.size, completed, total: paths.size };
-}
-
 export function OfflineProvider({ children }: { children: React.ReactNode }) {
   const [isOnline, setIsOnline] = useState(true);
   const [statusReady, setStatusReady] = useState(false);
@@ -132,6 +115,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
   const abortRef = useRef<AbortController | null>(null);
   const runningRef = useRef(false);
   const connectionCheckRef = useRef(0);
+  const searchIndexSyncRef = useRef<Promise<void> | null>(null);
 
   const refreshQuranStatus = useCallback(async () => {
     if (typeof caches === "undefined") {
@@ -140,8 +124,10 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     try {
-      const result = await checkQuranComplete();
-      setQuranDownloaded(result.complete);
+      const result = await checkQuranDownloadStatus();
+      // Legacy downloads that have the full layout/fonts stay readable even
+      // if their search index is still missing (it is fetched when online).
+      setQuranDownloaded(result.baseComplete);
       if (!runningRef.current) {
         setProgress({ completed: result.completed, total: result.total });
         if (result.complete) setDownloadState("idle");
@@ -255,6 +241,52 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     };
   }, [refreshQuranStatus, refreshConnectionStatus]);
 
+  const cacheSearchIndex = useCallback(async (): Promise<boolean> => {
+    if (typeof caches === "undefined") return false;
+    try {
+      const cachedPaths = await getCachedPathSet(SEARCH_INDEX_CACHE);
+      if (cachedPaths.has(cachedPathForUrl(SEARCH_INDEX_URL))) return true;
+      const absoluteUrl = new URL(SEARCH_INDEX_URL, window.location.origin).href;
+      const response = await fetchOfflineAsset(
+        absoluteUrl,
+        new AbortController().signal,
+      );
+      const cache = await caches.open(SEARCH_INDEX_CACHE);
+      await cache.put(absoluteUrl, response);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  // Downloads created before the search index was part of the full Quran
+  // download get it automatically on the next online visit.
+  useEffect(() => {
+    if (
+      !statusReady ||
+      !isOnline ||
+      !quranDownloaded ||
+      runningRef.current ||
+      searchIndexSyncRef.current
+    ) {
+      return;
+    }
+    const task = (async () => {
+      const status = await checkQuranDownloadStatus();
+      if (status.complete) return;
+      if (await cacheSearchIndex()) await refreshQuranStatus();
+    })().finally(() => {
+      if (searchIndexSyncRef.current === task) searchIndexSyncRef.current = null;
+    });
+    searchIndexSyncRef.current = task;
+  }, [
+    cacheSearchIndex,
+    isOnline,
+    quranDownloaded,
+    refreshQuranStatus,
+    statusReady,
+  ]);
+
   const dismissBanner = useCallback(() => {
     setBannerDismissed(true);
     writeString(STORAGE_KEYS.offlineQuranBannerDismissed, "1");
@@ -349,10 +381,20 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     }
 
     try {
-      const cache = await caches.open(QURAN_OFFLINE_CACHE);
+      const quranCache = await caches.open(QURAN_OFFLINE_CACHE);
+      const searchCache = await caches.open(SEARCH_INDEX_CACHE);
       const allUrls = getQuranOfflineUrls();
-      const cachedPaths = await getCachedPathSet(QURAN_OFFLINE_CACHE);
-      const missing = allUrls.filter((url) => !cachedPaths.has(cachedPathForUrl(url)));
+      const [quranCachedPaths, searchCachedPaths] = await Promise.all([
+        getCachedPathSet(QURAN_OFFLINE_CACHE),
+        getCachedPathSet(SEARCH_INDEX_CACHE),
+      ]);
+      const missing = allUrls.filter((url) => {
+        const cachedPaths =
+          getQuranOfflineCacheName(url) === SEARCH_INDEX_CACHE
+            ? searchCachedPaths
+            : quranCachedPaths;
+        return !cachedPaths.has(cachedPathForUrl(url));
+      });
       let completed = allUrls.length - missing.length;
       setProgress({ completed, total: allUrls.length });
 
@@ -365,7 +407,11 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
           const url = missing[index];
           const absoluteUrl = new URL(url, window.location.origin).href;
           const response = await fetchOfflineAsset(absoluteUrl, controller.signal);
-          await cache.put(absoluteUrl, response);
+          const targetCache =
+            getQuranOfflineCacheName(url) === SEARCH_INDEX_CACHE
+              ? searchCache
+              : quranCache;
+          await targetCache.put(absoluteUrl, response);
           completed += 1;
           if (completed === allUrls.length || completed % 4 === 0) {
             setProgress({ completed, total: allUrls.length });
@@ -379,7 +425,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      const result = await checkQuranComplete();
+      const result = await checkQuranDownloadStatus();
       setProgress({ completed: result.completed, total: result.total });
       if (!result.complete) {
         throw new Error("Quran download incomplete");
@@ -398,7 +444,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       }
       // Keep partial cache for resume and sync progress to what is on disk.
       try {
-        const result = await checkQuranComplete();
+        const result = await checkQuranDownloadStatus();
         setProgress({ completed: result.completed, total: result.total });
         setQuranDownloaded(false);
       } catch {
@@ -412,13 +458,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
 
   const removeQuranDownload = useCallback(async () => {
     abortRef.current?.abort();
-    if (typeof caches !== "undefined") {
-      try {
-        await caches.delete(QURAN_OFFLINE_CACHE);
-      } catch {
-        // Cache may already be gone.
-      }
-    }
+    await removeQuranDownloadCaches();
     setQuranDownloaded(false);
     setDownloadState("idle");
     setDownloadError(null);

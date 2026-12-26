@@ -9,6 +9,9 @@ import {
 
 export const QURAN_PAGE_COUNT = 604;
 export const QURAN_ESTIMATE_MB = 120;
+export const SEARCH_INDEX_ESTIMATE_MB = 4;
+export const QURAN_DOWNLOAD_ESTIMATE_MB =
+  QURAN_ESTIMATE_MB + SEARCH_INDEX_ESTIMATE_MB;
 
 export const QURAN_OFFLINE_CACHE = `muslim-quran-offline-l${QURAN_LAYOUT_VERSION}-f${QURAN_FONT_VERSION}`;
 export const RECITATION_OFFLINE_CACHE = "muslim-recitation-offline-v1";
@@ -26,6 +29,9 @@ export function getQuranOfflineUrls(): string[] {
   for (let page = 1; page <= QURAN_PAGE_COUNT; page += 1) {
     urls.push(quranPagePath(page), quranPageFontPath(page));
   }
+  // A full Quran download includes the search index so offline search works
+  // without opening Search first. The app install still skips it.
+  urls.push(SEARCH_INDEX_URL);
   return urls;
 }
 

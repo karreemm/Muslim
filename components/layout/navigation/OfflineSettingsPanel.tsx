@@ -17,7 +17,10 @@ import { useOffline } from "@/context/features/OfflineContext";
 import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { surahNames } from "@/constants/quranData";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import { QURAN_ESTIMATE_MB, formatOfflineBytes } from "@/lib/offline/constants";
+import {
+  QURAN_DOWNLOAD_ESTIMATE_MB,
+  formatOfflineBytes,
+} from "@/lib/offline/constants";
 
 type ConfirmAction =
   | { type: "removeQuran" }
@@ -199,7 +202,10 @@ export default function OfflineSettingsPanel() {
     storage.usage !== null && storage.quota !== null && storage.quota > 0
       ? Math.min(100, Math.max(0, Math.round((storage.usage / storage.quota) * 100)))
       : null;
-  const quranSizeLabel = formatOfflineBytes(QURAN_ESTIMATE_MB * 1024 * 1024, language);
+  const quranSizeLabel = formatOfflineBytes(
+    QURAN_DOWNLOAD_ESTIMATE_MB * 1024 * 1024,
+    language,
+  );
 
   const isDownloading = downloadState === "downloading";
   const canResume =
