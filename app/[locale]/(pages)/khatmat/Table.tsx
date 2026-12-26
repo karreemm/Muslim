@@ -17,6 +17,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { defaultKhatmaNames } from "@/lib/khatmat";
 import { localizePath } from "@/lib/i18n";
 import { showAppLoader } from "@/lib/loading";
+import { navigateOfflineAware } from "@/lib/offline/navigation";
 import { toArabicNumber } from "@/utils/helpers";
 import type { Khatma } from "@/types/khatma";
 import { IconExternalLink, IconPencil, IconTrash } from "@tabler/icons-react";
@@ -47,7 +48,10 @@ export default function KhatmatTable() {
 
   const handleContinue = (khatma: Khatma) => {
     showAppLoader();
-    router.push(localizePath(language, `/read-quran/khatma/${khatma.id}`));
+    navigateOfflineAware(
+      router,
+      localizePath(language, `/read-quran/khatma/${khatma.id}`),
+    );
   };
 
   const columns = [

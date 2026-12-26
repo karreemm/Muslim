@@ -17,6 +17,7 @@ import { SITE_URL } from "@/lib/site";
 import ShareModal from "@/components/modals/ShareModal";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { showAppLoader } from "@/lib/loading";
+import { navigateOfflineAware } from "@/lib/offline/navigation";
 import { IconExternalLink, IconShare, IconTrash } from "@tabler/icons-react";
 
 export default function SavedAyahsTable() {
@@ -43,7 +44,7 @@ export default function SavedAyahsTable() {
     // Paint the themed cover before the route changes so the ayah is only
     // revealed once the reader has settled on it.
     showAppLoader();
-    requestAnimationFrame(() => router.push(href));
+    requestAnimationFrame(() => navigateOfflineAware(router, href));
   };
 
   const getShareUrl = (ayah: any) => {

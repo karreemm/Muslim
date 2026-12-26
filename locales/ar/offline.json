@@ -67,5 +67,11 @@
   "recitationRequiredDescription": "اتصل بالإنترنت مرة واحدة وافتح التلاوة ثم اضغط تحميل لتجهيز النموذج وبيانات العمل بدون إنترنت، وبعدها تعمل التلاوة بالكامل بدون إنترنت.",
   "openOfflineSettings": "فتح التنزيلات",
   "removeConfirm": "حذف",
-  "clearConfirm": "مسح"
+  "clearConfirm": "مسح",
+  "offlineCopy": "نسخة بدون إنترنت",
+  "savedHadithTitle": "الحديث المحفوظ",
+  "savedTafsirTitle": "التفسير المحفوظ",
+  "savedTextPending": "افتح هذا العنصر مرة واحدة أثناء الاتصال بالإنترنت لحفظ نصه الكامل للقراءة بدون إنترنت.",
+  "savedTextArabic": "العربية",
+  "savedTextEnglish": "الإنجليزية"
 }

@@ -149,7 +149,7 @@ describe("service worker cache policy", () => {
     expect(source).toContain('const SHELL_CACHE = "muslim-v2-shell";');
     expect(source).toContain('const ASSET_CACHE = "muslim-v2-assets";');
     expect(source).toContain('const DATA_CACHE = "muslim-v2-data";');
-    expect(source).toContain('const ROUTE_CACHE = CACHE_VERSION + "-routes";');
+    expect(source).toContain('const ROUTE_CACHE = "muslim-v2-routes";');
     for (const cacheName of [
       QURAN_OFFLINE_CACHE,
       AUDIO_OFFLINE_CACHE,
@@ -171,12 +171,13 @@ describe("service worker cache policy", () => {
     expect(source).not.toContain("buildPrecacheRoutes");
   });
 
-  it("caches app chunks, CSS fonts, and core data while priming", async () => {
+  it("caches route-referenced assets, CSS fonts, and page hashes while priming", async () => {
     const source = await getServiceWorker().text();
-    expect(source).toContain("addAppAssetUrls");
     expect(source).toContain("extractCssAssetUrls");
-    expect(source).toContain("ensureCached(SEARCH_CACHE, SEARCH_URL)");
-    expect(source).toContain("ensureCached(DATA_CACHE, CATALOG_URL)");
+    expect(source).toContain("PAGE_HASHES_URL");
+    expect(source).toContain("PAGE_HASH_HEADER");
+    expect(source).toContain("ensureCached(DATA_CACHE, CATALOG_URL");
+    expect(source).not.toContain("ensureCached(SEARCH_CACHE, SEARCH_URL)");
   });
 });
 

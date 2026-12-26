@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "@/components/i18n/LocalizedLink";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -21,8 +22,63 @@ import { IconLayoutGrid } from "@tabler/icons-react";
 import AzkarCategoryCard from "./components/AzkarCategoryCard";
 import { getAzkarIcon } from "./components/azkarIcons";
 import { getAzkarCountLabel } from "./components/azkarCount";
+import ParentClient from "./parent/[parentId]/ParentClient";
+import CategoryClient from "./category/[id]/CategoryClient";
 
-export default function AzkarCategoriesPage() {
+/**
+ * Offline service-worker fallback serves the cached `/azkar` page for nested
+ * `/azkar/parent/...` and `/azkar/category/...` URLs. Rendering the matching
+ * view here keeps all azkar pages usable offline from one cached route while
+ * the dedicated online routes, URLs, and SEO metadata remain unchanged.
+ */
+type NestedAzkarRoute = { type: "parent" | "category"; id: string };
+
+function nestedRouteFromPathname(pathname: string | null): NestedAzkarRoute | null {
+  const match = pathname?.match(
+    /\/(?:ar|en)\/azkar\/(parent|category)\/([^/?#]+)/,
+  );
+  if (!match) return null;
+  let id = match[2];
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    // Keep the raw segment when it is not valid percent-encoding.
+  }
+  return { type: match[1] as "parent" | "category", id };
+}
+
+export default function AzkarPage() {
+  const pathname = usePathname();
+  // A cached `/azkar` HTML fallback can be served at a nested azkar URL, so
+  // inspect the real browser pathname after mount (and on back/forward).
+  const [nested, setNested] = useState<NestedAzkarRoute | null>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      const next = nestedRouteFromPathname(window.location.pathname);
+      setNested((current) =>
+        current?.type === next?.type && current?.id === next?.id
+          ? current
+          : next,
+      );
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [pathname]);
+
+  if (nested) {
+    return nested.type === "parent" ? (
+      <ParentClient parentId={nested.id} />
+    ) : (
+      <CategoryClient categoryId={nested.id} />
+    );
+  }
+
+  return <AzkarCategoriesPage />;
+}
+
+function AzkarCategoriesPage() {
   const { language } = useLanguage();
   const { t } = useTranslation();
   const isArabic = language === "ar";

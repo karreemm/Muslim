@@ -10,7 +10,7 @@ import { cachedPathForUrl } from "@/lib/offline/constants";
 import { coreOfflineRoutes } from "@/lib/offline/coreRoutes";
 
 describe("core offline routes", () => {
-  it("includes every azkar parent/category plus local feature and notice pages", () => {
+  it("keeps the installed set small and serves nested azkar from one page", () => {
     const routes = coreOfflineRoutes("en");
     expect(routes).toContain("/en");
     expect(routes).toContain("/en/prayer-times");
@@ -18,9 +18,10 @@ describe("core offline routes", () => {
     expect(routes).toContain("/en/search-ayah");
     expect(routes).toContain("/en/read-hadith");
     expect(routes).toContain("/en/read-quran");
-    expect(routes).toContain("/en/azkar/category/tasabih");
-    expect(routes.filter((route) => route.includes("/azkar/parent/"))).toHaveLength(11);
-    expect(routes.filter((route) => route.includes("/azkar/category/"))).toHaveLength(134);
+    expect(routes).toContain("/en/azkar");
+    expect(routes).not.toContain("/en/azkar/parent/daily");
+    expect(routes).not.toContain("/en/azkar/category/tasabih");
+    expect(routes.length).toBeLessThan(30);
   });
 });
 

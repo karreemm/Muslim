@@ -193,6 +193,9 @@ export function useChapterHadiths(
     } else {
       addFavoriteHadith({
         text: hadith.hadithArabic,
+        textEn: hadith.hadithEnglish,
+        narratorEn: hadith.englishNarrator,
+        status: hadith.status,
         nameAr: hadith.bookName || null,
         nameEn: hadith.bookName || null,
         numberAr: hadith.hadithNumber,

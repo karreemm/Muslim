@@ -37,6 +37,7 @@ import type {
   WirdDayRecord,
   WirdUnit,
 } from "@/types/khatma";
+import { primeLocalizedOfflineRoute } from "@/lib/offline/serviceWorker";
 
 export interface WirdInput {
   enabled: boolean;
@@ -273,6 +274,7 @@ export function KhatmatProvider({ children }: { children: React.ReactNode }) {
         updatedAt: now,
       };
       setKhatmas((previous) => [...previous, khatma]);
+      void primeLocalizedOfflineRoute(`/read-quran/khatma/${khatma.id}`);
       return khatma;
     },
     [khatmas],

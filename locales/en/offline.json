@@ -67,5 +67,11 @@
   "recitationRequiredDescription": "Connect to the internet once, open Recite, and tap Download to prepare its model and offline data. After that, recitation works fully offline.",
   "openOfflineSettings": "Open downloads",
   "removeConfirm": "Remove",
-  "clearConfirm": "Clear"
+  "clearConfirm": "Clear",
+  "offlineCopy": "Offline copy",
+  "savedHadithTitle": "Saved hadith",
+  "savedTafsirTitle": "Saved tafsir",
+  "savedTextPending": "Open this item once while online to save its full text for offline reading.",
+  "savedTextArabic": "Arabic",
+  "savedTextEnglish": "English"
 }

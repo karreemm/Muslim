@@ -13,6 +13,7 @@ import { PageShell } from "@/components/ui/PageShell";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { IconBook2, IconSearch, IconX } from "@tabler/icons-react";
 import { AppIcon } from "@/components/icons/AppIcon";
+import { OfflineWorksLinks } from "@/components/offline/OnlineOnly";
 import { localizePath } from "@/lib/i18n";
 
 export default function SearchAyah() {
@@ -208,6 +209,11 @@ export default function SearchAyah() {
               <AppIcon icon={IconX} className="text-3xl" />
             </div>
             <p className="text-lg text-destructive font-medium">{error}</p>
+            {error === t("searchAyah.offlineIndexMissing") ? (
+              <div className="w-full max-w-lg">
+                <OfflineWorksLinks />
+              </div>
+            ) : null}
           </div>
         ) : results && totalResults > 0 ? (
           <>

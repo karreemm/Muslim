@@ -2,11 +2,9 @@ import {
   AUDIO_OFFLINE_CACHE,
   QURAN_OFFLINE_CACHE,
   RECITATION_OFFLINE_CACHE,
-  SEARCH_INDEX_CACHE,
-  SEARCH_INDEX_URL,
 } from "@/lib/offline/constants";
 import { coreOfflineRoutes } from "@/lib/offline/coreRoutes";
-import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
+import { STORAGE_KEYS, readJSON, readString, writeString } from "@/lib/storage";
 
 const MANAGED_CACHE_PREFIX = "muslim-";
 const LEGACY_CLEANUP_RELOAD_KEY = "offlineLegacyWorkerCleanupReloaded:v1";
@@ -161,6 +159,20 @@ function recitationRoutes(locale: "ar" | "en"): string[] {
   return [base, `${base}/recitation`];
 }
 
+function khatmaRoutes(locale: "ar" | "en"): string[] {
+  const base = `/${locale}`;
+  const stored = readJSON<unknown>(STORAGE_KEYS.khatmat, []);
+  if (!Array.isArray(stored)) return [];
+  const routes: string[] = [];
+  for (const item of stored) {
+    if (!item || typeof item !== "object") continue;
+    const id = (item as { id?: unknown }).id;
+    if (typeof id !== "string" || !id.trim()) continue;
+    routes.push(`${base}/read-quran/khatma/${encodeURIComponent(id)}`);
+  }
+  return [...new Set(routes)];
+}
+
 function mergePlan(
   plan: OfflinePrimePlan,
   routes: string[],
@@ -233,8 +245,10 @@ async function buildPrimePlan(
 ): Promise<OfflinePrimePlan> {
   let plan = await buildPlanFromOfflineData(locale);
   // The installed/core set is included on every prime so downloads extend it
-  // instead of replacing it.
+  // instead of replacing it. Existing khatmas get their reader page cached so
+  // "Continue" works offline after the Quran download.
   plan = mergePlan(plan, coreOfflineRoutes(locale));
+  plan = mergePlan(plan, khatmaRoutes(locale));
   if (!target) return plan;
 
   if (target.feature === "quran") {
@@ -268,24 +282,6 @@ export async function hasOfflineData(): Promise<boolean> {
 
 export function markOfflineModeEnabled(): void {
   writeString(STORAGE_KEYS.offlineModeEnabled, "1");
-}
-
-/**
- * Warm the local Quran search index so offline search works. This runs only
- * after the user opts into offline mode (or already has offline downloads).
- */
-export async function warmOfflineSearchIndex(): Promise<void> {
-  if (typeof caches === "undefined" || typeof fetch !== "function") return;
-  try {
-    const existing = await caches.match(SEARCH_INDEX_URL);
-    if (existing) return;
-    const response = await fetch(SEARCH_INDEX_URL, { cache: "no-store" });
-    if (!response.ok) return;
-    const cache = await caches.open(SEARCH_INDEX_CACHE);
-    await cache.put(SEARCH_INDEX_URL, response);
-  } catch {
-    // Warmup is best effort; online search still works.
-  }
 }
 
 function waitForWorkerActivation(
@@ -410,7 +406,26 @@ export async function enableOfflineMode(target?: OfflinePrimeTarget): Promise<vo
   if (canUseServiceWorker()) {
     await registerOfflineServiceWorker(plan);
   }
-  void warmOfflineSearchIndex();
+}
+
+/**
+ * Cache one localized route after an online action (for example creating a
+ * khatma). Does nothing for normal browser visitors without offline mode.
+ */
+export async function primeLocalizedOfflineRoute(
+  pathname: string,
+): Promise<void> {
+  if (typeof window === "undefined" || !pathname.startsWith("/")) return;
+  if (!isInstalledApp() && !isOfflineModeEnabled() && !(await hasOfflineData())) {
+    return;
+  }
+  if (!canUseServiceWorker()) return;
+  const locale = currentLocale();
+  const route = `/${locale}${pathname.replace(/^\/+/, "")}`;
+  await registerOfflineServiceWorker({
+    routes: [route],
+    includeRecitationAssets: false,
+  });
 }
 
 /**
@@ -424,7 +439,6 @@ export async function registerInstalledAppOffline(): Promise<void> {
   const locale = currentLocale();
   const plan = await buildPrimePlan(locale);
   await registerOfflineServiceWorker(plan);
-  void warmOfflineSearchIndex();
 }
 
 /**
@@ -443,7 +457,6 @@ export async function syncOfflineServiceWorkerOnVisit(): Promise<void> {
     if (canUseServiceWorker()) {
       await registerOfflineServiceWorker(plan);
     }
-    void warmOfflineSearchIndex();
     return;
   }
 
@@ -455,7 +468,6 @@ export async function syncOfflineServiceWorkerOnVisit(): Promise<void> {
     if (canUseServiceWorker()) {
       await registerOfflineServiceWorker(plan);
     }
-    void warmOfflineSearchIndex();
     return;
   }
 

@@ -115,8 +115,6 @@ test("installed standalone app primes core pages and navigates offline", async (
       "/en/qibla",
       "/en/tasbeeh",
       "/en/azkar",
-      "/en/azkar/parent/daily",
-      "/en/azkar/category/tasabih",
       "/en/names-of-allah",
       "/en/search-ayah",
       "/en/saved-ayahs",
@@ -139,37 +137,52 @@ test("installed standalone app primes core pages and navigates offline", async (
             const routeKey = keys.find((key) => key.endsWith("-routes"));
             if (!routeKey) return false;
             const routeCache = await caches.open(routeKey);
-            for (const route of routes) {
-              if (!(await routeCache.match(route))) return false;
-            }
             const assetCache = await caches.open("muslim-v2-assets");
-            const manifestResponse = await fetch("/offline-assets.json", {
-              cache: "no-store",
-            });
-            if (!manifestResponse.ok) return false;
-            const manifest = (await manifestResponse.json()) as unknown;
-            if (!Array.isArray(manifest)) return false;
-            for (const url of manifest) {
-              if (typeof url !== "string" || !url.startsWith("/_next/static/")) {
-                continue;
+            for (const route of routes) {
+              const response = await routeCache.match(route);
+              if (!response) return false;
+              const html = await response.text();
+              for (const match of html.matchAll(
+                /(?:src|href)="(\/_next\/static\/[^"]+)"/g,
+              )) {
+                const url = match[1].replace(/&amp;/g, "&");
+                if (!/\.(?:js|mjs|css|woff2?)(?:\?|$)/i.test(url)) continue;
+                if (!(await assetCache.match(url))) return false;
               }
-              if (/\.(?:map|ts|wasm)(?:\?|$)/i.test(url)) continue;
-              if (
-                url.includes("/ort") ||
-                url.includes("engine.worker") ||
-                url.includes("turbopack-worker")
-              ) {
-                continue;
-              }
-              if (!(await assetCache.match(url))) return false;
             }
-            return Boolean(
-              await caches.match("/data/search-quran/quran-index.json"),
-            );
+            return true;
           }, expectedRoutes),
         { timeout: 120_000, intervals: [500] },
       )
       .toBe(true);
+
+    const installState = await page.evaluate(async () => {
+      const keys = await caches.keys();
+      const routeKey = keys.find((key) => key.endsWith("-routes"));
+      const routeUrls = routeKey
+        ? (await (await caches.open(routeKey)).keys()).map(
+            (request) => new URL(request.url).pathname,
+          )
+        : [];
+      return {
+        routeCount: routeUrls.length,
+        nestedAzkarRoutes: routeUrls.filter(
+          (route) =>
+            route.includes("/azkar/parent/") ||
+            route.includes("/azkar/category/"),
+        ),
+        searchIndexCached: Boolean(
+          await caches.match("/data/search-quran/quran-index.json"),
+        ),
+        catalogCached: Boolean(
+          await caches.match("/data/listenQuran/mp3quran-catalog.json"),
+        ),
+      };
+    });
+    expect(installState.routeCount).toBeLessThanOrEqual(30);
+    expect(installState.nestedAzkarRoutes).toEqual([]);
+    expect(installState.searchIndexCached).toBe(false);
+    expect(installState.catalogCached).toBe(false);
 
     await context.setOffline(true);
     await expect
@@ -186,6 +199,17 @@ test("installed standalone app primes core pages and navigates offline", async (
 
     await bottomNav.getByRole("link", { name: "More", exact: true }).click();
     await expect(page).toHaveURL(/\/en\/more$/);
+
+    await page.getByRole("link", { name: "Azkar", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/azkar$/);
+    await page
+      .locator('a[href="/en/azkar/parent/daily"]')
+      .first()
+      .click();
+    await expect(page).toHaveURL(/\/en\/azkar\/parent\/daily$/);
+    await expect(page.locator("h1")).toContainText("Daily Azkar");
+    await page.locator('a[href^="/en/azkar/category/"]').first().click();
+    await expect(page).toHaveURL(/\/en\/azkar\/category\//);
 
     await page.goto("/en/read-hadith", { waitUntil: "domcontentloaded" });
     await expect(page.getByText("This feature needs internet")).toBeVisible();

@@ -85,6 +85,9 @@ export default function DailyHadithCard({
 
     addFavoriteHadith({
       text: hadith.text_ar,
+      textEn: hadith.text_en,
+      narratorEn: hadith.narrator,
+      status: hadith.grade,
       nameAr: hadith.collection,
       nameEn: hadith.collection,
       numberAr: String(hadith.hadith_number),

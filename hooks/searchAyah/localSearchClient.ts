@@ -31,6 +31,12 @@ async function loadSearchIndex(): Promise<PreparedQuranSearchIndex> {
       }
       let response = cached;
       if (!response) {
+        if (
+          typeof navigator !== "undefined" &&
+          navigator.onLine === false
+        ) {
+          throw new Error("SEARCH_INDEX_OFFLINE");
+        }
         response = await fetch(SEARCH_INDEX_URL, { cache: "no-store" });
         if (!response.ok) {
           throw new Error(`Search index request failed: ${response.status}`);

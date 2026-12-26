@@ -24,6 +24,7 @@ import { useDateFormatting, type FormattedDates } from "@/hooks/prayerTimes";
 import { defaultKhatmaNames } from "@/lib/khatmat";
 import { localizePath } from "@/lib/i18n";
 import { showAppLoader } from "@/lib/loading";
+import { navigateOfflineAware } from "@/lib/offline/navigation";
 import { getWirdDayStatus } from "@/lib/wird/wird";
 import type { ArrowIcon, TranslateFn } from "../types";
 
@@ -80,7 +81,10 @@ export default function HeroSection({
 
   const openKhatma = (id: string) => {
     showAppLoader();
-    router.push(localizePath(language, `/read-quran/khatma/${id}`));
+    navigateOfflineAware(
+      router,
+      localizePath(language, `/read-quran/khatma/${id}`),
+    );
   };
 
   const handleStart = (result: KhatmaModalResult) => {

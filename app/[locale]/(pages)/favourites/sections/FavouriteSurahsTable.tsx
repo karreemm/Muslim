@@ -10,6 +10,7 @@ import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import ShareModal from "../../../../../components/modals/ShareModal";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { isOfflineNow } from "@/lib/offline/navigation";
 import { SITE_URL } from "@/lib/site";
 import { getReciterNameBySourceId } from "@/lib/reciters/registry";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
@@ -36,6 +37,13 @@ export default function FavouriteSurahsTable() {
   }, [favoriteSurahs, language]);
 
   const handleNavigate = (surah: any) => {
+    if (isOfflineNow()) {
+      // The reader layout/fonts are cached with the optional Quran download.
+      window.location.assign(
+        localizePath(language, `/read-quran/surah/${surah.number}`),
+      );
+      return;
+    }
     router.push(
       localizePath(
         language,

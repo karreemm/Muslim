@@ -10,8 +10,10 @@ import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import ShareModal from "@/components/modals/ShareModal";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { IconButton } from "@/components/ui/IconButton";
+import { Modal } from "@/components/ui/Modal";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
+import { useOffline } from "@/context/features/OfflineContext";
 import { useLanguage } from "@/context/general/LanguageContext";
 import {
   useSavedTafsir,
@@ -20,6 +22,7 @@ import {
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { surahNames } from "@/constants/quranData";
 import { localizePath } from "@/lib/i18n";
+import { isOfflineNow } from "@/lib/offline/navigation";
 import { showAppLoader } from "@/lib/loading";
 import { SITE_URL } from "@/lib/site";
 import { getTafsirBookBySlug, tafsirBookName } from "@/lib/tafsir/books";
@@ -29,8 +32,10 @@ export default function SavedTafsirTable() {
   const { savedTafsir, removeTafsir, clearSavedTafsir } = useSavedTafsir();
   const { language } = useLanguage() as { language: "ar" | "en" };
   const { t } = useTranslation();
+  const { isOnline } = useOffline();
   const router = useRouter();
   const [deleteTarget, setDeleteTarget] = useState<SavedTafsirItem | null>(null);
+  const [offlineItem, setOfflineItem] = useState<SavedTafsirItem | null>(null);
   const isArabic = language === "ar";
 
   const getBookName = (item: SavedTafsirItem) => {
@@ -50,6 +55,10 @@ export default function SavedTafsirTable() {
     );
 
   const handleNavigate = (item: SavedTafsirItem) => {
+    if (!isOnline || isOfflineNow()) {
+      setOfflineItem(item);
+      return;
+    }
     showAppLoader();
     requestAnimationFrame(() => router.push(getReaderPath(item)));
   };
@@ -197,6 +206,37 @@ export default function SavedTafsirTable() {
           />
         )}
       />
+
+      <Modal
+        open={offlineItem !== null}
+        onClose={() => setOfflineItem(null)}
+        title={
+          offlineItem
+            ? `${t("offline.savedTafsirTitle")} — ${getBookName(offlineItem)} · ${getSurahName(offlineItem)} ${offlineItem.ayahNumber}`
+            : t("offline.savedTafsirTitle")
+        }
+        description={t("offline.offlineCopy")}
+        size="lg"
+        closeLabel={t("common.close")}
+      >
+        {offlineItem ? (
+          <div className="mt-4 space-y-3">
+            {offlineItem.text || offlineItem.preview ? (
+              <p
+                dir="auto"
+                className="whitespace-pre-wrap text-sm leading-loose text-foreground"
+              >
+                {offlineItem.text || offlineItem.preview}
+              </p>
+            ) : null}
+            {!offlineItem.text ? (
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {t("offline.savedTextPending")}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </Modal>
 
       <DeleteConfirmModal
         isOpen={!!deleteTarget}

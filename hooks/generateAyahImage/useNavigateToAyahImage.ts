@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { useLanguage } from "@/context/general/LanguageContext";
 import { localizePath } from "@/lib/i18n";
+import { navigateOfflineAware } from "@/lib/offline/navigation";
 
 export function useNavigateToAyahImage() {
   const router = useRouter();
@@ -14,7 +15,10 @@ export function useNavigateToAyahImage() {
       const params = new URLSearchParams();
       params.append("surah", surahNumber.toString());
       params.append("ayah", ayahNumber.toString());
-      router.push(localizePath(language, `/generate-ayah-image?${params.toString()}`));
+      navigateOfflineAware(
+        router,
+        localizePath(language, `/generate-ayah-image?${params.toString()}`),
+      );
     },
     [router, language],
   );

@@ -11,6 +11,7 @@ import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import { toArabicNumber } from "../../../../../utils/helpers";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { localizePath } from "@/lib/i18n";
+import { navigateOfflineAware } from "@/lib/offline/navigation";
 import { SITE_URL } from "@/lib/site";
 import {
   getAzkarCategoryTitleSync,
@@ -37,7 +38,8 @@ export default function FavouriteAzkarTable() {
     resolveAzkarCategoryId(zekr.categoryId ?? zekr.category);
 
   const handleNavigate = (zekr: any) => {
-    router.push(
+    navigateOfflineAware(
+      router,
       localizePath(
         language,
         `/azkar/category/${categoryIdFor(zekr)}?zekr=${zekr.number}`,

@@ -1,162 +1,11 @@
 import { RECITATION_ENABLED } from "@/lib/recitation/constants";
 
 /**
- * Azkar parent/category ids kept in a small static list so the installed app
- * can precache every azkar page without bundling the full azkar payload.
- * Keep in sync with data/azkar/layout.json and data/azkar/azkar.json.
+ * Entry pages cached for the installed app's core offline set. Azkar parent
+ * and category URLs are served offline from the cached `/azkar` page (see
+ * AzkarPage routing and the service-worker fallback), so they are not listed
+ * here and online URLs/SEO stay unchanged.
  */
-export const CORE_AZKAR_PARENT_IDS = [
-  "daily",
-  "prayer",
-  "tasbeeh",
-  "duas",
-  "home",
-  "food_fasting",
-  "travel",
-  "hajj",
-  "hardship",
-  "health_death",
-  "manners_nature",
-] as const;
-
-export const CORE_AZKAR_CATEGORY_IDS = [
-  "1",
-  "2",
-  "3",
-  "4",
-  "5",
-  "6",
-  "7",
-  "8",
-  "9",
-  "10",
-  "11",
-  "12",
-  "13",
-  "14",
-  "15",
-  "16",
-  "17",
-  "18",
-  "19",
-  "20",
-  "21",
-  "22",
-  "23",
-  "24",
-  "25",
-  "26",
-  "27",
-  "28",
-  "29",
-  "30",
-  "31",
-  "32",
-  "33",
-  "34",
-  "35",
-  "36",
-  "37",
-  "38",
-  "39",
-  "40",
-  "41",
-  "42",
-  "43",
-  "44",
-  "45",
-  "46",
-  "47",
-  "48",
-  "49",
-  "50",
-  "51",
-  "52",
-  "53",
-  "54",
-  "55",
-  "56",
-  "57",
-  "58",
-  "59",
-  "60",
-  "61",
-  "62",
-  "63",
-  "64",
-  "65",
-  "66",
-  "67",
-  "68",
-  "69",
-  "70",
-  "71",
-  "72",
-  "73",
-  "74",
-  "75",
-  "76",
-  "77",
-  "78",
-  "79",
-  "80",
-  "81",
-  "83",
-  "84",
-  "85",
-  "86",
-  "87",
-  "88",
-  "89",
-  "90",
-  "91",
-  "92",
-  "93",
-  "94",
-  "95",
-  "96",
-  "97",
-  "98",
-  "99",
-  "100",
-  "101",
-  "102",
-  "103",
-  "104",
-  "105",
-  "106",
-  "107",
-  "108",
-  "109",
-  "110",
-  "111",
-  "112",
-  "113",
-  "114",
-  "115",
-  "116",
-  "117",
-  "118",
-  "119",
-  "120",
-  "121",
-  "122",
-  "123",
-  "124",
-  "125",
-  "126",
-  "127",
-  "128",
-  "129",
-  "130",
-  "131",
-  "132",
-  "tasabih",
-  "quran_duas",
-  "prophets_duas",
-] as const;
-
-/** Pages that work with local data and no network (or show an offline gate). */
 export function coreOfflineRoutes(locale: "ar" | "en"): string[] {
   const base = `/${locale}`;
   const routes = [
@@ -187,13 +36,6 @@ export function coreOfflineRoutes(locale: "ar" | "en"): string[] {
 
   if (RECITATION_ENABLED) {
     routes.push(`${base}/recitation`, `${base}/recitation/history`);
-  }
-
-  for (const parentId of CORE_AZKAR_PARENT_IDS) {
-    routes.push(`${base}/azkar/parent/${parentId}`);
-  }
-  for (const categoryId of CORE_AZKAR_CATEGORY_IDS) {
-    routes.push(`${base}/azkar/category/${categoryId}`);
   }
 
   return [...new Set(routes)];

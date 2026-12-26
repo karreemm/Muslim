@@ -1,6 +1,14 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { fetchSavedTafsirText } from "@/lib/offline/savedContent";
 import { STORAGE_KEYS, readJSON, writeJSON } from "@/lib/storage";
 
 export interface SavedTafsirItem {
@@ -10,6 +18,7 @@ export interface SavedTafsirItem {
   ayahNumber: number;
   savedAt: number;
   preview?: string;
+  text?: string;
 }
 
 interface SavedTafsirContextProps {
@@ -44,7 +53,8 @@ function isSavedTafsirItem(value: unknown): value is SavedTafsirItem {
     Number.isInteger(item.ayahNumber) &&
     item.ayahNumber >= 1 &&
     typeof item.savedAt === "number" &&
-    Number.isFinite(item.savedAt)
+    Number.isFinite(item.savedAt) &&
+    (item.text === undefined || typeof item.text === "string")
   );
 }
 
@@ -53,6 +63,7 @@ export const SavedTafsirProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [savedTafsir, setSavedTafsir] = useState<SavedTafsirItem[]>([]);
   const [isHydrated, setIsHydrated] = useState(false);
+  const enrichingRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -113,6 +124,60 @@ export const SavedTafsirProvider: React.FC<{ children: React.ReactNode }> = ({
   useEffect(() => {
     if (typeof window === "undefined" || !isHydrated) return;
     writeJSON(STORAGE_KEYS.savedTafsir, savedTafsir);
+  }, [savedTafsir, isHydrated]);
+
+  // Legacy saved tafsir items only have a preview. Fetch their full text on
+  // the next online visit so they open offline afterwards.
+  useEffect(() => {
+    if (!isHydrated || typeof window === "undefined") return;
+    let cancelled = false;
+
+    const enrichMissingText = async () => {
+      if (enrichingRef.current) return;
+      if (navigator.onLine === false) return;
+      const missing = savedTafsir.filter((item) => !item.text);
+      if (missing.length === 0) return;
+
+      enrichingRef.current = true;
+      try {
+        const updates = new Map<string, string>();
+        for (const item of missing) {
+          if (cancelled) break;
+          const text = await fetchSavedTafsirText(
+            item.bookId,
+            item.surahNumber,
+            item.ayahNumber,
+          );
+          if (text) updates.set(savedTafsirKey(item), text);
+        }
+        if (updates.size > 0 && !cancelled) {
+          setSavedTafsir((previous) =>
+            previous.map((item) => {
+              if (item.text) return item;
+              const text = updates.get(savedTafsirKey(item));
+              if (!text) return item;
+              return {
+                ...item,
+                text,
+                preview: item.preview ?? text.trim().slice(0, 180),
+              };
+            }),
+          );
+        }
+      } finally {
+        enrichingRef.current = false;
+      }
+    };
+
+    void enrichMissingText();
+    const handleOnline = () => {
+      void enrichMissingText();
+    };
+    window.addEventListener("online", handleOnline);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("online", handleOnline);
+    };
   }, [savedTafsir, isHydrated]);
 
   return (

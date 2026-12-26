@@ -26,5 +26,6 @@
   "wholeWord": "Whole Word",
   "exactPhrase": "Exact Phrase",
   "startHint": "Type a word or phrase to search for in the Quran",
+  "offlineIndexMissing": "Search is not ready offline yet. Open Search once while online to save its search index.",
   "ayahWithNumber": "Ayah {{number}}"
 }

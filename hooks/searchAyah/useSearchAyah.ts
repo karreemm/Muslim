@@ -57,6 +57,8 @@ export function useSearchAyah(_initialKeyword = "", initialWholeWord = false) {
 
         if (message === "SHORT_QUERY" || message.includes("short")) {
           setError(t("common.searchShort"));
+        } else if (message === "SEARCH_INDEX_OFFLINE") {
+          setError(t("searchAyah.offlineIndexMissing"));
         } else if (message === "TIMEOUT") {
           setError(t("common.searchTimeout"));
         } else {

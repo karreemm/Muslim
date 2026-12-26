@@ -355,6 +355,10 @@ export default function TafsirSurahReader({
         state?.status === "ready" && state.data?.text
           ? state.data.text.trim().slice(0, 180)
           : undefined;
+      const text =
+        state?.status === "ready" && state.data?.text
+          ? state.data.text
+          : undefined;
 
       saveTafsir({
         bookSlug,
@@ -363,6 +367,7 @@ export default function TafsirSurahReader({
         ayahNumber,
         savedAt: Date.now(),
         preview,
+        text,
       });
     },
     [

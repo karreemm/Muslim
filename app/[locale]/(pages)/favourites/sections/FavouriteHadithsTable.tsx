@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import { useFavoriteHadiths } from "../../../../../context/favourites/FavoriteHadithsContext";
 import { useLanguage } from "../../../../../context/general/LanguageContext";
 import { useRouter } from "next/navigation";
+import { useOffline } from "@/context/features/OfflineContext";
+import { isOfflineNow } from "@/lib/offline/navigation";
+import { Modal } from "@/components/ui/Modal";
 
 import DataTable from "@/components/general/DataTable";
 import { ExpandableText } from "@/components/general/ExpandableText";
@@ -21,8 +24,10 @@ export default function FavouriteHadithsTable() {
   const { favoriteHadiths, removeFavoriteHadith } = useFavoriteHadiths();
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const { isOnline } = useOffline();
   const router = useRouter();
   const [deleteTarget, setDeleteTarget] = useState<any | null>(null);
+  const [offlineHadith, setOfflineHadith] = useState<any | null>(null);
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
 
   const toggleExpanded = (key: string) => {
@@ -30,6 +35,10 @@ export default function FavouriteHadithsTable() {
   };
 
   const handleNavigate = (hadith: any) => {
+    if (!isOnline || isOfflineNow()) {
+      setOfflineHadith(hadith);
+      return;
+    }
     const hadithNumber = hadith.numberEn;
     const chapterId = hadith.chapterId;
 
@@ -219,6 +228,59 @@ export default function FavouriteHadithsTable() {
         }
         maxHeight="60vh"
       />
+
+      <Modal
+        open={offlineHadith !== null}
+        onClose={() => setOfflineHadith(null)}
+        title={
+          offlineHadith
+            ? `${t("offline.savedHadithTitle")} — ${
+                getBookName(offlineHadith.bookId ?? "") ?? ""
+              } ${language === "ar" ? offlineHadith.numberAr : offlineHadith.numberEn}`
+            : t("offline.savedHadithTitle")
+        }
+        description={t("offline.offlineCopy")}
+        size="lg"
+        closeLabel={t("common.close")}
+      >
+        {offlineHadith ? (
+          <div className="mt-4 space-y-4">
+            {offlineHadith.text ? (
+              <div>
+                <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t("offline.savedTextArabic")}
+                </p>
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="whitespace-pre-wrap text-base leading-loose text-foreground"
+                >
+                  {offlineHadith.text}
+                </p>
+              </div>
+            ) : null}
+            {offlineHadith.textEn ? (
+              <div>
+                <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  {t("offline.savedTextEnglish")}
+                </p>
+                <p
+                  dir="ltr"
+                  lang="en"
+                  className="whitespace-pre-wrap text-sm leading-relaxed text-foreground"
+                >
+                  {offlineHadith.textEn}
+                </p>
+              </div>
+            ) : null}
+            {!offlineHadith.textEn ? (
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {t("offline.savedTextPending")}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </Modal>
 
       <DeleteConfirmModal
         isOpen={!!deleteTarget}

@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/general/LanguageContext";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import { useRouter } from "next/navigation";
 import { localizePath } from "@/lib/i18n";
+import { navigateOfflineAware } from "@/lib/offline/navigation";
 import { TafseerModal } from "@/components/modals/TafseerModal";
 import { TranslationModal } from "@/components/modals/TranslationModal";
 import type { SearchAyah } from "@/types/searchAyah";
@@ -101,7 +102,8 @@ export const AyahSearchCard: React.FC<AyahSearchCardProps> = memo(
     }, [navigateToAyahImage, ayah.surah.number, ayah.numberInSurah]);
 
     const handleOpenInQuran = useCallback(() => {
-      router.push(
+      navigateOfflineAware(
+        router,
         localizePath(
           language,
           `/read-quran/surah/${ayah.surah.number}?ayah=${ayah.numberInSurah}`,
