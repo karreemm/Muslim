@@ -2,7 +2,7 @@
 
 import { Fragment } from "react";
 
-import { IconMapPin, IconMinus, IconPlus } from "@tabler/icons-react";
+import { IconMinus, IconPlus } from "@tabler/icons-react";
 
 import { AppIcon } from "@/components/icons/AppIcon";
 import { cn } from "@/components/ui/cn";
@@ -12,8 +12,6 @@ interface NextPrayerCardProps {
   prayerLabel?: string;
   timerValue: string;
   titleText: string;
-  locationName?: string;
-  onChangeLocation?: () => void;
   className?: string;
 }
 
@@ -22,8 +20,6 @@ export default function NextPrayerCard({
   prayerLabel,
   timerValue,
   titleText,
-  locationName,
-  onChangeLocation,
   className,
 }: NextPrayerCardProps) {
   const countsUp = mode === "current";
@@ -36,30 +32,17 @@ export default function NextPrayerCard({
         className,
       )}
     >
-      <div className="relative flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="text-xs font-semibold text-muted-foreground sm:text-sm">
-              {titleText}
-            </span>
-            <h2 className="text-lg font-bold leading-tight text-foreground sm:text-xl">
-              {prayerLabel || "--"}
-            </h2>
-          </div>
-
-          {locationName && onChangeLocation ? (
-            <button
-              type="button"
-              onClick={onChangeLocation}
-              className="inline-flex max-w-[65%] items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
-              <AppIcon icon={IconMapPin} className="shrink-0 text-sm" />
-              <span className="truncate">{locationName}</span>
-            </button>
-          ) : null}
+      <div className="relative flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <span className="text-xs font-semibold text-muted-foreground sm:text-sm">
+            {titleText}
+          </span>
+          <h2 className="text-lg font-bold leading-tight text-foreground sm:text-xl">
+            {prayerLabel || "--"}
+          </h2>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:shrink-0">
           <AppIcon
             icon={countsUp ? IconPlus : IconMinus}
             className="shrink-0 text-lg text-primary sm:text-xl"

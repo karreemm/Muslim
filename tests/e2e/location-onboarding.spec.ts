@@ -90,6 +90,40 @@ test("returning visitors with a saved location see prayer times directly", async
   expect(await geoRequests(page)).toBe(0);
 });
 
+test("desktop home prayer card shows the countdown opposite the prayer name without a location button", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "prayerLocation:v1",
+      JSON.stringify({
+        mode: "governorate",
+        governorate: { en: "Cairo", ar: "Cairo" },
+        savedAt: 1,
+      }),
+    );
+  });
+  await page.goto("/en", { waitUntil: "domcontentloaded" });
+
+  const card = page.locator("[data-home-prayer-status] [data-next-prayer-card]");
+  await expect(card).toBeVisible();
+  await expect(card.locator("button")).toHaveCount(0);
+  await expect(card).not.toContainText("Cairo");
+  const title = card.locator("h2");
+  const timer = card.locator('p[dir="ltr"]');
+  await expect(timer).toBeVisible();
+
+  const titleBox = await title.boundingBox();
+  const timerBox = await timer.boundingBox();
+  expect(titleBox && timerBox).toBeTruthy();
+  if (!titleBox || !timerBox) return;
+
+  expect(timerBox.y).toBeLessThan(titleBox.y + titleBox.height);
+  expect(timerBox.y + timerBox.height).toBeGreaterThan(titleBox.y);
+  expect(timerBox.x).toBeGreaterThan(titleBox.x + titleBox.width);
+});
+
 test("setting a location from the home card updates the prayer times", async ({
   page,
 }) => {
@@ -114,9 +148,7 @@ test("setting a location from the home card updates the prayer times", async ({
 
   await expect(dialog).toBeHidden();
   await expect(card.locator("[data-next-prayer-card]")).toBeVisible();
-  await expect(card.locator("[data-next-prayer-card] button")).toContainText(
-    "Alexandria",
-  );
+  await expect(card.locator("[data-next-prayer-card] button")).toHaveCount(0);
   await expect(card.locator('[data-prayer-key="Fajr"]')).toBeVisible();
   const times = await card.locator("[data-prayer-key]").allInnerTexts();
   expect(times.join(" ")).toMatch(/\d{1,2}:\d{2}/);

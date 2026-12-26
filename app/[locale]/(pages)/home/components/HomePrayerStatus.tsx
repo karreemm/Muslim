@@ -29,10 +29,6 @@ function HomePrayerStatusContent() {
     initialized,
     selectedGovernorate,
     setSelectedGovernorate,
-    location,
-    nearestGovernorate,
-    usingDetectedLocation,
-    resolvingLocationName,
     targetTimeZone,
     modalOpen,
     modalStep,
@@ -102,17 +98,6 @@ function HomePrayerStatusContent() {
     return locationModal;
   }
 
-  const detectedLocationName =
-    location?.name?.[language] ?? location?.city?.[language] ?? null;
-  const locationName = usingDetectedLocation
-    ? (detectedLocationName ??
-      nearestGovernorate?.[language] ??
-      t("prayerTimes.currentLocation"))
-    : selectedGovernorate[language];
-  const displayLocationName = resolvingLocationName
-    ? t("prayerTimes.locating")
-    : locationName;
-
   return (
     <>
       {locationModal}
@@ -130,8 +115,6 @@ function HomePrayerStatusContent() {
               ? "prayerTimes.currentPrayer"
               : "prayerTimes.nextPrayer",
           )}
-          locationName={displayLocationName}
-          onChangeLocation={handleChangeLocation}
           className="rounded-2xl border-0 p-4 sm:p-5"
         />
 
