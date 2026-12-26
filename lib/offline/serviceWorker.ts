@@ -5,6 +5,7 @@ import {
   SEARCH_INDEX_CACHE,
   SEARCH_INDEX_URL,
 } from "@/lib/offline/constants";
+import { coreOfflineRoutes } from "@/lib/offline/coreRoutes";
 import { STORAGE_KEYS, readString, writeString } from "@/lib/storage";
 
 const MANAGED_CACHE_PREFIX = "muslim-";
@@ -46,6 +47,33 @@ function canUseServiceWorker(): boolean {
     typeof navigator !== "undefined" &&
     "serviceWorker" in navigator
   );
+}
+
+/** True when the page is running as an installed app (including iOS). */
+export function isStandaloneApp(): boolean {
+  if (typeof window === "undefined" || typeof navigator === "undefined") {
+    return false;
+  }
+  let displayModeStandalone = false;
+  try {
+    displayModeStandalone =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(display-mode: standalone)").matches;
+  } catch {
+    displayModeStandalone = false;
+  }
+  const iosStandalone =
+    (navigator as Navigator & { standalone?: boolean }).standalone === true;
+  return displayModeStandalone || iosStandalone;
+}
+
+/** True after `appinstalled` or when launched in standalone mode. */
+export function isInstalledApp(): boolean {
+  return isStandaloneApp() || readString(STORAGE_KEYS.offlineInstalledApp) === "1";
+}
+
+export function markInstalledApp(): void {
+  writeString(STORAGE_KEYS.offlineInstalledApp, "1");
 }
 
 function currentLocale(): "ar" | "en" {
@@ -204,6 +232,9 @@ async function buildPrimePlan(
   target?: OfflinePrimeTarget,
 ): Promise<OfflinePrimePlan> {
   let plan = await buildPlanFromOfflineData(locale);
+  // The installed/core set is included on every prime so downloads extend it
+  // instead of replacing it.
+  plan = mergePlan(plan, coreOfflineRoutes(locale));
   if (!target) return plan;
 
   if (target.feature === "quran") {
@@ -383,13 +414,38 @@ export async function enableOfflineMode(target?: OfflinePrimeTarget): Promise<vo
 }
 
 /**
- * Runs once on production page mount. Visitors who never opted into offline
- * mode are migrated away from the old auto-registering worker unless they
- * have downloaded content. Opted-in visitors get the new worker and a prime
- * plan covering only their downloaded features.
+ * Register the installed app's worker and cache the core offline set for the
+ * current language. Called from the `appinstalled` event and standalone launch.
+ */
+export async function registerInstalledAppOffline(): Promise<void> {
+  if (typeof window === "undefined") return;
+  markInstalledApp();
+  if (!canUseServiceWorker()) return;
+  const locale = currentLocale();
+  const plan = await buildPrimePlan(locale);
+  await registerOfflineServiceWorker(plan);
+  void warmOfflineSearchIndex();
+}
+
+/**
+ * Runs once on production page mount. Normal browser visitors get no worker or
+ * cache. Installed apps register and prime the core set immediately; visitors
+ * with an explicit download keep only their downloaded features plus the core
+ * set.
  */
 export async function syncOfflineServiceWorkerOnVisit(): Promise<void> {
   if (process.env.NODE_ENV !== "production") return;
+
+  if (isInstalledApp()) {
+    markInstalledApp();
+    const locale = currentLocale();
+    const plan = await buildPrimePlan(locale);
+    if (canUseServiceWorker()) {
+      await registerOfflineServiceWorker(plan);
+    }
+    void warmOfflineSearchIndex();
+    return;
+  }
 
   const preferred = isOfflineModeEnabled();
   if (preferred || (await hasOfflineData())) {
@@ -428,9 +484,11 @@ export async function syncOfflineServiceWorkerOnVisit(): Promise<void> {
  * Offline downloads are removed separately by their owning UI.
  */
 export async function disableOfflineMode(
-  options: { clearManagedCaches?: boolean } = {},
+  options: { clearManagedCaches?: boolean; force?: boolean } = {},
 ): Promise<void> {
   if (typeof window === "undefined") return;
+  // Cleanup must never remove the installed app's core cache.
+  if (isInstalledApp() && options.force !== true) return;
   writeString(STORAGE_KEYS.offlineModeEnabled, "0");
   await unregisterServiceWorkers();
   if (options.clearManagedCaches !== false) {
@@ -440,10 +498,19 @@ export async function disableOfflineMode(
 
 /**
  * Keeps the worker alive while any offline download remains. Once the last
- * download is removed, the opt-in flag is cleared and the worker is removed.
+ * download is removed, the opt-in flag is cleared and the worker is removed,
+ * except in the installed app where the core cache must remain.
  */
 export async function reconcileOfflineModeAfterRemoval(): Promise<void> {
   if (typeof window === "undefined") return;
   if (await hasOfflineData()) return;
+  if (isInstalledApp()) {
+    const locale = currentLocale();
+    const plan = await buildPrimePlan(locale);
+    if (canUseServiceWorker()) {
+      await registerOfflineServiceWorker(plan);
+    }
+    return;
+  }
   await disableOfflineMode();
 }

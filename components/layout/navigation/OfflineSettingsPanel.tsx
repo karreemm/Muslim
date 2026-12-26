@@ -17,10 +17,7 @@ import { useOffline } from "@/context/features/OfflineContext";
 import { useOfflineAudio } from "@/context/features/OfflineAudioContext";
 import { surahNames } from "@/constants/quranData";
 import { useTranslation } from "@/hooks/general/useTranslation";
-import {
-  QURAN_ESTIMATE_MB,
-  formatOfflineBytes,
-} from "@/lib/offline/constants";
+import { QURAN_ESTIMATE_MB, formatOfflineBytes } from "@/lib/offline/constants";
 
 type ConfirmAction =
   | { type: "removeQuran" }
@@ -115,23 +112,28 @@ export default function OfflineSettingsPanel() {
   }, [
     quranDownloaded,
     downloadState,
+    progress.completed,
     audioEntries.length,
     activeAudioDownloadCount,
     refreshStorage,
   ]);
 
   useEffect(() => {
-    panelRef.current
-      ?.closest("[data-settings-tab-scroll]")
-      ?.scrollTo({ top: 0 });
+    if (downloadState !== "downloading") return;
+    const timer = window.setInterval(() => {
+      void refreshStorage();
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [downloadState, refreshStorage]);
+
+  useEffect(() => {
+    panelRef.current?.closest("[data-settings-tab-scroll]")?.scrollTo({ top: 0 });
   }, [audioManagerOpen, audioMode]);
 
   const sortedAudioEntries = useMemo(
     () =>
       [...audioEntries].sort(
-        (a, b) =>
-          a.surah - b.surah ||
-          a.reciterNameEn.localeCompare(b.reciterNameEn),
+        (a, b) => a.surah - b.surah || a.reciterNameEn.localeCompare(b.reciterNameEn),
       ),
     [audioEntries],
   );
@@ -148,9 +150,7 @@ export default function OfflineSettingsPanel() {
       activeAudioDownloads.filter(([id]) => {
         const parsed = parseAudioDownloadId(id);
         if (!parsed) return false;
-        return audioMode === "read"
-          ? parsed.mode === "ayah"
-          : parsed.mode === "surah";
+        return audioMode === "read" ? parsed.mode === "ayah" : parsed.mode === "surah";
       }),
     [activeAudioDownloads, audioMode],
   );
@@ -194,35 +194,42 @@ export default function OfflineSettingsPanel() {
   const storageAvailable =
     storage.quota === null
       ? t("offline.unavailable")
-      : formatOfflineBytes(
-          Math.max(0, storage.quota - (storage.usage ?? 0)),
-          language,
-        );
+      : formatOfflineBytes(Math.max(0, storage.quota - (storage.usage ?? 0)), language);
   const storagePercent =
     storage.usage !== null && storage.quota !== null && storage.quota > 0
-      ? Math.min(
-          100,
-          Math.max(0, Math.round((storage.usage / storage.quota) * 100)),
-        )
+      ? Math.min(100, Math.max(0, Math.round((storage.usage / storage.quota) * 100)))
       : null;
-  const quranSizeLabel = formatOfflineBytes(
-    QURAN_ESTIMATE_MB * 1024 * 1024,
-    language,
-  );
+  const quranSizeLabel = formatOfflineBytes(QURAN_ESTIMATE_MB * 1024 * 1024, language);
 
   const isDownloading = downloadState === "downloading";
   const canResume =
     !quranDownloaded && (downloadState === "paused" || downloadState === "error");
-  const showProgress =
-    isDownloading || (canResume && progress.completed > 0);
-
-  const statusLabel = quranDownloaded
-    ? t("offline.downloaded")
-    : isDownloading
-      ? `${t("offline.downloading")} ${percent}%`
-      : canResume
-        ? `${t("offline.paused")} ${percent}%`
-        : t("offline.notDownloaded");
+  const progressRow =
+    progress.completed > 0 || isDownloading ? (
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          aria-label={t("offline.progress", { percent })}
+          className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-muted"
+          data-offline-quran-progress=""
+        >
+          <div
+            className="h-full rounded-full bg-primary transition-all duration-300"
+            style={{ width: `${percent}%` }}
+          />
+        </div>
+        <span
+          dir="ltr"
+          className="shrink-0 text-xs font-semibold tabular-nums text-primary"
+          data-offline-quran-percent=""
+        >
+          {percent}%
+        </span>
+      </div>
+    ) : null;
 
   const hasDownloadedAudio =
     sortedAudioEntries.length > 0 || activeAudioDownloadCount > 0;
@@ -244,10 +251,8 @@ export default function OfflineSettingsPanel() {
     setAudioManagerOpen(true);
   };
 
-  const surahLabel = (name: string) =>
-    t("readQuran.surahWithName", { name });
-  const reciterLabel = (name: string) =>
-    t("offline.audioReciterName", { name });
+  const surahLabel = (name: string) => t("readQuran.surahWithName", { name });
+  const reciterLabel = (name: string) => t("offline.audioReciterName", { name });
   const modeLabel = (mode: AudioMode) =>
     t(mode === "read" ? "offline.audioReadMode" : "offline.audioListenMode");
 
@@ -313,22 +318,11 @@ export default function OfflineSettingsPanel() {
 
             {filteredActiveAudioDownloads.map(([id, download]) => {
               const parsed = parseAudioDownloadId(id);
-              const surahMeta = parsed
-                ? surahNames[parsed.surah - 1]
-                : undefined;
-              const surahName = surahMeta
-                ? isArabic
-                  ? surahMeta.ar
-                  : surahMeta.en
-                : "";
+              const surahMeta = parsed ? surahNames[parsed.surah - 1] : undefined;
+              const surahName = surahMeta ? (isArabic ? surahMeta.ar : surahMeta.en) : "";
               const downloadPercent =
                 download.total > 0
-                  ? Math.min(
-                      100,
-                      Math.round(
-                        (download.completed / download.total) * 100,
-                      ),
-                    )
+                  ? Math.min(100, Math.round((download.completed / download.total) * 100))
                   : 0;
               return (
                 <div
@@ -337,9 +331,7 @@ export default function OfflineSettingsPanel() {
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-foreground">
-                      {surahName
-                        ? surahLabel(surahName)
-                        : t("offline.audioDownloading")}
+                      {surahName ? surahLabel(surahName) : t("offline.audioDownloading")}
                     </p>
                     {downloadPercent > 0 ? (
                       <p className="mt-0.5 truncate text-xs text-muted-foreground">
@@ -367,10 +359,8 @@ export default function OfflineSettingsPanel() {
             })}
 
             {filteredAudioEntries.map((entry) => {
-              const surahName =
-                isArabic ? entry.surahNameAr : entry.surahNameEn;
-              const reciterName =
-                isArabic ? entry.reciterNameAr : entry.reciterNameEn;
+              const surahName = isArabic ? entry.surahNameAr : entry.surahNameEn;
+              const reciterName = isArabic ? entry.reciterNameAr : entry.reciterNameEn;
               return (
                 <div
                   key={entry.id}
@@ -386,10 +376,7 @@ export default function OfflineSettingsPanel() {
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-1.5 text-sm text-muted-foreground">
-                    <span
-                      dir="ltr"
-                      className="whitespace-nowrap leading-none"
-                    >
+                    <span dir="ltr" className="whitespace-nowrap leading-none">
                       {formatOfflineBytes(entry.bytes, language)}
                     </span>
                     <span aria-hidden="true" className="leading-none text-border">
@@ -519,92 +506,54 @@ export default function OfflineSettingsPanel() {
             <h3 className="mb-3 text-sm font-semibold text-foreground">
               {t("offline.contentTitle")}
             </h3>
-            <div className="surface-card space-y-3 p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-foreground">
-                    {t("offline.quranTitle")}
-                  </p>
-                </div>
-                <div className="flex shrink-0 flex-col items-center gap-2">
-                  <span
-                    dir="ltr"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary"
-                  >
-                    {quranDownloaded ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setConfirmAction({ type: "removeQuran" })
-                        }
-                        className="rounded font-semibold text-destructive transition-colors hover:text-destructive/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {t("offline.deleteQuran")}
-                      </button>
-                    ) : (
-                      <span>{statusLabel}</span>
-                    )}
-                    <span aria-hidden="true" className="font-normal text-border">
-                      |
-                    </span>
-                    <span className="font-medium text-muted-foreground">
-                      {quranSizeLabel}
-                    </span>
-                  </span>
-                  {quranDownloaded ? null : isDownloading ? (
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={cancelDownload}
-                    >
-                      {t("offline.cancel")}
-                    </Button>
-                  ) : canResume ? (
-                    <Button
-                      size="sm"
-                      onClick={startDownload}
-                      disabled={!isOnline}
-                    >
-                      {t("offline.resume")}
-                    </Button>
-                  ) : (
-                    <Button
-                      size="sm"
-                      onClick={startDownload}
-                      disabled={!isOnline}
-                    >
-                      {t("offline.download")}
-                    </Button>
-                  )}
-                </div>
+            <div className="surface-card space-y-3 p-4" data-offline-quran-card="">
+              <div className="flex items-center justify-between gap-3">
+                <p className="min-w-0 text-sm font-semibold text-foreground">
+                  {t("offline.quranTitle")}
+                </p>
+                <span
+                  dir="ltr"
+                  className="inline-flex shrink-0 items-center text-xs font-medium text-muted-foreground"
+                >
+                  {quranSizeLabel}
+                </span>
               </div>
 
-              {showProgress ? (
-                <div className="space-y-1.5">
-                  <div
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={percent}
-                    aria-label={t("offline.progress", { percent })}
-                    className="h-2 w-full overflow-hidden rounded-full bg-muted"
+              <div
+                className="flex flex-wrap items-center gap-3"
+                data-offline-quran-actions=""
+              >
+                {quranDownloaded ? (
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={() => setConfirmAction({ type: "removeQuran" })}
                   >
-                    <div
-                      className="h-full rounded-full bg-primary transition-all duration-300"
-                      style={{ width: `${percent}%` }}
-                    />
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    {t("offline.progress", { percent })}
-                  </p>
-                </div>
-              ) : null}
+                    {t("offline.deleteQuran")}
+                  </Button>
+                ) : isDownloading ? (
+                  <>
+                    {progressRow}
+                    <Button variant="outline" size="sm" onClick={cancelDownload}>
+                      {t("offline.cancel")}
+                    </Button>
+                  </>
+                ) : canResume ? (
+                  <>
+                    {progressRow}
+                    <Button size="sm" onClick={startDownload} disabled={!isOnline}>
+                      {t("offline.resume")}
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" onClick={startDownload} disabled={!isOnline}>
+                    {t("offline.download")}
+                  </Button>
+                )}
+              </div>
 
               {downloadError ? (
-                <p
-                  role="alert"
-                  className="text-xs font-medium text-destructive"
-                >
+                <p role="alert" className="text-xs font-medium text-destructive">
                   {downloadError === "online"
                     ? t("offline.onlineRequiredForDownload")
                     : t("offline.downloadFailed")}
@@ -645,18 +594,10 @@ export default function OfflineSettingsPanel() {
         closeLabel={t("common.close")}
       >
         <div className="mt-5 flex justify-end gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => setConfirmAction(null)}
-          >
+          <Button variant="outline" size="sm" onClick={() => setConfirmAction(null)}>
             {t("common.cancel")}
           </Button>
-          <Button
-            variant="destructive"
-            size="sm"
-            onClick={() => void handleConfirm()}
-          >
+          <Button variant="destructive" size="sm" onClick={() => void handleConfirm()}>
             {confirmCopy?.confirm ?? t("offline.removeConfirm")}
           </Button>
         </div>

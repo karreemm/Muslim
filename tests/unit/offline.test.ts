@@ -7,6 +7,22 @@ import {
   getQuranOfflineUrls,
 } from "@/lib/offline/constants";
 import { cachedPathForUrl } from "@/lib/offline/constants";
+import { coreOfflineRoutes } from "@/lib/offline/coreRoutes";
+
+describe("core offline routes", () => {
+  it("includes every azkar parent/category plus local feature and notice pages", () => {
+    const routes = coreOfflineRoutes("en");
+    expect(routes).toContain("/en");
+    expect(routes).toContain("/en/prayer-times");
+    expect(routes).toContain("/en/qibla");
+    expect(routes).toContain("/en/search-ayah");
+    expect(routes).toContain("/en/read-hadith");
+    expect(routes).toContain("/en/read-quran");
+    expect(routes).toContain("/en/azkar/category/tasabih");
+    expect(routes.filter((route) => route.includes("/azkar/parent/"))).toHaveLength(11);
+    expect(routes.filter((route) => route.includes("/azkar/category/"))).toHaveLength(134);
+  });
+});
 
 describe("offline quran manifest", () => {
   it("lists all 604 layouts, 604 fonts, and shared assets", () => {

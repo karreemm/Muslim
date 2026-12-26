@@ -1,19 +1,32 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { syncOfflineServiceWorkerOnVisit } from "@/lib/offline/serviceWorker";
+import {
+  registerInstalledAppOffline,
+  syncOfflineServiceWorkerOnVisit,
+} from "@/lib/offline/serviceWorker";
 
 /**
- * The service worker is registered only after an explicit offline action
- * (see lib/offline/serviceWorker.ts). On a normal visit this only checks for
- * legacy auto-registered workers and removes them unless offline mode was
- * explicitly enabled or offline downloads already exist.
+ * Normal browser visitors get no worker/cache. Installed apps (standalone
+ * launch, including iOS, or the `appinstalled` event) register the worker and
+ * prime the core offline set. Explicit downloads opt in separately.
  */
 export function ServiceWorkerRegister() {
+  const pathname = usePathname();
+  const locale = pathname?.split("/")[1] === "en" ? "en" : "ar";
+
   useEffect(() => {
     void syncOfflineServiceWorkerOnVisit();
-  }, []);
+    const handleAppInstalled = () => {
+      void registerInstalledAppOffline();
+    };
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, [locale]);
 
   return null;
 }

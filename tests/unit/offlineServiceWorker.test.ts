@@ -7,14 +7,24 @@ import {
   QURAN_OFFLINE_CACHE,
   RECITATION_OFFLINE_CACHE,
 } from "@/lib/offline/constants";
+import { coreOfflineRoutes } from "@/lib/offline/coreRoutes";
 import {
   disableOfflineMode,
   enableOfflineMode,
   hasOfflineData,
   reconcileOfflineModeAfterRemoval,
+  registerInstalledAppOffline,
   syncOfflineServiceWorkerOnVisit,
 } from "@/lib/offline/serviceWorker";
 import { STORAGE_KEYS, writeString } from "@/lib/storage";
+
+const CORE_ROUTES_AR = coreOfflineRoutes("ar");
+
+function expectCoreRoutes(routes: string[]) {
+  for (const route of CORE_ROUTES_AR) {
+    expect(routes).toContain(route);
+  }
+}
 
 type FakeWorker = {
   state: ServiceWorkerState;
@@ -160,6 +170,14 @@ describe("service worker cache policy", () => {
     expect(source).toContain('const PRECACHE_URLS = ["/offline.html"];');
     expect(source).not.toContain("buildPrecacheRoutes");
   });
+
+  it("caches app chunks, CSS fonts, and core data while priming", async () => {
+    const source = await getServiceWorker().text();
+    expect(source).toContain("addAppAssetUrls");
+    expect(source).toContain("extractCssAssetUrls");
+    expect(source).toContain("ensureCached(SEARCH_CACHE, SEARCH_URL)");
+    expect(source).toContain("ensureCached(DATA_CACHE, CATALOG_URL)");
+  });
 });
 
 describe("route cache migration", () => {
@@ -301,6 +319,12 @@ describe("route cache migration", () => {
         return new Response("<html><body>new-html</body></html>", {
           status: 200,
         });
+      }
+      if (path === "/offline-assets.json") {
+        return new Response("[]", { status: 200 });
+      }
+      if (path.startsWith("/data/")) {
+        return new Response("{}", { status: 200 });
       }
       return new Response("not found", { status: 404 });
     };
@@ -484,10 +508,9 @@ describe("offline service worker lifecycle", () => {
       const message = lastPrimeMessage(active)!;
       expect(message.type).toBe("PRIME_OFFLINE_APP");
       expect(message.includeRecitationAssets).toBe(false);
+      expectCoreRoutes(message.routes);
       expect(message.routes).toContain("/ar/read-quran/surah/1");
-      expect(message.routes).toHaveLength(146);
-      expect(message.routes.some((route) => route.includes("recitation"))).toBe(false);
-      expect(message.routes.some((route) => route.includes("listen-quran"))).toBe(false);
+      expect(message.routes).toContain("/ar/read-quran/juz/30");
     });
 
     it("keeps read-mode audio and primes only its reader route", async () => {
@@ -517,7 +540,8 @@ describe("offline service worker lifecycle", () => {
       expect(window.localStorage.getItem(STORAGE_KEYS.offlineModeEnabled)).toBe("1");
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(false);
-      expect(message.routes).toEqual(["/ar", "/ar/read-quran", "/ar/read-quran/surah/2"]);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/read-quran/surah/2");
     });
 
     it("keeps listen-mode audio and primes only its listening routes", async () => {
@@ -546,13 +570,12 @@ describe("offline service worker lifecycle", () => {
       expect(await caches.keys()).toContain(AUDIO_OFFLINE_CACHE);
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(false);
-      expect(message.routes).toEqual([
-        "/ar",
-        "/ar/listen-quran",
-        "/ar/listen-quran/reciter/mp3quran.123.123",
-        "/ar/listen-quran/reciter/mp3quran.123.123/3",
-      ]);
-      expect(message.routes.some((route) => route.includes("read-quran"))).toBe(false);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/listen-quran/reciter/mp3quran.123.123");
+      expect(message.routes).toContain("/ar/listen-quran/reciter/mp3quran.123.123/3");
+      expect(
+        message.routes.some((route) => route.startsWith("/ar/read-quran/surah/")),
+      ).toBe(false);
     });
 
     it("keeps recitation data and requests recitation runtime assets", async () => {
@@ -569,7 +592,8 @@ describe("offline service worker lifecycle", () => {
       expect(await caches.keys()).toContain(RECITATION_OFFLINE_CACHE);
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(true);
-      expect(message.routes).toEqual(["/ar", "/ar/recitation"]);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/recitation");
     });
   });
 
@@ -583,12 +607,15 @@ describe("offline service worker lifecycle", () => {
       expect(serviceWorker.register).toHaveBeenCalledTimes(1);
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(false);
-      expect(message.routes).toHaveLength(146);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/read-quran/surah/1");
       expect(message.routes).toContain("/ar/read-quran/juz/30");
-      expect(message.routes).not.toContain("/ar/recitation");
+      expect(
+        message.routes.filter((route) => route.startsWith("/ar/read-quran/")),
+      ).toHaveLength(144);
     });
 
-    it("primes only the surah for read-mode audio downloads", async () => {
+    it("primes the core set plus only the surah for read-mode audio downloads", async () => {
       vi.stubGlobal("caches", createFakeCacheStorage());
       const { active } = installServiceWorkerMock();
 
@@ -596,10 +623,12 @@ describe("offline service worker lifecycle", () => {
 
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(false);
-      expect(message.routes).toEqual(["/ar", "/ar/read-quran", "/ar/read-quran/surah/5"]);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/read-quran/surah/5");
+      expect(message.routes).not.toContain("/ar/read-quran/surah/6");
     });
 
-    it("primes only the reciter/surah listening route for listen-mode audio", async () => {
+    it("primes the core set plus only the reciter/surah listening route for listen-mode audio", async () => {
       vi.stubGlobal("caches", createFakeCacheStorage());
       const { active } = installServiceWorkerMock();
 
@@ -611,12 +640,9 @@ describe("offline service worker lifecycle", () => {
 
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(false);
-      expect(message.routes).toEqual([
-        "/ar",
-        "/ar/listen-quran",
-        "/ar/listen-quran/reciter/mp3quran.123.123",
-        "/ar/listen-quran/reciter/mp3quran.123.123/7",
-      ]);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/listen-quran/reciter/mp3quran.123.123");
+      expect(message.routes).toContain("/ar/listen-quran/reciter/mp3quran.123.123/7");
     });
 
     it("requests recitation assets only for recitation downloads", async () => {
@@ -627,7 +653,8 @@ describe("offline service worker lifecycle", () => {
 
       const message = lastPrimeMessage(active)!;
       expect(message.includeRecitationAssets).toBe(true);
-      expect(message.routes).toEqual(["/ar", "/ar/recitation"]);
+      expectCoreRoutes(message.routes);
+      expect(message.routes).toContain("/ar/recitation");
     });
   });
 
@@ -688,5 +715,94 @@ describe("offline service worker lifecycle", () => {
     expect(serviceWorker.register).not.toHaveBeenCalled();
     expect(await caches.keys()).toEqual([]);
     expect(await hasOfflineData()).toBe(false);
+  });
+});
+
+describe("installed app offline core", () => {
+  function stubStandaloneMode(matches: boolean) {
+    const original = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: matches && query.includes("display-mode: standalone"),
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })) as typeof window.matchMedia;
+    return () => {
+      window.matchMedia = original;
+    };
+  }
+
+  it("registers and primes the current-language core set on standalone launch", async () => {
+    const restoreMatchMedia = stubStandaloneMode(true);
+    try {
+      vi.stubGlobal("caches", createFakeCacheStorage());
+      const { serviceWorker, active } = installServiceWorkerMock();
+
+      await syncOfflineServiceWorkerOnVisit();
+
+      expect(serviceWorker.register).toHaveBeenCalledTimes(1);
+      expect(window.localStorage.getItem(STORAGE_KEYS.offlineInstalledApp)).toBe("1");
+      const message = lastPrimeMessage(active)!;
+      expect(new Set(message.routes)).toEqual(new Set(CORE_ROUTES_AR));
+      expect(message.includeRecitationAssets).toBe(false);
+    } finally {
+      restoreMatchMedia();
+    }
+  });
+
+  it("registers and primes the core set from the appinstalled event", async () => {
+    vi.stubGlobal("caches", createFakeCacheStorage());
+    const { serviceWorker, active } = installServiceWorkerMock();
+
+    await registerInstalledAppOffline();
+
+    expect(serviceWorker.register).toHaveBeenCalledTimes(1);
+    expect(window.localStorage.getItem(STORAGE_KEYS.offlineInstalledApp)).toBe("1");
+    const message = lastPrimeMessage(active)!;
+    expect(new Set(message.routes)).toEqual(new Set(CORE_ROUTES_AR));
+  });
+
+  it("detects first launch in iOS standalone mode", async () => {
+    const nav = navigator as Navigator & { standalone?: boolean };
+    Object.defineProperty(nav, "standalone", {
+      configurable: true,
+      value: true,
+    });
+    try {
+      vi.stubGlobal("caches", createFakeCacheStorage());
+      const { serviceWorker, active } = installServiceWorkerMock();
+
+      await syncOfflineServiceWorkerOnVisit();
+
+      expect(serviceWorker.register).toHaveBeenCalledTimes(1);
+      const message = lastPrimeMessage(active)!;
+      expect(new Set(message.routes)).toEqual(new Set(CORE_ROUTES_AR));
+    } finally {
+      Reflect.deleteProperty(nav, "standalone");
+    }
+  });
+
+  it("keeps the installed app worker and cache when a download is removed", async () => {
+    window.localStorage.setItem(STORAGE_KEYS.offlineInstalledApp, "1");
+    vi.stubGlobal(
+      "caches",
+      createFakeCacheStorage({ "muslim-v2-shell": ["/offline.html"] }),
+    );
+    const registration = createRegistration();
+    const { serviceWorker, active } = installServiceWorkerMock({
+      existing: [registration],
+    });
+
+    await reconcileOfflineModeAfterRemoval();
+
+    expect(registration.unregister).not.toHaveBeenCalled();
+    expect(serviceWorker.register).toHaveBeenCalledTimes(1);
+    expect(await caches.keys()).toContain("muslim-v2-shell");
+    const message = lastPrimeMessage(active)!;
+    expect(new Set(message.routes)).toEqual(new Set(CORE_ROUTES_AR));
   });
 });

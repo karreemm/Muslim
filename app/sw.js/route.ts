@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import {
   AUDIO_OFFLINE_CACHE,
+  LISTEN_CATALOG_URL,
   QURAN_OFFLINE_CACHE,
   RECITATION_OFFLINE_CACHE,
   SEARCH_INDEX_CACHE,
@@ -46,6 +47,7 @@ const ASSET_ORIGIN = ASSET_BASE_URL ? new URL(ASSET_BASE_URL).origin : self.loca
 const ASSET_PATH_PREFIX = ${JSON.stringify(assetPathPrefix)};
 const SEARCH_CACHE = ${JSON.stringify(SEARCH_INDEX_CACHE)};
 const SEARCH_URL = ${JSON.stringify(SEARCH_INDEX_URL)};
+const CATALOG_URL = ${JSON.stringify(LISTEN_CATALOG_URL)};
 const PRIME_MESSAGE_TYPE = "PRIME_OFFLINE_APP";
 const PRECACHE_URLS = ["/offline.html"];
 const RECITATION_WORKLET_URL = "/recitation/audio-capture.worklet.js";
@@ -101,6 +103,50 @@ function extractHtmlAssetUrls(html) {
     urls.add(url);
   }
   return [...urls];
+}
+
+function extractCssAssetUrls(css, cssUrl) {
+  const urls = new Set();
+  const pattern = /url\\(\\s*(['"]?)([^'")]+)\\1\\s*\\)/g;
+  let match;
+  while ((match = pattern.exec(css))) {
+    const raw = match[2].trim();
+    if (!raw || raw.startsWith("data:") || raw.startsWith("blob:")) continue;
+    try {
+      const resolved = new URL(raw, new URL(cssUrl, self.location.origin));
+      if (resolved.origin !== self.location.origin) continue;
+      if (!/\\.(?:woff2?|ttf|otf)(?:\\?|$)/i.test(resolved.pathname)) continue;
+      urls.add(resolved.pathname + resolved.search);
+    } catch (error) {
+      // Ignore malformed CSS url references.
+    }
+  }
+  return [...urls];
+}
+
+async function addAppAssetUrls(urls) {
+  try {
+    const response = await fetch("/offline-assets.json", {
+      cache: "no-store"
+    });
+    if (!response.ok) return;
+    const assets = await response.json();
+    if (!Array.isArray(assets)) return;
+    for (const url of assets) {
+      if (typeof url !== "string" || !url.startsWith("/_next/static/")) continue;
+      if (/\\.(?:map|ts|wasm)(?:\\?|$)/i.test(url)) continue;
+      if (
+        url.includes("/ort") ||
+        url.includes("engine.worker") ||
+        url.includes("turbopack-worker")
+      ) {
+        continue;
+      }
+      urls.add(url);
+    }
+  } catch (error) {
+    // The route-derived assets still cover the visited pages.
+  }
 }
 
 async function addRecitationAssetUrls(urls) {
@@ -170,19 +216,43 @@ async function primeOfflineApp(routes, includeRecitationAssets) {
     }
   });
 
+  await addAppAssetUrls(assetUrls);
   if (includeRecitationAssets) {
     await addRecitationAssetUrls(assetUrls);
   }
 
   let assetsComplete = true;
-  await runBatches([...assetUrls], 8, async (url) => {
-    try {
-      await ensureCached(ASSET_CACHE, url);
-    } catch (error) {
-      // A single missing optional asset should not abort the prime.
-      assetsComplete = false;
-    }
-  });
+  const processedAssets = new Set();
+  while (assetUrls.size > processedAssets.size) {
+    const pending = [...assetUrls].filter((url) => !processedAssets.has(url));
+    await runBatches(pending, 8, async (url) => {
+      processedAssets.add(url);
+      try {
+        const response = await ensureCached(ASSET_CACHE, url);
+        if (/\\.css(?:\\?|$)/i.test(url)) {
+          const css = await response.clone().text();
+          for (const referenced of extractCssAssetUrls(css, url)) {
+            assetUrls.add(referenced);
+          }
+        }
+      } catch (error) {
+        // A single missing optional asset should not abort the prime.
+        assetsComplete = false;
+      }
+    });
+  }
+
+  let dataComplete = true;
+  try {
+    await ensureCached(SEARCH_CACHE, SEARCH_URL);
+  } catch (error) {
+    dataComplete = false;
+  }
+  try {
+    await ensureCached(DATA_CACHE, CATALOG_URL);
+  } catch (error) {
+    // The listen catalog is optional for the core offline pages.
+  }
 
   const routesComplete = (
     await Promise.all(
@@ -191,8 +261,8 @@ async function primeOfflineApp(routes, includeRecitationAssets) {
   ).every(Boolean);
 
   // Keep the previous deployment's route cache as an offline fallback until
-  // every route and referenced asset for this plan is safely cached.
-  if (routesComplete && assetsComplete) {
+  // every route, referenced asset, and core data file is safely cached.
+  if (routesComplete && assetsComplete && dataComplete) {
     await prunePreviousRouteCaches();
   }
 }

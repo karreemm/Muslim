@@ -51,6 +51,155 @@ async function waitForOfflineReaderRoute(
     .toBe(true);
 }
 
+test("normal browser visitor gets no service worker or caches", async ({
+  browser,
+}) => {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto("/en", { waitUntil: "domcontentloaded" });
+  await page.waitForTimeout(1500);
+
+  const state = await page.evaluate(async () => ({
+    controller: Boolean(navigator.serviceWorker?.controller),
+    registrations: navigator.serviceWorker
+      ? (await navigator.serviceWorker.getRegistrations()).length
+      : 0,
+    caches: typeof caches === "undefined" ? [] : await caches.keys(),
+  }));
+  expect(state).toEqual({ controller: false, registrations: 0, caches: [] });
+  await context.close();
+});
+
+test("installed standalone app primes core pages and navigates offline", async ({
+  browser,
+}) => {
+  test.setTimeout(180_000);
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "userProfile:v1",
+      JSON.stringify({ nameEn: "", nameAr: "", prompted: true }),
+    );
+    localStorage.setItem(
+      "prayerLocation:v1",
+      JSON.stringify({
+        mode: "governorate",
+        governorate: { en: "Cairo", ar: "Cairo" },
+        savedAt: 1,
+      }),
+    );
+    const originalMatchMedia = window.matchMedia.bind(window);
+    window.matchMedia = ((query: string) => {
+      if (query === "(display-mode: standalone)") {
+        return {
+          matches: true,
+          media: query,
+          onchange: null,
+          addListener: () => {},
+          removeListener: () => {},
+          addEventListener: () => {},
+          removeEventListener: () => {},
+          dispatchEvent: () => false,
+        } as MediaQueryList;
+      }
+      return originalMatchMedia(query);
+    }) as typeof window.matchMedia;
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto("/en", { waitUntil: "domcontentloaded" });
+
+    const expectedRoutes = [
+      "/en",
+      "/en/prayer-times",
+      "/en/qibla",
+      "/en/tasbeeh",
+      "/en/azkar",
+      "/en/azkar/parent/daily",
+      "/en/azkar/category/tasabih",
+      "/en/names-of-allah",
+      "/en/search-ayah",
+      "/en/saved-ayahs",
+      "/en/favourites",
+      "/en/khatmat",
+      "/en/my-tafsir",
+      "/en/about",
+      "/en/privacy",
+      "/en/sources",
+      "/en/read-hadith",
+      "/en/read-quran",
+    ];
+
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(async (routes) => {
+            if (!navigator.serviceWorker?.controller) return false;
+            const keys = await caches.keys();
+            const routeKey = keys.find((key) => key.endsWith("-routes"));
+            if (!routeKey) return false;
+            const routeCache = await caches.open(routeKey);
+            for (const route of routes) {
+              if (!(await routeCache.match(route))) return false;
+            }
+            const assetCache = await caches.open("muslim-v2-assets");
+            const manifestResponse = await fetch("/offline-assets.json", {
+              cache: "no-store",
+            });
+            if (!manifestResponse.ok) return false;
+            const manifest = (await manifestResponse.json()) as unknown;
+            if (!Array.isArray(manifest)) return false;
+            for (const url of manifest) {
+              if (typeof url !== "string" || !url.startsWith("/_next/static/")) {
+                continue;
+              }
+              if (/\.(?:map|ts|wasm)(?:\?|$)/i.test(url)) continue;
+              if (
+                url.includes("/ort") ||
+                url.includes("engine.worker") ||
+                url.includes("turbopack-worker")
+              ) {
+                continue;
+              }
+              if (!(await assetCache.match(url))) return false;
+            }
+            return Boolean(
+              await caches.match("/data/search-quran/quran-index.json"),
+            );
+          }, expectedRoutes),
+        { timeout: 120_000, intervals: [500] },
+      )
+      .toBe(true);
+
+    await context.setOffline(true);
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.dataset.offline === "1"),
+      )
+      .toBe(true);
+
+    const bottomNav = page.getByRole("navigation", { name: "Bottom bar" });
+    await bottomNav.getByRole("link", { name: "Prayer", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/prayer-times$/);
+    await expect(page.locator("body")).toContainText("Cairo");
+    await expect(page.locator("body")).toContainText("Fajr");
+
+    await bottomNav.getByRole("link", { name: "More", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/more$/);
+
+    await page.goto("/en/read-hadith", { waitUntil: "domcontentloaded" });
+    await expect(page.getByText("This feature needs internet")).toBeVisible();
+    await expect(page.getByText(/works offline/i).first()).toBeVisible();
+    await page
+      .locator("[data-offline-works]")
+      .getByRole("link", { name: "Home", exact: true })
+      .click();
+    await expect(page).toHaveURL(/\/en$/);
+  } finally {
+    await context.close();
+  }
+});
+
 test("serves versioned layout and fonts from the configured or local asset base", async ({
   page,
 }) => {
@@ -197,12 +346,26 @@ test("downloads Quran layout and fonts and reads offline", async ({ page, contex
   await page.getByRole("button", { name: "Downloads", exact: true }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  const quranCard = dialog.locator("[data-offline-quran-card]");
+  await expect(quranCard).toContainText("The Holy Quran (Complete)");
+  await expect(quranCard).toContainText("120 MB");
+  await expect(quranCard.getByRole("button")).toHaveCount(1);
   const download = dialog.getByRole("button", {
     name: "Download",
     exact: true,
   });
   await expect(download).toBeVisible();
   await download.click();
+
+  await expect(quranCard.locator("[data-offline-quran-progress]")).toBeVisible({
+    timeout: 10_000,
+  });
+  await expect(quranCard.locator("[data-offline-quran-percent]")).toContainText(
+    "%",
+  );
+  await expect(
+    dialog.getByRole("button", { name: "Cancel", exact: true }),
+  ).toBeVisible();
 
   await expect(dialog.getByRole("button", { name: "Delete", exact: true })).toBeVisible({
     timeout: 240_000,

@@ -46,15 +46,9 @@ export function QuranTextContent({
       : `${surah?.en ?? `Surah ${surahNumber}`} text`;
 
   return (
-    <details className="surface-card mx-auto mb-16 w-[92%] max-w-4xl px-5 py-4 text-start">
-      <summary className="cursor-pointer text-sm font-semibold text-foreground">
-        {title}
-      </summary>
-      <div
-        dir="rtl"
-        lang="ar"
-        className="mt-4 space-y-4 font-[family-name:var(--font-amiri-quran)] text-xl leading-loose text-foreground"
-      >
+    <section className="sr-only" aria-label={title} data-quran-text-content="">
+      <h2>{title}</h2>
+      <div dir="rtl" lang="ar">
         {ayahs.map((ayah) => (
           <p key={ayah.key}>
             {ayah.uthmani}{" "}
@@ -64,6 +58,6 @@ export function QuranTextContent({
           </p>
         ))}
       </div>
-    </details>
+    </section>
   );
 }

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Muslim — غير متصل | Offline</title>
+    <title>Muslim — Offline</title>
     <style>
       :root {
         color-scheme: light dark;
@@ -19,7 +19,7 @@
         padding: 1.5rem;
       }
       main {
-        max-width: 30rem;
+        width: min(36rem, 100%);
         border: 1px solid #e4d4b7;
         background: #fffdf8;
         border-radius: 1.25rem;
@@ -36,19 +36,21 @@
         line-height: 1.8;
         color: #665536;
       }
-      a {
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.625rem;
+        margin-top: 1rem;
+      }
+      nav a {
         display: inline-block;
         border-radius: 0.75rem;
         background: #a87719;
         color: #fff;
-        padding: 0.75rem 1.25rem;
+        padding: 0.65rem 1rem;
         font-weight: 700;
         text-decoration: none;
-      }
-      .en {
-        direction: ltr;
-        margin-top: 1.25rem;
-        font-size: 0.9rem;
       }
       @media (prefers-color-scheme: dark) {
         body {
@@ -67,17 +69,48 @@
   </head>
   <body>
     <main>
-      <h1>أنت غير متصل بالإنترنت</h1>
-      <p>
-        لا يمكن تحميل هذه الصفحة الآن. الصفحات التي زرتها سابقًا قد تظل متاحة
-        دون اتصال، ويمكنك العودة إلى الصفحة الرئيسية عند توفر الاتصال.
+      <h1 id="offline-title">لا يوجد اتصال بالإنترنت</h1>
+      <p id="offline-description">
+        هذه الصفحة تحتاج إلى الإنترنت. يمكنك فتح الصفحات التي تعمل بدون
+        إنترنت:
       </p>
-      <a href="/ar">العودة إلى الرئيسية</a>
-      <p class="en">
-        You are offline. Previously visited pages may still be available.
-        Return home when your connection is back.
-      </p>
-      <a href="/en" dir="ltr">Back to home</a>
+      <nav id="offline-links" aria-label="Offline pages">
+        <a href="/ar">الرئيسية</a>
+      </nav>
     </main>
+    <script>
+      (function () {
+        var english = window.location.pathname.indexOf("/en") === 0;
+        var base = english ? "/en" : "/ar";
+        document.documentElement.lang = english ? "en" : "ar";
+        document.documentElement.dir = english ? "ltr" : "rtl";
+        document.getElementById("offline-title").textContent = english
+          ? "You are offline"
+          : "لا يوجد اتصال بالإنترنت";
+        document.getElementById("offline-description").textContent = english
+          ? "This page needs the internet. These pages work offline:"
+          : "هذه الصفحة تحتاج إلى الإنترنت. يمكنك فتح الصفحات التي تعمل بدون إنترنت:";
+        var links = [
+          ["/", "Home", "الرئيسية"],
+          ["/prayer-times", "Prayer Times", "مواقيت الصلاة"],
+          ["/qibla", "Qibla", "القبلة"],
+          ["/tasbeeh", "Tasbeeh", "المسبحة"],
+          ["/azkar", "Azkar", "الأذكار"],
+          ["/names-of-allah", "Names of Allah", "أسماء الله الحسنى"],
+          ["/search-ayah", "Search Quran", "البحث في القرآن"],
+          ["/saved-ayahs", "Saved Ayahs", "الآيات المحفوظة"],
+          ["/favourites", "Favourites", "المفضلة"],
+          ["/khatmat", "Khatmat", "الختمات"],
+        ];
+        var nav = document.getElementById("offline-links");
+        nav.textContent = "";
+        links.forEach(function (item) {
+          var anchor = document.createElement("a");
+          anchor.href = base + item[0];
+          anchor.textContent = english ? item[1] : item[2];
+          nav.appendChild(anchor);
+        });
+      })();
+    </script>
   </body>
 </html>

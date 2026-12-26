@@ -39,7 +39,10 @@ describe("QuranTextContent", () => {
       <QuranTextContent locale="ar" surahNumber={surahNumber} />,
     );
 
-    expect(html).toContain("<details");
+    expect(html).toContain('class="sr-only"');
+    expect(html).not.toContain("<details");
+    expect(html).not.toContain("<summary");
+    expect(html).not.toContain("display:none");
     expect(html).toContain('dir="rtl"');
     expect(html).toContain("نص سورة البقرة");
     expect(renderedAyahs(html)).toEqual(expected);

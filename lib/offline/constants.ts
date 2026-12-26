@@ -15,6 +15,7 @@ export const RECITATION_OFFLINE_CACHE = "muslim-recitation-offline-v1";
 export const AUDIO_OFFLINE_CACHE = "muslim-audio-offline-v1";
 export const SEARCH_INDEX_CACHE = "muslim-search-index-v1";
 export const SEARCH_INDEX_URL = "/data/search-quran/quran-index.json";
+export const LISTEN_CATALOG_URL = "/data/listenQuran/mp3quran-catalog.json";
 export const OFFLINE_NAV_FLAG = "muslim-offline-nav-pending";
 
 export function getQuranOfflineUrls(): string[] {

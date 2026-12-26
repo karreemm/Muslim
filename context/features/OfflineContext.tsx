@@ -49,14 +49,11 @@ interface OfflineContextValue {
   percent: number;
 }
 
-const OfflineContext = createContext<OfflineContextValue | undefined>(
-  undefined,
-);
+const OfflineContext = createContext<OfflineContextValue | undefined>(undefined);
 
 const DOWNLOAD_CONCURRENCY = 6;
 const HEALTH_CHECK_URL = "/api/health";
-const EXTERNAL_HEALTH_CHECK_URL =
-  "https://api.quran.com/api/v4/chapters/1";
+const EXTERNAL_HEALTH_CHECK_URL = "https://api.quran.com/api/v4/chapters/1";
 const HEALTH_CHECK_TIMEOUT_MS = 3000;
 const CONNECTION_POLL_INTERVAL_MS = 15_000;
 
@@ -77,9 +74,7 @@ async function fetchOfflineAsset(
         cache: "no-store",
       });
       if (response.ok) return response;
-      lastError = new Error(
-        `Failed to download ${candidate}: ${response.status}`,
-      );
+      lastError = new Error(`Failed to download ${candidate}: ${response.status}`);
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") {
         throw error;
@@ -125,8 +120,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
   const [isOnline, setIsOnline] = useState(true);
   const [statusReady, setStatusReady] = useState(false);
   const [quranDownloaded, setQuranDownloaded] = useState(false);
-  const [downloadState, setDownloadState] =
-    useState<OfflineDownloadState>("idle");
+  const [downloadState, setDownloadState] = useState<OfflineDownloadState>("idle");
   const [downloadError, setDownloadError] = useState<string | null>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const urls = useMemo(() => getQuranOfflineUrls(), []);
@@ -168,8 +162,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (typeof fetch !== "function") {
-      const online =
-        typeof navigator === "undefined" ? true : navigator.onLine !== false;
+      const online = typeof navigator === "undefined" ? true : navigator.onLine !== false;
       if (checkId === connectionCheckRef.current) setIsOnline(online);
       return online;
     }
@@ -188,16 +181,13 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       const useSameOriginProbe =
         typeof navigator !== "undefined" && Boolean(navigator.webdriver);
       // Both origins bypass the service worker's cached app shell responses.
-      await fetch(
-        useSameOriginProbe ? HEALTH_CHECK_URL : EXTERNAL_HEALTH_CHECK_URL,
-        {
-          method: useSameOriginProbe ? "GET" : "HEAD",
-          mode: useSameOriginProbe ? "same-origin" : "no-cors",
-          credentials: useSameOriginProbe ? "same-origin" : "omit",
-          cache: "no-store",
-          signal: controller.signal,
-        },
-      );
+      await fetch(useSameOriginProbe ? HEALTH_CHECK_URL : EXTERNAL_HEALTH_CHECK_URL, {
+        method: useSameOriginProbe ? "GET" : "HEAD",
+        mode: useSameOriginProbe ? "same-origin" : "no-cors",
+        credentials: useSameOriginProbe ? "same-origin" : "omit",
+        cache: "no-store",
+        signal: controller.signal,
+      });
       if (checkId === connectionCheckRef.current) {
         setIsOnline(true);
       }
@@ -254,9 +244,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       }
     }, CONNECTION_POLL_INTERVAL_MS);
 
-    setBannerDismissed(
-      readString(STORAGE_KEYS.offlineQuranBannerDismissed) === "1",
-    );
+    setBannerDismissed(readString(STORAGE_KEYS.offlineQuranBannerDismissed) === "1");
     void refreshQuranStatus();
     return () => {
       window.removeEventListener("offline", handleOffline);
@@ -274,10 +262,15 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
 
   // Offline client navigation cannot rely on fresh Next RSC responses; turn
   // internal link clicks into full page loads so the service worker can serve
-  // the cached route HTML.
+  // the cached route HTML. This listener stays attached while online too so
+  // an early tap after losing connection still takes the full-page path.
   useEffect(() => {
-    if (isOnline) return;
     const handleClick = (event: MouseEvent) => {
+      const offline =
+        !isOnline ||
+        navigator.onLine === false ||
+        document.documentElement.dataset.offline === "1";
+      if (!offline) return;
       if (
         event.defaultPrevented ||
         event.button !== 0 ||
@@ -359,9 +352,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
       const cache = await caches.open(QURAN_OFFLINE_CACHE);
       const allUrls = getQuranOfflineUrls();
       const cachedPaths = await getCachedPathSet(QURAN_OFFLINE_CACHE);
-      const missing = allUrls.filter(
-        (url) => !cachedPaths.has(cachedPathForUrl(url)),
-      );
+      const missing = allUrls.filter((url) => !cachedPaths.has(cachedPathForUrl(url)));
       let completed = allUrls.length - missing.length;
       setProgress({ completed, total: allUrls.length });
 
@@ -373,10 +364,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
           if (index >= missing.length) return;
           const url = missing[index];
           const absoluteUrl = new URL(url, window.location.origin).href;
-          const response = await fetchOfflineAsset(
-            absoluteUrl,
-            controller.signal,
-          );
+          const response = await fetchOfflineAsset(absoluteUrl, controller.signal);
           await cache.put(absoluteUrl, response);
           completed += 1;
           if (completed === allUrls.length || completed % 4 === 0) {
@@ -385,9 +373,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
         }
       };
 
-      await Promise.all(
-        Array.from({ length: DOWNLOAD_CONCURRENCY }, () => worker()),
-      );
+      await Promise.all(Array.from({ length: DOWNLOAD_CONCURRENCY }, () => worker()));
       if (controller.signal.aborted) {
         setDownloadState("paused");
         return;
@@ -501,9 +487,7 @@ export function OfflineProvider({ children }: { children: React.ReactNode }) {
     ],
   );
 
-  return (
-    <OfflineContext.Provider value={value}>{children}</OfflineContext.Provider>
-  );
+  return <OfflineContext.Provider value={value}>{children}</OfflineContext.Provider>;
 }
 
 export function useOffline(): OfflineContextValue {
