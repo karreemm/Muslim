@@ -5,11 +5,7 @@ import {
 } from "@/lib/services/listenQuran/reciterEdition";
 import ReciterSurahClient from "./ReciterSurahClient";
 
-export const revalidate = 31536000;
-
-export function generateStaticParams() {
-  return [];
-}
+export const dynamic = "force-dynamic";
 
 export default async function Page({
   params,

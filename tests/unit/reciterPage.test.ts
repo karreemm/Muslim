@@ -1,5 +1,7 @@
 // @vitest-environment node
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import catalog from "@/public/data/listenQuran/mp3quran-catalog.json";
@@ -110,6 +112,18 @@ describe("reciter landing server data", () => {
       expect(item.styleEn).toBe(source.styleEn);
       expect(source.reciterId).toBe(current.reciterId);
     }
+  });
+
+  it("keeps reciter surah pages dynamic so crawlers cannot trigger ISR writes", () => {
+    const source = readFileSync(
+      path.resolve(
+        "app/[locale]/(pages)/listen-quran/reciter/[id]/[surah]/page.tsx",
+      ),
+      "utf8",
+    );
+    expect(source).toContain('export const dynamic = "force-dynamic";');
+    expect(source).not.toContain("export const revalidate");
+    expect(source).not.toContain("generateStaticParams");
   });
 
   it("switching rewaya and style opens the matching reciter edition", () => {

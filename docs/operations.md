@@ -1,7 +1,7 @@
 ---
 doc_type: guide
 title: "Operations Guide"
-last_updated: "2026-12-25"
+last_updated: "2026-12-27"
 status: active
 ---
 
@@ -101,9 +101,11 @@ the commit. Database changes are additive, so no schema rollback is needed.
   `/sitemap.xml` is a single URL set containing static pages, surahs, juz,
   hadith books and chapters from the committed `data/hadith/chapters.json`
   index, reciter landing pages, azkar categories, and `/recitation`. Reciter
-  surah pages are intentionally excluded until they are server-rendered with
-  unique content. Missing or empty hadith chapter index data fails the build
-  instead of silently dropping URLs. Recitation history stays noindex.
+  surah pages are intentionally excluded from indexing (`robots.ts`) and kept
+  dynamic (`force-dynamic`) instead of ISR: the reciter × surah × locale URL
+  space is huge, so crawlers enumerating it must not create on-demand ISR
+  writes. Missing or empty hadith chapter index data fails the build instead of
+  silently dropping URLs. Recitation history stays noindex.
 - Memorial pages default to `noindex`; creators can opt in to indexing from
   the create form (`indexable` column, default `false`).
 - The service worker (`/sw.js`) caches the offline shell, visited HTML
@@ -111,6 +113,17 @@ the commit. Database changes are additive, so no schema rollback is needed.
   `NEXT_PUBLIC_ASSET_BASE_URL` origin), and never caches API, recitation model
   assets, or Next RSC payloads. Its cache version follows the deployment commit
   so old caches are cleaned on activation.
+
+## Heavy traffic and abuse protection
+
+Vercel Firewall protects high-cardinality content routes from crawler-driven
+ISR/function overages:
+
+- Known abusive clients are blocked by IP block.
+- `/listen-quran/reciter/*`, `/read-tafsir/book/*`, and `/read-hadith/book/*`
+  are rate-limited per IP (60 requests / 60 seconds) with a challenge action.
+- Bot Protection challenges suspected non-browser traffic; AI crawlers remain
+  denied.
 
 ## Heavy traffic and upstream caching
 
