@@ -95,6 +95,12 @@ This repository grants no rights to these assets.
   chapters, verses, and translations. `data/searchQuran/quran-index.json` is
   derived from Quran.com v4 API data for local search/reading. Use is subject to
   Quran Foundation's API terms and attribution requirements.
+- **Quran.com / Quran Foundation word-by-word audio** -
+  `https://audio.qurancdn.com/wbw/` - individual word recitations by Mishary
+  Rashid Alafasy, streamed on user request from the Quran Foundation CDN and
+  not stored, bundled, or rehosted in this repository. Use is subject to the
+  Quran Foundation Developer Terms. Quran data provided by
+  [Quran Foundation](https://quran.foundation/).
 - **AlQuran Cloud / Islamic Network** - `https://api.alquran.cloud/v1` and
   `https://cdn.islamic.network` - translation editions and audio. Audio is
   streamed from the provider CDN and is not stored in this repository. Use is

@@ -15,9 +15,11 @@ import { AppIcon } from "@/components/icons/AppIcon";
 import { MicCheckIcon } from "@/components/icons/MicCheckIcon";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
 import { PronunciationNoteLabel } from "@/components/recitation/PronunciationNoteLabel";
+import { WordAudioButton } from "@/components/recitation/WordAudioButton";
 import FilterDropdown, {
   type FilterOption,
 } from "@/components/listen/FilterDropdown";
+import { useWordAudio } from "@/hooks/recitation/useWordAudio";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IconButton } from "@/components/ui/IconButton";
 import { LoadingMark } from "@/components/ui/LoadingMark";
@@ -119,6 +121,8 @@ export default function RecitationHistoryClient() {
     [localeTag],
   );
 
+  const wordAudio = useWordAudio();
+
   const stats = useMemo(() => recitationHistoryStats(entries), [entries]);
   const filtered = useMemo(
     () => filterRecitationHistory(entries, statusFilter),
@@ -130,11 +134,13 @@ export default function RecitationHistoryClient() {
   );
 
   const toggleExpanded = (id: string) => {
+    wordAudio.stop();
     setExpandedId((current) => (current === id ? null : id));
   };
 
   const handleDelete = () => {
     if (!deleteTarget) return;
+    wordAudio.stop();
     const id = deleteTarget.id;
     setEntries(deleteRecitationHistoryEntry(id));
     setExpandedId((current) => (current === id ? null : current));
@@ -142,6 +148,7 @@ export default function RecitationHistoryClient() {
   };
 
   const handleDeleteAll = () => {
+    wordAudio.stop();
     clearRecitationHistory();
     setEntries([]);
     setExpandedId(null);
@@ -227,31 +234,28 @@ export default function RecitationHistoryClient() {
     return (
       <div className="space-y-4 border-t border-border/60 bg-secondary/20 px-4 py-4">
         <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            {t("recitation.history.expandedBreakdown")}
-          </p>
           {breakdown.length > 0 ? (
-            <div className="flex flex-wrap gap-2">
-              {breakdown.map(([key, value]) => (
-                <span
-                  key={key}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-1 text-xs text-foreground"
-                >
+            <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+              {breakdown.map(([key, value], index) => (
+                <span key={key} className="inline-flex items-center gap-1">
+                  {index > 0 ? (
+                    <span aria-hidden="true" className="mx-1">
+                      ·
+                    </span>
+                  ) : null}
                   <span>{t(`recitation.result.${key}`)}</span>
-                  <span className="font-semibold tabular-nums">
+                  <span className="font-semibold tabular-nums text-foreground">
                     {numberFormat.format(value)}
                   </span>
                 </span>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-muted-foreground">
+            <p className="mb-3 text-xs text-muted-foreground">
               {t("recitation.history.noWords")}
             </p>
           )}
-        </div>
 
-        <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             {t("recitation.history.expandedMistakes")}
           </p>
@@ -260,7 +264,7 @@ export default function RecitationHistoryClient() {
               {t("recitation.history.noMistakes")}
             </p>
           ) : (
-            <ul className="max-h-72 space-y-1.5 overflow-y-auto pe-1">
+            <ul className="space-y-1.5">
               {mistakes.map((mistake) => {
                 const notes = notesByKey.get(mistake.key) ?? [];
                 return (
@@ -301,6 +305,17 @@ export default function RecitationHistoryClient() {
                         <span className="font-mono text-sm font-semibold text-muted-foreground">
                           {numberFormat.format(mistake.ayah)}
                         </span>
+                        <span
+                          aria-hidden="true"
+                          className="mx-0.5 h-4 w-px bg-border"
+                        />
+                        <WordAudioButton
+                          wordKey={mistake.key}
+                          audio={wordAudio}
+                          onPlay={wordAudio.play}
+                          onStop={wordAudio.stop}
+                          compact
+                        />
                       </span>
                     </div>
                     {notes.length > 0 ? (

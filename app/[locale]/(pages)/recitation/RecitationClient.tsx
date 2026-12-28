@@ -27,6 +27,7 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { useMicCapture } from "@/hooks/recitation/useMicCapture";
 import { useRecitationFollow } from "@/hooks/recitation/useRecitationFollow";
 import { useRecitationWorker } from "@/hooks/recitation/useRecitationWorker";
+import { useWordAudio } from "@/hooks/recitation/useWordAudio";
 import { surahNames } from "@/constants/quranData";
 import {
   RECITATION_AUTO_FINISH_SETTLE_MS,
@@ -265,17 +266,27 @@ export default function RecitationClient() {
     toAyah: number;
   } | null>(null);
 
+  const wordAudio = useWordAudio();
+  const {
+    activeKey: wordAudioActiveKey,
+    status: wordAudioStatus,
+    errorKey: wordAudioErrorKey,
+    play: playWordAudio,
+    stop: stopWordAudio,
+  } = wordAudio;
+
   const onWorkerEvent = useCallback((event: EngineEvent) => {
     dispatch({ type: "event", event });
   }, []);
 
   const onWorkerEnded = useCallback(() => {
+    stopWordAudio();
     dispatch({ type: "finalize" });
     setSessionStarted(false);
     setStartingMic(false);
     startingMicRef.current = false;
     setStage("result");
-  }, []);
+  }, [stopWordAudio]);
 
   const worker = useRecitationWorker({
     onEvent: onWorkerEvent,
@@ -538,6 +549,7 @@ export default function RecitationClient() {
   }, []);
 
   const startSession = useCallback(async () => {
+    stopWordAudio();
     setUiError(null);
     setPreparingPassage(true);
     historySavedRef.current = false;
@@ -584,6 +596,7 @@ export default function RecitationClient() {
     fromAyah,
     toAyah,
     pronunciationEnabled,
+    stopWordAudio,
     t,
   ]);
 
@@ -595,6 +608,7 @@ export default function RecitationClient() {
 
   const handleStart = useCallback(async () => {
     if (mic.active || startingMicRef.current) return;
+    stopWordAudio();
     startingMicRef.current = true;
     setStartingMic(true);
     setUiError(null);
@@ -613,7 +627,7 @@ export default function RecitationClient() {
       startingMicRef.current = false;
       setStartingMic(false);
     }
-  }, [handleMicLevel, mic, worker, t]);
+  }, [handleMicLevel, mic, stopWordAudio, worker, t]);
 
   const handlePause = useCallback(async () => {
     if (!mic.active) return;
@@ -626,6 +640,7 @@ export default function RecitationClient() {
 
   const handleResume = useCallback(async () => {
     if (mic.active || startingMicRef.current) return;
+    stopWordAudio();
     startingMicRef.current = true;
     setStartingMic(true);
     setUiError(null);
@@ -643,10 +658,23 @@ export default function RecitationClient() {
       startingMicRef.current = false;
       setStartingMic(false);
     }
-  }, [handleMicLevel, mic, worker, t]);
+  }, [handleMicLevel, mic, stopWordAudio, worker, t]);
+
+  const handlePlayWordAudio = useCallback(
+    (key: string) => {
+      if (mic.active) {
+        void mic.stop().catch(() => {
+          setUiError(t("recitation.errors.micFailed"));
+        });
+      }
+      playWordAudio(key);
+    },
+    [mic, playWordAudio, t],
+  );
 
   const handleFinish = useCallback(async () => {
     if (stoppingRef.current || startingMicRef.current) return;
+    stopWordAudio();
     stoppingRef.current = true;
     try {
       try {
@@ -663,7 +691,7 @@ export default function RecitationClient() {
     } finally {
       stoppingRef.current = false;
     }
-  }, [mic, worker, t]);
+  }, [mic, stopWordAudio, worker, t]);
 
   useEffect(() => {
     finishRef.current = handleFinish;
@@ -693,6 +721,7 @@ export default function RecitationClient() {
   }, [autoFinishReady]);
 
   const resetToSetup = useCallback(() => {
+    stopWordAudio();
     setStage("setup");
     setPassage(null);
     dispatch({ type: "reset", expected: [] });
@@ -702,7 +731,7 @@ export default function RecitationClient() {
     startingMicRef.current = false;
     setUiError(null);
     historySavedRef.current = false;
-  }, []);
+  }, [stopWordAudio]);
 
   const toggleGuide = useCallback(() => {
     setGuideOpen((current) => {
@@ -714,6 +743,7 @@ export default function RecitationClient() {
 
   const openSheet = useCallback(
     (keys: string[], ayah: number, extras: ExtraWord[] = []) => {
+      stopWordAudio();
       setSheetKeys(keys);
       setSheetExtras(extras);
       setSheetTitle(
@@ -723,8 +753,13 @@ export default function RecitationClient() {
       );
       setSheetOpen(true);
     },
-    [t],
+    [stopWordAudio, t],
   );
+
+  const closeSheet = useCallback(() => {
+    stopWordAudio();
+    setSheetOpen(false);
+  }, [stopWordAudio]);
 
   const handleWordActivate = useCallback(
     (word: QuranLayoutWord, partIndex?: number) => {
@@ -878,15 +913,29 @@ export default function RecitationClient() {
           state={sessionState}
           onRetry={resetToSetup}
           onChange={resetToSetup}
+          wordAudio={{
+            activeKey: wordAudioActiveKey,
+            status: wordAudioStatus,
+            errorKey: wordAudioErrorKey,
+          }}
+          onPlayWordAudio={handlePlayWordAudio}
+          onStopWordAudio={stopWordAudio}
         />
       ) : null}
 
       <MistakeSheet
         open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
+        onClose={closeSheet}
         title={sheetTitle}
         words={sheetWords}
         extras={sheetExtras}
+        wordAudio={{
+          activeKey: wordAudioActiveKey,
+          status: wordAudioStatus,
+          errorKey: wordAudioErrorKey,
+        }}
+        onPlayWordAudio={handlePlayWordAudio}
+        onStopWordAudio={stopWordAudio}
         onReveal={(key) => dispatch({ type: "reveal", key })}
       />
 

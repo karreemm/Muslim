@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { ResultSummary } from "@/components/recitation/ResultSummary";
 import { LanguageContext } from "@/context/general/LanguageContext";
@@ -24,7 +24,7 @@ const expected: ExpectedAyah[] = [
   },
 ];
 
-function renderSummary() {
+function renderSummary(onPlayWordAudio?: (key: string) => void) {
   const state = createRecitationState(expected);
   const word = state.words.get("1:1:1")!;
   word.status = "correct";
@@ -80,6 +80,13 @@ function renderSummary() {
         state={state}
         onRetry={() => {}}
         onChange={() => {}}
+        wordAudio={{
+          activeKey: null,
+          status: "idle",
+          errorKey: null,
+        }}
+        onPlayWordAudio={onPlayWordAudio}
+        onStopWordAudio={() => {}}
       />
     </LanguageContext.Provider>,
   );
@@ -92,6 +99,7 @@ describe("ResultSummary pronunciation details", () => {
     expect(screen.getByText("Word recitation accuracy")).toBeInTheDocument();
     expect(screen.getByText("0%")).toBeInTheDocument();
     expect(screen.getAllByText("Wrong").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Ayah Num/)).toBeInTheDocument();
     expect(screen.getByText("Pronunciation & tajweed")).toBeInTheDocument();
     expect(screen.getByText("Madd length")).toBeInTheDocument();
     expect(
@@ -105,5 +113,13 @@ describe("ResultSummary pronunciation details", () => {
     expect(
       screen.getByText(/Expected heavy \(tafkheem\); heard light \(tarqeeq\)/),
     ).toBeInTheDocument();
+  });
+
+  it("adds a Listen button to each reviewed word", () => {
+    const onPlay = vi.fn();
+    renderSummary(onPlay);
+
+    fireEvent.click(screen.getByRole("button", { name: "Listen" }));
+    expect(onPlay).toHaveBeenCalledWith("1:1:1");
   });
 });

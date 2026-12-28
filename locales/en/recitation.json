@@ -50,6 +50,12 @@
     "startingMic": "Starting microphone…",
     "micLevel": "Microphone sound level"
   },
+  "wordAudio": {
+    "listen": "Listen",
+    "stop": "Stop",
+    "loading": "Loading audio…",
+    "unavailable": "Word audio is unavailable."
+  },
   "pronunciation": {
     "title": "Pronunciation & tajweed",
     "toggleLabel": "Pronunciation & tajweed checks",
@@ -171,7 +177,6 @@
     "deleteAllBody": "This removes all saved results from this device.",
     "confirmDelete": "Delete",
     "cancel": "Cancel",
-    "expandedBreakdown": "Breakdown",
     "expandedMistakes": "Mistakes",
     "mistakeAyahLabel": "Ayah Num",
     "expand": "Show details",

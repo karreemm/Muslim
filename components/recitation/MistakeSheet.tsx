@@ -3,7 +3,9 @@
 import { Button } from "@/components/ui/Button";
 import { BottomSheet } from "@/components/ui/BottomSheet";
 import { PronunciationNoteLabel } from "@/components/recitation/PronunciationNoteLabel";
+import { WordAudioButton } from "@/components/recitation/WordAudioButton";
 import { useTranslation } from "@/hooks/general/useTranslation";
+import type { WordAudioController } from "@/hooks/recitation/useWordAudio";
 import type { ExtraWord } from "@/lib/recitation/engine/tilawaReducer";
 import type { PronunciationNote } from "@/lib/recitation/matching/pronunciation";
 import type { WordStatus } from "@/lib/recitation/matching/status";
@@ -23,6 +25,9 @@ interface MistakeSheetProps {
   words: RecitationSheetWord[];
   extras?: ExtraWord[];
   onReveal: (key: string) => void;
+  wordAudio?: Pick<WordAudioController, "activeKey" | "status" | "errorKey">;
+  onPlayWordAudio?: (key: string) => void;
+  onStopWordAudio?: () => void;
 }
 
 function statusLabel(status: WordStatus, t: (key: string) => string) {
@@ -47,6 +52,9 @@ export function MistakeSheet({
   words,
   extras = [],
   onReveal,
+  wordAudio,
+  onPlayWordAudio,
+  onStopWordAudio,
 }: MistakeSheetProps) {
   const { t } = useTranslation();
 
@@ -69,9 +77,19 @@ export function MistakeSheet({
             key={word.key}
             className="rounded-xl border border-border/60 bg-background p-3"
           >
-            <span className="text-xs font-semibold text-muted-foreground">
-              {statusLabel(word.status, t)}
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-muted-foreground">
+                {statusLabel(word.status, t)}
+              </span>
+              {wordAudio && onPlayWordAudio && onStopWordAudio ? (
+                <WordAudioButton
+                  wordKey={word.key}
+                  audio={wordAudio}
+                  onPlay={onPlayWordAudio}
+                  onStop={onStopWordAudio}
+                />
+              ) : null}
+            </div>
             <p
               className={`mt-2 text-xl leading-relaxed ${statusClass(word.status)}`}
               dir="rtl"

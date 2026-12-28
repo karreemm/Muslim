@@ -50,6 +50,12 @@
     "startingMic": "جارٍ تشغيل الميكروفون…",
     "micLevel": "مستوى صوت الميكروفون"
   },
+  "wordAudio": {
+    "listen": "اسمع الكلمة",
+    "stop": "إيقاف",
+    "loading": "جارٍ تحميل الصوت…",
+    "unavailable": "صوت الكلمة غير متاح."
+  },
   "pronunciation": {
     "title": "ملاحظات النطق والتجويد",
     "toggleLabel": "فحص النطق والتجويد",
@@ -171,7 +177,6 @@
     "deleteAllBody": "ستُحذف كل النتائج المحفوظة من هذا الجهاز.",
     "confirmDelete": "حذف",
     "cancel": "إلغاء",
-    "expandedBreakdown": "التفصيل",
     "expandedMistakes": "الأخطاء",
     "mistakeAyahLabel": "رقم الآية",
     "expand": "إظهار التفاصيل",
