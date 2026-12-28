@@ -105,6 +105,60 @@ describe("recitation history storage", () => {
     expect(readRecitationHistory().map((item) => item.id)).toEqual(["good"]);
   });
 
+  it("keeps old entries without pronunciation notes and validates new ones", () => {
+    window.localStorage.setItem(
+      RECITATION_HISTORY_KEY,
+      JSON.stringify([
+        entry({ id: "legacy" }),
+        entry({
+          id: "with-notes",
+          pronunciationNotes: [
+            {
+              key: "1:1:2",
+              ayah: 1,
+              index: 2,
+              errorClass: "madd_natural",
+              expectedText: "word",
+              expected: "expected-phonemes",
+              observed: "observed-phonemes",
+              madd: {
+                held: 1.5,
+                expected: { min: 4, max: 5 },
+                direction: "short",
+                rule: "muttasil",
+              },
+            },
+          ],
+        }),
+        entry({
+          id: "bad-notes",
+          pronunciationNotes: [
+            {
+              key: "1:1:1",
+              ayah: 1,
+              index: 1,
+              errorClass: "not_a_class",
+            },
+          ] as unknown as RecitationHistoryEntry["pronunciationNotes"],
+        }),
+      ]),
+    );
+
+    const history = readRecitationHistory();
+    expect(history.map((item) => item.id)).toEqual([
+      "legacy",
+      "with-notes",
+    ]);
+    expect(history[0].pronunciationNotes).toBeUndefined();
+    expect(history[1].pronunciationNotes?.[0].madd?.held).toBe(1.5);
+    expect(history[1].pronunciationNotes?.[0].expected).toBe(
+      "expected-phonemes",
+    );
+    expect(history[1].pronunciationNotes?.[0].observed).toBe(
+      "observed-phonemes",
+    );
+  });
+
   it("deletes one entry and clears all", () => {
     addRecitationHistory(entry({ id: "a", at: "2026-01-01T10:00:00.000Z" }));
     addRecitationHistory(entry({ id: "b", at: "2026-01-02T10:00:00.000Z" }));

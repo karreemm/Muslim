@@ -13,7 +13,6 @@ import type { EngineEvent } from "@tilawa/core";
 
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageShell } from "@/components/ui/PageShell";
-import { BottomSheet } from "@/components/ui/BottomSheet";
 import { RecitationLegend } from "@/components/recitation/RecitationLegend";
 import { RecitationSetup } from "@/components/recitation/RecitationSetup";
 import { RecitationPageView } from "@/components/recitation/RecitationPageView";
@@ -28,13 +27,20 @@ import { useTranslation } from "@/hooks/general/useTranslation";
 import { useMicCapture } from "@/hooks/recitation/useMicCapture";
 import { useRecitationFollow } from "@/hooks/recitation/useRecitationFollow";
 import { useRecitationWorker } from "@/hooks/recitation/useRecitationWorker";
+import { useWordAudio } from "@/hooks/recitation/useWordAudio";
 import { surahNames } from "@/constants/quranData";
-import { RECITATION_GUIDE_KEY } from "@/lib/recitation/constants";
+import {
+  RECITATION_AUTO_FINISH_SETTLE_MS,
+  RECITATION_AUTO_FINISH_SILENCE_MS,
+  RECITATION_GUIDE_KEY,
+  RECITATION_SOUND_LEVEL_THRESHOLD,
+} from "@/lib/recitation/constants";
 import { enableOfflineMode } from "@/lib/offline/serviceWorker";
 import {
   cacheRecitationOfflineData,
   checkRecitationOfflineReady,
 } from "@/lib/recitation/offline";
+import { isFinalWordComplete } from "@/lib/recitation/autoFinish";
 import { ayahCountUnit } from "@/lib/recitation/format";
 import {
   buildLayoutWordBindings,
@@ -56,11 +62,18 @@ import {
   createHistoryId,
   type RecitationHistoryEntry,
   type RecitationHistoryMistake,
+  type RecitationHistoryPronunciationNote,
 } from "@/lib/recitation/history";
+import {
+  confirmedPronunciationNoteKeys,
+  confirmedPronunciationNotes,
+  confirmedPronunciationNotesForWord,
+  effectiveWordStatus,
+} from "@/lib/recitation/matching/pronunciation";
 import { wordKey } from "@/lib/recitation/matching/status";
 import { scoreRecitation } from "@/lib/recitation/matching/score";
 import type { QuranLayoutWord } from "@/lib/quranLayout/types";
-import { readString, writeString } from "@/lib/storage";
+import { readString, STORAGE_KEYS, writeString } from "@/lib/storage";
 
 const DOWNLOADED_KEY = "recitationDownloaded";
 
@@ -75,6 +88,14 @@ interface InitialSelection {
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
+}
+
+function microphoneErrorKey(error: unknown) {
+  const name = error instanceof Error ? error.name : "";
+  if (name === "NotAllowedError") return "recitation.errors.micDenied";
+  if (name === "NotFoundError") return "recitation.errors.micMissing";
+  if (name === "NotReadableError") return "recitation.errors.micFailed";
+  return "recitation.errors.micFailed";
 }
 
 function parseInitialSelection(params: {
@@ -130,14 +151,16 @@ function buildHistoryEntry({
   );
 
   const mistakes: RecitationHistoryMistake[] = [];
+  const noteKeys = confirmedPronunciationNoteKeys(state.pronunciationNotes);
   for (const [key, word] of state.words) {
-    if (!["wrong", "missed", "unclear"].includes(word.status)) continue;
+    const status = effectiveWordStatus(word.status, noteKeys.has(key));
+    if (!["wrong", "missed", "unclear"].includes(status)) continue;
     const [, ayah, index] = key.split(":").map(Number);
     mistakes.push({
       key,
       ayah,
       index,
-      type: word.status as "wrong" | "missed" | "unclear",
+      type: status as "wrong" | "missed" | "unclear",
       expectedText: expectedText.get(key),
     });
   }
@@ -149,6 +172,23 @@ function buildHistoryEntry({
       type: "extra",
     });
   }
+
+  const pronunciationNotes: RecitationHistoryPronunciationNote[] =
+    confirmedPronunciationNotes(state.pronunciationNotes).map((note) => {
+      const [, ayah, index] = note.key.split(":").map(Number);
+      return {
+        key: note.key,
+        ayah,
+        index,
+        errorClass: note.errorClass,
+        ...(expectedText.has(note.key)
+          ? { expectedText: expectedText.get(note.key) }
+          : {}),
+        ...(note.expected !== undefined ? { expected: note.expected } : {}),
+        ...(note.observed !== undefined ? { observed: note.observed } : {}),
+        ...(note.madd ? { madd: note.madd } : {}),
+      };
+    });
 
   return {
     v: 1,
@@ -171,6 +211,7 @@ function buildHistoryEntry({
     },
     incomplete: score.incomplete,
     mistakes,
+    pronunciationNotes,
   };
 }
 
@@ -188,7 +229,6 @@ export default function RecitationClient() {
 
   const [passage, setPassage] = useState<RecitationPassage | null>(null);
   const [guideOpen, setGuideOpen] = useState(true);
-  const [helpOpen, setHelpOpen] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
   const [offlineProgress, setOfflineProgress] = useState<{
     completed: number;
@@ -197,6 +237,9 @@ export default function RecitationClient() {
   const [preparingPassage, setPreparingPassage] = useState(false);
   const [uiError, setUiError] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
+  const [pronunciationEnabled, setPronunciationEnabled] = useState(true);
+  const [sessionStarted, setSessionStarted] = useState(false);
+  const [startingMic, setStartingMic] = useState(false);
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sheetTitle, setSheetTitle] = useState("");
@@ -208,9 +251,11 @@ export default function RecitationClient() {
     createRecitationState([]),
   );
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const failedStartRef = useRef(false);
+  const startingMicRef = useRef(false);
   const stoppingRef = useRef(false);
   const historySavedRef = useRef(false);
+  const lastSoundAtRef = useRef(0);
+  const finishRef = useRef<() => Promise<void>>(async () => {});
   const liveSnapshotRef = useRef<{
     stage: Stage;
     passage: RecitationPassage | null;
@@ -221,19 +266,27 @@ export default function RecitationClient() {
     toAyah: number;
   } | null>(null);
 
+  const wordAudio = useWordAudio();
+  const {
+    activeKey: wordAudioActiveKey,
+    status: wordAudioStatus,
+    errorKey: wordAudioErrorKey,
+    play: playWordAudio,
+    stop: stopWordAudio,
+  } = wordAudio;
+
   const onWorkerEvent = useCallback((event: EngineEvent) => {
     dispatch({ type: "event", event });
   }, []);
 
   const onWorkerEnded = useCallback(() => {
-    if (failedStartRef.current) {
-      failedStartRef.current = false;
-      setStage("setup");
-      return;
-    }
+    stopWordAudio();
     dispatch({ type: "finalize" });
+    setSessionStarted(false);
+    setStartingMic(false);
+    startingMicRef.current = false;
     setStage("result");
-  }, []);
+  }, [stopWordAudio]);
 
   const worker = useRecitationWorker({
     onEvent: onWorkerEvent,
@@ -327,6 +380,9 @@ export default function RecitationClient() {
     const stored = readString(DOWNLOADED_KEY, "0") === "1";
     setDownloaded(stored);
     setGuideOpen(readString(RECITATION_GUIDE_KEY, "1") !== "0");
+    setPronunciationEnabled(
+      readString(STORAGE_KEYS.recitationPronunciation, "1") !== "0",
+    );
 
     let cancelled = false;
     void checkRecitationOfflineReady()
@@ -357,6 +413,16 @@ export default function RecitationClient() {
       cancelled = true;
     };
   }, [worker.status]);
+
+  useEffect(() => {
+    if (
+      worker.status === "error" &&
+      stage === "live" &&
+      !stoppingRef.current
+    ) {
+      setUiError(t("recitation.errors.worker"));
+    }
+  }, [stage, t, worker.status]);
 
   useEffect(() => {
     if (stage !== "setup" || typeof window === "undefined") return;
@@ -455,10 +521,13 @@ export default function RecitationClient() {
 
   const handleDownload = useCallback(async () => {
     setUiError(null);
+    // Keep one continuous busy/progress state from the model download through
+    // service-worker priming and offline asset caching, so the bar never
+    // disappears and reappears between phases.
+    setOfflineProgress({ completed: 0, total: 0 });
     try {
       await worker.init();
       await enableOfflineMode({ feature: "recitation" });
-      setOfflineProgress({ completed: 0, total: 0 });
       await cacheRecitationOfflineData((progress) => {
         setOfflineProgress(progress);
       });
@@ -471,7 +540,16 @@ export default function RecitationClient() {
     }
   }, [worker, t]);
 
+  const handlePronunciationChange = useCallback((enabled: boolean) => {
+    setPronunciationEnabled(enabled);
+    writeString(
+      STORAGE_KEYS.recitationPronunciation,
+      enabled ? "1" : "0",
+    );
+  }, []);
+
   const startSession = useCallback(async () => {
+    stopWordAudio();
     setUiError(null);
     setPreparingPassage(true);
     historySavedRef.current = false;
@@ -489,38 +567,67 @@ export default function RecitationClient() {
       const loaded = await getRecitationPassage(surahNumber, fromAyah, toAyah);
       setPassage(loaded);
       dispatch({ type: "reset", expected: loaded.expectedAyahs });
-      worker.start(surahNumber, fromAyah, toAyah);
+      worker.start(
+        surahNumber,
+        fromAyah,
+        toAyah,
+        pronunciationEnabled,
+      );
 
-      try {
-        await mic.start(
-          (samples, sampleRate) => worker.pushAudio(samples, sampleRate),
-          () => {},
-        );
-      } catch (error) {
-        failedStartRef.current = true;
-        void worker.end().catch(() => {});
-        throw error;
-      }
-
+      // Enter the live mushaf ready to go. The microphone stays off until the
+      // user taps the highlighted Start button in the bottom bar.
+      setSessionStarted(false);
+      setStartingMic(false);
+      startingMicRef.current = false;
       setElapsed(0);
       setStage("live");
-    } catch (error) {
-      const name = error instanceof Error ? error.name : "";
+    } catch {
       setUiError(
-        name === "NotAllowedError"
-          ? t("recitation.errors.micDenied")
-          : name === "NotFoundError"
-            ? t("recitation.errors.micMissing")
-            : name === "NotReadableError"
-              ? t("recitation.errors.micFailed")
-              : worker.status === "error"
-                ? t("recitation.setup.downloadFailed")
-                : t("recitation.setup.cantStart"),
+        worker.status === "error"
+          ? t("recitation.setup.downloadFailed")
+          : t("recitation.setup.cantStart"),
       );
     } finally {
       setPreparingPassage(false);
     }
-  }, [worker, mic, surahNumber, fromAyah, toAyah, t]);
+  }, [
+    worker,
+    surahNumber,
+    fromAyah,
+    toAyah,
+    pronunciationEnabled,
+    stopWordAudio,
+    t,
+  ]);
+
+  const handleMicLevel = useCallback((level: number) => {
+    if (level >= RECITATION_SOUND_LEVEL_THRESHOLD) {
+      lastSoundAtRef.current = Date.now();
+    }
+  }, []);
+
+  const handleStart = useCallback(async () => {
+    if (mic.active || startingMicRef.current) return;
+    stopWordAudio();
+    startingMicRef.current = true;
+    setStartingMic(true);
+    setUiError(null);
+
+    try {
+      await mic.start(
+        (samples, sampleRate) => worker.pushAudio(samples, sampleRate),
+        handleMicLevel,
+      );
+      lastSoundAtRef.current = Date.now();
+      setSessionStarted(true);
+      setElapsed(0);
+    } catch (error) {
+      setUiError(t(microphoneErrorKey(error)));
+    } finally {
+      startingMicRef.current = false;
+      setStartingMic(false);
+    }
+  }, [handleMicLevel, mic, stopWordAudio, worker, t]);
 
   const handlePause = useCallback(async () => {
     if (!mic.active) return;
@@ -532,40 +639,99 @@ export default function RecitationClient() {
   }, [mic, t]);
 
   const handleResume = useCallback(async () => {
-    if (mic.active) return;
+    if (mic.active || startingMicRef.current) return;
+    stopWordAudio();
+    startingMicRef.current = true;
+    setStartingMic(true);
+    setUiError(null);
+
     try {
       await mic.start(
         (samples, sampleRate) => worker.pushAudio(samples, sampleRate),
-        () => {},
+        handleMicLevel,
       );
-    } catch {
-      setUiError(t("recitation.errors.micFailed"));
+      lastSoundAtRef.current = Date.now();
+      setSessionStarted(true);
+    } catch (error) {
+      setUiError(t(microphoneErrorKey(error)));
+    } finally {
+      startingMicRef.current = false;
+      setStartingMic(false);
     }
-  }, [mic, t, worker]);
+  }, [handleMicLevel, mic, stopWordAudio, worker, t]);
+
+  const handlePlayWordAudio = useCallback(
+    (key: string) => {
+      if (mic.active) {
+        void mic.stop().catch(() => {
+          setUiError(t("recitation.errors.micFailed"));
+        });
+      }
+      playWordAudio(key);
+    },
+    [mic, playWordAudio, t],
+  );
 
   const handleFinish = useCallback(async () => {
-    if (stoppingRef.current) return;
+    if (stoppingRef.current || startingMicRef.current) return;
+    stopWordAudio();
     stoppingRef.current = true;
     try {
-      await mic.stop();
+      try {
+        await mic.stop();
+      } catch {
+        // Still end the worker session so buffered audio is flushed.
+      }
       await worker.end();
     } catch {
       setUiError(t("recitation.errors.worker"));
       dispatch({ type: "finalize" });
+      setSessionStarted(false);
       setStage("result");
     } finally {
       stoppingRef.current = false;
     }
-  }, [mic, worker, t]);
+  }, [mic, stopWordAudio, worker, t]);
+
+  useEffect(() => {
+    finishRef.current = handleFinish;
+  }, [handleFinish]);
+
+  const autoFinishReady =
+    stage === "live" &&
+    sessionStarted &&
+    mic.active &&
+    isFinalWordComplete(sessionState);
+
+  useEffect(() => {
+    if (!autoFinishReady) return;
+    const readyAt = Date.now();
+    const interval = window.setInterval(() => {
+      const now = Date.now();
+      const settled =
+        now - readyAt >= RECITATION_AUTO_FINISH_SETTLE_MS;
+      const silent =
+        now - lastSoundAtRef.current >=
+        RECITATION_AUTO_FINISH_SILENCE_MS;
+      if (!settled || !silent) return;
+      window.clearInterval(interval);
+      void finishRef.current();
+    }, 100);
+    return () => window.clearInterval(interval);
+  }, [autoFinishReady]);
 
   const resetToSetup = useCallback(() => {
+    stopWordAudio();
     setStage("setup");
     setPassage(null);
     dispatch({ type: "reset", expected: [] });
     setElapsed(0);
+    setSessionStarted(false);
+    setStartingMic(false);
+    startingMicRef.current = false;
     setUiError(null);
     historySavedRef.current = false;
-  }, []);
+  }, [stopWordAudio]);
 
   const toggleGuide = useCallback(() => {
     setGuideOpen((current) => {
@@ -577,6 +743,7 @@ export default function RecitationClient() {
 
   const openSheet = useCallback(
     (keys: string[], ayah: number, extras: ExtraWord[] = []) => {
+      stopWordAudio();
       setSheetKeys(keys);
       setSheetExtras(extras);
       setSheetTitle(
@@ -586,8 +753,13 @@ export default function RecitationClient() {
       );
       setSheetOpen(true);
     },
-    [t],
+    [stopWordAudio, t],
   );
+
+  const closeSheet = useCallback(() => {
+    stopWordAudio();
+    setSheetOpen(false);
+  }, [stopWordAudio]);
 
   const handleWordActivate = useCallback(
     (word: QuranLayoutWord, partIndex?: number) => {
@@ -614,15 +786,24 @@ export default function RecitationClient() {
     [sessionState.extras, openSheet],
   );
 
+  const hintNoteKeys = confirmedPronunciationNoteKeys(
+    sessionState.pronunciationNotes,
+  );
+  const effectiveStatus = (key: string) => {
+    const word = sessionState.words.get(key);
+    if (!word) return "pending";
+    return effectiveWordStatus(word.status, hintNoteKeys.has(key));
+  };
+
   const handleHint = () => {
     const currentKey = sessionState.current
       ? wordKey(sessionState.current)
       : null;
     const fallback = sessionState.order.find(
-      (key) => sessionState.words.get(key)?.status !== "correct",
+      (key) => effectiveStatus(key) !== "correct",
     );
     const key =
-      currentKey && sessionState.words.get(currentKey)?.status !== "correct"
+      currentKey && effectiveStatus(currentKey) !== "correct"
         ? currentKey
         : fallback;
     if (key) dispatch({ type: "reveal", key });
@@ -635,8 +816,12 @@ export default function RecitationClient() {
       {
         key,
         text: expectedText.get(key) ?? "",
-        status: word.status,
+        status: effectiveStatus(key),
         revealed: word.revealed,
+        pronunciationNotes: confirmedPronunciationNotesForWord(
+          sessionState.pronunciationNotes,
+          key,
+        ),
       },
     ];
   });
@@ -644,7 +829,7 @@ export default function RecitationClient() {
   return (
     <PageShell
       width="content"
-      className={stage === "live" ? "pb-40" : undefined}
+      className={stage === "live" ? "pb-60" : undefined}
     >
       <PageHeader
         title={t("recitation.title")}
@@ -677,6 +862,8 @@ export default function RecitationClient() {
             onToChange={handleToChange}
             onDownload={handleDownload}
             onLaunch={() => void startSession()}
+            pronunciationEnabled={pronunciationEnabled}
+            onPronunciationChange={handlePronunciationChange}
           />
           <RecitationLegend open={guideOpen} onToggle={toggleGuide} />
         </div>
@@ -684,17 +871,29 @@ export default function RecitationClient() {
 
       {stage === "live" && passage ? (
         <>
+          {uiError ? (
+            <p
+              role="alert"
+              className="mb-3 rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+            >
+              {uiError}
+            </p>
+          ) : null}
           <RecitationControls
             summary={summary}
             elapsed={elapsed}
-            paused={!mic.active}
+            started={sessionStarted}
+            recording={mic.active}
+            starting={startingMic}
             follow={follow.follow}
+            onStart={() => void handleStart()}
             onResumeFollow={follow.resume}
             onPause={() => void handlePause()}
             onResume={() => void handleResume()}
             onFinish={() => void handleFinish()}
             onHint={handleHint}
-            onGuide={() => setHelpOpen(true)}
+            waveformSubscribe={mic.subscribeWaveform}
+            waveformGet={mic.getWaveformSnapshot}
           />
           <RecitationPageView
             passage={passage}
@@ -714,26 +913,32 @@ export default function RecitationClient() {
           state={sessionState}
           onRetry={resetToSetup}
           onChange={resetToSetup}
+          wordAudio={{
+            activeKey: wordAudioActiveKey,
+            status: wordAudioStatus,
+            errorKey: wordAudioErrorKey,
+          }}
+          onPlayWordAudio={handlePlayWordAudio}
+          onStopWordAudio={stopWordAudio}
         />
       ) : null}
 
       <MistakeSheet
         open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
+        onClose={closeSheet}
         title={sheetTitle}
         words={sheetWords}
         extras={sheetExtras}
+        wordAudio={{
+          activeKey: wordAudioActiveKey,
+          status: wordAudioStatus,
+          errorKey: wordAudioErrorKey,
+        }}
+        onPlayWordAudio={handlePlayWordAudio}
+        onStopWordAudio={stopWordAudio}
         onReveal={(key) => dispatch({ type: "reveal", key })}
       />
 
-      <BottomSheet
-        open={helpOpen}
-        onClose={() => setHelpOpen(false)}
-        title={t("recitation.legend.title")}
-        closeLabel={t("common.close")}
-      >
-        <RecitationLegend open showToggle={false} />
-      </BottomSheet>
     </PageShell>
   );
 }

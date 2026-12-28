@@ -1,3 +1,5 @@
+import type { MaddDetail, PronunciationErrorClass } from "@tilawa/core";
+import { isPronunciationErrorClass } from "@/lib/recitation/matching/pronunciation";
 import { readJSON, writeJSON } from "@/lib/storage";
 
 export const RECITATION_HISTORY_KEY = "recitationHistory:v1";
@@ -11,6 +13,17 @@ export interface RecitationHistoryMistake {
   index: number;
   type: HistoryMistakeType;
   expectedText?: string;
+}
+
+export interface RecitationHistoryPronunciationNote {
+  key: string;
+  ayah: number;
+  index: number;
+  errorClass: PronunciationErrorClass;
+  expectedText?: string;
+  expected?: string;
+  observed?: string;
+  madd?: MaddDetail;
 }
 
 export interface RecitationHistoryBreakdown {
@@ -36,6 +49,8 @@ export interface RecitationHistoryEntry {
   breakdown: RecitationHistoryBreakdown;
   incomplete: boolean;
   mistakes: RecitationHistoryMistake[];
+  /** Absent on entries saved before V5 pronunciation hints existed. */
+  pronunciationNotes?: RecitationHistoryPronunciationNote[];
 }
 
 export type HistorySort = "date" | "accuracy" | "length";
@@ -81,6 +96,40 @@ function isMistake(value: unknown): value is RecitationHistoryMistake {
   );
 }
 
+function isMaddDetail(value: unknown): value is MaddDetail {
+  if (!value || typeof value !== "object") return false;
+  const entry = value as Record<string, unknown>;
+  const expected = entry.expected;
+  return (
+    isFiniteNumber(entry.held) &&
+    (entry.direction === "short" || entry.direction === "long") &&
+    typeof entry.rule === "string" &&
+    !!expected &&
+    typeof expected === "object" &&
+    isFiniteNumber((expected as Record<string, unknown>).min) &&
+    isFiniteNumber((expected as Record<string, unknown>).max)
+  );
+}
+
+function isPronunciationNote(
+  value: unknown,
+): value is RecitationHistoryPronunciationNote {
+  if (!value || typeof value !== "object") return false;
+  const entry = value as Record<string, unknown>;
+  return (
+    typeof entry.key === "string" &&
+    isFiniteNumber(entry.ayah) &&
+    isFiniteNumber(entry.index) &&
+    typeof entry.errorClass === "string" &&
+    isPronunciationErrorClass(entry.errorClass) &&
+    (entry.expectedText === undefined ||
+      typeof entry.expectedText === "string") &&
+    (entry.expected === undefined || typeof entry.expected === "string") &&
+    (entry.observed === undefined || typeof entry.observed === "string") &&
+    (entry.madd === undefined || isMaddDetail(entry.madd))
+  );
+}
+
 export function isHistoryEntry(
   value: unknown,
 ): value is RecitationHistoryEntry {
@@ -107,7 +156,10 @@ export function isHistoryEntry(
     typeof entry.incomplete === "boolean" &&
     isBreakdown(entry.breakdown) &&
     Array.isArray(entry.mistakes) &&
-    entry.mistakes.every(isMistake)
+    entry.mistakes.every(isMistake) &&
+    (entry.pronunciationNotes === undefined ||
+      (Array.isArray(entry.pronunciationNotes) &&
+        entry.pronunciationNotes.every(isPronunciationNote)))
   );
 }
 

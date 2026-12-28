@@ -1,10 +1,10 @@
 {
   "title": "التسميع",
-  "subtitle": "سمّع محفوظك، دون أن يغادر صوتك جهازك",
+  "subtitle": "سمّع القرآن، دون أن يغادر صوتك جهازك",
   "scaffold": "التعرف يعمل بالكامل على جهازك، ويُنزَّل النموذج فقط عند البدء.",
   "privacy": "الصوت لا يغادر جهازك أبدًا.",
   "scopeSubject": "التسميع",
-  "scope": "لا يصحّح أحكام التجويد ولا يقيّمها، بل يتعرّف على الكلمات التي تسمّعها من حفظك ويوضّح ما فاتك أو أخطأت فيه ليساعدك على المراجعة.",
+  "scope": "يتحقّق من الكلمات التي تسمّعها من حفظك، وعند تفعيل فحص النطق يضيف ملاحظات عن النطق والتجويد. هذه الملاحظات إرشادية فقط وليست حكمًا من معلّم أو شهادة إتمام.",
   "startFromAyah": "سمّع من هذه الآية",
   "setup": {
     "chooseSurah": "السورة",
@@ -38,7 +38,6 @@
     "resume": "متابعة",
     "finish": "إنهاء",
     "showNext": "أظهر الكلمة التالية",
-    "guide": "الدليل",
     "backToCurrent": "العودة إلى الآية الحالية",
     "extras": "كلمات إضافية",
     "extraNear": "سُمعت كلمة إضافية قرب {{surah}}:{{ayah}}",
@@ -47,19 +46,76 @@
     "unclear": "لم يستطع الحكم بوضوح.",
     "wrong": "خطأ محتمل — قد يخطئ النموذج.",
     "missed": "فُقدت هذه الكلمة.",
-    "correct": "قُرئت بشكل صحيح."
+    "correct": "قُرئت بشكل صحيح.",
+    "startingMic": "جارٍ تشغيل الميكروفون…",
+    "micLevel": "مستوى صوت الميكروفون"
+  },
+  "wordAudio": {
+    "listen": "اسمع الكلمة",
+    "stop": "إيقاف",
+    "loading": "جارٍ تحميل الصوت…",
+    "unavailable": "صوت الكلمة غير متاح."
+  },
+  "pronunciation": {
+    "title": "ملاحظات النطق والتجويد",
+    "toggleLabel": "فحص النطق والتجويد",
+    "toggleDescription": "أضف ملاحظات عن النطق والتجويد أثناء التسميع.",
+    "maddDetailShort": "المقاس {{held}} حركة — أقصر من المطلوب ({{expected}}).",
+    "maddDetailLong": "المقاس {{held}} حركة — أطول من المطلوب ({{expected}}).",
+    "maddExpectedRange": "من {{min}} إلى {{max}} حركة",
+    "maddExpectedExact": "{{count}} حركات",
+    "details": {
+      "expectedObserved": "المتوقع {{expected}}؛ المسموع {{observed}}.",
+      "tafkheem": {
+        "moraqaq": "مرقّق",
+        "low_mofakham": "بين التفخيم والترقيق",
+        "mofakham": "مفخّم"
+      },
+      "ghunna": {
+        "none": "بلا غنة",
+        "nasal": "غنة عادية",
+        "held": "غنة ممدودة"
+      },
+      "qalqalah": {
+        "none": "بلا قلقلة",
+        "sughra": "قلقلة صغرى",
+        "kubra": "قلقلة كبرى"
+      }
+    },
+    "classes": {
+      "short_vowel": "حركة قصيرة",
+      "long_vowel": "حرف مد",
+      "vowel_length": "مقدار المد",
+      "consonant_h_ha": "خلط ح/ه",
+      "consonant_ain_hamza": "خلط ع/ء",
+      "consonant_sad_sin": "خلط ص/س",
+      "consonant_dad_dal": "خلط ض/د",
+      "consonant_ta_ta": "خلط ط/ت",
+      "consonant_qaf_kaf": "خلط ق/ك",
+      "consonant_dhal_zay": "خلط ذ/ز",
+      "consonant_tha_sin": "خلط ث/س",
+      "consonant_zha_dhal": "خلط ظ/ذ",
+      "consonant_kha_ha": "خلط خ/ح",
+      "consonant_shin_sin": "خلط ش/س",
+      "missing_shadda": "شدة ناقصة",
+      "madd_natural": "مقدار المد",
+      "tafkheem": "التفخيم والترقيق",
+      "ghunna": "الغنة",
+      "qalqalah": "القلقلة"
+    }
   },
   "legend": {
     "title": "معاني العلامات",
     "hide": "إخفاء الدليل",
     "show": "إظهار الدليل",
-    "wrong": "كلمة قد تكون خاطئة. اضغط عليها لعرض الصواب.",
+    "wrong": "كلمة قد تكون خاطئة، بما فيها أخطاء النطق والتجويد. اضغط عليها لعرض التفاصيل.",
     "missed": "كلمة فاتتك. اضغط عليها لعرض الصواب.",
     "unclear": "لم يستطع النموذج الحكم عليها. اضغط لعرضها."
   },
   "result": {
     "noWords": "لم تُسمَع كلمات",
-    "noMistakes": "لم تُكتشف أخطاء",
+    "noMistakes": "لم تُكتشف أخطاء في الكلمات",
+    "wordAccuracy": "دقة تسميع الكلمات",
     "incomplete": "غير مكتمل: {{attempted}} من {{total}} كلمة.",
     "correct": "صحيحة",
     "unclear": "غير واضحة",
@@ -121,7 +177,6 @@
     "deleteAllBody": "ستُحذف كل النتائج المحفوظة من هذا الجهاز.",
     "confirmDelete": "حذف",
     "cancel": "إلغاء",
-    "expandedBreakdown": "التفصيل",
     "expandedMistakes": "الأخطاء",
     "mistakeAyahLabel": "رقم الآية",
     "expand": "إظهار التفاصيل",

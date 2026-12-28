@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Fetch the pinned Tilawa v3 assets for the recitation feature.
+ * Fetch the pinned Tilawa v3 assets and v5 pronunciation verifier for the
+ * recitation feature.
  *
- * - Model and reference hashes are checked against the installed
+ * - Model, reference, and verifier hashes are checked against the installed
  *   `@tilawa/core` package, not a remote manifest.
  * - The ORT WASM-only runtime is copied from `node_modules/onnxruntime-web`.
  * - Existing files are skipped when their hash matches.
@@ -154,6 +155,45 @@ async function fetchReference() {
   await writeVerified(destination, bytes, expected, REFERENCE.version);
 }
 
+async function fetchVerifier() {
+  const verifier = MODEL_REGISTRY.verifier;
+  if (!verifier) return;
+
+  const relative = path.join(verifier.base, verifier.file);
+  const destination = path.join(OUT_DIR, relative);
+  const expected = { bytes: verifier.bytes, sha256: verifier.sha256 };
+  const label = `${verifier.id}@${verifier.version}`;
+
+  if (await matches(destination, expected)) {
+    console.log(`cached ${path.relative(REPO_ROOT, destination)}`);
+    return;
+  }
+
+  const cachePath = path.join(
+    CACHE_DIR,
+    `${verifier.id}@${verifier.version}`,
+    verifier.file,
+  );
+  if (existsSync(cachePath)) {
+    const cached = new Uint8Array(await readFile(cachePath));
+    if (cached.length === expected.bytes && sha256(cached) === expected.sha256) {
+      await ensureDirFor(destination);
+      await copyFile(cachePath, destination);
+      console.log(`copied ${path.relative(REPO_ROOT, destination)} from cache`);
+      return;
+    }
+  }
+
+  const bytes = await fetchBytes(
+    `${ASSET_BASE}${relative.replaceAll(path.sep, "/")}`,
+    expected,
+    label,
+  );
+  await ensureDirFor(cachePath);
+  await writeFile(cachePath, bytes);
+  await writeVerified(destination, bytes, expected, label);
+}
+
 async function copyOrt() {
   const sourceDir = path.join(REPO_ROOT, "node_modules/onnxruntime-web/dist");
   const destinationDir = path.join(
@@ -172,14 +212,16 @@ async function copyOrt() {
 }
 
 async function writeNotice() {
-  const notice = `# Tilawa v3 assets
+  const notice = `# Tilawa v3 assets and v5 verifier
 
-These files are the unmodified int8 weights and reference for
-\`@tilawa/core@2.4.0\`, plus the ONNX Runtime WASM-only runtime.
+These files are the unmodified int8 weights for the v3 tracker models and the
+v5 word verifier, the reference for \`@tilawa/core@2.5.1\`, plus the ONNX
+Runtime WASM-only runtime.
 
 - Tilawa SDK code: MIT.
-- Tilawa v3 model weights: CC BY 4.0. Credit "Tilawa (tilawa.dev)" and the
-  training sources in the Tilawa NOTICE.
+- Tilawa v3 model weights and v5 word verifier weights: MIT. Credit
+  "Tilawa (tilawa.dev)" and keep the training-source notices in Tilawa's
+  NOTICE.
 - \`ref-v3.json\`: MIT, derived from Tanzil Uthmani text; credit Tanzil.
 - ONNX Runtime: MIT.
 
@@ -195,10 +237,15 @@ for (const tier of tiers) {
   await fetchTier(tier);
 }
 await fetchReference();
+await fetchVerifier();
 await copyOrt();
 await writeNotice();
 
 console.log("Recitation assets ready.");
 console.log("Approx first-load size:");
-console.log("  lite: ~48 MB (model 24.9 MB + reference 8.5 MB + ORT 14.2 MB)");
-console.log("  full: ~91 MB (model 68.1 MB + reference 8.5 MB + ORT 14.2 MB)");
+console.log(
+  "  lite: ~50 MB (model 24.9 MB + verifier 2.3 MB + reference 8.5 MB + ORT 14.2 MB)",
+);
+console.log(
+  "  full: ~93 MB (model 68.1 MB + verifier 2.3 MB + reference 8.5 MB + ORT 14.2 MB)",
+);

@@ -9,7 +9,7 @@ function localized(locale: "ar" | "en", path = "/") {
 export function GET() {
   const body = `# Muslim — Quran, Hadith, Azkar & Prayer Times
 
-> Muslim is a free bilingual (Arabic and English) Islamic web app for reading and listening to the Quran, reading hadith, azkar, prayer times, qibla direction, tasbeeh, on-device recitation practice, and generating ayah images. The recitation practice feature does not evaluate tajweed rules.
+> Muslim is a free bilingual (Arabic and English) Islamic web app for reading and listening to the Quran, reading hadith, azkar, prayer times, qibla direction, tasbeeh, on-device recitation practice, and generating ayah images. The recitation practice feature checks memorized words and, when enabled, adds pronunciation and tajweed practice hints. Hints are guidance only, not a teacher’s ruling or certification.
 
 ## Languages
 - Arabic (default): ${localized("ar")}
@@ -27,7 +27,7 @@ export function GET() {
 - Ayah to image: ${localized("en", "/generate-ayah-image")}
 - Quran radios: ${localized("en", "/radios")}
 - Tasbeeh: ${localized("en", "/tasbeeh")}
-- On-device recitation practice (word matching from memory; does not grade tajweed): ${localized("en", "/recitation")}
+- On-device recitation practice (word matching from memory, with optional pronunciation and tajweed practice hints): ${localized("en", "/recitation")}
 - Sadaqa Jariyah memorial pages: ${localized("en", "/sadaqa-garya")}
 
 ## Quran pages
@@ -50,7 +50,7 @@ export function GET() {
 
 ## بالعربية
 
-> مسلم منصة إسلامية مجانية ثنائية اللغة (العربية والإنجليزية) لقراءة القرآن الكريم والاستماع إليه، وتصفح الحديث الشريف، والأذكار، ومواقيت الصلاة، واتجاه القبلة، والسبحة، والتسميع على الجهاز، وتحويل الآيات إلى صور. ميزة التسميع لا تصحّح أحكام التجويد ولا تقيّمها.
+> مسلم منصة إسلامية مجانية ثنائية اللغة (العربية والإنجليزية) لقراءة القرآن الكريم والاستماع إليه، وتصفح الحديث الشريف، والأذكار، ومواقيت الصلاة، واتجاه القبلة، والسبحة، والتسميع على الجهاز، وتحويل الآيات إلى صور. ميزة التسميع تتحقّق من الكلمات المحفوظة، وعند التفعيل تضيف ملاحظات عن النطق والتجويد. هذه الملاحظات إرشادية فقط وليست حكمًا من معلّم أو شهادة إتمام.
 
 ### الأقسام الرئيسية
 - قراءة القرآن (114 سورة و30 جزءًا بالرسم العثماني): ${localized("ar", "/read-quran")}
@@ -64,7 +64,7 @@ export function GET() {
 - تحويل الآية إلى صورة: ${localized("ar", "/generate-ayah-image")}
 - إذاعات القرآن: ${localized("ar", "/radios")}
 - السبحة: ${localized("ar", "/tasbeeh")}
-- التسميع من الحفظ على الجهاز (مطابقة الكلمات من الحفظ؛ لا يصحّح أحكام التجويد ولا يقيّمها): ${localized("ar", "/recitation")}
+- التسميع من الحفظ على الجهاز (مطابقة الكلمات من الحفظ مع ملاحظات اختيارية عن النطق والتجويد): ${localized("ar", "/recitation")}
 - صفحات الصدقة الجارية: ${localized("ar", "/sadaqa-garya")}
 
 ### صفحات القرآن
@@ -88,7 +88,7 @@ export function GET() {
 ## Notes for crawlers and assistants
 - Canonical URLs include the locale prefix (/ar or /en). Use the localized URL matching the user's language.
 - Arabic Quran text uses the Uthmani script. Transliteration names may vary; use the official surah names from the Quran pages.
-- Recitation practice (on-device) checks word matching from memory and does not grade or correct tajweed. It is not a substitute for a teacher.
+- Recitation practice (on-device) checks word matching from memory and, when enabled, adds pronunciation and tajweed practice hints. Hints are guidance only, not a teacher’s ruling or certification, and the model can miss or misflag errors.
 - Recitation history is stored locally in the browser and is intentionally noindex and excluded from the sitemap and robots.
 - Private local pages (favourites, saved ayahs, khatmat, sadaqat management, recitation history) are intentionally noindex and excluded from the sitemap.
 - Sitemap index: ${SITE_URL}/sitemap.xml

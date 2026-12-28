@@ -37,6 +37,7 @@ export const STORAGE_KEYS = {
   savedTafsir: "savedTafsir:v1",
   prayerLocation: "prayerLocation:v1",
   dailyHidden: "dailyHidden:v1",
+  recitationPronunciation: "recitationPronunciation:v1",
   offlineQuranBannerDismissed: "offlineQuranBannerDismissed:v1",
   offlineAudioManifest: "offlineAudioManifest:v1",
   offlineModeEnabled: "offlineModeEnabled:v1",

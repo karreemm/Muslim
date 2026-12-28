@@ -109,4 +109,38 @@ describe("recitation scoring", () => {
     expect(score.correct).toBe(3);
     expect(score.score).toBe(100);
   });
+
+  it("counts a confirmed pronunciation error as an incorrect word", () => {
+    const state = stateWith([
+      "correct",
+      "correct",
+      "correct",
+      "correct",
+      "correct",
+    ]);
+    state.pronunciationNotes.set("note-1", {
+      id: "note-1",
+      key: "1:1:2",
+      errorClass: "ghunna",
+      state: "confirmed",
+      confidence: 0.82,
+      timeMs: 10,
+    });
+    state.pronunciationNotes.set("note-2", {
+      id: "note-2",
+      key: "1:1:3",
+      errorClass: "madd_natural",
+      state: "resolved",
+      confidence: 0.8,
+      timeMs: 20,
+    });
+
+    const score = scoreRecitation(state);
+
+    expect(score.pronunciationNotes).toBe(1);
+    expect(score.correct).toBe(4);
+    expect(score.wrong).toBe(1);
+    expect(score.score).toBe(80);
+    expect(score.noMistakes).toBe(false);
+  });
 });

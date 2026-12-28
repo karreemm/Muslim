@@ -31,7 +31,8 @@
         "Per-ayah recitation durations: EveryAyah (everyayah.com). Audio is streamed from www.everyayah.com; the repository stores only derived metadata.",
         "Full-surah recitations: mp3Quran (mp3quran.net), streamed from cdn.mp3quran.net and server hosts; the repository stores only the catalogue.",
         "Live radio streams: mp3quran.net and qurango.net stream URLs; audio is not stored or redistributed.",
-        "Reciter metadata: derived from EveryAyah, mp3Quran, and radio catalogue metadata."
+        "Reciter metadata: derived from EveryAyah, mp3Quran, and radio catalogue metadata.",
+        "Word-by-word recitation audio: Quran.com by Quran Foundation (audio.qurancdn.com/wbw/), recited by Mishary Rashid Alafasy. Audio is streamed directly on request and is not stored or rehosted; use is subject to Quran Foundation Developer Terms. Quran data provided by Quran Foundation."
       ]
     },
     {
