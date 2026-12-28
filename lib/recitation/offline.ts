@@ -1,5 +1,10 @@
 import { localAssetUrl } from "@/lib/assets";
-import { DEFAULTS, MODEL_REGISTRY, REFERENCE } from "@tilawa/core";
+import {
+  DEFAULTS,
+  MODEL_REGISTRY,
+  REFERENCE,
+  verifierKey,
+} from "@tilawa/core";
 
 import {
   QURAN_LAYOUT_INDEX_PATH,
@@ -94,8 +99,9 @@ function hasCachedEntry(urls: Set<string>, href: string): boolean {
 
 /**
  * Downloads every asset the recitation feature needs in addition to the
- * Tilawa model/reference (which the SDK stores in its own `tilawa-models`
- * cache): Mushaf layout pages, page fonts, and the ONNX Runtime WASM/JS files.
+ * Tilawa model/reference/verifier (which the SDK stores in its own
+ * `tilawa-models` cache): Mushaf layout pages, page fonts, and the ONNX
+ * Runtime WASM/JS files.
  *
  * Layout/font files already in the downloaded-Quran cache are reused when
  * present instead of duplicated. Progress reports the combined list size.
@@ -188,6 +194,7 @@ export async function checkRecitationOfflineReady(): Promise<boolean> {
   if (!tier) return false;
 
   const modelKey = `${tier.id}@${tier.version}/${tier.manifest.file}`;
+  const verifier = MODEL_REGISTRY.verifier;
   const [recitationKeys, quranKeys, tilawaKeys] = await Promise.all([
     readCacheUrlSet(RECITATION_OFFLINE_CACHE),
     readCacheUrlSet(QURAN_OFFLINE_CACHE),
@@ -196,6 +203,10 @@ export async function checkRecitationOfflineReady(): Promise<boolean> {
 
   if (!tilawaKeys.has(`${TILAWA_MODEL_BASE_URL}${modelKey}`)) return false;
   if (!tilawaKeys.has(`${TILAWA_MODEL_BASE_URL}${REFERENCE.path}`)) return false;
+  if (!verifier) return false;
+  if (!tilawaKeys.has(`${TILAWA_MODEL_BASE_URL}${verifierKey(verifier)}`)) {
+    return false;
+  }
 
   for (const entry of getEntries()) {
     if (hasCachedEntry(recitationKeys, entry.href)) continue;

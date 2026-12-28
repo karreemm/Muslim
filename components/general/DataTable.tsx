@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import Loading from "./Loading";
 
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -81,6 +87,14 @@ export default function DataTable<T>({
 }: DataTableProps<T>) {
   const [mounted, setMounted] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [columnWidths, setColumnWidths] = useState<number[] | null>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  const headerScrollRef = useRef<HTMLDivElement>(null);
+  const bodyScrollRef = useRef<HTMLDivElement>(null);
+  const headerTableRef = useRef<HTMLTableElement>(null);
+  const bodyTableRef = useRef<HTMLTableElement>(null);
+  const lastContainerWidthRef = useRef(0);
+  const measurementKeyRef = useRef<string | null>(null);
   const { t } = useTranslation();
 
   useEffect(() => {
@@ -90,6 +104,83 @@ export default function DataTable<T>({
   const actionsHeaderLabel = t("common.actions");
 
   const displayData = preserveOrder ? data : [...data].reverse();
+  const columnsSignature = `${columns
+    .map(
+      (col) =>
+        `${col.key}:${col.title}:${col.hiddenOnMobile ? "hidden" : "shown"}`,
+    )
+    .join("|")}|actions:${actions?.length ?? 0}`;
+  const measurementKey = `${columnsSignature}:${displayData.length}`;
+
+  useEffect(() => {
+    const container = bodyScrollRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? 0;
+      if (Math.abs(width - lastContainerWidthRef.current) < 1) return;
+      lastContainerWidthRef.current = width;
+      setContainerWidth(width);
+      setColumnWidths(null);
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    if (columnWidths !== null) {
+      if (measurementKeyRef.current === measurementKey) return;
+      measurementKeyRef.current = measurementKey;
+      setColumnWidths(null);
+      return;
+    }
+    const headerTable = headerTableRef.current;
+    const bodyTable = bodyTableRef.current;
+    if (!headerTable || !bodyTable) return;
+
+    const headerCells = Array.from(
+      headerTable.querySelectorAll<HTMLTableCellElement>("thead tr > *"),
+    );
+    const bodyCells = Array.from(
+      bodyTable.querySelectorAll<HTMLTableCellElement>("tbody tr:first-child > *"),
+    );
+    const count = Math.max(headerCells.length, bodyCells.length);
+    if (count === 0) return;
+
+    const nextWidths = Array.from({ length: count }, (_, index) =>
+      Math.max(
+        headerCells[index]?.getBoundingClientRect().width ?? 0,
+        bodyCells[index]?.getBoundingClientRect().width ?? 0,
+      ),
+    );
+    const width = bodyTable.parentElement?.clientWidth ?? 0;
+    measurementKeyRef.current = measurementKey;
+    setContainerWidth((current) => (current === width ? current : width));
+    setColumnWidths(nextWidths);
+  }, [columnWidths, measurementKey]);
+
+  const syncHeaderScroll = useCallback(() => {
+    const header = headerScrollRef.current;
+    const body = bodyScrollRef.current;
+    if (!header || !body) return;
+    header.scrollLeft = body.scrollLeft;
+  }, []);
+
+  const measuredTotalWidth = columnWidths
+    ? columnWidths.reduce((sum, width) => sum + width, 0)
+    : 0;
+  const tableWidth = Math.max(measuredTotalWidth, containerWidth);
+  const tableStyle: React.CSSProperties =
+    columnWidths === null
+      ? {
+          width: "max-content",
+          visibility: "hidden",
+        }
+      : {
+          tableLayout: "fixed",
+          width: `${tableWidth}px`,
+          minWidth: `${tableWidth}px`,
+        };
 
   if (isLoading) {
     return <Loading />;
@@ -129,18 +220,22 @@ export default function DataTable<T>({
 
       <div className={renderMobileCard ? "hidden md:block" : undefined}>
         <div className="surface-card relative shadow-lg overflow-hidden">
-          <div
-            className="overflow-x-auto overflow-y-auto"
-            style={{ maxHeight }}
-          >
-            <table className="w-full text-sm">
-              <thead className="bg-primary text-primary-foreground sticky top-0 z-20">
+          <div ref={headerScrollRef} className="overflow-hidden bg-primary">
+            <table ref={headerTableRef} className="w-full text-sm" style={tableStyle}>
+              {columnWidths ? (
+                <colgroup>
+                  {columnWidths.map((width, index) => (
+                    <col key={index} style={{ width: `${width}px` }} />
+                  ))}
+                </colgroup>
+              ) : null}
+              <thead className="bg-primary text-primary-foreground">
                 <tr>
                   {columns.map((col) => (
                     <th
                       key={col.key}
                       className={`
-                      py-3 px-3 sm:py-4 sm:px-6 font-semibold text-xs uppercase tracking-wider
+                      bg-primary py-3 px-3 sm:py-4 sm:px-6 font-semibold text-xs uppercase tracking-wider
                       ${col.align === "center" ? "text-center" : col.align === "right" ? "text-right" : "text-left"}
                       ${col.hiddenOnMobile ? "hidden md:table-cell" : ""}
                     `}
@@ -151,7 +246,7 @@ export default function DataTable<T>({
                   ))}
                   {actions && actions.length > 0 && (
                     <th
-                      className="py-3 px-3 sm:py-4 sm:px-6 font-semibold text-xs uppercase tracking-wider text-center"
+                      className="bg-primary py-3 px-3 sm:py-4 sm:px-6 font-semibold text-xs uppercase tracking-wider text-center"
                       suppressHydrationWarning
                     >
                       {actionsHeaderLabel}
@@ -159,6 +254,23 @@ export default function DataTable<T>({
                   )}
                 </tr>
               </thead>
+            </table>
+          </div>
+
+          <div
+            ref={bodyScrollRef}
+            className="overflow-x-auto overflow-y-auto"
+            style={{ maxHeight }}
+            onScroll={syncHeaderScroll}
+          >
+            <table ref={bodyTableRef} className="w-full text-sm" style={tableStyle}>
+              {columnWidths ? (
+                <colgroup>
+                  {columnWidths.map((width, index) => (
+                    <col key={index} style={{ width: `${width}px` }} />
+                  ))}
+                </colgroup>
+              ) : null}
               <tbody className="divide-y divide-border/50">
                 {displayData.map((item, idx) => {
                   const rowKey = keyExtractor(item, idx);

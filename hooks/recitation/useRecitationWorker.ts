@@ -153,13 +153,19 @@ export function useRecitationWorker(
   }, [ensureWorker, status]);
 
   const start = useCallback(
-    (surah: number, fromAyah: number, toAyah: number) => {
+    (
+      surah: number,
+      fromAyah: number,
+      toAyah: number,
+      pronunciation: boolean,
+    ) => {
       setError(null);
       ensureWorker().postMessage({
         type: "start",
         surah,
         fromAyah,
         toAyah,
+        pronunciation,
       } satisfies WorkerRequest);
     },
     [ensureWorker],

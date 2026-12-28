@@ -29,3 +29,12 @@ export const RECITATION_ORT_BASE = ortBase.endsWith("/") ? ortBase : `${ortBase}
 export const RECITATION_TIER = "auto" as const;
 
 export const RECITATION_GUIDE_KEY = "recitationGuideVisible";
+
+/** Minimum wait for the final word's checker/verifier events before auto-finishing. */
+export const RECITATION_AUTO_FINISH_SETTLE_MS = 1000;
+/** Silence after the final word before the microphone is stopped automatically. */
+export const RECITATION_AUTO_FINISH_SILENCE_MS = 3000;
+/** Input level above which microphone audio counts as active recitation. */
+export const RECITATION_SOUND_LEVEL_THRESHOLD = 0.05;
+/** Number of recent audio-level samples shown in the live waveform. */
+export const RECITATION_WAVEFORM_BARS = 96;

@@ -58,7 +58,7 @@
   "dependencies": {
     "@headlessui/react": "^2.2.10",
     "@tabler/icons-react": "^3.53.0",
-    "@tilawa/core": "2.4.0",
+    "@tilawa/core": "2.5.1",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

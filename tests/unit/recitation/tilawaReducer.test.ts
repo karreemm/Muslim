@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type {
   CheckerEvent,
-  MemorizationErrorClass,
   PositionEvent,
   TrackerState,
   WordRef,
@@ -12,6 +11,7 @@ import {
   type RecitationState,
 } from "@/lib/recitation/engine/tilawaReducer";
 import type { ExpectedAyah } from "@/lib/recitation/data/quranWords.adapter";
+import { confirmedPronunciationNotes } from "@/lib/recitation/matching/pronunciation";
 
 const words = Array.from({ length: 5 }, (_, index) => {
   const number = index + 1;
@@ -61,7 +61,7 @@ function position(
 function checker(
   word: number,
   state: CheckerEvent["state"],
-  errorClass: MemorizationErrorClass,
+  errorClass: CheckerEvent["errorClass"],
   extra: Partial<CheckerEvent> = {},
 ): CheckerEvent {
   return {
@@ -282,5 +282,110 @@ describe("recitation reducer", () => {
     expect(state.words.get("1:1:3")?.hinted).toBe(true);
     expect(state.words.get("1:1:3")?.status).toBe("pending");
     expect(state.words.get("1:1:1")?.lastRecited).toBe(true);
+  });
+
+  it("stores a confirmed pronunciation note without changing word status", () => {
+    let state = createRecitationState(expected);
+    state = apply(state, [
+      { type: "event", event: position(1, 2) },
+      {
+        type: "event",
+        event: checker(2, "suspected", "short_vowel", { id: "pron-1" }),
+      },
+      {
+        type: "event",
+        event: checker(2, "confirmed", "short_vowel", {
+          id: "pron-1",
+          expected: "a",
+          observed: "u",
+          confidence: 0.91,
+        }),
+      },
+    ]);
+
+    const word = state.words.get("1:1:2");
+    expect(word?.status).toBe("correct");
+    expect(word?.revealed).toBe(true);
+    expect(word?.errorClass).toBeUndefined();
+
+    const notes = confirmedPronunciationNotes(state.pronunciationNotes);
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toMatchObject({
+      id: "pron-1",
+      key: "1:1:2",
+      errorClass: "short_vowel",
+      state: "confirmed",
+      expected: "a",
+      observed: "u",
+      confidence: 0.91,
+    });
+  });
+
+  it("hides suspected, resolved, and uncertain pronunciation notes", () => {
+    let state = apply(createRecitationState(expected), [
+      { type: "event", event: position(1, 1) },
+      {
+        type: "event",
+        event: checker(1, "suspected", "ghunna", { id: "pron-2" }),
+      },
+    ]);
+    expect(confirmedPronunciationNotes(state.pronunciationNotes)).toEqual([]);
+
+    state = apply(state, [
+      {
+        type: "event",
+        event: checker(1, "confirmed", "ghunna", { id: "pron-2" }),
+      },
+      {
+        type: "event",
+        event: checker(1, "resolved", "ghunna", { id: "pron-2" }),
+      },
+      {
+        type: "event",
+        event: checker(1, "confirmed", "qalqalah", { id: "pron-3" }),
+      },
+      {
+        type: "event",
+        event: checker(1, "uncertain", "qalqalah", { id: "pron-3" }),
+      },
+    ]);
+
+    expect(confirmedPronunciationNotes(state.pronunciationNotes)).toEqual([]);
+    expect(state.pronunciationNotes.get("pron-2")?.state).toBe("resolved");
+    expect(state.pronunciationNotes.get("pron-3")?.state).toBe("uncertain");
+  });
+
+  it("keeps madd measurements and combines with a memorization mistake", () => {
+    let state = createRecitationState(expected);
+    state = apply(state, [
+      { type: "event", event: position(1, 3) },
+      {
+        type: "event",
+        event: checker(3, "confirmed", "madd_natural", {
+          id: "madd-1",
+          madd: {
+            held: 1.5,
+            expected: { min: 4, max: 5 },
+            direction: "short",
+            rule: "muttasil",
+          },
+        }),
+      },
+      {
+        type: "event",
+        event: checker(3, "confirmed", "wrong_word", { id: "wrong-1" }),
+      },
+    ]);
+
+    expect(state.words.get("1:1:3")?.status).toBe("wrong");
+    expect(state.words.get("1:1:3")?.revealed).toBe(false);
+    const notes = confirmedPronunciationNotes(state.pronunciationNotes);
+    expect(notes).toHaveLength(1);
+    expect(notes[0].madd).toEqual({
+      held: 1.5,
+      expected: { min: 4, max: 5 },
+      direction: "short",
+      rule: "muttasil",
+    });
   });
 });

@@ -54,6 +54,11 @@ function start(request: Extract<WorkerRequest, { type: "start" }>) {
   if (!tilawa) throw new Error("The recitation model is not ready");
   if (session) throw new Error("A recitation session is already active");
 
+  // Pronunciation Mode needs the loaded V5 word verifier. If an older mirror
+  // omits it, keep memorization working without partial/noisy hints.
+  const pronunciation =
+    request.pronunciation && Boolean(tilawa.model.wordVerifier);
+
   const nextSession = tilawa.startMemorization(
     {
       surah: request.surah,
@@ -64,6 +69,7 @@ function start(request: Extract<WorkerRequest, { type: "start" }>) {
       confirm: { after: "next-word" },
       countSelfCorrections: false,
       minConfidence: 0.6,
+      pronunciation,
     },
   );
 

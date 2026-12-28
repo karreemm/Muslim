@@ -172,6 +172,30 @@ html:has([data-quran-reader])::-webkit-scrollbar {
   }
 }
 
+@keyframes recitation-start-pulse {
+  0% {
+    box-shadow:
+      0 0 0 0 hsl(var(--primary) / 0.45),
+      0 8px 22px hsl(var(--primary) / 0.2);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 0 0 8px hsl(var(--primary) / 0),
+      0 8px 22px hsl(var(--primary) / 0.12);
+  }
+}
+
+.recitation-start-highlight {
+  animation: recitation-start-pulse 1.9s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recitation-start-highlight {
+    animation: none;
+  }
+}
+
 @layer base {
   *,
   ::after,

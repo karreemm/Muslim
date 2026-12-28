@@ -64,7 +64,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   `font-src ${["'self'", ...externalFontOrigins].join(" ")}`,
-  "media-src 'self' blob: https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://server15.mp3quran.net https://server8.mp3quran.net https://backup.qurango.net https://qurango.net",
+  "media-src 'self' blob: https://cdn.islamic.network https://www.everyayah.com https://cdn.mp3quran.net https://server15.mp3quran.net https://server8.mp3quran.net https://backup.qurango.net https://qurango.net https://audio.qurancdn.com",
   `connect-src ${connectSources}`,
   "object-src 'none'",
   "base-uri 'self'",

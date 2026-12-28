@@ -13,6 +13,10 @@ import { useContainerFontSize } from "@/hooks/readQuran/useContainerFontSize";
 import { buildLayoutWordBindings } from "@/lib/recitation/data/layoutWordBindings";
 import type { RecitationPassage } from "@/lib/recitation/data/recitationPassage";
 import type { RecitationState } from "@/lib/recitation/engine/tilawaReducer";
+import {
+  confirmedPronunciationNoteKeys,
+  effectiveWordStatus,
+} from "@/lib/recitation/matching/pronunciation";
 import type { QuranLayoutWord } from "@/lib/quranLayout/types";
 
 interface RecitationPageViewProps {
@@ -100,18 +104,26 @@ export function RecitationPageView({
     [mode, passage.surah, passage.verses],
   );
 
-  const { words: wordStates, expected, extras, current } = state;
+  const {
+    words: wordStates,
+    expected,
+    extras,
+    current,
+    pronunciationNotes,
+  } = state;
   const currentKey = current ? `${current.surah}:${current.ayah}` : null;
 
   const decoration = useMemo(() => {
     const words = new Map<number, RecitationWordDecoration>();
+    const noteKeys = confirmedPronunciationNoteKeys(pronunciationNotes);
 
     for (const binding of bindings.values()) {
       const parts = binding.expectedIndices.map((index) => {
-        const word = wordStates.get(`${binding.verseKey}:${index}`);
+        const key = `${binding.verseKey}:${index}`;
+        const word = wordStates.get(key);
         if (!word) return PENDING;
         return {
-          status: word.status,
+          status: effectiveWordStatus(word.status, noteKeys.has(key)),
           revealed: word.revealed,
           lastRecited: word.lastRecited,
           hinted: word.hinted,
@@ -145,9 +157,12 @@ export function RecitationPageView({
 
     for (const ayah of expected) {
       const key = `${ayah.surah}:${ayah.ayah}`;
-      const statuses = ayah.words.map(
-        (word) => wordStates.get(word.key)?.status ?? "pending",
-      );
+      const statuses = ayah.words.map((word) => {
+        const state = wordStates.get(word.key);
+        return state
+          ? effectiveWordStatus(state.status, noteKeys.has(word.key))
+          : "pending";
+      });
 
       if (
         statuses.some((status) => status === "wrong" || status === "missed")
@@ -161,7 +176,7 @@ export function RecitationPageView({
     }
 
     return { words, ayahStates, extraCounts };
-  }, [bindings, wordStates, expected, extras, currentKey]);
+  }, [bindings, wordStates, expected, extras, currentKey, pronunciationNotes]);
 
   return (
     <div

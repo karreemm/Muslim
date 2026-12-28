@@ -20,6 +20,7 @@ export type WorkerRequest =
       surah: number;
       fromAyah: number;
       toAyah: number;
+      pronunciation: boolean;
     }
   | {
       type: "audio";
