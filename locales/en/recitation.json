@@ -4,7 +4,7 @@
   "scaffold": "Recognition runs entirely on your device. The model is downloaded only when you start.",
   "privacy": "Audio never leaves your device.",
   "scopeSubject": "Recitation",
-  "scope": "doesn’t correct or grade tajweed — it recognizes the words you recite from memory and highlights missed or mistaken words to help you review.",
+  "scope": "checks the words you recite from memory and, when pronunciation checks are on, also checks pronunciation and tajweed. Results are guidance only, not a teacher’s ruling or certification.",
   "startFromAyah": "Recite from this ayah",
   "setup": {
     "chooseSurah": "Surah",
@@ -38,28 +38,78 @@
     "resume": "Resume",
     "finish": "Finish",
     "showNext": "Show next word",
-    "guide": "Guide",
     "backToCurrent": "Back to current ayah",
     "extras": "Extras",
     "extraNear": "Extra word heard near {{surah}}:{{ayah}}",
     "hint": "Hint",
     "showWord": "Show word",
     "unclear": "Could not judge clearly.",
-    "wrong": "Possible mistake — the model can be wrong.",
+    "wrong": "Possible mistake - the model can be wrong.",
     "missed": "This word was missed.",
-    "correct": "Recited correctly."
+    "correct": "Recited correctly.",
+    "startingMic": "Starting microphone…",
+    "micLevel": "Microphone sound level"
+  },
+  "pronunciation": {
+    "title": "Pronunciation & tajweed",
+    "toggleLabel": "Pronunciation & tajweed checks",
+    "toggleDescription": "Check pronunciation and tajweed while reciting. On by default; you can turn it off.",
+    "maddDetailShort": "Measured {{held}} counts — shorter than required ({{expected}}).",
+    "maddDetailLong": "Measured {{held}} counts — longer than required ({{expected}}).",
+    "maddExpectedRange": "{{min}}–{{max}} counts",
+    "maddExpectedExact": "{{count}} counts",
+    "details": {
+      "expectedObserved": "Expected {{expected}}; heard {{observed}}.",
+      "tafkheem": {
+        "moraqaq": "light (tarqeeq)",
+        "low_mofakham": "partly heavy",
+        "mofakham": "heavy (tafkheem)"
+      },
+      "ghunna": {
+        "none": "no ghunna",
+        "nasal": "plain nasal",
+        "held": "held ghunna"
+      },
+      "qalqalah": {
+        "none": "no qalqalah",
+        "sughra": "minor qalqalah",
+        "kubra": "major qalqalah"
+      }
+    },
+    "classes": {
+      "short_vowel": "Short vowel",
+      "long_vowel": "Long vowel",
+      "vowel_length": "Vowel length",
+      "consonant_h_ha": "ح/ه confusion",
+      "consonant_ain_hamza": "ع/ء confusion",
+      "consonant_sad_sin": "ص/س confusion",
+      "consonant_dad_dal": "ض/د confusion",
+      "consonant_ta_ta": "ط/ت confusion",
+      "consonant_qaf_kaf": "ق/ك confusion",
+      "consonant_dhal_zay": "ذ/ز confusion",
+      "consonant_tha_sin": "ث/س confusion",
+      "consonant_zha_dhal": "ظ/ذ confusion",
+      "consonant_kha_ha": "خ/ح confusion",
+      "consonant_shin_sin": "ش/س confusion",
+      "missing_shadda": "Missing shadda",
+      "madd_natural": "Madd length",
+      "tafkheem": "Tafkheem (heavy/light letter)",
+      "ghunna": "Ghunna",
+      "qalqalah": "Qalqalah"
+    }
   },
   "legend": {
     "title": "What the marks mean",
     "hide": "Hide guide",
     "show": "Show guide",
-    "wrong": "A word that may be wrong. Tap it to see the right word.",
+    "wrong": "A word that may be wrong, including pronunciation and tajweed errors. Tap it to see details.",
     "missed": "A word you missed. Tap it to see the right word.",
     "unclear": "The model could not judge this word. Tap it to see it."
   },
   "result": {
     "noWords": "No words detected",
-    "noMistakes": "No mistakes detected",
+    "noMistakes": "No word mistakes detected",
+    "wordAccuracy": "Word recitation accuracy",
     "incomplete": "Incomplete: {{attempted}} of {{total}} words attempted.",
     "correct": "Correct",
     "unclear": "Unclear",

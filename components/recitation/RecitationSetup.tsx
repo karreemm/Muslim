@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { LoadProgress, LoadStage } from "@tilawa/core";
 
 import SearchableDropdown from "@/components/general/SearchableDropdown";
@@ -28,6 +28,8 @@ interface RecitationSetupProps {
   onToChange: (ayah: number) => void;
   onDownload: () => void;
   onLaunch: () => void;
+  pronunciationEnabled?: boolean;
+  onPronunciationChange?: (enabled: boolean) => void;
 }
 
 const STAGE_PROGRESS: Record<LoadStage, readonly [number, number]> = {
@@ -36,25 +38,28 @@ const STAGE_PROGRESS: Record<LoadStage, readonly [number, number]> = {
   warmup: [0.88, 0.96],
 };
 
-function progressLabel(
-  progress: LoadProgress | null,
-  preparingPassage: boolean,
-  t: (key: string) => string,
-) {
-  if (preparingPassage) return t("recitation.setup.starting");
-  if (!progress) return t("recitation.setup.loading");
-  if (progress.stage === "warmup") return t("recitation.setup.loading");
-  if (progress.stage === "reference") return t("recitation.setup.preparing");
-  return progress.fromCache
-    ? t("recitation.setup.loading")
-    : t("recitation.setup.downloading");
-}
-
 function overallProgress(
   progress: LoadProgress | null,
   preparingPassage: boolean,
   workerStatus: RecitationWorkerStatus,
+  offlineProgress: { completed: number; total: number } | null,
 ) {
+  if (offlineProgress && offlineProgress.total > 0) {
+    const fraction = Math.min(
+      1,
+      Math.max(0, offlineProgress.completed / offlineProgress.total),
+    );
+    return 0.96 + fraction * 0.04;
+  }
+
+  if (
+    offlineProgress &&
+    workerStatus === "ready" &&
+    !progress
+  ) {
+    return 0.96;
+  }
+
   if (progress) {
     const [start, end] = STAGE_PROGRESS[progress.stage] ?? [0, 1];
     const fraction = Math.min(1, Math.max(0, progress.fraction));
@@ -84,9 +89,12 @@ export function RecitationSetup({
   onToChange,
   onDownload,
   onLaunch,
+  pronunciationEnabled = true,
+  onPronunciationChange,
 }: RecitationSetupProps) {
   const { language } = useLanguage();
   const { t } = useTranslation();
+  const pronunciationDescriptionId = useId();
   const fromDropdown = useAyahDropdowns(language, surahNumber, fromAyah);
   const toDropdown = useAyahDropdowns(language, surahNumber, toAyah);
 
@@ -103,22 +111,26 @@ export function RecitationSetup({
       setOverall(0);
       return;
     }
-    if (offlineProgress) return;
 
-    const target = overallProgress(progress, preparingPassage, workerStatus);
+    const target = overallProgress(
+      progress,
+      preparingPassage,
+      workerStatus,
+      offlineProgress,
+    );
     setOverall((current) => Math.max(current, target));
-  }, [busy, offlineProgress, preparingPassage, progress, workerStatus]);
+  }, [
+    busy,
+    offlineProgress,
+    preparingPassage,
+    progress,
+    workerStatus,
+  ]);
 
-  const offlinePercent =
-    offlineProgress && offlineProgress.total > 0
-      ? Math.round((offlineProgress.completed / offlineProgress.total) * 100)
-      : 0;
-  const progressPercent = offlineProgress
-    ? Math.max(4, offlinePercent)
-    : Math.max(4, Math.round(overall * 100));
-  const progressText = offlineProgress
-    ? t("recitation.setup.preparingOffline")
-    : progressLabel(progress, preparingPassage, t);
+  const progressPercent = Math.max(4, Math.round(overall * 100));
+  // Keep the progress label plain; stages, cache state, and offline steps are
+  // implementation details and only add noise while waiting.
+  const progressText = t("recitation.setup.loading");
 
   return (
     <div className="flex flex-col gap-5">
@@ -259,6 +271,39 @@ export function RecitationSetup({
         <div className="rounded-xl border border-border/60 bg-secondary/20 px-4 py-3 text-sm font-medium text-foreground">
           {summary}
         </div>
+
+        <label className="flex cursor-pointer items-start justify-between gap-4 rounded-xl border border-border/60 bg-background px-4 py-3 transition-colors hover:border-primary/30">
+          <span className="min-w-0 space-y-1">
+            <span className="block text-sm font-semibold text-foreground">
+              {t("recitation.pronunciation.toggleLabel")}
+            </span>
+            <span
+              id={pronunciationDescriptionId}
+              className="block text-xs leading-relaxed text-muted-foreground"
+            >
+              {t("recitation.pronunciation.toggleDescription")}
+            </span>
+          </span>
+          <span className="relative mt-0.5 inline-flex shrink-0">
+            <input
+              type="checkbox"
+              role="switch"
+              data-testid="recitation-pronunciation-toggle"
+              checked={pronunciationEnabled}
+              aria-describedby={pronunciationDescriptionId}
+              onChange={(event) =>
+                onPronunciationChange?.(event.target.checked)
+              }
+              className="peer sr-only"
+            />
+            <span
+              aria-hidden="true"
+              className="flex h-6 w-11 items-center rounded-full bg-muted p-0.5 ring-1 ring-border transition-colors peer-checked:bg-primary peer-checked:[&>span]:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background rtl:peer-checked:[&>span]:-translate-x-5"
+            >
+              <span className="h-5 w-5 rounded-full bg-background shadow-sm transition-transform" />
+            </span>
+          </span>
+        </label>
       </section>
     </div>
   );

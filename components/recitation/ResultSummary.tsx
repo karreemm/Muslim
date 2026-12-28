@@ -1,9 +1,15 @@
 "use client";
 
+import { PronunciationNoteLabel } from "@/components/recitation/PronunciationNoteLabel";
 import { Button } from "@/components/ui/Button";
 import { useTranslation } from "@/hooks/general/useTranslation";
 import type { RecitationPassage } from "@/lib/recitation/data/recitationPassage";
 import type { RecitationState } from "@/lib/recitation/engine/tilawaReducer";
+import {
+  confirmedPronunciationNoteKeys,
+  confirmedPronunciationNotesForWord,
+  effectiveWordStatus,
+} from "@/lib/recitation/matching/pronunciation";
 import { scoreRecitation } from "@/lib/recitation/matching/score";
 import type { WordStatus } from "@/lib/recitation/matching/status";
 
@@ -35,15 +41,20 @@ export function ResultSummary({
     ),
   );
 
+  const noteKeys = confirmedPronunciationNoteKeys(state.pronunciationNotes);
   const review = [...state.words.entries()]
-    .filter(([, word]) =>
-      ["wrong", "missed", "unclear"].includes(word.status),
-    )
     .map(([key, word]) => ({
       key,
-      status: word.status,
+      status: effectiveWordStatus(word.status, noteKeys.has(key)),
       text: expectedText.get(key) ?? "",
-    }));
+      notes: confirmedPronunciationNotesForWord(
+        state.pronunciationNotes,
+        key,
+      ),
+    }))
+    .filter((item) =>
+      ["wrong", "missed", "unclear"].includes(item.status),
+    );
 
   const breakdown = [
     ["correct", score.correct],
@@ -62,6 +73,9 @@ export function ResultSummary({
           {score.score === null
             ? t("recitation.result.noWords")
             : `${score.score}%`}
+        </p>
+        <p className="mt-1 text-xs font-medium text-muted-foreground">
+          {t("recitation.result.wordAccuracy")}
         </p>
         {score.noMistakes &&
         score.score === 100 &&
@@ -117,6 +131,20 @@ export function ResultSummary({
                 <p className="mt-1 text-lg leading-relaxed text-foreground" dir="rtl">
                   {item.text}
                 </p>
+                {item.notes.length > 0 ? (
+                  <div className="mt-2 border-t border-border/60 pt-2">
+                    <p className="text-xs font-semibold text-muted-foreground">
+                      {t("recitation.pronunciation.title")}
+                    </p>
+                    <ul className="mt-1 list-disc space-y-0.5 ps-4 text-xs text-foreground">
+                      {item.notes.map((note) => (
+                        <li key={note.id}>
+                          <PronunciationNoteLabel note={note} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>

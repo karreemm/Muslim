@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAudioSession } from "@/context/audio/AudioSessionContext";
+import { RECITATION_WAVEFORM_BARS } from "@/lib/recitation/constants";
 
 type AudioHandler = (samples: Float32Array, sampleRate: number) => void;
 type LevelHandler = (level: number) => void;
@@ -17,18 +18,50 @@ interface CaptureResources {
 export function useMicCapture() {
   const { claim, release, registerStop } = useAudioSession();
   const [active, setActive] = useState(false);
-  const [level, setLevel] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
   const resourcesRef = useRef<CaptureResources | null>(null);
   const onAudioRef = useRef<AudioHandler | null>(null);
   const onLevelRef = useRef<LevelHandler | null>(null);
+  const waveformRef = useRef<number[]>(
+    Array.from({ length: RECITATION_WAVEFORM_BARS }, () => 0),
+  );
+  const waveformListenersRef = useRef<Set<() => void>>(new Set());
+
+  const notifyWaveform = useCallback(() => {
+    for (const listener of waveformListenersRef.current) listener();
+  }, []);
+
+  const resetWaveform = useCallback(() => {
+    waveformRef.current = Array.from(
+      { length: RECITATION_WAVEFORM_BARS },
+      () => 0,
+    );
+    notifyWaveform();
+  }, [notifyWaveform]);
+
+  const pushWaveformLevel = useCallback((level: number) => {
+    waveformRef.current = [
+      ...waveformRef.current.slice(1),
+      level,
+    ];
+    notifyWaveform();
+  }, [notifyWaveform]);
+
+  const subscribeWaveform = useCallback((listener: () => void) => {
+    waveformListenersRef.current.add(listener);
+    return () => {
+      waveformListenersRef.current.delete(listener);
+    };
+  }, []);
+
+  const getWaveformSnapshot = useCallback(() => waveformRef.current, []);
 
   const stop = useCallback(async () => {
     const resources = resourcesRef.current;
     resourcesRef.current = null;
     setActive(false);
-    setLevel(0);
+    resetWaveform();
 
     if (resources) {
       resources.worklet.port.onmessage = null;
@@ -40,7 +73,7 @@ export function useMicCapture() {
     }
 
     release("recitation");
-  }, [release]);
+  }, [release, resetWaveform]);
 
   const start = useCallback(
     async (onAudio: AudioHandler, onLevel: LevelHandler) => {
@@ -49,6 +82,7 @@ export function useMicCapture() {
       onAudioRef.current = onAudio;
       onLevelRef.current = onLevel;
       setError(null);
+      resetWaveform();
       claim("recitation");
 
       // Keep the microphone request and AudioContext inside the user gesture
@@ -88,7 +122,9 @@ export function useMicCapture() {
           if (data.type !== "audio" || !data.samples) return;
           onAudioRef.current?.(data.samples, context.sampleRate);
           if (typeof data.rms === "number") {
-            onLevelRef.current?.(Math.min(1, data.rms * 8));
+            const normalized = Math.min(1, data.rms * 8);
+            pushWaveformLevel(normalized);
+            onLevelRef.current?.(normalized);
           }
         };
 
@@ -103,6 +139,7 @@ export function useMicCapture() {
         await context.close().catch(() => {});
         release("recitation");
         setActive(false);
+        resetWaveform();
 
         const name = error instanceof Error ? error.name : "";
         setError(
@@ -115,7 +152,7 @@ export function useMicCapture() {
         throw error;
       }
     },
-    [claim, release],
+    [claim, pushWaveformLevel, release, resetWaveform],
   );
 
   useEffect(() => {
@@ -147,5 +184,12 @@ export function useMicCapture() {
     };
   }, [stop]);
 
-  return { active, level, error, start, stop };
+  return {
+    active,
+    error,
+    start,
+    stop,
+    subscribeWaveform,
+    getWaveformSnapshot,
+  };
 }

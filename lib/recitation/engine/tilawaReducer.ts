@@ -7,6 +7,10 @@ import type {
   WordRef,
 } from "@tilawa/core";
 import type { ExpectedAyah } from "@/lib/recitation/data/quranWords.adapter";
+import {
+  isPronunciationErrorClass,
+  type PronunciationNote,
+} from "@/lib/recitation/matching/pronunciation";
 import { wordKey, type WordState } from "@/lib/recitation/matching/status";
 
 export interface ExtraWord {
@@ -23,6 +27,8 @@ export interface RecitationState {
   words: Map<string, WordState>;
   observed: Set<string>;
   mistakes: Map<string, CheckerEvent>;
+  /** Pronunciation/tajweed events kept separate from memorization word status. */
+  pronunciationNotes: Map<string, PronunciationNote>;
   extras: ExtraWord[];
   lastRecitedKey: string | null;
   current: WordRef | null;
@@ -69,6 +75,7 @@ export function createRecitationState(
     words,
     observed: new Set(),
     mistakes: new Map(),
+    pronunciationNotes: new Map(),
     extras: [],
     lastRecitedKey: null,
     current: null,
@@ -88,6 +95,7 @@ function cloneState(state: RecitationState): RecitationState {
     words,
     observed: new Set(state.observed),
     mistakes: new Map(state.mistakes),
+    pronunciationNotes: new Map(state.pronunciationNotes),
     extras: [...state.extras],
   };
 }
@@ -247,6 +255,26 @@ function applyChecker(
   const next = cloneState(state);
   next.mistakes.set(event.id, event);
 
+  if (isPronunciationErrorClass(event.errorClass)) {
+    if (event.state !== "suspected") {
+      next.pronunciationNotes.set(event.id, {
+        id: event.id,
+        key: wordKey(event.location),
+        errorClass: event.errorClass,
+        state: event.state,
+        confidence: event.confidence,
+        timeMs: event.timeMs,
+        ...(event.expected !== undefined ? { expected: event.expected } : {}),
+        ...(event.observed !== undefined ? { observed: event.observed } : {}),
+        ...(event.madd ? { madd: event.madd } : {}),
+        ...(event.occurrence !== undefined
+          ? { occurrence: event.occurrence }
+          : {}),
+      });
+    }
+    return next;
+  }
+
   if (event.errorClass === "added_word" && event.state === "confirmed") {
     if (!next.extras.some((extra) => extra.id === event.id)) {
       next.extras.push({
@@ -293,11 +321,6 @@ function applyChecker(
       if (event.errorClass === "skipped_passage") {
         markSkippedRange(next, key);
       }
-    } else {
-      // Pronunciation classes are not part of v1; keep them visible as a
-      // wrong-word marker rather than dropping a real event.
-      word.status = "wrong";
-      word.revealed = false;
     }
     word.provisional = false;
     if (next.lastRecitedKey === key) {

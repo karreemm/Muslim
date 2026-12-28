@@ -1,4 +1,9 @@
 import type { RecitationState } from "@/lib/recitation/engine/tilawaReducer";
+import {
+  confirmedPronunciationNoteKeys,
+  confirmedPronunciationNotes,
+  effectiveWordStatus,
+} from "@/lib/recitation/matching/pronunciation";
 
 export const SCORE_WEIGHTS = {
   correct: 1,
@@ -14,6 +19,7 @@ export interface ScoreBreakdown {
   extra: number;
   notAttempted: number;
   hints: number;
+  pronunciationNotes: number;
   total: number;
   attemptedWords: number;
   score: number | null;
@@ -43,6 +49,7 @@ export function scoreRecitation(state: RecitationState): ScoreBreakdown {
   let wrong = 0;
   let missed = 0;
   let hints = 0;
+  const noteKeys = confirmedPronunciationNoteKeys(state.pronunciationNotes);
 
   state.order.forEach((key, index) => {
     const word = state.words.get(key);
@@ -51,7 +58,9 @@ export function scoreRecitation(state: RecitationState): ScoreBreakdown {
     if (word.hinted) hints += 1;
     if (index > lastIndex) return;
 
-    switch (word.status) {
+    const status = effectiveWordStatus(word.status, noteKeys.has(key));
+
+    switch (status) {
       case "correct":
         correct += 1;
         break;
@@ -75,6 +84,9 @@ export function scoreRecitation(state: RecitationState): ScoreBreakdown {
   });
 
   const extra = state.extras.length;
+  const pronunciationNotes = confirmedPronunciationNotes(
+    state.pronunciationNotes,
+  ).length;
   const notAttempted = Math.max(0, total - attemptedWords);
   const score =
     attemptedWords === 0
@@ -98,6 +110,7 @@ export function scoreRecitation(state: RecitationState): ScoreBreakdown {
     extra,
     notAttempted,
     hints,
+    pronunciationNotes,
     total,
     attemptedWords,
     score,

@@ -126,20 +126,23 @@ This repository grants no rights to these assets.
 
 The on-device recitation feature uses:
 
-- **Tilawa** (`@tilawa/core@2.4.0`) — MIT — code. https://github.com/yazinsai/tilawa
-- **Tilawa v3 model weights**
+- **Tilawa** (`@tilawa/core@2.5.1`) — MIT — code. https://github.com/yazinsai/tilawa
+- **Tilawa v3 tracker weights**
   (`tilawa-v3-full-c16-l256-int8@1`,
-  `tilawa-v3-lite-c16-l256-int8@1`) — **CC BY 4.0** — credit “Tilawa
-  (tilawa.dev)” and the training sources in Tilawa’s `NOTICE.md`. Use the full
-  notice text shipped next to the assets.
+  `tilawa-v3-lite-c16-l256-int8@1`) and **Tilawa v5 pronunciation/tajweed
+  verifier** (`tilawa-v5-word-microscope-int8@1`) — MIT, per the package
+  `NOTICE.md`. Credit “Tilawa (tilawa.dev)” and keep the training-source
+  notices in Tilawa’s `NOTICE.md`, including training sources under CC BY 4.0
+  and other permissive licences. Use the full notice text shipped next to the
+  assets.
 - **Tilawa reference** (`ref-v3.json`) — MIT; derived from Tanzil Uthmani text.
   Credit Tanzil (https://tanzil.net/) and keep the text verbatim.
 - **ONNX Runtime Web** (`onnxruntime-web@1.30.0`) — MIT.
 - **ONNX Runtime Node** (`onnxruntime-node@1.30.0`, development only) — MIT.
 
-The model weights are redistributed unmodified (int8). The v3 model card states
-CC BY 4.0; the package `NOTICE.md` separately covers the v2 and 1.0 weights.
-The 0.x Quran-Lab NPL-1.2 artefacts are not used.
+The model weights are redistributed unmodified (int8). The package `NOTICE.md`
+separately covers the v2 and 1.0 weights. The 0.x Quran-Lab NPL-1.2 artefacts
+are not used.
 
 Full notices are also written to `public/tilawa/v3/NOTICE.md` by
 `scripts/recitation/fetch-assets.mjs`.

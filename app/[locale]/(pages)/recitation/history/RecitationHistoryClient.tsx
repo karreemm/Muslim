@@ -14,6 +14,7 @@ import { MobileRecordCard } from "@/components/general/MobileRecordCard";
 import { AppIcon } from "@/components/icons/AppIcon";
 import { MicCheckIcon } from "@/components/icons/MicCheckIcon";
 import DeleteConfirmModal from "@/components/modals/DeleteConfirmModal";
+import { PronunciationNoteLabel } from "@/components/recitation/PronunciationNoteLabel";
 import FilterDropdown, {
   type FilterOption,
 } from "@/components/listen/FilterDropdown";
@@ -213,6 +214,16 @@ export default function RecitationHistoryClient() {
       (a, b) => a.ayah - b.ayah || a.index - b.index,
     );
 
+    const notesByKey = new Map<
+      string,
+      NonNullable<RecitationHistoryEntry["pronunciationNotes"]>
+    >();
+    for (const note of entry.pronunciationNotes ?? []) {
+      const existing = notesByKey.get(note.key);
+      if (existing) existing.push(note);
+      else notesByKey.set(note.key, [note]);
+    }
+
     return (
       <div className="space-y-4 border-t border-border/60 bg-secondary/20 px-4 py-4">
         <div>
@@ -250,41 +261,65 @@ export default function RecitationHistoryClient() {
             </p>
           ) : (
             <ul className="max-h-72 space-y-1.5 overflow-y-auto pe-1">
-              {mistakes.map((mistake) => (
-                <li
-                  key={`${entry.id}-${mistake.key}`}
-                  className={cn(
-                    "flex items-center justify-between gap-3 rounded-lg border border-border/40 bg-background/70 px-3 py-2",
-                    language === "en" && "flex-row-reverse",
-                  )}
-                >
-                  <span
-                    dir="rtl"
-                    className="quran-text min-w-0 flex-1 truncate text-lg text-foreground sm:text-xl"
+              {mistakes.map((mistake) => {
+                const notes = notesByKey.get(mistake.key) ?? [];
+                return (
+                  <li
+                    key={`${entry.id}-${mistake.key}`}
+                    className="rounded-lg border border-border/40 bg-background/70 px-3 py-2"
                   >
-                    {mistake.expectedText ?? "—"}
-                  </span>
-                  <span className="flex shrink-0 items-center gap-1.5 text-xs">
-                    <span
+                    <div
                       className={cn(
-                        "font-semibold",
-                        mistakeTypeClass(mistake.type),
+                        "flex items-center justify-between gap-3",
+                        language === "en" && "flex-row-reverse",
                       )}
                     >
-                      {t(`recitation.result.${mistake.type}`)}
-                    </span>
-                    <span className="text-muted-foreground" aria-hidden="true">
-                      /
-                    </span>
-                    <span className="text-muted-foreground">
-                      {t("recitation.history.mistakeAyahLabel")}:
-                    </span>
-                    <span className="font-mono text-sm font-semibold text-muted-foreground">
-                      {numberFormat.format(mistake.ayah)}
-                    </span>
-                  </span>
-                </li>
-              ))}
+                      <span
+                        dir="rtl"
+                        className="quran-text min-w-0 flex-1 truncate text-lg text-foreground sm:text-xl"
+                      >
+                        {mistake.expectedText ?? "—"}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1.5 text-xs">
+                        <span
+                          className={cn(
+                            "font-semibold",
+                            mistakeTypeClass(mistake.type),
+                          )}
+                        >
+                          {t(`recitation.result.${mistake.type}`)}
+                        </span>
+                        <span
+                          className="text-muted-foreground"
+                          aria-hidden="true"
+                        >
+                          /
+                        </span>
+                        <span className="text-muted-foreground">
+                          {t("recitation.history.mistakeAyahLabel")}:
+                        </span>
+                        <span className="font-mono text-sm font-semibold text-muted-foreground">
+                          {numberFormat.format(mistake.ayah)}
+                        </span>
+                      </span>
+                    </div>
+                    {notes.length > 0 ? (
+                      <div className="mt-2 border-t border-border/60 pt-2">
+                        <p className="text-xs font-semibold text-muted-foreground">
+                          {t("recitation.pronunciation.title")}
+                        </p>
+                        <ul className="mt-1 list-disc space-y-0.5 ps-4 text-xs text-foreground">
+                          {notes.map((note, index) => (
+                            <li key={`${note.errorClass}-${index}`}>
+                              <PronunciationNoteLabel note={note} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
