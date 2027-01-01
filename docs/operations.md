@@ -82,9 +82,11 @@ the commit. Database changes are additive, so no schema rollback is needed.
   khatmat, sadaqat, recitation/history, `/more`) stay dynamic, `no-store`, and
   `noindex`.
 - `proxy.ts` only runs for `/`, unprefixed legacy links, unsupported locales,
-  and the `/more` gate. It does not set the language cookie on public localized
-  pages; `LanguageContext` syncs that cookie on the client instead. Public HTML
-  therefore has no `Set-Cookie` and can be cached at the CDN edge.
+  and the `/more` gate. Legacy `/quran/<surah>/<ayah>` links redirect to the
+  localized Quran reader (`/read-quran/surah/<surah>?ayah=<ayah>`). It does not
+  set the language cookie on public localized pages; `LanguageContext` syncs
+  that cookie on the client instead. Public HTML therefore has no `Set-Cookie`
+  and can be cached at the CDN edge.
 - `_next/static` and versioned `/layout/*?v=hash`, `/fonts/*?v=…`, and
   `/tilawa/*` assets are immutable. Unversioned `/icons` and `/images` use a
   one-day revalidating cache so icon updates are not stuck for a year.
@@ -147,12 +149,16 @@ background, so a transient upstream failure does not replace good content.
   and a decreasing `x-ratelimit-remaining`; the reset window header is not
   exposed, so honour `Retry-After` and keep the server cache enabled.
 - **Tafsir source (`api.quran-tafseer.com`)** — the book list and each ayah
-  payload are validated (`text` must be a non-empty string, lists must be
-  non-empty) and cached for one year under the `tafseer` tag. Fetches use a 15s
-  timeout and retry once for network errors, 5xx, or invalid 200 payloads.
-  `/api/tafseer` returns `503` with `Retry-After: 30` and `no-store` on failure;
-  the surah page throws instead of rendering an empty page, so ISR never stores
-  an empty or error page.
+  payload are validated (`text` must be a string, lists must be non-empty) and
+  cached for one year under the `tafseer` tag. Fetches use a 15s timeout and
+  retry once for network errors, 5xx, or invalid 200 payloads. Empty `text` is
+  a valid response for an ayah with no published commentary: the page still
+  renders, and the card shows its empty state, while malformed payloads and
+  upstream failures still throw. Only the fields used by the app are kept;
+  the upstream `ayah_url` (`/quran/<surah>/<ayah>/`) is stripped so crawlers do
+  not treat those relative URLs as links on this site. `/api/tafseer` returns
+  `503` with `Retry-After: 30` and `no-store` on failure; the surah page throws
+  instead of rendering a broken page, so ISR never stores an error page.
 - **Quran search** — the search page uses the local cached index and does not
   call `/api/search-quran`; the API is local in-memory search only (no
   third-party search bill). Successful API responses are publicly cacheable for

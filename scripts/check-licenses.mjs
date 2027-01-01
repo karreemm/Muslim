@@ -51,8 +51,6 @@ const REQUIRED_NOTICES = [
   "CC BY 4.0",
   "Tanzil",
   "ONNX Runtime",
-  "Flaticon",
-  "Kaaba",
 ];
 
 function packageLicense(packagePath, lockEntry) {

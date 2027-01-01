@@ -25,8 +25,9 @@ export interface TafsirFirstPage {
 /**
  * Loads only the first reader page (ayahs 1..10, or all ayahs of a short
  * surah) from the existing Quran index and the upstream tafsir source.
- * Throws when any ayah's tafsir cannot be loaded so ISR never caches an empty
- * page.
+ * Throws when the source fails or returns malformed data so ISR never caches a
+ * broken page. An individual ayah may legitimately have empty commentary; it
+ * renders the reader's empty state instead of failing the whole page.
  */
 export async function getTafsirFirstPage(
   bookId: number,

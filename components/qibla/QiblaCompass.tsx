@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { RouteQuote } from "@/components/ui/RouteQuote";
 import { PageShell } from "@/components/ui/PageShell";
 import { cn } from "@/components/ui/cn";
+import IconKaaba from "@/components/icons/IconKaaba";
 import { egyptianGovernorates } from "@/constants/egyptianGovernorates";
 import { ROUTE_QUOTES } from "@/constants/routeQuotes";
 import { useTranslation } from "@/hooks/general/useTranslation";
@@ -562,15 +563,7 @@ export function QiblaCompass() {
                         className="text-primary/10"
                         aria-hidden="true"
                       />
-                      <image
-                        href="/images/kaaba.png"
-                        x="0"
-                        y="0"
-                        width="40"
-                        height="40"
-                        preserveAspectRatio="xMidYMid meet"
-                        aria-hidden="true"
-                      />
+                      <IconKaaba size={40} />
                     </g>
                   </>
                 ) : null}

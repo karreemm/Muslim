@@ -26,8 +26,29 @@ export class TafseerUpstreamError extends Error {
 
 function isValidTafsirAyah(data: unknown): data is AyahTafseer {
   if (!data || typeof data !== "object" || Array.isArray(data)) return false;
-  const text = (data as { text?: unknown }).text;
-  return typeof text === "string" && text.trim().length > 0;
+  const ayah = data as Record<string, unknown>;
+  return (
+    typeof ayah.text === "string" &&
+    (ayah.tafseer_id === undefined || typeof ayah.tafseer_id === "number") &&
+    (ayah.tafseer_name === undefined || typeof ayah.tafseer_name === "string") &&
+    (ayah.ayah_number === undefined || typeof ayah.ayah_number === "number")
+  );
+}
+
+/**
+ * Keep only the fields the app uses. In particular, drop the upstream
+ * `ayah_url` (`/quran/<surah>/<ayah>/`), which is relative to quran-tafseer.com
+ * and would otherwise become a false on-site link in the rendered payload.
+ */
+function normalizeTafsirAyah(ayah: AyahTafseer): AyahTafseer {
+  return {
+    ...(ayah.tafseer_id !== undefined ? { tafseer_id: ayah.tafseer_id } : {}),
+    ...(ayah.tafseer_name !== undefined
+      ? { tafseer_name: ayah.tafseer_name }
+      : {}),
+    ...(ayah.ayah_number !== undefined ? { ayah_number: ayah.ayah_number } : {}),
+    text: ayah.text,
+  };
 }
 
 function isValidTafsirList(data: unknown): data is TafseerBook[] {
@@ -82,7 +103,7 @@ async function fetchValidatedJson<T>(
         if (validate(data)) return data;
 
         const error = new TafseerUpstreamError(
-          "Tafsir source returned empty or invalid data",
+          "Tafsir source returned an invalid payload",
           502,
         );
         if (!isLastAttempt) {
@@ -115,7 +136,8 @@ async function fetchValidatedJson<T>(
 const loadTafsirAyah = createCachedQuery(
   async (bookId: number, surahNumber: number, ayahNumber: number) => {
     const url = `${TAFSEER_BASE_URL}/${bookId}/${surahNumber}/${ayahNumber}`;
-    return fetchValidatedJson(url, isValidTafsirAyah);
+    const data = await fetchValidatedJson(url, isValidTafsirAyah);
+    return normalizeTafsirAyah(data);
   },
   {
     keyParts: ["tafsir-ayah"],

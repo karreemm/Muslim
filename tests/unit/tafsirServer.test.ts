@@ -18,10 +18,15 @@ function tafsirResponse(bookId: number, surah: number, ayah: number) {
   return {
     tafseer_id: bookId,
     tafseer_name: "Test Tafsir",
-    ayah_url: `${bookId}/${surah}/${ayah}`,
+    ayah_url: `/quran/${surah}/${ayah}/`,
     ayah_number: ayah,
     text: `  Tafsir source text for ${bookId}:${surah}:${ayah}  `,
   };
+}
+
+function expectedTafsir(bookId: number, surah: number, ayah: number) {
+  const { ayah_url: _ayahUrl, ...expected } = tafsirResponse(bookId, surah, ayah);
+  return expected;
 }
 
 afterEach(() => {
@@ -66,7 +71,8 @@ describe("getTafsirFirstPage", () => {
     ).toEqual(source.map((entry) => ({ key: entry.key, text: entry.uthmani })));
 
     for (const ayah of result.ayahNumbers) {
-      expect(result.tafsir[ayah]).toEqual(tafsirResponse(1, 1, ayah));
+      expect(result.tafsir[ayah]).toEqual(expectedTafsir(1, 1, ayah));
+      expect(result.tafsir[ayah]).not.toHaveProperty("ayah_url");
     }
   });
 
@@ -114,8 +120,36 @@ describe("getTafsirFirstPage", () => {
     await expect(getTafsirFirstPage(1, 2)).rejects.toThrow(/HTTP 503/);
   });
 
-  it("rejects when the tafsir source returns empty or malformed text", async () => {
-    for (const body of [null, { text: "" }, { text: "   " }, { text: 123 }, "not-json"]) {
+  it("keeps an ayah with empty tafsir text instead of failing the page", async () => {
+    const fetchMock = vi.fn(async (url: string) => {
+      const [, , bookId, surah, ayah] = new URL(url).pathname.split("/");
+      const data = tafsirResponse(Number(bookId), Number(surah), Number(ayah));
+      if (Number(ayah) === 4) data.text = "";
+      return new Response(JSON.stringify(data), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await getTafsirFirstPage(3, 1);
+
+    expect(result.tafsir[4]).toEqual({
+      ...expectedTafsir(3, 1, 4),
+      text: "",
+    });
+  });
+
+  it("rejects malformed tafsir payloads", async () => {
+    for (const body of [
+      null,
+      {},
+      { text: 123 },
+      { text: null },
+      [],
+      "not-json",
+      { text: "ok", tafseer_id: "bad" },
+    ]) {
       const fetchMock = vi.fn(async () => {
         if (body === "not-json") {
           return new Response("not-json", {

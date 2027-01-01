@@ -25,13 +25,40 @@ function ayahRequest(query = "tafseerId=1&surahNumber=1&ayahNumber=1") {
 }
 
 describe("GET /api/tafseer caching", () => {
-  it("does not cache empty tafsir text and retries upstream", async () => {
+  it("caches a valid empty tafsir response as missing commentary", async () => {
+    const fake = installFakeIncrementalCache();
+    uninstall = fake.uninstall;
+    const fetchMock = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      jsonResponse({
+        tafseer_id: 1,
+        tafseer_name: "Test Tafsir",
+        ayah_url: "/quran/1/1/",
+        ayah_number: 1,
+        text: "",
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await GET(ayahRequest());
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toContain("s-maxage=");
+    expect(await response.json()).toEqual({
+      tafseer_id: 1,
+      tafseer_name: "Test Tafsir",
+      ayah_number: 1,
+      text: "",
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fake.store.size).toBe(1);
+  });
+
+  it("does not cache malformed tafsir payloads and retries upstream", async () => {
     const fake = installFakeIncrementalCache();
     uninstall = fake.uninstall;
     const fetchMock = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(jsonResponse({ text: "   " }))
-      .mockResolvedValueOnce(jsonResponse({ text: "" }))
+      .mockResolvedValueOnce(jsonResponse({ text: 123 }))
+      .mockResolvedValueOnce(jsonResponse({}))
       .mockResolvedValueOnce(jsonResponse({ text: "Valid tafsir" }));
     vi.stubGlobal("fetch", fetchMock);
 

@@ -12,6 +12,7 @@ import {
 } from "@/lib/navigationCookie";
 
 const MORE_PATH = /^\/(ar|en)\/more\/?$/;
+const LEGACY_QURAN_AYAH_PATH = /^\/quran\/(\d{1,3})\/(\d{1,3})\/?$/;
 
 function localeFromPath(pathname: string): Locale | null {
   const segment = pathname.split("/")[1];
@@ -20,6 +21,29 @@ function localeFromPath(pathname: string): Locale | null {
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  const legacyQuran = pathname.match(LEGACY_QURAN_AYAH_PATH);
+  if (legacyQuran) {
+    const surah = Number(legacyQuran[1]);
+    const ayah = Number(legacyQuran[2]);
+    if (surah >= 1 && surah <= 114 && ayah >= 1 && ayah <= 286) {
+      const cookieLocale = request.cookies.get(LANGUAGE_COOKIE)?.value;
+      const locale: Locale = isLocale(cookieLocale)
+        ? cookieLocale
+        : defaultLocale;
+      const redirectUrl = new URL(
+        `/${locale}/read-quran/surah/${surah}?ayah=${ayah}`,
+        request.url,
+      );
+      const response = NextResponse.redirect(redirectUrl, 308);
+      response.cookies.set(LANGUAGE_COOKIE, locale, {
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: "lax",
+      });
+      return response;
+    }
+  }
+
   const pathLocale = localeFromPath(pathname);
 
   if (pathLocale) {

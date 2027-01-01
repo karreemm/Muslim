@@ -7,10 +7,9 @@ export interface TafseerBook {
 }
 
 export interface AyahTafseer {
-  tafseer_id: number;
-  tafseer_name: string;
-  ayah_url: string;
-  ayah_number: number;
+  tafseer_id?: number;
+  tafseer_name?: string;
+  ayah_number?: number;
   text: string;
 }
 

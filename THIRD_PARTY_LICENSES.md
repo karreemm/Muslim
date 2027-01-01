@@ -23,13 +23,6 @@ redistributed as a standalone font package.
 
 - `logo.png`, `og-image.png`, and the PWA icons are
   project-generated. The Muslim APP brand mark is original project artwork.
-- `kaaba.png` comes from Flaticon: **“Kaaba free icon” by rizky maulidhani**,
-  from the **Ramadan And Muslim** pack, style **Rizky Maulidhani Color Fill**.
-  It is used as a small functional Qibla image, not as the main element of a
-  product. The free Flaticon license requires attribution; a premium license
-  removes that requirement.
-
-Flaticon terms: do not redistribute or resell the icon as a standalone asset.
 
 ## Dependencies
 
